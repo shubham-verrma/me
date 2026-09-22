@@ -9,144 +9,58 @@
   <link rel="apple-touch-icon" href="website logo/logo_monogram_dark.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="shared.css"/>
-  <style>
-  @property --glow-angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-  }
-
-  @keyframes glow-spin {
-    to { --glow-angle: 360deg; }
-  }
-
-  @keyframes glow-pulse {
-    0%, 100% { opacity: 0.3; }
-    50%       { opacity: 0.72; }
-  }
-
-  .gal-grid {
-    columns: 2;
-    column-gap: 14px;
-    margin-top: 48px;
-  }
-
-  .gal-item {
-    break-inside: avoid;
-    margin: 0 0 14px 0;
-    display: inline-block;
-    width: 100%;
-    position: relative;
-  }
-
-  .gal-item::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 15px;
-    background: conic-gradient(
-      from var(--glow-angle),
-      transparent     0%,
-      var(--tc)       18%,
-      var(--tc-dk)    45%,
-      var(--tc)       78%,
-      transparent    100%
-    );
-    filter: blur(6px);
-    opacity: 0.5;
-    animation: glow-spin 3s linear infinite;
-    z-index: 0;
-    will-change: opacity;
-  }
-
-  .gal-item:hover::before {
-    animation-duration: 1.5s;
-    opacity: 0.88;
-    filter: blur(9px);
-  }
-
-  .gal-card {
-    position: relative;
-    z-index: 1;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--warm-wht);
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-  }
-
-  .gal-img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .gal-cap {
-    font-size: .68rem;
-    font-weight: 600;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-    color: var(--ink-25);
-    padding: 10px 14px 11px;
-    border-top: 1px solid rgba(0,0,0,0.08);
-  }
-
-  @media (max-width: 600px) {
-    .gal-grid { columns: 1; }
-    .gal-item::before {
-      animation: glow-pulse 2.5s ease-in-out infinite;
-      filter: blur(8px);
-    }
-    .gal-item:hover::before {
-      animation-duration: 1.5s;
-    }
-  }
-  </style>
+  <meta property="og:title" content="GAPS — Shubham Verma"/>
+  <meta property="og:description" content="GAPS is the Growth Accelerator Program for SMEs by Rajiv K. Chawla. Shubham Verma co-built the full GTM, marketing, and program infrastructure serving 10,000+ Indian SME founders."/>
+  <meta property="og:image" content="https://shubhamverma.in/website%20logo/logo_stacked_transparent.png"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://shubhamverma.in/gaps.html"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="GAPS — Shubham Verma"/>
+  <meta name="twitter:description" content="GAPS is the Growth Accelerator Program for SMEs by Rajiv K. Chawla. Shubham Verma co-built the full GTM, marketing, and program infrastructure serving 10,000+ Indian SME founders."/>
+  <meta name="twitter:image" content="https://shubhamverma.in/website%20logo/logo_stacked_transparent.png"/>
 </head>
-<body>
+<body class="v-gaps">
 
-<div id="prog"></div>
-<div id="cur"></div>
-<div id="cur-r"></div>
 
 <div id="mob-overlay">
+  <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
   <a class="mob-link" href="index.html#about"        onclick="closeMob()">About</a>
   <a class="mob-link" href="index.html#journey"      onclick="closeMob()">Journey</a>
   <a class="mob-link" href="index.html#services"     onclick="closeMob()">Services</a>
   <a class="mob-link" href="index.html#work"         onclick="closeMob()">Work</a>
-  <a class="mob-link" href="index.html#testimonials" onclick="closeMob()">Proof</a>
   <a class="mob-link" href="index.html#cta-sec"      onclick="closeMob()">Let's Talk</a>
   <span class="mob-email">shubh.ve@gmail.com</span>
 </div>
 
 <nav id="nav">
-  <a class="nav-logo" href="index.html">Shubham Verma</a>
+  <a class="nav-logo" href="index.html"><img class="nl-white" src="website logo/logo_stacked_white.png" alt="Shubham Verma" decoding="async" loading="lazy"/><img class="nl-color" src="website logo/logo_stacked_transparent.png" alt="Shubham Verma" decoding="async" loading="lazy"/></a>
   <ul class="nav-links">
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#journey">Journey</a></li>
     <li><a href="index.html#services">Services</a></li>
     <li><a href="index.html#work">Work</a></li>
-    <li><a href="index.html#testimonials">Proof</a></li>
   </ul>
   <a class="nav-btn" href="index.html#cta-sec">Let's Talk</a>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- ── HERO ──────────────────────────────────────────── -->
-<section class="dk-grid co-hero">
+<section class="co-hero sec-vc">
   <div class="co-hero-inner">
     <div>
+      <div class="co-logo rv"><img src="logos/gaps logo.png" alt="GAPS logo" decoding="async" loading="lazy"/></div>
       <a class="co-back" href="index.html">Back to Portfolio</a>
       <div class="co-role-badge">GTM Consultant</div>
       <h1 class="co-name rv">GAPS</h1>
-      <div class="co-period rv d1">Consulting &nbsp;·&nbsp; SME Coaching &amp; Growth</div>
+      <div class="co-period rv d1">Consulting <br/> SME Coaching &amp; Growth</div>
     </div>
     <div class="co-right rv-r">
       <div class="co-big-num">Multi-Cr</div>
       <div class="co-big-label">Revenue Built from Zero</div>
       <p class="co-tagline">
-        Growth Accelerator Program for SMEs — Rajiv K. Chawla's flagship SME coaching program.
+        Growth Accelerator Program for SMEs: Rajiv K. Chawla's flagship SME coaching program.
         I designed and launched the entire GTM, performance marketing stack,
         and program infrastructure. Zero to multi-crore.
       </p>
@@ -173,11 +87,10 @@
 </section>
 
 <!-- ── THE MAN BEHIND GAPS ────────────────────────────── -->
-<section class="sec lt-solid">
+<section class="sec sec-white clip-reveal">
   <div class="sec-inner">
     <div class="story-grid">
       <div>
-        <div class="s-eye rv">The Principal</div>
         <h2 class="sec-h2 rv d1">The Man<br/><em>Behind GAPS</em></h2>
         <div class="chips rv d2">
           <span class="chip-lt">Jairaj Group</span>
@@ -189,7 +102,7 @@
       <div class="story-body rv-r">
         <p><strong>Rajiv K. Chawla</strong> is not a typical business coach. He is the Founder and Chairman of <strong>Jairaj Group of Industries</strong>, one of India's largest manufacturers of plastic bellows and automobile components. He is also the Founder of <strong>I am SME of India</strong>, one of the largest SME networks globally.</p>
         <p>He sits on the board of ICSI's MSME and Startup Board, serves as Advisory Board Member at <strong>Mahatma Hansraj Centre for Innovation and Entrepreneurship</strong>, and is an Executive Committee Member at the Department of Science and Technology, Govt of Haryana.</p>
-        <p>He is also a Committee Member for the <strong>Strategic Investment Plans Evaluation Committee at the Ministry of MSME, Govt of India</strong> — evaluating proposals under the ₹6,000 crore RAMP Program.</p>
+        <p>He is also a Committee Member for the <strong>Strategic Investment Plans Evaluation Committee at the Ministry of MSME, Govt of India</strong>, evaluating proposals under the ₹6,000 crore RAMP Program.</p>
         <p>Working alongside him was my entry point into understanding the real India: <strong>63 million MSMEs</strong>, most of them completely underserved.</p>
       </div>
     </div>
@@ -197,14 +110,13 @@
 </section>
 
 <!-- ── STORY ─────────────────────────────────────────── -->
-<section class="sec lt-grid">
+<section class="sec sec-white clip-reveal">
   <div class="sec-inner">
     <div class="story-grid">
       <div>
-        <div class="s-eye rv">The Story</div>
         <h2 class="sec-h2 rv d1">Expert knowledge.<br/><em>Zero distribution.</em></h2>
         <div class="pull-quote rv d2">
-          "Rajiv K. Chawla had decades of hard-won knowledge on scaling SMEs. The problem wasn't the expertise — it was the engine. GAPS needed a complete GTM system built from the ground up."
+          "Rajiv K. Chawla had decades of hard-won knowledge on scaling SMEs. The problem wasn't the expertise. It was the engine. GAPS needed a complete GTM system built from the ground up."
         </div>
         <div class="chips rv d3">
           <span class="chip-lt">GTM Strategy</span>
@@ -215,12 +127,12 @@
         </div>
       </div>
       <div class="story-body rv-r">
-        <p><strong>Rajiv K. Chawla</strong> is one of India's most respected SME coaches — a practitioner who had spent years helping small and medium businesses fix the operational and strategic gaps that keep them stuck. When he decided to formalise that knowledge into a structured coaching program, he needed a partner who could build the entire commercial engine around it.</p>
-        <p>That's where I came in. GAPS — <em>Growth Accelerator Program for SMEs</em> — had the content and the credibility. What it didn't have was a <strong>complete GTM system</strong>: no performance marketing infrastructure, no digital presence built for conversion, no program delivery technology, and no clear go-to-market sequencing for reaching SME founders at scale.</p>
+        <p><strong>Rajiv K. Chawla</strong> is one of India's most respected SME coaches: a practitioner who had spent years helping small and medium businesses fix the operational and strategic gaps that keep them stuck. When he decided to formalise that knowledge into a structured coaching program, he needed a partner who could build the entire commercial engine around it.</p>
+        <p>That's where I came in. GAPS, <em>Growth Accelerator Program for SMEs</em>, had the content and the credibility. What it didn't have was a <strong>complete GTM system</strong>: no performance marketing infrastructure, no digital presence built for conversion, no program delivery technology, and no clear go-to-market sequencing for reaching SME founders at scale.</p>
         <p>I designed and deployed the full stack. That included the <strong>positioning and messaging strategy</strong> to differentiate GAPS in a crowded coaching market, the <strong>performance marketing architecture</strong> across paid search, social, and retargeting, the <strong>tech infrastructure</strong> to support online and offline program delivery, and the <strong>launch sequencing</strong> that turned initial interest into enrolled cohorts.</p>
-        <p>The result was a program that went from zero to multi-crore revenue — with a repeatable acquisition model that could scale cohort over cohort. GAPS became a case study in what happens when genuine expertise meets a disciplined, well-funded GTM engine built from first principles.</p>
-        <p>This engagement is what built my <strong>deep understanding of the Indian SME sector</strong>. We spoke directly with <strong>6,000+ SME founders</strong> across industries, geographies, and revenue sizes — learning how they think, what they fear, and what actually moves them to act.</p>
-        <p>It also taught me how to sell <strong>high-ticket programs at ₹2 lakh and above per unit</strong> — understanding what makes a founder trust you with that kind of commitment. Credibility, specificity, and proof are the only things that close at that price point.</p>
+        <p>The result was a program that went from zero to multi-crore revenue, with a repeatable acquisition model that could scale cohort over cohort. GAPS became a case study in what happens when genuine expertise meets a disciplined, well-funded GTM engine built from first principles.</p>
+        <p>This engagement is what built my <strong>deep understanding of the Indian SME sector</strong>. We spoke directly with <strong>6,000+ SME founders</strong> across industries, geographies, and revenue sizes, learning how they think, what they fear, and what actually moves them to act.</p>
+        <p>It also taught me how to sell <strong>high-ticket programs at ₹2 lakh and above per unit</strong>, understanding what makes a founder trust you with that kind of commitment. Credibility, specificity, and proof are the only things that close at that price point.</p>
         <p>This on-ground exposure is the foundation of everything I now build for MSMEs, including <strong>Grantsetu</strong>.</p>
       </div>
     </div>
@@ -228,15 +140,14 @@
 </section>
 
 <!-- ── IMPACT ─────────────────────────────────────────── -->
-<section class="sec dk-grid">
+<section class="sec sec-black clip-reveal">
   <div class="sec-inner">
-    <div class="s-eye rv">Impact</div>
     <h2 class="sec-h2 rv d1">A complete system.<br/><em>From nothing.</em></h2>
     <div class="impact-grid">
       <div class="impact-card rv d1">
         <div class="impact-n">Multi<em>-Cr</em></div>
         <div class="impact-l">Revenue from Zero</div>
-        <p class="impact-desc">GAPS went from a concept to a multi-crore revenue program — with a cohort model, a repeatable acquisition funnel, and a delivery system that could scale without breaking.</p>
+        <p class="impact-desc">GAPS went from a concept to a multi-crore revenue program, with a cohort model, a repeatable acquisition funnel, and a delivery system that could scale without breaking.</p>
       </div>
       <div class="impact-card rv d2">
         <div class="impact-n">Full</div>
@@ -246,108 +157,102 @@
       <div class="impact-card rv d3">
         <div class="impact-n">360°</div>
         <div class="impact-l">Program Infrastructure</div>
-        <p class="impact-desc">Built the technology backbone for program delivery — LMS setup, cohort management, online session infrastructure, and offline bootcamp logistics — unified under a single operational system.</p>
+        <p class="impact-desc">Built the technology backbone for program delivery: LMS setup, cohort management, online session infrastructure, and offline bootcamp logistics, unified under a single operational system.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ── LEARNINGS ──────────────────────────────────────── -->
-<section class="sec lt-solid">
+<section class="sec sec-bone clip-reveal">
   <div class="sec-inner">
-    <div class="s-eye rv">What I Learned</div>
     <h2 class="sec-h2 rv d1">Selling to<br/><em>SME founders.</em></h2>
     <div class="learn-grid">
       <div class="learn-card rv d1">
-        <div class="learn-n">01</div>
         <h4>SME founders buy outcomes, not curricula</h4>
-        <p>Nobody buys a coaching program because of the syllabus. They buy because they see a version of themselves on the other side — more revenue, less chaos, more control. Messaging has to be ruthlessly outcome-focused.</p>
+        <p>Nobody buys a coaching program because of the syllabus. They buy because they see a version of themselves on the other side: more revenue, less chaos, more control. Messaging has to be ruthlessly outcome-focused.</p>
       </div>
       <div class="learn-card rv d2">
-        <div class="learn-n">02</div>
         <h4>Trust is built offline, even if the funnel is digital</h4>
         <p>Performance marketing can fill a webinar. But for high-ticket SME coaching, the trust that converts comes from in-person events, peer referrals, and direct community touchpoints. Digital brings them in; humans close the deal.</p>
       </div>
       <div class="learn-card rv d3">
-        <div class="learn-n">03</div>
         <h4>The coach's brand is the product</h4>
-        <p>In coaching businesses, the founder's credibility is the primary asset. Every GTM decision — content, channel, event — needs to be designed to amplify and protect that credibility, not shortcut it.</p>
+        <p>In coaching businesses, the founder's credibility is the primary asset. Every GTM decision, content, channel, event, needs to be designed to amplify and protect that credibility, not shortcut it.</p>
       </div>
       <div class="learn-card rv d4">
-        <div class="learn-n">04</div>
         <h4>Cohort-based programs need momentum mechanics</h4>
-        <p>The jump from "interested" to "enrolled" in cohort models requires urgency, social proof, and visible community. Scarcity that's real, testimonials that are specific, and cohort windows that are firm — these are the levers that convert.</p>
+        <p>The jump from "interested" to "enrolled" in cohort models requires urgency, social proof, and visible community. Scarcity that's real, testimonials that are specific, and cohort windows that are firm: these are the levers that convert.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ── GALLERY ─────────────────────────────────────────── -->
-<section class="sec lt-solid">
+<section class="sec sec-white clip-reveal">
   <div class="sec-inner">
-    <div class="s-eye rv">In The Room</div>
     <h2 class="sec-h2 rv d1">Moments from<br/><em>GAPS</em></h2>
     <div class="gal-grid">
 
       <figure class="gal-item rv d1">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/IPO success party of one of GAPS members.jpeg" alt="IPO Success Party — GAPS Member"/>
-          <figcaption class="gal-cap">IPO Success — GAPS Member</figcaption>
+          <img class="gal-img" src="journey/GAPS/IPO success party of one of GAPS members.webp" alt="IPO Success Party: GAPS Member" decoding="async" loading="lazy"/>
+          <figcaption class="gal-cap">IPO Success: GAPS Member</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv d2">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/access to The Camellias - community of achievers and unciron founders - our venue of GAPS events.jpeg" alt="The Camellias — GAPS Events Venue"/>
-          <figcaption class="gal-cap">The Camellias — GAPS Events Venue</figcaption>
+          <img class="gal-img" src="journey/GAPS/access to The Camellias - community of achievers and unciron founders - our venue of GAPS events.webp" alt="The Camellias: GAPS Events Venue" decoding="async" loading="lazy"/>
+          <figcaption class="gal-cap">The Camellias: GAPS Events Venue</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv d3">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/access to The Camellias - community of achievers and unciron founders.jpeg" alt="The Camellias — Community of Achievers"/>
-          <figcaption class="gal-cap">The Camellias — Community of Achievers</figcaption>
+          <img class="gal-img" src="journey/GAPS/access to The Camellias - community of achievers and unciron founders.webp" alt="The Camellias: Community of Achievers" decoding="async" loading="lazy"/>
+          <figcaption class="gal-cap">The Camellias: Community of Achievers</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv d4">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/bank collaborations.jpeg" alt="Bank Collaborations"/>
+          <img class="gal-img" src="journey/GAPS/bank collaborations.webp" alt="Bank Collaborations" decoding="async" loading="lazy"/>
           <figcaption class="gal-cap">Bank Collaborations</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv d5">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/hi tea with founders doing 100cr+ each.jpeg" alt="Hi-Tea with 100Cr+ Founders"/>
+          <img class="gal-img" src="journey/GAPS/hi tea with founders doing 100cr+ each.webp" alt="Hi-Tea with 100Cr+ Founders" decoding="async" loading="lazy"/>
           <figcaption class="gal-cap">Hi-Tea with 100Cr+ Founders</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv d6">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/networking 2.jpeg" alt="Networking"/>
+          <img class="gal-img" src="journey/GAPS/networking 2.webp" alt="Networking" decoding="async" loading="lazy"/>
           <figcaption class="gal-cap">Networking</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/networking events at The Camellias.jpeg" alt="Networking Events at The Camellias"/>
+          <img class="gal-img" src="journey/GAPS/networking events at The Camellias.webp" alt="Networking Events at The Camellias" decoding="async" loading="lazy"/>
           <figcaption class="gal-cap">Networking Events at The Camellias</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/networking.jpeg" alt="Networking"/>
+          <img class="gal-img" src="journey/GAPS/networking.webp" alt="Networking" decoding="async" loading="lazy"/>
           <figcaption class="gal-cap">Networking</figcaption>
         </div>
       </figure>
 
       <figure class="gal-item rv">
         <div class="gal-card">
-          <img class="gal-img" src="journey/GAPS/offline events glimpse.jpeg" alt="Offline Events"/>
+          <img class="gal-img" src="journey/GAPS/offline events glimpse.webp" alt="Offline Events" decoding="async" loading="lazy"/>
           <figcaption class="gal-cap">Offline Events</figcaption>
         </div>
       </figure>
@@ -357,14 +262,44 @@
 </section>
 
 <!-- ── CTA ────────────────────────────────────────────── -->
-<section class="dk-grid co-cta">
+<section class="co-cta sec-orange clip-reveal">
   <div class="sec-inner">
-    <div class="s-eye rv" style="justify-content:center">Let's Build Together</div>
     <h2 class="rv d1">Expert knowledge<br/><em>needs distribution.</em></h2>
-    <p class="rv d2">If you're building a coaching program, a service business, or a new revenue vertical — I build the GTM engine that gets it off the ground and keeps it growing.</p>
+    <p class="rv d2">If you're building a coaching program, a service business, or a new revenue vertical, I build the GTM engine that gets it off the ground and keeps it growing.</p>
+    <form class="enquiry rv" onsubmit="return false;">
+      <div class="eq-toggles">
+        <button type="button" class="eq-toggle on">I'm a founder</button>
+        <button type="button" class="eq-toggle">I'm an SME owner</button>
+      </div>
+      <div class="eq-grid">
+        <input class="eq-field eq-name" type="text" placeholder="Name"/>
+        <input class="eq-field eq-company" type="text" placeholder="Company"/>
+        <select class="eq-field eq-need" required>
+          <option value="" disabled selected>What do you need?</option>
+          <option>GTM strategy and launch</option>
+          <option>Revenue operations</option>
+          <option>Automations (email and WhatsApp)</option>
+          <option>Website</option>
+          <option>Agentic AI training</option>
+          <option>Something else</option>
+        </select>
+        <select class="eq-field eq-budget" required>
+          <option value="" disabled selected>Budget range</option>
+          <option>Under ₹1L</option>
+          <option>₹1L to ₹3L</option>
+          <option>₹3L to ₹10L</option>
+          <option>₹10L+</option>
+          <option>Let's discuss</option>
+        </select>
+        <textarea class="eq-field eq-area eq-msg" rows="4" placeholder="What are you building?"></textarea>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="btn btn-tc eq-wa"><span class="btn-label">Send on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button type="button" class="btn btn-wht eq-mail"><span class="btn-label">Send by email</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
     <div class="co-cta-row rv d3">
-      <a class="btn btn-tc" href="mailto:shubh.ve@gmail.com">Work With Me →</a>
-      <a class="btn btn-wht" href="index.html">← All Stories</a>
+      <a class="btn btn-out" href="index.html"><span class="btn-label">All Stories</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -372,13 +307,16 @@
 <footer>
   <div class="f-logo">Shubham Verma</div>
   <div class="f-links">
-    <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn · <span style="color:var(--tc)">12k+</span></a>
+    <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:var(--orange)">12k+</span></a>
     <a href="https://wa.me/919591111111" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
     <a href="https://grantsetu.com" target="_blank" rel="noopener">GrantSetu</a>
   </div>
   <div>© 2026 Shubham Verma</div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="portfolio.js"></script>
 </body>
 </html>
