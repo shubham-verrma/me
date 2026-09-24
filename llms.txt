@@ -4,9 +4,12 @@
 
 Shubham Verma is a serial founder, GTM architect, and revenue operator with over 5 years of experience building companies and growth systems from zero.
 
-## Current Work
-- Co-Founder at Grantsetu Private Limited: a GovTech platform helping Indian manufacturers discover and apply for government subsidies. Targeting Rs 5 lakh crore in untapped MSME schemes across India.
-- Founding member of GAPS (Growth Accelerator Program for SMEs) by Rajiv K. Chawla: a multi-crore coaching programme serving 10,000+ Indian SME founders.
+## Current Focus
+- Founding team at GAPS (Growth Accelerator Program for SMEs) by Rajiv K. Chawla. Leads the panel for Digital Growth and AI Initiatives.
+- Works with founders and SMEs on GTM, growth systems and AI adoption.
+
+## Passion Projects
+- Grantsetu: GovTech platform, co-founded, helping Indian manufacturers discover and apply for government subsidies.
 
 ## Past Experience
 - Aural: social audio startup, Microsoft incubated, selected from 200,000+ applications for Shark Tank India Season 2 finals.
@@ -30,4 +33,4 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 - LinkedIn: https://www.linkedin.com/in/shubhamverma1410/
 - Email: shubh.ve@gmail.com
 - WhatsApp: https://wa.me/919591111111
-- Location: Gurgaon, India
+- Registered office: 2nd Floor, 02-007, Emaar Palm Square, Sector 66, Golf Course Extension Road, Gurugram, Haryana 122102
