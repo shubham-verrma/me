@@ -13,7 +13,7 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 
 ## Past Experience
 - Aural: social audio startup, Microsoft incubated, selected from 200,000+ applications for Shark Tank India Season 2 finals.
-- Exly (YC W19): built Creator Incubation vertical from zero to Rs 10 crore GMV, take rate scaled from 3% to 20%.
+- Exly (YC W19): built Creator Incubation vertical from zero to Rs 10 crore GMV, take rate scaled from 3.1% to 20%.
 - Aspora: NRI neobank, designed PLG waitlist system and drove $10M in remittances across UAE and UK.
 - The Shakti Collective: built launch GTM for India's premium music education platform.
 
