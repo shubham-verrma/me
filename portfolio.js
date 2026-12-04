@@ -123,7 +123,7 @@ if (numWrapEl && numDots && MOBILE) {
   mark(0);
 }
 
-/* ─── Stat count-up ────────────────────────────────── */
+/* ─── Stat count-up (venture pages: .co-stat-n) ────── */
 function animateStat(el) {
   for (const node of el.childNodes) {
     if (node.nodeType === 3 && /\d/.test(node.textContent)) {
@@ -144,7 +144,7 @@ function animateStat(el) {
     }
   }
 }
-const statEls = document.querySelectorAll('.num-n, .co-stat-n');
+const statEls = document.querySelectorAll('.co-stat-n');
 if (statEls.length && !REDUCE) {
   const statIO = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -156,6 +156,128 @@ if (statEls.length && !REDUCE) {
   }, { threshold: 0.4 });
   statEls.forEach(el => statIO.observe(el));
 }
+
+/* ─── Home count-up: THE RECEIPTS + THE WORK ───────────
+   Each figure counts from 0 once, when it scrolls into view (1.2s, ease-out).
+   The real value never leaves the DOM: it turns transparent and keeps holding
+   the layout and the accessible text, while an aria-hidden overlay does the
+   counting. When the count lands the overlay is removed and the original
+   node is back untouched, so nothing shifts and nothing reads a partial
+   number. Labels marked data-nocount (0 to 1, YC W19, S2) are not
+   quantities and stay still. No IntersectionObserver or reduced motion:
+   the final value simply shows. */
+(function () {
+  const els = Array.from(document.querySelectorAll('#numbers .num-n, #numbers .nc-sn, #work .cn-v'))
+    .filter(el => !el.hasAttribute('data-nocount') && /\d/.test(el.textContent));
+  if (!els.length || REDUCE || !('IntersectionObserver' in window)) return;
+
+  const DUR = 1200;
+  const NUM = /(\d[\d,]*(?:\.\d+)?)/;
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+
+  function countUp(el) {
+    const finalText = el.textContent;
+    /* a figure that wraps onto two lines cannot be overlaid cleanly: leave it */
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const tops = new Set(Array.from(range.getClientRects()).map(r => Math.round(r.top)));
+    if (tops.size > 1) return;
+
+    /* odd indexes are numbers, even indexes the text around them */
+    const parts = finalText.split(NUM).map((str, i) => {
+      if (i % 2 === 0) return { str };
+      const dec = str.includes('.') ? str.split('.')[1].length : 0;
+      return { target: parseFloat(str.replace(/,/g, '')), dec, grouped: str.includes(',') };
+    });
+    const render = k => parts.map(part => {
+      if (part.str !== undefined) return part.str;
+      const v = part.target * k;
+      if (part.dec) return v.toFixed(part.dec);
+      return part.grouped ? Math.round(v).toLocaleString('en-US') : String(Math.round(v));
+    }).join('');
+
+    const real = document.createElement('span');
+    real.className = 'cu-real';
+    while (el.firstChild) real.appendChild(el.firstChild);
+    const live = document.createElement('span');
+    live.className = 'cu-live';
+    live.setAttribute('aria-hidden', 'true');
+    live.textContent = render(0);
+    el.append(real, live);
+    el.classList.add('cu-on');
+
+    let t0 = 0;
+    const tick = now => {
+      if (!t0) t0 = now;
+      const p = Math.min((now - t0) / DUR, 1);
+      if (p < 1) {
+        live.textContent = render(easeOut(p));
+        requestAnimationFrame(tick);
+        return;
+      }
+      live.remove();
+      while (real.firstChild) el.insertBefore(real.firstChild, real);
+      real.remove();
+      el.classList.remove('cu-on');
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      countUp(e.target);
+    });
+  }, { threshold: 0.6, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ─── Receipts spotlight: a soft glow follows the cursor ──
+   Mouse only. Touch devices and reduced motion get no element at all.
+   The glow is one fixed-size disc moved with transform, so following the
+   cursor never repaints the card. */
+(function () {
+  const cards = document.querySelectorAll('.num-card');
+  if (!cards.length || REDUCE) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  cards.forEach(card => {
+    const glow = document.createElement('span');
+    glow.className = 'nc-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    card.prepend(glow);
+    let raf = 0, cx = 0, cy = 0;
+    const place = () => {
+      raf = 0;
+      const r = card.getBoundingClientRect();
+      glow.style.transform = 'translate3d(' + (cx - r.left).toFixed(1) + 'px,' + (cy - r.top).toFixed(1) + 'px,0)';
+    };
+    const track = e => {
+      if (e.pointerType !== 'mouse') return;
+      cx = e.clientX; cy = e.clientY;
+      if (!raf) raf = requestAnimationFrame(place);
+    };
+    card.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      cx = e.clientX; cy = e.clientY;
+      place();                       /* in position before it fades in */
+      card.classList.add('is-lit');
+    });
+    card.addEventListener('pointermove', track);
+    card.addEventListener('pointerleave', () => card.classList.remove('is-lit'));
+  });
+})();
+
+/* ─── Hero loops rest when the hero is out of view ────
+   The rotating roles and the button's border arc are CSS animations;
+   this only pauses them while nobody can see them. */
+(function () {
+  const hero = document.getElementById('hero');
+  if (!hero || REDUCE || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(entries => {
+    entries.forEach(e => hero.classList.toggle('hero-idle', !e.isIntersecting));
+  }, { threshold: 0 }).observe(hero);
+})();
 
 /* ─── Partner roll call reveal (IntersectionObserver, pin-proof) ──
    Rows are fully visible with no JS. Hiding only happens after this
@@ -258,11 +380,8 @@ if (HAS_GSAP && !REDUCE) {
     });
   });
 
-  /* Hero load tweens (no ScrollTrigger involved) */
-  const heroLines = gsap.utils.toArray('.hero-h1 .hm');
-  if (heroLines.length) {
-    gsap.from(heroLines, { yPercent: 130, duration: 1.1, ease: 'expo.out', stagger: 0.12 });
-  }
+  /* Hero load tween (no ScrollTrigger involved). The headline's word-by-word
+     reveal is pure CSS (.hw in shared.css), so it is not tweened here. */
   const heroSub = document.querySelector('.hero-sub');
   if (heroSub) gsap.from(heroSub, { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power3.out', delay: 0.5 });
 
