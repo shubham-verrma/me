@@ -22,6 +22,8 @@ const SEED_THIRD_PARTY = [
 const SEED_ORDINARY = [
   // places
   'India', 'Indian', 'Indians', 'Bharat', 'Delhi', 'NCR', 'Haryana', 'Gurugram', 'Manesar', 'Udyog Vihar', 'Faridabad', 'Sonipat', 'Bawal',
+  // Shubham's own role titles, as FACTS.md writes them (Part 1a and Part 3)
+  'Co-Founder', 'Founder', 'CEO', 'Consultant', 'Growth Consultant', 'Intern', 'Strategy Associate', 'New Verticals', 'Founding Team', 'Lead',
   // language and calendar
   'English', 'Hindi', 'Hinglish', 'Diwali',
   'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December',

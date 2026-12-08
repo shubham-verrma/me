@@ -1,9 +1,10 @@
     <div class="story-grid pg-split">
       <div>
-        <h2 class="pg-h2 rv">Registered office</h2>
+        <h2 class="pg-h2 rv">{{#if office_title_html}}{{{office_title_html}}}{{else}}Registered office{{/if}}</h2>
       </div>
       <div class="story-body rv">
-        <p class="office-line"><strong>{{office.address}}</strong></p>
+{{#if office_intro}}        <p class="office-line">{{office_intro}}</p>
+{{/if}}        <p class="office-line"><strong>{{office.address}}</strong></p>
 {{#if office.map}}        <p class="office-line"><a class="office-map" href="{{office.map}}" target="_blank" rel="noopener">Open in Google Maps</a></p>
 {{/if}}      </div>
     </div>

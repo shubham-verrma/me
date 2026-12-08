@@ -32,8 +32,8 @@ const AUTHORED = new Set(['service', 'location', 'post', 'comparison', 'case', '
 const AI_NOTE = new Set(['post', 'comparison', 'case']);
 const DATED = new Set(['post', 'comparison', 'case']);
 const NO_RUPEE_PRICES = new Set(['service', 'location']);
-// Linked from every author box. Built in Prompt 5; until then the build warns instead of failing.
-const PENDING = new Set(['/about/']);
+// Urls that pages may link to before they are built: the build warns instead of failing. Empty now that /about/ exists.
+const PENDING = new Set();
 const SECTION_NAMES = { '/blog/': 'Guides', '/services/': 'Services', '/tools/': 'Free tools', '/case-studies/': 'Case notes', '/resources/': 'Resources' };
 const KIND = {
   post: ['Guide', 'Read the guide'], comparison: ['Comparison', 'Read the comparison'], case: ['Case note', 'Read the case note'],
@@ -389,7 +389,7 @@ function blockSection(p, name, arg, ids) {
     }
     case 'office':
       if (!OFFICE) { fail(p.rel, '[[office]] could not find the registered office in partials/footer.html'); return null; }
-      return { surface: 'white', inner: render('components/office', { office: OFFICE }) };
+      return { surface: 'white', inner: render('components/office', { office: OFFICE, office_title_html: fm.office_title ? inline(fm.office_title) : '', office_intro: fm.office_intro || '' }) };
     case 'list': {
       const [kind, heading] = String(arg || '').split('|').map(s => s.trim());
       return listSection(p, kind, heading);
@@ -454,6 +454,13 @@ function fitPartials(p, mainHtml, serviceName) {
 
 /* ─── JSON-LD (brief, section 7). One graph, the #person id reused everywhere. ── */
 const aboutLive = () => exists.has('/about/');
+// The Person on the home page is the one record of who Shubham is. A ProfilePage repeats it under the same @id.
+function homePerson() {
+  const m = read('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let person = null;
+  try { person = (JSON.parse(m[1])['@graph'] || []).find(n => n['@type'] === 'Person' && n['@id'] === `${SITE}/#person`); } catch { /* reported below */ }
+  return person || null;
+}
 const personRef = () => ({ '@type': 'Person', '@id': `${SITE}/#person`, name: 'Shubham Verma', url: aboutLive() ? `${SITE}/about/` : `${SITE}/` });
 function jsonld(p, crumbs, image) {
   const graph = [];
@@ -471,8 +478,14 @@ function jsonld(p, crumbs, image) {
   } else {
     const type = p.fm.schema === 'ProfilePage' ? 'ProfilePage' : (p.layout === 'hub' || p.isIndex ? 'CollectionPage' : 'WebPage');
     const node = { '@type': type, ...base, isPartOf: { '@id': `${SITE}/#website` } };
-    if (type === 'ProfilePage') node.mainEntity = { '@id': `${SITE}/#person` }; else node.author = personRef();
-    graph.push(node);
+    if (type === 'ProfilePage') {
+      node.mainEntity = { '@id': `${SITE}/#person` };
+      if (p.lastmod) node.dateModified = p.lastmod;
+      graph.push(node);
+      const person = homePerson();
+      if (!person) fail(p.rel, 'could not read the Person from the structured data in index.html, so the ProfilePage has no one to point at');
+      else graph.push({ ...person, url: p.canonical });
+    } else { node.author = personRef(); graph.push(node); }
   }
   graph.push({
     '@type': 'BreadcrumbList', '@id': p.canonical + '#breadcrumb',

@@ -1,6 +1,7 @@
 {
   "_about": "Files made by scripts/build.mjs. The build removes a file listed here when its content file is deleted. Do not edit.",
   "files": [
+    "about/index.html",
     "blog/index.html",
     "case-studies/index.html",
     "resources/index.html",
