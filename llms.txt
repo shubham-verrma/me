@@ -1,21 +1,21 @@
 # Shubham Verma
 
-> Serial founder and GTM architect based in Gurgaon, India.
+> Serial founder and GTM architect based in Gurugram, India.
 
 Shubham Verma is a serial founder, GTM architect, and revenue operator with over 5 years of experience building companies and growth systems from zero.
 
 ## Current Focus
-- Founding team at GAPS (Growth Accelerator Program for SMEs) by Rajiv K. Chawla. Leads the panel for Digital Growth and AI Initiatives.
+- Founding team at GAPS (Growth Accelerator Program for SMEs) by Rajiv K. Chawla. Leads the Digital Growth and AI panel.
 - Works with founders and SMEs on GTM, growth systems and AI adoption.
 
 ## Passion Projects
-- Grantsetu: GovTech platform, co-founded, helping Indian manufacturers discover and apply for government subsidies.
+- GrantSetu: GovTech passion project, co-founded, currently paused. Built to help Indian manufacturers discover and claim government subsidies.
 
 ## Past Experience
-- Aural: social audio startup, Microsoft incubated, selected from 200,000+ applications for Shark Tank India Season 2 finals.
-- Exly (YC W19): built Creator Incubation vertical from zero to Rs 10 crore GMV, take rate scaled from 3.1% to 20%.
-- Aspora: NRI neobank, designed PLG waitlist system and drove $10M in remittances across UAE and UK.
-- The Shakti Collective: built launch GTM for India's premium music education platform.
+- Aural: social audio startup, Microsoft incubated, selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2 and pitched to Sony's management team.
+- Exly (YC W19): built Creator Incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months, take rate scaled from 3.1% to 20%.
+- Aspora: NRI neobank, Growth and PLG intern. Built the waitlist community for the NRE/NRO account launch and helped grow money sent by USD 10M in 4 months across UAE and UK.
+- The Shakti Collective: built launch GTM for a music education platform.
 
 ## Services
 - GTM Strategy and Launch
