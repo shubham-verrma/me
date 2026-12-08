@@ -1,0 +1,63 @@
+---
+layout: page
+url: /services/
+title: "Sales and marketing consultant for SMEs | Shubham Verma"
+description: "Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."
+primary_query: sales and marketing consultant for smes india
+h1: "Sales and marketing consultant for *SMEs*"
+crumb: Services
+answer: "I am a sales and marketing consultant for SMEs in India, mostly manufacturers. I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time as a fractional CMO. First step: WhatsApp me your current numbers."
+updated: 2026-12-09
+hero_cta: true
+author: true
+rupee_figures_ok:
+  - "Rs 5 crore"
+related:
+  - /locations/gurugram/
+  - /blog/growth-consultant-vs-marketing-agency/
+  - /blog/fractional-cmo-vs-full-time-marketing-head/
+  - /blog/how-to-market-a-manufacturing-business/
+proof:
+  - n: "6,000+"
+    l: "SME founders spoken to"
+    d: "On the founding team at GAPS, the Growth Accelerator Program for SMEs."
+  - n: "Rs 5 crore"
+    l: "in creator sales (GMV) in 18 months"
+    d: "At Exly. The take rate went from 3.1% to 20%."
+  - n: "100"
+    l: "manufacturers reached in my own ad test"
+    d: "Each one finished a full online eligibility check. Then I called every one."
+faq_title: "Questions owners *ask*"
+faq:
+  - q: "What does a sales and marketing consultant do for an SME?"
+    a: "I work on five things with your own team: [B2B lead generation](/services/b2b-lead-generation-for-manufacturers/), [go to market](/services/go-to-market-strategy/) for a new product line or a new state, [sales system setup](/services/sales-system-setup/), [fractional CMO](/services/fractional-cmo/) work and [AI adoption](/services/ai-adoption-for-msme/). I embed and build. I do not advise from the sidelines."
+  - q: "Do you work on a retainer or a fixed project?"
+    a: "Both. There are three ways to work with me: a monthly retainer with targets agreed at the start and a weekly review, a fixed sprint on one problem with a fixed end date, or a one off working session with your team on one topic, using your own data."
+  - q: "Do you run the ads or make the calls?"
+    a: "I set up the system and train the person who runs it. I do not make your calls. Where an agency runs your ads, I manage the agency and review the numbers with you every week. At GAPS I lead a team of three and manage two agencies."
+  - q: "Have you worked with manufacturers?"
+    a: "Yes. With manufacturers my work so far is leads, sales systems and written growth plans, for example for a polymer compounder in Haryana and a ready mix concrete plant in Maharashtra. My launches were at Exly, Aspora, Aural and GrantSetu. At GAPS I have spoken to 6,000+ SME founders. See the [case notes](/case-studies/)."
+  - q: "Where are you based, and do you work outside NCR?"
+    a: "I am based in [Gurugram](/locations/gurugram/), with a registered office in Sector 66. I work with you online, and we meet in person for contracts, so your plant does not have to be near me. I wrote a growth plan for a ready mix concrete plant in Maharashtra."
+---
+[[proof]]
+
+[[list:services | What I *work on*]]
+
+## Three ways to *work together*
+
+- **Monthly retainer.** Monthly work with targets agreed at the start and a weekly review.
+- **Fixed sprint.** One problem and a fixed end date. Audit, fix the biggest leak first, run it with your team, hand over with a playbook.
+- **One off working session.** One working session with your team on one topic, using your own data.
+
+## How we *meet*
+
+I work with you online. We meet in person for contracts. My base is [Gurugram](/locations/gurugram/).
+
+## Who this is *not for*
+
+This is not for a business that wants a strategy deck and no one to run it with.
+
+It is also not for a business that only wants ads run, with no one to call the leads.
+
+[[faq]]

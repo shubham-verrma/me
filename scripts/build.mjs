@@ -537,7 +537,7 @@ function renderPage(p) {
   crumbs.push({ name: plain(inline(fm.crumb || p.h1)), url: '' });
 
   const author = { name: 'Shubham Verma', url: '/about/', linkedin: LINKEDIN, ...AUTHOR_PHOTO };
-  const showAuthor = fm.author === false ? false : AUTHORED.has(p.layout);
+  const showAuthor = fm.author === false ? false : (fm.author === true || AUTHORED.has(p.layout));
   const service = p.layout === 'service' ? p : findService(fm.service);
   const serviceName = service ? service.serviceName : '';
 
@@ -553,7 +553,7 @@ function renderPage(p) {
     ai_note: fm.ai_disclosure === false ? false : AI_NOTE.has(p.layout),
     show_author: showAuthor,
   };
-  if (p.layout === 'service' || p.layout === 'location') {
+  if (p.layout === 'service' || p.layout === 'location' || fm.hero_cta === true) {
     const about = serviceName ? ` I need help with: ${serviceName}.` : '';
     const text = `Hi Shubham.${about}\n\nSource: ${p.canonical}`;
     data.cta = {
@@ -590,7 +590,7 @@ function renderPage(p) {
     }
   }
   linkRegion += data.sections || '';
-  if (p.layout !== 'hub' && p.layout !== 'page') {
+  if ((p.layout !== 'hub' && p.layout !== 'page') || (p.layout === 'page' && Array.isArray(fm.related))) {
     const rel = cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
   }

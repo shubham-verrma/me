@@ -12,7 +12,7 @@ noindex: true
 ---
 ## What is *tracked*
 
-This site uses Google Analytics and Microsoft Clarity. They show me page visits, clicks and anonymous usage. They do not show me your name.
+This site uses Google Analytics. It shows me page visits, clicks and anonymous usage. It does not show me your name.
 
 - Which pages are opened.
 - Clicks on the WhatsApp, email and phone links, and when the contact form is sent.

@@ -67,7 +67,7 @@ cases:
 faq_title: "Questions owners *ask*"
 faq:
   - q: "Where are you based?"
-    a: "In Gurugram. My registered office is on the 2nd floor of Emaar Palm Square, Sector 66, on Golf Course Extension Road. I work with GAPS and IamSMEofIndia members across NCR, and I am on the founding team at [GAPS](/gaps.html), the Growth Accelerator Program for SMEs."
+    a: "In Gurugram. My registered office is at 2nd Floor, Suite No: 5 02-007, Emar The Palm Square, Sector 66, Golf Course Road, Extension, Gurugram, Haryana, 122101. I work with GAPS and IamSMEofIndia members across NCR, and I am on the founding team at [GAPS](/gaps.html), the Growth Accelerator Program for SMEs."
   - q: "Do you meet clients in person?"
     a: "I work with you online, and we meet in person for contracts. My registered office is in Sector 66, Gurugram. The events I run for SME owners, such as The Rise, are held in Gurugram too, at The Camellias Club."
   - q: "Do you work with manufacturers in Manesar?"

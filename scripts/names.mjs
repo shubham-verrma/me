@@ -19,7 +19,7 @@ const SEED_THIRD_PARTY = [
   'IndiaMART', 'TradeIndia', 'JustDial', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
   'Meta', 'Microsoft', 'NITI Aayog', 'LinkedIn', 'Zoho', 'AiSensy', 'Shark Tank India', 'Sony', 'Y Combinator',
   // named in seo/PROOF_BRIEFS.md Part 1
-  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'Microsoft Clarity', 'Clarity', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL',
+  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL',
 ];
 const SEED_ORDINARY = [
   // places

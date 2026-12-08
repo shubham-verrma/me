@@ -81,7 +81,7 @@ faq:
   - q: "Have you been a fractional CMO for a manufacturer?"
     a: "Not yet. My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written growth plans: one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. See [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/)."
   - q: "Are you based in Gurugram?"
-    a: "Yes. I am based in Gurugram, with a registered office in Sector 66, on Golf Course Extension Road. I work with SME owners through GAPS, where I have spoken to 6,000+ founders. In September 2026 I ran The Rise, a 500 person event for SME owners, held in Gurugram."
+    a: "Yes. I am based in Gurugram, with a registered office in Sector 66, on Golf Course Road, Extension. I work with SME owners through GAPS, where I have spoken to 6,000+ founders. In September 2026 I ran The Rise, a 500 person event for SME owners, held in Gurugram."
 ---
 [[proof]]
 
