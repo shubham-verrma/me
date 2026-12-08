@@ -172,7 +172,8 @@ if (statEls.length && !REDUCE) {
   if (!els.length || REDUCE || !('IntersectionObserver' in window)) return;
 
   const DUR = 1200;
-  const NUM = /(\d[\d,]*(?:\.\d+)?)/;
+  const SNAP = 0.9995;   /* 0.05% short of the target counts as landed */
+  const NUM =/(\d[\d,]*(?:\.\d+)?)/;
   const easeOut = p => 1 - Math.pow(1 - p, 3);
 
   function countUp(el) {
@@ -211,7 +212,10 @@ if (statEls.length && !REDUCE) {
       if (!t0) t0 = now;
       const p = Math.min((now - t0) / DUR, 1);
       if (p < 1) {
-        live.textContent = render(easeOut(p));
+        /* the slow tail of the ease would crawl through 199,998, 199,999:
+           once the count is within SNAP of the target it shows the final text */
+        const k = easeOut(p);
+        live.textContent = k >= SNAP ? finalText : render(k);
         requestAnimationFrame(tick);
         return;
       }
