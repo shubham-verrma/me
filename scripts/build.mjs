@@ -12,7 +12,8 @@
 //
 // One rule for links the build writes: only pages that exist are linked. A topic hub exists once it
 // has 3 posts. A list page that lists nothing yet (/blog/, /tools/, /case-studies/, /resources/) is
-// still built, but with noindex and left out of sitemap.xml until it lists one real page.
+// still built, but with noindex, left out of sitemap.xml and linked from nowhere (footer, breadcrumbs,
+// "All case notes", body text) until it lists one indexable page. Then its links come back by themselves.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +42,7 @@ const KIND = {
   location: ['Location', 'See the page'], page: ['Page', 'Open'],
 };
 const EYEBROW = { comparison: 'Comparison', case: 'Case note', tool: 'Free tool' };
-// The footer's Resources column, in this order. A link shows only while its page exists.
+// The footer's Resources column, in this order. A link shows only while its page exists and, for a list page, lists something.
 const FOOTER_RESOURCES = [
   ['Guides', '/blog/'], ['Free tools', '/tools/'], ['Case notes', '/case-studies/'],
   ['B2B leads for manufacturers', '/topics/b2b-leads/'], ['Sales systems', '/topics/sales-systems/'], ['AI for SME owners', '/topics/ai-for-smes/'],
@@ -267,7 +268,17 @@ if (!liveUrl('/blog/')) {
 }
 // A list page is a page layout built around [[list:...]] blocks.
 for (const p of live) { p.isIndex = p.layout === 'page' && /^\[\[list:/m.test(p.body); p.listedPages = []; p.cardCount = 0; }
-const isReal = q => !q.fm.noindex;                   // a test page marked noindex does not count as content
+// A page counts as content only if it will be indexable: not marked noindex, and no open [NEED: ...] note
+// (such a page is built with noindex). The note is looked for in the source, before anything is rendered.
+const needSeen = new Map();
+const openNeed = q => {
+  if (!needSeen.has(q)) {
+    const inc = [...String(q.body || '').matchAll(/^\[\[include:([^\]]+)\]\]/gm)].map(m => path.join(path.dirname(at(q.rel)), m[1].trim()));
+    needSeen.set(q, /\[NEED:/.test(q.raw || '') || inc.some(f => fs.existsSync(f) && /\[NEED:/.test(fs.readFileSync(f, 'utf8'))));
+  }
+  return needSeen.get(q);
+};
+const isReal = q => !q.fm.noindex && !openNeed(q);
 
 /* ─── What exists after this build (for link checks and breadcrumbs) ── */
 const staticPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
@@ -282,6 +293,15 @@ function linkOk(href) {
   return fs.existsSync(file) && fs.statSync(file).isFile();
 }
 
+/* ─── Sections that are still empty ─────────────────── */
+// A list page that lists no indexable page yet is "closed": built with noindex and linked from nowhere.
+// Nothing here is switched by hand. The first build after one indexable page is listed opens it again.
+const LIST_PICK = { posts: q => isPost(q), tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' };
+const listKinds = p => [...p.body.matchAll(/^\[\[list:\s*(\w+)/gm)].map(m => m[1]);
+const closed = new Set(live.filter(p => p.isIndex && !listKinds(p).some(k => LIST_PICK[k] && live.some(q => LIST_PICK[k](q) && isReal(q)))).map(p => p.url));
+const linkable = url => exists.has(url) && !closed.has(url);
+const linkToClosed = html => [...closed].find(url => new RegExp(`<a\\s[^>]*href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["#?]`).test(html)) || '';
+
 /* ─── Regions the build fills in hand made pages ────── */
 // <!-- build:name ... --> ... <!-- /build:name -->   Everything between the two markers is replaced.
 function fillRegion(text, name, inner) {
@@ -290,7 +310,7 @@ function fillRegion(text, name, inner) {
   const body = inner ? inner.replace(/\n+$/, '') + '\n' : '';
   return text.replace(re, (m, pad, open) => `${pad}${open}\n${body}${pad}<!-- /build:${name} -->`);
 }
-const footerLinks = FOOTER_RESOURCES.filter(([, url]) => exists.has(url)).map(([label, url]) => ({ label, url }));
+const footerLinks = FOOTER_RESOURCES.filter(([, url]) => linkable(url)).map(([label, url]) => ({ label, url }));
 const footerResources = () => footerLinks.length ? render('components/footer-resources', { links: footerLinks }) : '';
 {
   const filled = fillRegion(partial.footer, 'footer-resources', footerResources());
@@ -382,7 +402,7 @@ function listSection(p, kind, heading) {
     const chips = hubs.length < 2 ? [] : [{ slug: '', label: 'All', on: true }, ...hubs.map(h => ({ slug: h, label: hubLabel(h), on: false }))];
     return cardsSection(heading, [{ name: '', cards: set.map(q => card(q, spot)) }], chips);
   }
-  const pick = { tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' }[kind];
+  const pick = LIST_PICK[kind];
   if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use posts, tools, cases, services or hubs.`); return null; }
   return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => a.url.localeCompare(b.url))).map(q => card(q, spot)) }]);
 }
@@ -404,7 +424,7 @@ function blockSection(p, name, arg, ids) {
       return { surface: 'black', inner: render('components/cases', {
         cases_title_html: inline(fm.cases_title || 'Case *notes*'),
         cases: fm.cases.map(c => ({ cat: '', url: '', more: '', nums: [], ...c })),
-        all_cases: p.url !== '/case-studies/' && liveUrl('/case-studies/') ? '/case-studies/' : '',
+        all_cases: p.url !== '/case-studies/' && linkable('/case-studies/') ? '/case-studies/' : '',
       }) };
     case 'faq':
       if (!need('faq')) return null;
@@ -536,7 +556,7 @@ function renderPage(p) {
 
   const crumbs = [{ name: 'Home', url: '/' }];
   const sectionUrl = '/' + p.url.split('/')[1] + '/';
-  if (sectionUrl !== p.url && exists.has(sectionUrl)) crumbs.push({ name: SECTION_NAMES[sectionUrl] || liveUrl(sectionUrl)?.h1Plain || sectionUrl, url: sectionUrl });
+  if (sectionUrl !== p.url && linkable(sectionUrl)) crumbs.push({ name: SECTION_NAMES[sectionUrl] || liveUrl(sectionUrl)?.h1Plain || sectionUrl, url: sectionUrl });
   if (isPost(p) && hub) crumbs.push({ name: plain(inline(hub.fm.crumb || hub.h1)), url: hub.url });
   crumbs.push({ name: plain(inline(fm.crumb || p.h1)), url: '' });
 
@@ -604,8 +624,12 @@ function renderPage(p) {
   const rendered = render(p.layout, data);
   p.needs = [...rendered.matchAll(/\[NEED:\s*([^\]]*)\]/g)].map(m => unesc(m[1]).trim());
   let main = rendered.replace(/\[NEED:\s*([^\]]*)\]/g, (m, t) => `<!--NEED: ${unesc(t).trim().replace(/-{2,}/g, '-').replace(/>/g, '')}-->`);
-  // a text link to a planned page shows as plain words until that page exists
+  // [[if:/url/]] words [[/if]] in the text: the words show only while that page can be linked. For a sentence that
+  // would make no sense without its link, such as "See the case notes."
+  main = main.replace(/(\s*)\[\[if:\s*(\/[^\]\s]*)\s*\]\]([\s\S]*?)\[\[\/if\]\]/g, (all, gap, url, inner) => linkable(url) ? gap + inner : '');
+  // a text link to a planned page, or to a list page that lists nothing yet, shows as plain words until that page is ready
   main = main.replace(/<a href="(\/[^"#?]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, inner) => {
+    if (closed.has(href) && href !== p.url) { warn(p.rel, `text link to ${href}, which lists nothing yet, so the words show without a link for now. Wrap the sentence in [[if:${href}]] ... [[/if]] to hide it whole.`); return inner; }
     if (exists.has(href) || !PLANNED.has(href)) return all;
     warn(p.rel, `text link to ${href} is planned but not built yet, so the words show without a link for now`);
     return inner;
@@ -620,6 +644,9 @@ function renderPage(p) {
   for (const n of p.needs) warn(p.rel, `open [NEED: ${n}]. The page is built with noindex until it is filled in.`);
   // a list page with nothing real to list stays out of search until it has something
   p.noindex = !!fm.noindex || p.needs.length > 0 || (p.isIndex && p.listedPages.length === 0);
+  // the two facts the "closed section" rule was worked out from before rendering have to match what rendering found
+  if ((p.needs.length > 0) !== openNeed(p)) fail(p.rel, 'a [NEED: ...] note was found in the built page but not in the content file (or the other way round). Notes have to sit in the content file or a file it includes, so empty sections can be worked out before pages are built.');
+  if (p.isIndex && closed.has(p.url) !== (p.listedPages.length === 0)) fail(p.rel, 'build error: this list page was judged empty before rendering and not empty after (or the other way round). See "Sections that are still empty" in scripts/build.mjs.');
   const html = render('base', {
     title: p.title, description: p.description, canonical: p.canonical,
     robots: p.noindex ? 'noindex, follow' : 'index, follow',
@@ -732,6 +759,8 @@ function checkPage(p, r) {
     if (PENDING.has(clean)) warn(where, `links to ${clean}, which is not built yet`);
     else fail(where, `broken internal link: ${href}`);
   }
+  const shut = linkToClosed(r.html);
+  if (shut) fail(where, `links to ${shut}, which lists nothing yet. No page may link there until it has one published page. If the link is in partials/nav.html, take it out; the footer link comes back by itself.`);
   if (!p.auto) {
     if (!p.query) fail(where, 'primary_query is missing');
     const internal = new Set([...r.linkRegion.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map(m => m[1]).filter(h => h !== p.url));
@@ -787,6 +816,7 @@ for (const f of staticPages) {
     else text = withStrip;
   }
   if (DASH.test(text) && !DASH.test(before)) fail(f, `the build would add an em dash or en dash, near "${dashWhere(text)}"`);
+  if (linkToClosed(text)) fail(f, `links to ${linkToClosed(text)}, which lists nothing yet. Take the link out; the footer link comes back by itself once that section has a published page.`);
   if (inPage(text, GA_TAG) !== 1 || inHead(text, GA_TAG) !== 1) fail(f, 'the GA4 tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
   if (inPage(text, CLARITY_TAG) !== 1 || inHead(text, CLARITY_TAG) !== 1) fail(f, 'the Microsoft Clarity tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
   outputs.set(f, text);

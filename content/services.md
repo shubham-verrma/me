@@ -36,7 +36,7 @@ faq:
   - q: "Do you run the ads or make the calls?"
     a: "I set up the system and train the person who runs it. I do not make your calls. Where an agency runs your ads, I manage the agency and review the numbers with you every week. At GAPS I lead a team of three and manage two agencies."
   - q: "Have you worked with manufacturers?"
-    a: "Yes. With manufacturers my work so far is leads, sales systems and written growth plans, for example for a polymer compounder in Haryana and a ready mix concrete plant in Maharashtra. My launches were at Exly, Aspora, Aural and GrantSetu. At GAPS I have spoken to 6,000+ SME founders. See the [case notes](/case-studies/)."
+    a: "Yes. With manufacturers my work so far is leads, sales systems and written growth plans, for example for a polymer compounder in Haryana and a ready mix concrete plant in Maharashtra. My launches were at Exly, Aspora, Aural and GrantSetu. At GAPS I have spoken to 6,000+ SME founders. [[if:/case-studies/]]See the [case notes](/case-studies/).[[/if]]"
   - q: "Where are you based, and do you work outside NCR?"
     a: "I am based in [Gurugram](/locations/gurugram/), with a registered office in Sector 66. I work with you online, and we meet in person for contracts, so your plant does not have to be near me. I wrote a growth plan for a ready mix concrete plant in Maharashtra."
 ---
