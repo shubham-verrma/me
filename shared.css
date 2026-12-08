@@ -576,7 +576,7 @@ html.pin-mode .num-wrap { overflow: hidden; }
   margin-bottom: 6px;
 }
 .num-l { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin-bottom: 12px; }
-.num-card[href="aural.html"] .num-l { line-height: 1.35; }  /* three-line label on mobile */
+.num-card[href="/aural.html"] .num-l { line-height: 1.35; }  /* three-line label on mobile */
 .nc-context {
   font-family: 'Manrope', sans-serif; font-weight: 400; font-size: 1rem;
   opacity: .7; line-height: 1.5; max-width: 46ch;

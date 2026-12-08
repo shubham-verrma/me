@@ -1,0 +1,11 @@
+{{#if heading_html}}    <h2 class="sec-h2 rv">{{{heading_html}}}</h2>
+{{/if}}{{#each groups}}{{#if name}}    <h3 class="list-group rv">{{name}}</h3>
+{{/if}}    <div class="list-grid{{#if flush}} pg-flush{{/if}}">
+{{#each cards}}      <a class="list-card{{#if spot}} spot-card{{/if}} rv" href="{{url}}">
+        <div class="list-kind">{{kind}}</div>
+        <h3 class="list-title">{{title}}</h3>
+        <p class="list-desc">{{desc}}</p>
+        <div class="list-go">{{go}}</div>
+      </a>
+{{/each}}    </div>
+{{/each}}

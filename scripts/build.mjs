@@ -1,0 +1,721 @@
+// Builds the Markdown in /content into static pages.
+//
+//   npm run build     render everything, run the checks, write the files
+//   npm run check     the same, but write nothing
+//
+// Every content file needs front matter with: layout, url, title, description, primary_query.
+// A page is written to <url>/index.html. Nothing is written if any check fails.
+//
+// Also regenerated on every run: sitemap.xml, llms.txt (from layouts/llms.txt), feed.xml
+// and /blog/index.html (both only once a post exists).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import matter from 'gray-matter';
+import { marked } from 'marked';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://shubhamverma.in';
+const CHECK_ONLY = process.argv.includes('--check');
+const at = (...p) => path.join(ROOT, ...p);
+const read = (...p) => fs.readFileSync(at(...p), 'utf8');
+
+const LAYOUTS = ['service', 'location', 'post', 'comparison', 'tool', 'hub', 'case', 'page'];
+const READING = new Set(['post', 'comparison', 'case']);              // one calm text column
+const AUTHORED = new Set(['service', 'location', 'post', 'comparison', 'case', 'tool']);
+const AI_NOTE = new Set(['post', 'comparison', 'case']);
+const DATED = new Set(['post', 'comparison', 'case']);
+const NO_RUPEE_PRICES = new Set(['service', 'location']);
+// Linked from every author box. Built in Prompt 5; until then the build warns instead of failing.
+const PENDING = new Set(['/about/']);
+const SECTION_NAMES = { '/blog/': 'Guides', '/services/': 'Services', '/tools/': 'Free tools', '/case-studies/': 'Case notes', '/resources/': 'Resources' };
+const KIND = {
+  post: ['Guide', 'Read the guide'], comparison: ['Comparison', 'Read the comparison'], case: ['Case note', 'Read the case note'],
+  tool: ['Free tool', 'Open the tool'], service: ['Service', 'See the service'], hub: ['Topic', 'See all guides'],
+  location: ['Location', 'See the page'], page: ['Page', 'Open'],
+};
+const EYEBROW = { comparison: 'Comparison', case: 'Case note', tool: 'Free tool' };
+const RESERVED_IDS = new Set(['nav', 'burger', 'mob-overlay', 'mob-cta-bar', 'cta-sec', 'hero', 'faq']);
+
+const errors = [], warnings = [];
+const fail = (where, msg) => errors.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+/* ─── Small helpers ─────────────────────────────────── */
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const unesc = s => s.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const plain = html => unesc(String(html).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+const inline = s => marked.parseInline(String(s ?? ''));
+const slugify = s => plain(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function isoDate(v) {
+  if (!v) return '';
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[0] : '';
+}
+const dateText = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+
+/* ─── Templates: {{var}} escaped, {{{var}}} raw, {{> components/x}}, {{#if}} {{else}}, {{#each}} ── */
+const tplCache = new Map();
+function parseTpl(src, name) {
+  const re = /\{\{\{\s*([^}]+?)\s*\}\}\}|\{\{\s*([#/>]?)\s*([^}]*?)\s*\}\}/g;
+  const root = { children: [] };
+  const stack = [root];
+  const push = n => { const top = stack[stack.length - 1]; (top.inElse ? top.alt : top.children).push(n); };
+  let last = 0, m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) push({ t: 'text', v: src.slice(last, m.index) });
+    last = re.lastIndex;
+    if (m[1] !== undefined) { push({ t: 'raw', p: m[1] }); continue; }
+    const sig = m[2], body = m[3];
+    if (sig === '>') push({ t: 'partial', p: body });
+    else if (sig === '#') {
+      const [kind, ...rest] = body.split(/\s+/);
+      if (kind !== 'if' && kind !== 'each') throw new Error(`${name}: unknown block {{#${kind}}}`);
+      const node = { t: kind, p: rest.join(' '), children: [], alt: [], inElse: false };
+      push(node); stack.push(node);
+    } else if (sig === '/') {
+      const node = stack.pop();
+      if (!node || node.t !== body) throw new Error(`${name}: {{/${body}}} does not close anything`);
+    } else if (body === 'else') stack[stack.length - 1].inElse = true;
+    else push({ t: 'var', p: body });
+  }
+  if (last < src.length) push({ t: 'text', v: src.slice(last) });
+  if (stack.length > 1) throw new Error(`${name}: a {{#${stack[stack.length - 1].t}}} block is not closed`);
+  return root.children;
+}
+function tpl(name) {
+  if (!tplCache.has(name)) tplCache.set(name, parseTpl(read('layouts', name + '.html'), name));
+  return tplCache.get(name);
+}
+function lookup(scopes, p) {
+  const parts = p.split('.');
+  for (let i = scopes.length - 1; i >= 0; i--) {
+    let v = scopes[i];
+    if (v == null || typeof v !== 'object' || !(parts[0] in v)) continue;
+    for (const k of parts) v = v == null ? undefined : v[k];
+    return v;
+  }
+  return undefined;
+}
+const truthy = v => Array.isArray(v) ? v.length > 0 : !!v;
+function run(nodes, scopes) {
+  let out = '';
+  for (const n of nodes) {
+    if (n.t === 'text') out += n.v;
+    else if (n.t === 'var') out += esc(lookup(scopes, n.p) ?? '');
+    else if (n.t === 'raw') out += lookup(scopes, n.p) ?? '';
+    else if (n.t === 'partial') out += run(tpl(n.p), scopes).replace(/\n$/, '');
+    else if (n.t === 'if') out += run(truthy(lookup(scopes, n.p)) ? n.children : n.alt, scopes);
+    else if (n.t === 'each') {
+      const list = lookup(scopes, n.p) || [];
+      list.forEach((item, i) => {
+        const scope = (item && typeof item === 'object') ? { ...item, this: item, '@index': i } : { this: item, '@index': i };
+        out += run(n.children, [...scopes, scope]);
+      });
+    }
+  }
+  return out;
+}
+const render = (name, data) => run(tpl(name), [data]);
+
+/* ─── Markdown ──────────────────────────────────────── */
+function md(text, ids) {
+  let html = marked.parse(String(text ?? ''), { gfm: true });
+  html = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, lvl, inner) => {
+    let id = slugify(inner);
+    if (RESERVED_IDS.has(id)) id = 's-' + id;
+    let n = 2, base = id;
+    while (ids.has(id)) id = `${base}-${n++}`;
+    ids.add(id);
+    return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
+  });
+  html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-wrap">${t}</div>`);
+  html = html.replace(/<a href="([^"]+)"/g, (_, href) => {
+    if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
+    return /^https?:/i.test(href) ? `<a href="${href}" target="_blank" rel="noopener"` : `<a href="${href}"`;
+  });
+  html = html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
+  return html.trim();
+}
+const splitAtH2 = html => html.split(/(?=<h2[ >])/).map(s => s.trim()).filter(Boolean);
+const indent = (html, n) => html.split('\n').map(l => (l ? ' '.repeat(n) + l : l)).join('\n');
+
+/* ─── Site inputs ───────────────────────────────────── */
+const partial = { nav: read('partials', 'nav.html'), contact: read('partials', 'contact.html'), footer: read('partials', 'footer.html') };
+const WA = (partial.footer.match(/https:\/\/wa\.me\/(\d+)/) || [])[1];
+const MAIL = (partial.footer.match(/mailto:([^"?]+)/) || [])[1];
+const OFFICE = (() => {
+  const m = partial.footer.match(/<address>\s*<a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+  return m ? { map: unesc(m[1]), address: unesc(m[2]).trim() } : null;
+})();
+const LINKEDIN = (partial.footer.match(/https:\/\/www\.linkedin\.com\/in\/[^"\/]+\//) || [])[0];
+if (!WA || !MAIL || !LINKEDIN) throw new Error('build: could not read the WhatsApp number, email or LinkedIn link from partials/footer.html. Run `npm run partials`.');
+const DEFAULT_IMAGE = `${SITE}/website%20logo/logo_stacked_transparent.png`;
+const AUTHOR_PHOTO = fs.existsSync(at('journey', 'shubham-verma.webp'))
+  ? { photo: '/journey/shubham-verma.webp', photo_alt: 'Shubham Verma' }
+  : { photo: '/website logo/logo_monogram_dark.png', photo_alt: 'Shubham Verma monogram' };
+
+const manifestPath = at('scripts', 'build-manifest.json');
+const oldManifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')).files || [] : [];
+
+/* ─── Read /content ─────────────────────────────────── */
+function walk(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    const p = path.join(dir, e.name);
+    return e.isDirectory() ? walk(p) : (e.name.endsWith('.md') ? [p] : []);
+  });
+}
+const pages = [];
+for (const file of walk(at('content')).sort()) {
+  const rel = path.relative(ROOT, file);
+  const raw = fs.readFileSync(file, 'utf8');
+  let parsed;
+  try { parsed = matter(raw); } catch (e) { fail(rel, `front matter does not parse (${e.message.split('\n')[0]})`); continue; }
+  const fm = parsed.data || {};
+  if (fm.draft) { warn(rel, 'draft: true, skipped'); continue; }
+  const p = { rel, raw, fm, body: parsed.content, layout: fm.layout, url: fm.url, auto: false };
+  if (!LAYOUTS.includes(p.layout)) { fail(rel, `layout must be one of: ${LAYOUTS.join(', ')}`); continue; }
+  if (typeof p.url !== 'string' || !/^\/([a-z0-9]+(-[a-z0-9]+)*\/)+$/.test(p.url)) { fail(rel, 'url must look like /blog/my-post/ (lower case, hyphens, starts and ends with a slash)'); continue; }
+  pages.push(p);
+}
+// Last change of a file: its last commit, or the file date while it has uncommitted edits.
+function fileDate(file) {
+  try {
+    const dirty = execFileSync('git', ['status', '--porcelain', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
+    const d = dirty ? '' : execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
+    if (d) return d;
+  } catch { /* no git: fall through to the file date */ }
+  const t = fs.statSync(at(file)).mtime;
+  return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function shape(p) {
+  const fm = p.fm;
+  p.title = String(fm.title ?? '').trim();
+  p.description = String(fm.description ?? '').trim();
+  p.query = String(fm.primary_query ?? '').trim();
+  p.h1 = String(fm.h1 ?? fm.title ?? '').trim();
+  p.h1Plain = plain(inline(p.h1));
+  p.cardTitle = plain(inline(fm.card_title ?? p.h1));
+  p.date = isoDate(fm.date);
+  p.updated = isoDate(fm.updated);
+  p.lastmod = p.updated || p.date || (p.auto ? '' : fileDate(p.rel));
+  p.canonical = SITE + p.url;
+  p.out = p.url.slice(1) + 'index.html';
+  p.hub = fm.hub ? String(fm.hub) : (p.layout === 'hub' ? p.url.split('/').filter(Boolean).pop() : '');
+  p.serviceName = p.layout === 'service' ? String(fm.service_name ?? p.h1Plain) : '';
+  return p;
+}
+pages.forEach(shape);
+
+// A url may be used once, and never on top of a file the build did not make.
+const byUrl = new Map();
+for (const p of pages) {
+  if (byUrl.has(p.url)) fail(p.rel, `url ${p.url} is already used by ${byUrl.get(p.url).rel}`);
+  else byUrl.set(p.url, p);
+  if (fs.existsSync(at(p.out)) && !oldManifest.includes(p.out)) fail(p.rel, `${p.out} already exists and was not made by this build. Pick another url.`);
+}
+
+const isPost = p => p.layout === 'post' || p.layout === 'comparison';
+const newest = (a, b) => (b.date || '').localeCompare(a.date || '') || a.url.localeCompare(b.url);
+let posts = pages.filter(isPost).sort(newest);
+
+// A hub ships only when 3 of its posts exist (brief, section 5).
+for (const h of pages.filter(p => p.layout === 'hub')) {
+  const n = posts.filter(p => p.hub === h.hub).length;
+  if (n < 3) { warn(h.rel, `hub "${h.hub}" has ${n} post(s). It ships at 3, so it was not built.`); h.skip = true; }
+}
+const live = pages.filter(p => !p.skip);
+const liveUrl = url => live.find(p => p.url === url);
+const findService = ref => !ref ? null : live.find(p => p.layout === 'service' && (p.url === ref || p.url === `/services/${ref}/`));
+const findHub = slug => !slug ? null : live.find(p => p.layout === 'hub' && p.hub === slug);
+
+// /blog/ lists every post. It is made here until a content file claims the url.
+if (posts.length && !liveUrl('/blog/')) {
+  live.push(shape({
+    rel: '(generated) /blog/', raw: '', auto: true, layout: 'page', url: '/blog/', body: '[[list:posts]]',
+    fm: {
+      title: 'Guides for Indian SME owners | Shubham Verma',
+      description: 'Guides on B2B leads, dealer networks, sales systems, go to market and AI for Indian SME owners. Written by Shubham Verma.',
+      h1: 'Guides for *SME owners*',
+      answer: 'Plain answers to the questions owners ask about leads, dealers, sales systems, go to market and AI. Newest first.',
+      crumb: 'Guides',
+    },
+  }));
+}
+
+/* ─── What exists after this build (for link checks and breadcrumbs) ── */
+const staticPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+const exists = new Set(['/', ...staticPages.map(f => '/' + f), ...live.map(p => p.url)]);
+const hasFeed = posts.length > 0;
+if (hasFeed) exists.add('/feed.xml');
+function linkOk(href) {
+  const clean = href.split('#')[0].split('?')[0];
+  if (!clean || exists.has(clean)) return true;
+  let file;
+  try { file = at(decodeURI(clean)); } catch { return false; }
+  return fs.existsSync(file) && fs.statSync(file).isFile();
+}
+
+/* ─── Cards and related links ───────────────────────── */
+const card = (p, spot) => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], spot });
+function relatedFor(p) {
+  const out = [], seen = new Set([p.url]);
+  const add = q => { if (q && !seen.has(q.url)) { seen.add(q.url); out.push(card(q, false)); } };
+  if (p.hub) posts.filter(q => q.hub === p.hub && q.url !== p.url && !q.skip).slice(0, 3).forEach(add);
+  add(findHub(p.hub));
+  if (p.layout === 'service') live.filter(q => q.layout === 'case' && findService(q.fm.service) === p).slice(0, 2).forEach(add);
+  else add(findService(p.fm.service));
+  if (p.layout === 'location') live.filter(q => q.layout === 'service').slice(0, 3).forEach(add);
+  if (READING.has(p.layout) && p.fm.tool) add(liveUrl(String(p.fm.tool)));
+  return out;
+}
+
+/* ─── Sections for the layouts that are built from blocks ── */
+const NAV_OF = { black: 'dark', white: 'light', bone: 'light', orange: 'light' };
+function wrapSections(list, prev) {
+  let html = '';
+  list.forEach((s, i) => {
+    const join = s.surface === prev.surface;
+    // the clip reveal frames a change of surface; the block right under the hero stays still
+    const clip = !join && !(prev.first && i === 0);
+    html += render('components/section', { surface: s.surface, nav: NAV_OF[s.surface], join, clip, inner: s.inner.replace(/\n$/, '') });
+    prev = { surface: s.surface };
+  });
+  return { html, prev };
+}
+function cardsSection(heading, groups) {
+  groups = groups.filter(g => g.cards.length);
+  if (!groups.length) return null;
+  groups.forEach((g, i) => { g.flush = !heading && !g.name && i === 0; });
+  return { surface: 'black', inner: render('components/cards', { heading_html: heading ? inline(heading) : '', groups }) };
+}
+function listSection(p, kind, heading) {
+  const spot = true;
+  if (kind === 'posts') {
+    const set = p.layout === 'hub' ? posts.filter(q => q.hub === p.hub) : posts;
+    if (p.layout === 'hub') {
+      const names = [...new Set(set.map(q => q.fm.subtopic || ''))];
+      return cardsSection(heading, names.map(name => ({ name, cards: set.filter(q => (q.fm.subtopic || '') === name).map(q => card(q, spot)) })));
+    }
+    return cardsSection(heading, [{ name: '', cards: set.map(q => card(q, spot)) }]);
+  }
+  const pick = { tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' }[kind];
+  if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use posts, tools, cases, services or hubs.`); return null; }
+  return cardsSection(heading, [{ name: '', cards: live.filter(pick).sort((a, b) => a.url.localeCompare(b.url)).map(q => card(q, spot)) }]);
+}
+function blockSection(p, name, arg, ids) {
+  const fm = p.fm;
+  const need = (key) => { if (!Array.isArray(fm[key]) || !fm[key].length) { fail(p.rel, `[[${name}]] needs a "${key}" list in the front matter`); return false; } return true; };
+  switch (name) {
+    case 'proof':
+      if (!need('proof')) return null;
+      return { surface: 'black', inner: render('components/proof', { proof: fm.proof, proof_title_html: fm.proof_title ? inline(fm.proof_title) : '' }) };
+    case 'pains':
+      if (!need('pains')) return null;
+      return { surface: 'bone', inner: render('components/pains', { pains_label: fm.pains_label || 'Is this you?', pains: fm.pains.map((text, i) => ({ text, dim: i % 2 === 1 })) }) };
+    case 'steps':
+      if (!need('steps')) return null;
+      return { surface: 'white', inner: render('components/steps', { steps_title_html: inline(fm.steps_title || 'How it *works*'), steps_intro: fm.steps_intro || '', steps: fm.steps.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') })) }) };
+    case 'cases':
+      if (!need('cases')) return null;
+      return { surface: 'black', inner: render('components/cases', { cases_title_html: inline(fm.cases_title || 'Case *notes*'), cases: fm.cases }) };
+    case 'faq':
+      if (!need('faq')) return null;
+      return { surface: 'white', inner: render('components/faq', { faq_title_html: inline(fm.faq_title || 'Questions owners *ask*'), faq: fm.faq.map(f => ({ q: f.q, a_html: md(f.a, ids) })) }) };
+    case 'tool': {
+      const t = liveUrl(String(fm.tool || ''));
+      if (!t) { fail(p.rel, `[[tool]] needs "tool: /tools/<slug>/" in the front matter, pointing at a tool page that exists`); return null; }
+      return { surface: 'black', inner: render('components/tool-card', { tool: { url: t.url, title: t.cardTitle, desc: t.description } }) };
+    }
+    case 'office':
+      if (!OFFICE) { fail(p.rel, '[[office]] could not find the registered office in partials/footer.html'); return null; }
+      return { surface: 'white', inner: render('components/office', { office: OFFICE }) };
+    case 'list': {
+      const [kind, heading] = String(arg || '').split('|').map(s => s.trim());
+      return listSection(p, kind, heading);
+    }
+    case 'include': {
+      const file = path.join(path.dirname(at(p.rel)), String(arg || '').trim());
+      if (!arg || !fs.existsSync(file)) { fail(p.rel, `[[include:${arg || ''}]] file not found next to the content file`); return null; }
+      return { surface: 'white', inner: indent(fs.readFileSync(file, 'utf8').trim(), 4) };
+    }
+    default:
+      fail(p.rel, `[[${name}]] is not a block. Blocks: proof, pains, steps, cases, faq, tool, office, list:<kind>, include:<file>`);
+      return null;
+  }
+}
+const SHORT = /^\[\[([a-z]+)(?::\s*([^\]]+?))?\]\]\s*$/;
+function bodySections(p, ids) {
+  const out = [];
+  let buf = [], fence = false;
+  const flush = () => {
+    const text = buf.join('\n'); buf = [];
+    if (!text.trim()) return;
+    for (const part of splitAtH2(md(text, ids))) {
+      const h = part.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
+      if (h) out.push({ surface: 'white', inner: render('components/split', { id: h[1], heading_html: h[2], html: indent(part.slice(h[0].length).trim(), 8) }) });
+      else out.push({ surface: 'white', inner: render('components/lede', { html: indent(part, 8) }) });
+    }
+  };
+  for (const line of p.body.split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const m = !fence && line.match(SHORT);
+    if (!m) { buf.push(line); continue; }
+    flush();
+    const s = blockSection(p, m[1], m[2], ids);
+    if (s) out.push(s);
+  }
+  flush();
+  return out;
+}
+
+/* ─── Shared partials, adjusted for the page they land on ── */
+function fitPartials(p, mainHtml, serviceName) {
+  let { nav, contact, footer } = partial;
+  // 1. the enquiry form says which page it was sent from
+  const src = 'class="eq-source" value="https://shubhamverma.in/"';
+  if (!contact.includes(src)) fail('partials/contact.html', 'the hidden eq-source input is missing. Run `npm run partials`.');
+  contact = contact.replace(src, `class="eq-source" value="${esc(p.canonical)}"`);
+  // 2. "What do you need?" starts on this page's service
+  if (serviceName) {
+    const ph = '<option value="" disabled selected>What do you need?</option>';
+    if (!contact.includes(ph)) fail('partials/contact.html', 'the "What do you need?" option is missing, so the service could not be preselected');
+    else {
+      const opt = `<option>${esc(serviceName)}</option>`, sel = `<option selected>${esc(serviceName)}</option>`;
+      contact = contact.replace(ph, '<option value="" disabled>What do you need?</option>');
+      contact = contact.includes(opt) ? contact.replace(opt, sel) : contact.replace('<option value="" disabled>What do you need?</option>', m => `${m}\n          ${sel}`);
+    }
+  }
+  // 3. the home page's own anchors (#about, #work) point back at the home page
+  const idsHere = new Set([...(mainHtml + contact + nav + footer).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  const fix = html => html.replace(/href="#([^"]*)"/g, (m, id) => id === 'hero' ? 'href="/"' : (idsHere.has(id) ? m : `href="/#${id}"`));
+  return { nav: fix(nav), contact: fix(contact), footer: fix(footer) };
+}
+
+/* ─── JSON-LD (brief, section 7). One graph, the #person id reused everywhere. ── */
+const aboutLive = () => exists.has('/about/');
+const personRef = () => ({ '@type': 'Person', '@id': `${SITE}/#person`, name: 'Shubham Verma', url: aboutLive() ? `${SITE}/about/` : `${SITE}/` });
+function jsonld(p, crumbs, image) {
+  const graph = [];
+  const base = { '@id': p.canonical + '#main', url: p.canonical, name: p.h1Plain, description: p.description };
+  if (isPost(p) || p.layout === 'case') {
+    graph.push({
+      '@type': p.layout === 'case' ? 'Article' : 'BlogPosting', '@id': p.canonical + '#main',
+      headline: p.h1Plain, description: p.description,
+      datePublished: p.date, dateModified: p.updated || p.date, image,
+      author: personRef(), publisher: personRef(),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': p.canonical },
+    });
+  } else if (p.layout === 'service') {
+    graph.push({ '@type': 'Service', ...base, name: p.serviceName, serviceType: p.serviceName, provider: personRef(), areaServed: 'IN' });
+  } else {
+    const type = p.fm.schema === 'ProfilePage' ? 'ProfilePage' : (p.layout === 'hub' || p.url === '/blog/' ? 'CollectionPage' : 'WebPage');
+    const node = { '@type': type, ...base, isPartOf: { '@id': `${SITE}/#website` } };
+    if (type === 'ProfilePage') node.mainEntity = { '@id': `${SITE}/#person` }; else node.author = personRef();
+    graph.push(node);
+  }
+  graph.push({
+    '@type': 'BreadcrumbList', '@id': p.canonical + '#breadcrumb',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + (c.url || p.url) })),
+  });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+}
+
+/* ─── Render one page ───────────────────────────────── */
+function renderPage(p) {
+  const fm = p.fm, ids = new Set();
+  const reading = READING.has(p.layout);
+  const hub = findHub(p.hub);
+
+  const crumbs = [{ name: 'Home', url: '/' }];
+  const sectionUrl = '/' + p.url.split('/')[1] + '/';
+  if (sectionUrl !== p.url && exists.has(sectionUrl)) crumbs.push({ name: SECTION_NAMES[sectionUrl] || liveUrl(sectionUrl)?.h1Plain || sectionUrl, url: sectionUrl });
+  if (isPost(p) && hub) crumbs.push({ name: plain(inline(hub.fm.crumb || hub.h1)), url: hub.url });
+  crumbs.push({ name: plain(inline(fm.crumb || p.h1)), url: '' });
+
+  const author = { name: 'Shubham Verma', url: '/about/', linkedin: LINKEDIN, ...AUTHOR_PHOTO };
+  const showAuthor = fm.author === false ? false : AUTHORED.has(p.layout);
+  const service = p.layout === 'service' ? p : findService(fm.service);
+  const serviceName = service ? service.serviceName : '';
+
+  const data = {
+    reading, crumbs, author,
+    eyebrow: fm.eyebrow || EYEBROW[p.layout] || (isPost(p) && hub ? plain(inline(hub.fm.crumb || hub.h1)) : ''),
+    h1_html: inline(p.h1),
+    answer_html: fm.answer ? inline(fm.answer) : '',
+    byline: reading,
+    date: p.date, date_text: p.date ? dateText(p.date) : '',
+    updated: p.updated, updated_text: p.updated ? dateText(p.updated) : '',
+    box_updated_text: !reading && p.updated ? dateText(p.updated) : '',
+    ai_note: fm.ai_disclosure === false ? false : AI_NOTE.has(p.layout),
+    show_author: showAuthor,
+  };
+  if (p.layout === 'service' || p.layout === 'location') {
+    const about = serviceName ? ` I need help with: ${serviceName}.` : '';
+    const text = `Hi Shubham.${about}\n\nSource: ${p.canonical}`;
+    data.cta = {
+      wa: `https://wa.me/${WA}?text=${encodeURIComponent(text)}`, wa_label: fm.cta_label || 'WhatsApp me your current numbers',
+      mail: `mailto:${MAIL}?subject=${encodeURIComponent('Enquiry via shubhamverma.in')}&body=${encodeURIComponent(text)}`, mail_label: 'Email me instead',
+    };
+  }
+
+  let linkRegion = '';
+  let prev = { surface: 'black', first: true };       // the hero is black
+  if (reading || p.layout === 'hub') {
+    if (p.body.split('\n').some(l => SHORT.test(l))) fail(p.rel, `[[blocks]] are for service, location, tool and page layouts. A ${p.layout} is plain Markdown.`);
+    const parts = splitAtH2(md(p.body, ids));
+    data.content_html = parts.map((part, i) => `          <div class="md${i ? ' rv' : ''}">\n${indent(part, 12)}\n          </div>`).join('\n');
+    const heads = [...parts.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m => ({ id: m[1], text: plain(m[2]) }));
+    data.toc = reading && heads.length >= 3 ? heads : [];
+    if (p.layout === 'hub') data.show_author = false;
+    linkRegion += data.content_html;
+    prev = { surface: 'white' };
+  }
+  if (p.layout === 'hub') {
+    const blocks = [listSection(p, 'posts', fm.list_title || 'Every guide on this *topic*')];
+    blocks.push(cardsSection(fm.service_title || 'Where I can *help*', [{ name: '', cards: live.filter(q => q.layout === 'service' && q.hub === p.hub).map(q => card(q, true)) }]));
+    const w = wrapSections(blocks.filter(Boolean), prev);
+    data.sections = w.html; prev = w.prev;
+  } else if (!reading) {
+    const w = wrapSections(bodySections(p, ids), prev);
+    data.sections = w.html; prev = w.prev;
+    if (showAuthor) {
+      const a = wrapSections([{ surface: 'white', inner: render('components/author', data) }], prev);
+      data.author_section = a.html; prev = a.prev;
+    }
+  }
+  linkRegion += data.sections || '';
+  if (p.layout !== 'hub' && p.layout !== 'page') {
+    const rel = cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
+    if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
+  }
+
+  const main = render(p.layout, data);
+  const fitted = fitPartials(p, main, serviceName);
+  const image = fm.image ? SITE + encodeURI(String(fm.image)) : DEFAULT_IMAGE;
+  if (fm.image && !linkOk(String(fm.image))) fail(p.rel, `image ${fm.image} does not exist`);
+  const script = fm.script ? String(fm.script) : '';
+  if (script && !linkOk(script)) fail(p.rel, `script ${script} does not exist`);
+
+  const html = render('base', {
+    title: p.title, description: p.description, canonical: p.canonical,
+    robots: fm.noindex ? 'noindex, follow' : 'index, follow',
+    og_type: reading ? 'article' : 'website', og_image: image,
+    has_feed: hasFeed, jsonld: jsonld(p, crumbs, image), page_script: script,
+    main, ...fitted,
+  });
+  return { html, main, linkRegion };
+}
+
+/* ─── Checks ────────────────────────────────────────── */
+const DASH = /[\u2013\u2014]/;
+function dashWhere(text) {
+  const i = text.search(DASH);
+  return text.slice(Math.max(0, i - 30), i + 20).replace(/\s+/g, ' ').trim();
+}
+
+// Company names: every capitalised name on a page has to be in seo/allowed-names.json.
+// The build cannot know what is a company, so it asks about every name it does not recognise.
+function loadNames() {
+  const file = at('seo', 'allowed-names.json');
+  if (!fs.existsSync(file)) {
+    if (!fs.existsSync(at('seo', 'FACTS.md'))) return null;
+    execFileSync(process.execPath, [at('scripts', 'names.mjs')], { stdio: 'inherit' });
+  }
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const words = new Set();
+  const addAll = list => (list || []).forEach(n => String(n).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).forEach(w => words.add(w)));
+  addAll(data.facts); addAll(data.nac_credits); addAll(data.third_party); addAll(data.ordinary);
+  if (OFFICE) addAll([OFFICE.address]);            // the registered office, as the footer prints it
+  return { words, nac: data.nac_credits || [], caution: data.caution || {} };
+}
+function loadDict() {
+  const file = '/usr/share/dict/words';
+  if (!fs.existsSync(file)) return null;
+  const set = new Set();
+  for (const w of fs.readFileSync(file, 'utf8').split('\n')) if (w && w[0] === w[0].toLowerCase()) set.add(w);
+  return set;
+}
+const NAMES = loadNames(), DICT = loadDict();
+if (!NAMES) warn('seo/allowed-names.json', 'not found, and seo/FACTS.md is missing too, so the company name check did not run');
+if (!DICT) warn('/usr/share/dict/words', 'not found. Words that start a sentence were not checked as names.');
+function isCommonWord(w) {
+  if (!DICT) return true;
+  const stems = [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'),
+    w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/ly$/, ''), w.replace(/er$/, ''), w.replace(/est$/, ''), w.replace(/(.)\1ing$/, '$1'), w.replace(/(.)\1ed$/, '$1')];
+  return stems.some(s => DICT.has(s));
+}
+function visibleText(html) {
+  return unesc(html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<\/(p|h[1-6]|li|td|th|div|blockquote|tr|figcaption|ol|ul|section|option|label|button|dt|dd|summary|legend|caption)>|<br\s*\/?>/g, '\n')
+    .replace(/<[^>]+>/g, ' '))
+    .replace(/https?:\/\/\S+/g, ' ').replace(/\S+@\S+\.\S+/g, ' ');
+}
+function unknownNames(text) {
+  if (!NAMES) return [];
+  const lower = new Set((text.match(/\b[a-z][a-z0-9]+\b/g) || []));
+  const found = new Map();
+  const re = /[A-Za-z][A-Za-z0-9]*/g;
+  let m;
+  while ((m = re.exec(text))) {
+    let w = m[0];
+    if (w.length < 2 || !/[A-Z]/.test(w)) continue;
+    if (text[m.index - 1] === "'" || text[m.index - 1] === '\u2019') continue;          // the s in Bagrry's
+    const lw = w.toLowerCase();
+    if (NAMES.words.has(lw)) continue;
+    const shouty = /[a-z][A-Z]/.test(w) || /[A-Z]{2}/.test(w);                          // HubSpot, IBM
+    if (!shouty) {
+      const gap = text.slice(Math.max(0, m.index - 40), m.index).match(/[\s"'(\[\u201c\u2018*]*$/)[0];
+      const before = text.slice(Math.max(0, m.index - gap.length - 6), m.index - gap.length);
+      const starts = m.index === gap.length || gap.includes('\n') || /[.!?:;|]$/.test(before) || /(^|\s)(\d+[.)]|[-*])$/.test(before);
+      if (starts && (isCommonWord(lw) || lower.has(lw))) continue;                      // an ordinary word opening a sentence
+    }
+    if (!found.has(w)) found.set(w, text.slice(Math.max(0, m.index - 30), m.index + w.length + 20).replace(/\s+/g, ' ').trim());
+  }
+  return [...found];
+}
+const RUPEE = /(?:₹|\bRs\.?|\bINR)\s?\d[\d,.]*(?:\s?(?:crores?|cr|lakhs?|lacs?|l|k)\b)?|\b\d[\d,.]*\s?(?:rupees\b|\/-)/gi;
+const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+function checkPage(p, r) {
+  const where = p.rel;
+  if (!p.title) fail(where, 'title is missing');
+  else if (p.title.length > 60) fail(where, `title is ${p.title.length} characters (limit 60): "${p.title}"`);
+  if (!p.description) fail(where, 'description is missing');
+  else if (p.description.length > 155) fail(where, `description is ${p.description.length} characters (limit 155)`);
+  if (DATED.has(p.layout) && !p.date) fail(where, `a ${p.layout} needs "date: YYYY-MM-DD"`);
+  if (/<h1[\s>]/.test(r.main.replace(/<h1 class="pg-h1">[\s\S]*?<\/h1>/, ''))) fail(where, 'the body has a second H1. The page title comes from the front matter; start body headings at ##.');
+  if (/<i[\s>]|font-style\s*:\s*italic/i.test(r.main)) fail(where, 'italics found. The site never uses italic text.');
+  if (DASH.test(p.raw)) fail(where, `an em dash or en dash appears in the source, near "${dashWhere(p.raw)}"`);
+  else if (DASH.test(r.html)) fail(where, `an em dash or en dash appears in the built page, near "${dashWhere(r.html)}"`);
+
+  // links: everything internal has to exist
+  const hrefs = [...r.html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
+  for (const href of new Set(hrefs)) {
+    if (linkOk(href)) continue;
+    const clean = href.split('#')[0].split('?')[0];
+    if (PENDING.has(clean)) warn(where, `links to ${clean}, which is not built yet`);
+    else fail(where, `broken internal link: ${href}`);
+  }
+  if (!p.auto) {
+    if (!p.query) fail(where, 'primary_query is missing');
+    const internal = new Set([...r.linkRegion.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map(m => m[1]).filter(h => h !== p.url));
+    if (internal.size < 3) fail(where, `${internal.size} internal link(s) in the page body and related links. The minimum is 3.`);
+    if (!fm_answerOk(p)) warn(where, 'no "answer" in the front matter. Posts, comparisons and service pages open with a 40 to 60 word answer.');
+  }
+
+  const text = visibleText(r.main);
+  if (NO_RUPEE_PRICES.has(p.layout)) {
+    const ok = new Set((p.fm.rupee_figures_ok || []).map(norm));
+    for (const hit of new Set((text.match(RUPEE) || []).map(norm))) {
+      if (!ok.has(hit)) fail(where, `rupee amount "${hit}" on a ${p.layout} page. Prices never go on these pages. If it is not a price (a turnover band, say), add it to rupee_figures_ok in the front matter.`);
+    }
+  }
+  const checked = `${p.title}\n${p.description}\n${text}`;
+  for (const [name, near] of unknownNames(checked)) {
+    fail(where, `"${name}" is not in seo/allowed-names.json (near "${near}"). A client or company has to be in FACTS.md Part 1. An outside product goes in third_party, an ordinary word or place in ordinary.`);
+  }
+  if (NAMES) {
+    for (const n of NAMES.nac) if (new RegExp(`\\b${escRe(n)}\\b`).test(checked)) warn(where, `names ${n}. That is a Not A Certified credit: only as NAC's work, never as a client of Shubham's.`);
+    for (const [n, rule] of Object.entries(NAMES.caution)) if (checked.includes(n)) warn(where, `names ${n}: ${rule}.`);
+  }
+}
+function fm_answerOk(p) { return !(isPost(p) || p.layout === 'service') || !!p.fm.answer; }
+
+/* ─── Build ─────────────────────────────────────────── */
+const outputs = new Map();     // relative path -> file text
+for (const p of live) {
+  let r;
+  try { r = renderPage(p); } catch (e) { fail(p.rel, `could not render: ${e.message}`); continue; }
+  checkPage(p, r);
+  outputs.set(p.out, r.html);
+}
+// primary_query: one page per query
+const queries = new Map();
+for (const p of live.filter(p => !p.auto && p.query)) {
+  const k = norm(p.query);
+  if (queries.has(k)) fail(p.rel, `primary_query "${p.query}" is already used by ${queries.get(k)}`);
+  else queries.set(k, p.rel);
+}
+
+/* sitemap.xml: the hand made pages, then everything built */
+const urls = [];
+for (const f of staticPages) {
+  if (/<meta name="robots" content="noindex/i.test(read(f))) continue;
+  urls.push({ loc: SITE + (f === 'index.html' ? '/' : '/' + f), lastmod: fileDate(f) });
+}
+const latest = list => list.map(q => q.lastmod).filter(Boolean).sort().pop() || today();
+for (const p of [...live].sort((a, b) => a.url.localeCompare(b.url))) {
+  if (p.fm.noindex) continue;
+  // a list page is as fresh as the newest thing it lists
+  const lastmod = p.auto ? latest(posts) : (p.layout === 'hub' ? latest([p, ...posts.filter(q => q.hub === p.hub)]) : p.lastmod);
+  urls.push({ loc: p.canonical, lastmod });
+}
+outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+
+/* feed.xml: posts and comparisons, newest first */
+if (hasFeed) {
+  const rfc = iso => new Date(`${iso}T00:00:00+05:30`).toUTCString();
+  const items = posts.filter(p => !p.fm.noindex).slice(0, 30).map(p => `    <item>\n      <title>${esc(p.h1Plain)}</title>\n      <link>${p.canonical}</link>\n      <guid isPermaLink="true">${p.canonical}</guid>\n      <pubDate>${rfc(p.date || today())}</pubDate>\n      <description>${esc(p.description)}</description>\n    </item>`).join('\n');
+  outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Shubham Verma: guides</title>\n    <link>${SITE}/blog/</link>\n    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n    <description>Guides on leads, dealers, sales systems, go to market and AI for Indian SME owners.</description>\n    <language>en-IN</language>\n${items}\n  </channel>\n</rss>\n`);
+}
+
+/* llms.txt: layouts/llms.txt, plus a link list for each kind of page that exists */
+{
+  const line = p => `- [${p.cardTitle}](${p.canonical}): ${p.description}`;
+  const block = (title, list) => list.length ? `## ${title}\n${list.map(line).join('\n')}\n\n` : '';
+  const of = layout => live.filter(p => p.layout === layout && !p.fm.noindex).sort((a, b) => a.url.localeCompare(b.url));
+  const best = [...posts.filter(p => p.fm.featured), ...posts.filter(p => !p.fm.featured)].filter(p => !p.fm.noindex).slice(0, 10);
+  const generated = block('Service pages', of('service')) + block('Topics', of('hub')) + block('Free tools', of('tool')) + block('Case studies', of('case')) + block('Best posts', best);
+  const src = read('layouts', 'llms.txt');
+  if (!src.includes('{{{generated}}}')) fail('layouts/llms.txt', 'the {{{generated}}} marker is missing');
+  const text = src.replace('{{{generated}}}', generated);
+  if (DASH.test(text)) fail('layouts/llms.txt', `an em dash or en dash appears near "${dashWhere(text)}"`);
+  outputs.set('llms.txt', text);
+}
+
+/* ─── Report, then write ────────────────────────────── */
+for (const w of warnings) console.warn(`  warning  ${w}`);
+if (errors.length) {
+  console.error(`\nBuild failed. ${errors.length} problem(s), nothing was written:\n`);
+  for (const e of errors) console.error(`  x  ${e}`);
+  console.error('');
+  process.exit(1);
+}
+const ALWAYS = new Set(['sitemap.xml', 'llms.txt']);                 // kept even when /content is empty
+const made = [...outputs.keys()].filter(f => !ALWAYS.has(f)).sort();
+const stale = oldManifest.filter(f => !outputs.has(f));
+if (CHECK_ONLY) {
+  console.log(`Check passed. ${live.length} page(s) would be built, ${stale.length} old file(s) removed. Nothing was written.`);
+  process.exit(0);
+}
+let written = 0;
+for (const [file, text] of outputs) {
+  const full = at(file);
+  if (fs.existsSync(full) && fs.readFileSync(full, 'utf8') === text) continue;
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, text);
+  written++;
+  console.log(`  wrote    ${file}`);
+}
+// pages whose content file is gone: remove the page, then any folder left empty
+for (const file of stale) {
+  const full = at(file);
+  if (!/(^|\/)index\.html$|^feed\.xml$/.test(file) || !fs.existsSync(full)) continue;
+  fs.rmSync(full);
+  console.log(`  removed  ${file}`);
+  let dir = path.dirname(full);
+  while (dir !== ROOT && dir.startsWith(ROOT) && fs.readdirSync(dir).filter(f => f !== '.DS_Store').length === 0) {
+    fs.rmSync(dir, { recursive: true });
+    dir = path.dirname(dir);
+  }
+}
+fs.writeFileSync(manifestPath, JSON.stringify({ _about: 'Files made by scripts/build.mjs. The build removes a file listed here when its content file is deleted. Do not edit.', files: made }, null, 2) + '\n');
+console.log(`Build done. ${live.length} page(s) from /content, ${written} file(s) changed, ${stale.length} removed.`);

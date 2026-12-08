@@ -1,0 +1,14 @@
+        <div class="author-box rv">
+          <img class="author-photo" src="{{author.photo}}" alt="{{author.photo_alt}}" width="72" height="72" loading="lazy" decoding="async"/>
+          <div>
+            <div class="author-label">Written by</div>
+            <div class="author-name">{{author.name}}</div>
+            <p class="author-bio">On the founding team at GAPS, where I lead the Digital Growth and AI panel. I build GTM, lead generation and AI systems for Indian SMEs and founders.</p>
+            <div class="author-links">
+              <a href="{{author.url}}">About Shubham</a>
+              <a href="{{author.linkedin}}" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+{{#if box_updated_text}}            <p class="ai-note">Last updated <time datetime="{{updated}}">{{box_updated_text}}</time></p>
+{{/if}}{{#if ai_note}}            <p class="ai-note">Drafted with AI assistance from my notes. Every figure checked by me.</p>
+{{/if}}          </div>
+        </div>

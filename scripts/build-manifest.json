@@ -1,0 +1,4 @@
+{
+  "_about": "Files made by scripts/build.mjs. The build removes a file listed here when its content file is deleted. Do not edit.",
+  "files": []
+}

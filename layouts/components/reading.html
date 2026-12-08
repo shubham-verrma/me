@@ -1,0 +1,20 @@
+
+<!-- ── READING COLUMN (white) ─────────────────────── -->
+<section class="sec sec-white" data-nav="light">
+  <div class="sec-inner">
+    <div class="read-grid{{#if toc}}{{else}} no-rail{{/if}}">
+{{#if toc}}      <aside class="read-rail" aria-label="On this page">
+        <div class="read-rail-label">On this page</div>
+        <ol>
+{{#each toc}}          <li><a href="#{{id}}">{{text}}</a></li>
+{{/each}}        </ol>
+      </aside>
+{{/if}}      <article class="read-main">
+        <div class="prose">
+{{{content_html}}}
+        </div>
+{{#if show_author}}{{> components/author}}
+{{/if}}      </article>
+    </div>
+  </div>
+</section>

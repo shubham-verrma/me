@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="{{description}}"/>
+  <meta name="author" content="Shubham Verma"/>
+  <meta name="robots" content="{{robots}}"/>
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
+{{#if has_feed}}  <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
+{{/if}}  <title>{{title}}</title>
+  <link rel="canonical" href="{{canonical}}"/>
+  <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="apple-touch-icon" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/shared.css"/>
+  <link rel="stylesheet" href="/pages.css"/>
+  <meta property="og:title" content="{{title}}"/>
+  <meta property="og:description" content="{{description}}"/>
+  <meta property="og:image" content="{{og_image}}"/>
+  <meta property="og:type" content="{{og_type}}"/>
+  <meta property="og:url" content="{{canonical}}"/>
+  <meta property="og:site_name" content="Shubham Verma"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="{{title}}"/>
+  <meta name="twitter:description" content="{{description}}"/>
+  <meta name="twitter:image" content="{{og_image}}"/>
+<script type="application/ld+json">
+{{{jsonld}}}
+</script>
+</head>
+<body>
+
+{{{nav}}}
+{{{main}}}
+{{{contact}}}
+
+{{{footer}}}
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/portfolio.js"></script>
+{{#if page_script}}<script src="{{page_script}}"></script>
+{{/if}}</body>
+</html>

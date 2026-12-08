@@ -1,0 +1,9 @@
+    <div class="proc-grid">
+      <div class="proc-left rv">
+        <h2 class="sec-h2">{{{steps_title_html}}}</h2>
+{{#if steps_intro}}        <p>{{steps_intro}}</p>
+{{/if}}      </div>
+      <div class="proc-steps">
+{{#each steps}}        <div class="pstep rv"><span class="pstep-rule"></span><div class="pstep-n">{{num}}.</div><div><h3>{{t}}</h3><p>{{d}}</p></div></div>
+{{/each}}      </div>
+    </div>

@@ -1,0 +1,22 @@
+<!-- ── PAGE HERO (black, short) ───────────────────── -->
+<section class="pg-hero{{#if reading}} is-reading{{/if}} sec-black" data-nav="dark">
+  <div class="pg-hero-inner">
+    <div class="crumbs" role="navigation" aria-label="Breadcrumb">
+      <ol>
+{{#each crumbs}}        <li>{{#if url}}<a href="{{url}}">{{name}}</a>{{else}}<span aria-current="page">{{name}}</span>{{/if}}</li>
+{{/each}}      </ol>
+    </div>
+{{#if eyebrow}}    <p class="pg-eyebrow">{{eyebrow}}</p>
+{{/if}}    <h1 class="pg-h1">{{{h1_html}}}</h1>
+{{#if answer_html}}    <p class="pg-answer">{{{answer_html}}}</p>
+{{/if}}{{#if cta}}    <div class="btn-row">
+      <a class="btn btn-dk" href="{{cta.wa}}" target="_blank" rel="noopener"><span class="btn-label">{{cta.wa_label}}</span>{{> components/arrow}}</a>
+      <a class="btn btn-out" href="{{cta.mail}}"><span class="btn-label">{{cta.mail_label}}</span>{{> components/arrow}}</a>
+    </div>
+{{/if}}{{#if byline}}    <div class="pg-meta">
+      <a href="{{author.url}}">By {{author.name}}</a>
+{{#if date_text}}      <span><time datetime="{{date}}">{{date_text}}</time></span>
+{{/if}}{{#if updated_text}}      <span>Last updated <time datetime="{{updated}}">{{updated_text}}</time></span>
+{{/if}}    </div>
+{{/if}}  </div>
+</section>

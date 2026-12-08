@@ -1,0 +1,194 @@
+/* ═══════════════════════════════════════════════════
+   PAGES.CSS: parts that only the built pages use
+   (services, guides, tools, case notes, hubs).
+   Loaded after shared.css. Everything here leans on the tokens,
+   surfaces and components in shared.css; nothing in it restyles
+   the home page or the venture pages.
+════════════════════════════════════════════════════ */
+
+/* ── Page hero: short black block (the home hero and .co-hero are full screen) ── */
+.pg-hero-inner { max-width: 1320px; margin: 0 auto; padding: 150px 60px 84px; }
+.pg-eyebrow {
+  font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4;
+  color: var(--acc); margin-bottom: 18px;
+}
+.pg-h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  font-weight: 700; letter-spacing: -0.04em; line-height: 1.0;
+  max-width: 19ch; margin-bottom: 28px; text-wrap: balance;
+}
+/* reading pages carry question-length titles, so the type steps down */
+.pg-hero.is-reading .pg-h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.05; max-width: 24ch; }
+.pg-answer { font-size: clamp(1.08rem, 1.45vw, 1.28rem); line-height: 1.6; color: rgba(255,255,255,.84); max-width: 62ch; }
+.pg-hero .btn-row { margin: 36px 0 0; }
+.pg-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 30px;
+  font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut);
+}
+.pg-meta a { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pg-meta span + span::before, .pg-meta a + span::before { content: "|"; margin-right: 14px; color: var(--mut2); }
+
+/* ── Breadcrumbs ─────────────────────────────────── */
+.crumbs { margin-bottom: 34px; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--mut2); }
+.crumbs a { color: var(--white); padding: 6px 0; }
+.crumbs a:hover { color: var(--orange); }
+/* the current page is last: one line, cut short when the title is long */
+.crumbs li:last-child { flex: 1 1 0; min-width: 10ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ── Markdown elements, wherever they land ───────── */
+.md > * + * { margin-top: 1.1em; }
+.md p { max-width: none; }
+.md h2, .md h3, .md h4 { color: var(--ink); text-wrap: balance; }
+.md h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin-top: 2.1em; scroll-margin-top: calc(var(--navh, 72px) + 24px); }
+.md h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; margin-top: 1.8em; }
+.md h4 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin-top: 1.6em; }
+.md > :first-child { margin-top: 0; }
+.md h2 + *, .md h3 + *, .md h4 + * { margin-top: .6em; }
+.md strong { color: var(--ink); font-weight: 700; }
+.md em { font-style: normal; font-weight: 600; color: var(--orange-text); }
+.md a { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.md a:hover { color: var(--orange-deep); }
+.md ul, .md ol { padding-left: 1.3em; }
+.md li + li { margin-top: .45em; }
+.md li::marker { color: var(--orange-text); font-weight: 700; }
+.md blockquote {
+  border-left: 3px solid var(--orange); padding-left: 22px;
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1.3; color: var(--ink);
+}
+.md blockquote p + p { margin-top: .6em; }
+.md hr { border: 0; border-top: 1px solid var(--ink-12); margin: 2.2em 0; }
+.md img { display: block; height: auto; border-radius: var(--r-card); }
+.md figcaption { font-size: .8rem; font-weight: 600; color: var(--ink-mute); margin-top: 10px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.md table { width: 100%; border-collapse: collapse; font-size: .95em; line-height: 1.5; }
+.md th { text-align: left; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--ink); padding: 0 18px 12px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.md td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--ink-12); vertical-align: top; }
+.md th:last-child, .md td:last-child { padding-right: 0; }
+.md td:first-child { color: var(--ink); font-weight: 600; }
+
+/* ── Reading column: guides, comparisons, case notes ── */
+.read-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 90px; align-items: start; }
+/* the column is sized in its own type: 70 characters of 18px text */
+.read-main { font-size: 18px; min-width: 0; }
+.read-rail { position: sticky; top: calc(var(--navh, 72px) + 36px); }
+.read-rail-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); margin-bottom: 14px; }
+.read-rail ol { list-style: none; border-top: 3px solid var(--black); }
+.read-rail li { border-bottom: 1px solid var(--ink-12); }
+.read-rail a { display: block; padding: 12px 0; font-size: .92rem; font-weight: 600; line-height: 1.4; color: var(--ink-60); transition: color .2s; }
+.read-rail a:hover { color: var(--orange-text); }
+.prose { font-size: 18px; line-height: 1.75; color: rgba(6,6,6,.8); max-width: 70ch; }
+.prose > .md + .md { margin-top: 2.6em; }
+.read-grid.no-rail { grid-template-columns: minmax(0, 1fr); }
+.office-map { color: var(--orange-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ── Author block ────────────────────────────────── */
+.author-box { border-top: 3px solid var(--black); padding-top: 26px; margin-top: 72px; display: flex; gap: 22px; align-items: flex-start; max-width: 70ch; }
+.author-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.author-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); }
+.author-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); margin: 2px 0 8px; }
+.author-bio { font-size: 1rem; line-height: 1.7; color: var(--ink-60); max-width: 60ch; }
+.author-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .92rem; font-weight: 700; }
+.author-links a { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 6px 0; }
+.author-links a:hover { color: var(--orange-deep); }
+.ai-note { font-size: .85rem; font-weight: 600; color: var(--ink-mute); margin-top: 14px; }
+
+/* ── Split sections: heading left, copy right (the venture page story grid) ── */
+.pg-h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+.pg-split .story-body { font-size: 1.02rem; max-width: 68ch; }
+.pg-lede .md { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; color: var(--ink); max-width: 62ch; }
+.pg-sub { font-size: 1.05rem; line-height: 1.7; color: var(--mut); max-width: 56ch; margin-top: 20px; }
+/* two sections on the same surface read as one: the second drops its top padding */
+/* flow-root keeps a first child's margin inside the section, so the page background never shows between two joined blocks */
+.sec-join > .sec-inner { padding-top: 0; display: flow-root; }
+.sec-inner > .pg-flush { margin-top: 0; }
+/* pains are full sentences, so each one gets a little air */
+.pg-pains .dont-line + .dont-line { margin-top: .4em; }
+.pg-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4; color: var(--mut); margin-bottom: 36px; }
+
+/* ── Questions (plain HTML, no schema) ───────────── */
+.pg-faq-item { border-top: 1px solid var(--ink-12); padding: 26px 0 28px; }
+.pg-faq-item:first-child { border-top: 3px solid var(--black); }
+.pg-faq-item h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); margin-bottom: 10px; }
+.pg-faq-item .md { font-size: 1rem; line-height: 1.75; color: var(--ink-60); max-width: 68ch; }
+
+/* ── Case rows: the optional link under a case ───── */
+.case-more { margin-top: 18px; font-size: .92rem; font-weight: 700; }
+.case-more a { color: var(--orange); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ── Tool card: the mid page link to a free tool ─── */
+.tool-cta { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; background: #111111; border-radius: var(--r-card-lg); padding: 48px 56px; transition: background .35s var(--ease); }
+.tool-cta-title { font-size: clamp(1.6rem, 2.8vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--white); margin-bottom: 12px; }
+.tool-cta .list-desc { margin-bottom: 0; max-width: 56ch; }
+@media (min-width: 768px) { .tool-cta:hover { background: #1b1b1b; } }
+
+/* ── Link cards on black (related links, guide lists, tool lists) ── */
+.list-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.list-group { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 64px; }
+.list-group + .list-grid { margin-top: 22px; }
+.list-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; min-height: 230px;
+  background: #111111; border-radius: var(--r-card); padding: 32px;
+  transition: background .35s var(--ease);
+}
+.list-card > * { position: relative; z-index: 1; }
+.list-kind { font-family: 'Manrope', sans-serif; font-size: .8rem; font-weight: 600; color: var(--paper-60); margin-bottom: 16px; }
+.list-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; color: var(--orange); margin-bottom: 12px; }
+.list-desc { font-size: .92rem; line-height: 1.65; color: var(--paper-60); flex: 1; margin-bottom: 24px; }
+.list-go { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--white); }
+@media (min-width: 768px) { .list-card:hover { background: #1b1b1b; } .list-card:hover .list-go { color: var(--orange); } }
+/* Spotlight Card: the receipts glow, for index page cards (script adds the span on mouse devices) */
+.spot-card > .nc-glow {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  width: 640px; height: 640px; margin: -320px 0 0 -320px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 90 31 / .42), rgb(255 90 31 / .15) 42%, rgb(255 90 31 / 0));
+  mix-blend-mode: screen;
+  opacity: 0; transition: opacity .45s var(--ease);
+}
+.spot-card.is-lit > .nc-glow { opacity: 1; }
+
+/* ── Registered office line (location pages) ─────── */
+.office-line { font-size: 1.02rem; line-height: 1.75; color: var(--ink-60); max-width: 60ch; }
+.office-line strong { color: var(--ink); }
+
+/* ── Tool panel (calculators) ────────────────────── */
+.tool-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: var(--bone); border-radius: var(--r-card-lg); padding: 36px; max-width: 980px; }
+.tool-field label { display: block; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.tool-field input, .tool-field select {
+  width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--ink-12);
+  background: var(--white); color: var(--ink); font-family: 'Manrope', sans-serif; font-size: 16px;
+}
+.tool-field input:focus-visible, .tool-field select:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
+.tool-result { grid-column: 1 / -1; background: var(--black); color: var(--white); border-radius: var(--r-card); padding: 32px; }
+.tool-result-n { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2.6rem, 4.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--orange); }
+.tool-result-l { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--paper-60); margin-top: 10px; }
+.tool-result .btn-row { margin: 24px 0 0; }
+
+/* ── Smaller screens ─────────────────────────────── */
+@media (max-width: 1100px) { .read-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 56px; } }
+@media (max-width: 900px) {
+  .read-grid { grid-template-columns: minmax(0, 1fr); }
+  .read-rail { display: none; }
+  .list-grid { grid-template-columns: 1fr 1fr; }
+  .pg-split .story-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 880px) { .pg-hero-inner { padding: 124px 24px 64px; } }
+@media (max-width: 767px) {
+  .pg-hero-inner { padding: 112px 20px 56px; }
+  .pg-h1 { max-width: none; }
+  .read-main, .prose { font-size: 17px; }
+  /* the byline stacks, so no divider is left hanging at the start of a line */
+  .pg-meta { flex-direction: column; gap: 4px; }
+  .pg-meta span + span::before, .pg-meta a + span::before { content: none; }
+  .md blockquote { font-size: 1.3rem; padding-left: 18px; }
+  .author-box { margin-top: 56px; }
+  .list-grid { grid-template-columns: 1fr; margin-top: 40px; }
+  .list-card { min-height: 0; padding: 28px; }
+  .tool-cta { grid-template-columns: 1fr; gap: 28px; padding: 32px 26px; }
+  .tool-cta .btn { width: 100%; justify-content: space-between; }
+  .tool-panel { grid-template-columns: 1fr; padding: 24px; }
+}

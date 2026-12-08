@@ -1,0 +1,8 @@
+{{#if proof_title_html}}    <h2 class="sec-h2 rv">{{{proof_title_html}}}</h2>
+{{/if}}    <div class="impact-grid{{#if proof_title_html}}{{else}} pg-flush{{/if}}">
+{{#each proof}}      <div class="impact-card rv">
+        <div class="impact-n" data-count>{{n}}</div>
+        <div class="impact-l">{{l}}</div>
+{{#if d}}        <p class="impact-desc">{{d}}</p>
+{{/if}}      </div>
+{{/each}}    </div>

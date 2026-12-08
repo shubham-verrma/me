@@ -91,7 +91,7 @@ if (burger) {
 /* ─── Sticky mobile CTA bar ────────────────────────── */
 const ctaBar = document.getElementById('mob-cta-bar');
 if (ctaBar && MOBILE) {
-  const heroEl = document.querySelector('#hero, .co-hero');
+  const heroEl = document.querySelector('#hero, .co-hero, .pg-hero');
   const ctaSec = document.querySelector('#cta-sec, .co-cta');
   let ctaInView = false;
   const updateBar = () => {
@@ -167,13 +167,13 @@ if (statEls.length && !REDUCE) {
    quantities and stay still. No IntersectionObserver or reduced motion:
    the final value simply shows. */
 (function () {
-  const els = Array.from(document.querySelectorAll('#numbers .num-n, #numbers .nc-sn, #work .cn-v'))
+  const els = Array.from(document.querySelectorAll('#numbers .num-n, #numbers .nc-sn, #work .cn-v, [data-count]'))
     .filter(el => !el.hasAttribute('data-nocount') && /\d/.test(el.textContent));
   if (!els.length || REDUCE || !('IntersectionObserver' in window)) return;
 
   const DUR = 1200;
   const SNAP = 0.9995;   /* 0.05% short of the target counts as landed */
-  const NUM =/(\d[\d,]*(?:\.\d+)?)/;
+  const NUM = /(\d[\d,]*(?:\.\d+)?)/;
   const easeOut = p => 1 - Math.pow(1 - p, 3);
 
   function countUp(el) {
@@ -242,7 +242,7 @@ if (statEls.length && !REDUCE) {
    The glow is one fixed-size disc moved with transform, so following the
    cursor never repaints the card. */
 (function () {
-  const cards = document.querySelectorAll('.num-card');
+  const cards = document.querySelectorAll('.num-card, .spot-card');
   if (!cards.length || REDUCE) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   cards.forEach(card => {
@@ -323,6 +323,18 @@ if (statEls.length && !REDUCE) {
   io.observe(grid);
 })();
 
+/* ─── Plain WhatsApp links ────────────────────────────
+   Nav, footer, mobile bar and any other bare wa.me link open the chat
+   with the page it came from. Links that already carry a message are left alone. */
+(() => {
+  const canon = document.querySelector('link[rel="canonical"]');
+  const page = (canon && canon.href) || window.location.href;
+  const text = encodeURIComponent('Hi Shubham, I found you on ' + page);
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+    if (a.getAttribute('href').indexOf('?') === -1) a.setAttribute('href', a.getAttribute('href') + '?text=' + text);
+  });
+})();
+
 /* ─── Enquiry form (no backend) ────────────────────── */
 document.querySelectorAll('.enquiry').forEach(form => {
   const toggles = form.querySelectorAll('.eq-toggle');
@@ -344,6 +356,10 @@ document.querySelectorAll('.enquiry').forEach(form => {
     if (need) text += ' I need help with: ' + need + '.';
     if (budget) text += ' Budget range: ' + budget + '.';
     if (msg) text += ' ' + msg;
+    /* which page the enquiry came from: the form's hidden value, else the canonical URL */
+    const canon = document.querySelector('link[rel="canonical"]');
+    const source = val('.eq-source') || (canon && canon.href) || window.location.href;
+    text += '\n\nSource: ' + source;
     return text;
   };
   const wa = form.querySelector('.eq-wa');
