@@ -16,10 +16,12 @@ const FACTS = join(ROOT, 'seo', 'FACTS.md');
 const OUT = join(ROOT, 'seo', 'allowed-names.json');
 
 const SEED_THIRD_PARTY = [
-  'IndiaMART', 'TradeIndia', 'JustDial', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
+  'IndiaMART', 'TradeIndia', 'JustDial', 'Mini Dynamic Catalog', 'BuyLead', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
   'Meta', 'Microsoft', 'NITI Aayog', 'LinkedIn', 'Zoho', 'AiSensy', 'Shark Tank India', 'Sony', 'Y Combinator',
   // named in seo/PROOF_BRIEFS.md Part 1
-  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL',
+  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'Microsoft Clarity', 'Clarity', 'Microsoft', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL',
+  // named on the free tool pages
+  'Google Sheet', 'Google Sheets', 'Excel', 'WhatsApp Business Platform', 'WhatsApp Business',
 ];
 const SEED_ORDINARY = [
   // places
@@ -38,7 +40,7 @@ const SEED_ORDINARY = [
   'FAQ', 'FAQs', 'CMO', 'CEO', 'CFO', 'COO', 'HR', 'IT', 'PDF', 'SEO', 'URL', 'USD', 'INR', 'Rs', 'Cr', 'OK', 'PLG', 'GMV', 'SaaS',
   'NRI', 'NRE', 'NRO', 'GovTech', 'FMCG', 'SOP', 'SOPs', 'ICP', 'RFQ', 'RFQs', 'PO', 'UPI', 'PAN', 'Udyam', 'Tier', 'Q1', 'Q2', 'Q3', 'Q4',
   // words on the site that take a capital
-  'Creator Incubation', 'Digital Growth', 'S2',
+  'Creator Incubation', 'Digital Growth', 'S2', 'Adjust', 'Start',
   // Hinglish words that open a question or a sentence
   'kya', 'kaise', 'kaisa', 'kaisi', 'kyun', 'kyon', 'kab', 'kahan', 'kitna', 'kitne', 'kitni', 'kaun', 'kaunsa', 'kis', 'kisko', 'kiska',
   'yeh', 'ye', 'woh', 'aap', 'aapka', 'aapke', 'aapki', 'apna', 'apne', 'apni', 'hum', 'humara', 'sabse', 'agar', 'lekin', 'aur', 'toh',
@@ -46,6 +48,9 @@ const SEED_ORDINARY = [
   // everyday words too new for the system dictionary
   'email', 'emails', 'website', 'websites', 'online', 'offline', 'internet', 'app', 'apps', 'startup', 'startups', 'blog', 'software',
   'spreadsheet', 'spreadsheets', 'dashboard', 'dashboards', 'workflow', 'workflows', 'chatbot', 'chatbots', 'smartphone', 'onboarding',
+  'download', 'downloads', 'upload', 'CSV', 'HDPE',
+  // the five statuses in the lead register template
+  'New', 'Contacted', 'Quoted', 'Won', 'Lost',
   'automation', 'automations', 'telecalling', 'telecaller', 'telecallers', 'upsell', 'checklist', 'checklists', 'webinar', 'webinars',
 ];
 const CAUTION = {

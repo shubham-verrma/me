@@ -1,0 +1,57 @@
+    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-example" id="ful-example">Example values. Put in your own numbers for a real answer.</p>
+      <form class="tool-panel calc-panel" id="ful-form" novalidate>
+        <div class="tool-field">
+          <label for="ful-enq">New enquiries per month</label>
+          <input id="ful-enq" name="ful-enq" type="number" inputmode="decimal" min="0" step="1" value="100"/>
+        </div>
+        <div class="tool-field">
+          <label for="ful-fast">Contacted within 1 hour (%)</label>
+          <input id="ful-fast" name="ful-fast" type="number" inputmode="decimal" min="0" max="100" step="1" value="30" aria-describedby="ful-fast-hint"/>
+          <p class="calc-hint" id="ful-fast-hint">30 contacted within 1 hour, 70 contacted later</p>
+        </div>
+        <div class="tool-field">
+          <label for="ful-close-fast">Close rate when contacted within 1 hour (%)</label>
+          <input id="ful-close-fast" name="ful-close-fast" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="20"/>
+        </div>
+        <div class="tool-field">
+          <label for="ful-close-late">Close rate when contacted later (%)</label>
+          <input id="ful-close-late" name="ful-close-late" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"/>
+        </div>
+        <div class="calc-wide">
+          <div class="tool-field">
+            <label for="ful-aov">Average order value (Rs)</label>
+            <input id="ful-aov" name="ful-aov" type="number" inputmode="decimal" min="0" step="1000" value="50000" aria-describedby="ful-aov-hint"/>
+            <p class="calc-hint" id="ful-aov-hint">Rs 50,000 for an average order</p>
+          </div>
+        </div>
+        <div class="tool-result" id="ful-result" role="region" aria-label="Result">
+          <div class="calc-heads">
+            <div>
+              <p class="calc-head-k">Lost each month</p>
+              <p class="tool-result-n calc-len-m" id="ful-out-month" data-count>Rs 3,50,000</p>
+              <p class="tool-result-l">in orders that slow follow up cost you</p>
+            </div>
+            <div>
+              <p class="calc-head-k">Lost each year</p>
+              <p class="tool-result-n calc-len-l" id="ful-out-year" data-count>Rs 42,00,000</p>
+              <p class="tool-result-l">if nothing changes</p>
+            </div>
+          </div>
+          <table class="calc-table calc-table-2">
+            <tbody>
+              <tr><th scope="row">Enquiries contacted late each month</th><td id="ful-out-late">70</td></tr>
+              <tr><th scope="row">Orders you get now each month</th><td id="ful-out-now">13</td></tr>
+              <tr><th scope="row">Orders if every enquiry got a reply within 1 hour</th><td id="ful-out-iffast">20</td></tr>
+              <tr><th scope="row">Orders lost each month</th><td id="ful-out-lost-m">7</td></tr>
+              <tr><th scope="row">Orders lost each year</th><td id="ful-out-lost-y">84</td></tr>
+            </tbody>
+          </table>
+          <p class="calc-verdict" id="ful-verdict" aria-live="polite">With these example numbers, slow follow up is costing you about 7 orders and Rs 3,50,000 a month. Over a year that is 84 orders and Rs 42,00,000.</p>
+          <div class="btn-row">
+            <a class="btn btn-dk" id="ful-share" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20are%20my%20numbers%20from%20the%20slow%20follow%20up%20calculator.%0A%0ANew%20enquiries%20a%20month%3A%20100.%0AContacted%20within%201%20hour%3A%2030%25.%0AClose%20rate%20when%20contacted%20fast%3A%2020%25.%20When%20contacted%20late%3A%2010%25.%0AAverage%20order%20value%3A%20Rs%2050%2C000.%0A%0AResult%0AOrders%20lost%3A%207%20a%20month%2C%2084%20a%20year.%0ARevenue%20lost%3A%20Rs%203%2C50%2C000%20a%20month%2C%20Rs%2042%2C00%2C000%20a%20year.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Ffollow-up-leak-calculator%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </form>
+    </div>

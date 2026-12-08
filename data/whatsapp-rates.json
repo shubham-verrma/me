@@ -1,0 +1,12 @@
+{
+  "_about": "Per message rates for WhatsApp Business Platform messages to India, in INR, before GST. The calculator and its page are generated from this file: edit it, then run `npm run tools` and `npm run build`. Meta can change rates only on 1 Jan, 1 Apr, 1 Jul and 1 Oct. See seo/WHATSAPP_RATES_REMINDER.md.",
+  "market": "India",
+  "currency": "INR",
+  "effective_from": "2026-10-01",
+  "checked_on": "2026-12-09",
+  "source": "https://developers.facebook.com/docs/whatsapp/pricing",
+  "note": "On 2026-12-09 the build tools could not read the INR numbers on Meta's rate card itself. These four rates matched across other published pages, so the page says \"as published\" and tells the reader to confirm with their provider. checked_on is for the owner and is not shown on the page. Read the numbers off Meta's card on the next rate date.",
+  "rates": { "marketing": 0.8631, "utility": 0.115, "authentication": 0.115, "service": 0.115 },
+  "free_service_messages_per_month": 1000,
+  "gst_percent": 18
+}

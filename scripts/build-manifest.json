@@ -13,6 +13,11 @@
     "services/go-to-market-strategy/index.html",
     "services/index.html",
     "services/sales-system-setup/index.html",
-    "tools/index.html"
+    "tools/ai-readiness-scorecard/index.html",
+    "tools/follow-up-leak-calculator/index.html",
+    "tools/index.html",
+    "tools/indiamart-vs-website-calculator/index.html",
+    "tools/lead-register-template/index.html",
+    "tools/whatsapp-api-cost-calculator/index.html"
   ]
 }

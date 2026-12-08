@@ -7,17 +7,31 @@ const MOBILE = window.matchMedia('(max-width: 767px)').matches;
 const COARSE = window.matchMedia('(pointer: coarse)').matches;
 const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
-/* ─── Analytics events (GA4) ──────────────────────────
-   The tag sits in each page's <head> and loads only on shubhamverma.in. Anywhere
-   else window.gtag sends nothing and prints the event in the console.
+/* ─── Analytics events (GA4 and Microsoft Clarity) ────
+   Both tags sit in each page's <head> and load only on shubhamverma.in. Anywhere
+   else window.gtag sends nothing and prints the event in the console, and Clarity
+   is not loaded at all (its calls print in the console too).
+   Clarity gets the event name, plus "location" and "visitor_type" as tags when an event has them.
    Every event carries page_path and "location": where on the page it happened
    (contact_form, nav, footer, mobile_bar, tool, service_cta, or body for anything else).
    Tool pages: <body data-tool="slug"> names the tool, and the share button carries
    data-tool-share. Tool scripts can call window.svTrack and window.svLeadLine. */
-const track = (name, params) => {
+const LIVE_HOST = /^(www\.)?shubhamverma\.in$/.test(window.location.hostname);
+const CLARITY_EVENTS = ['whatsapp_click', 'email_click', 'form_send', 'phone_click', 'tool_used', 'tool_share_whatsapp', 'report_generated'];
+const clarity = (...args) => {
   try {
-    if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ page_path: window.location.pathname }, params || {}));
+    if (typeof window.clarity === 'function') window.clarity(...args);
+    else if (!LIVE_HOST && window.console) console.log('[Clarity test]', args.join(' '));
+  } catch (e) { /* Clarity blocked, missing or broken: the page carries on */ }
+};
+const track = (name, params) => {
+  const p = params || {};
+  try {
+    if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ page_path: window.location.pathname }, p));
   } catch (e) { /* analytics must never break the page */ }
+  if (p.location) clarity('set', 'location', String(p.location));
+  if (p.visitor_type) clarity('set', 'visitor_type', String(p.visitor_type));
+  if (CLARITY_EVENTS.indexOf(name) !== -1) clarity('event', name);
 };
 const TOOL_NAME = (document.body && document.body.getAttribute('data-tool')) || '';
 const placeOf = el => {
@@ -241,13 +255,14 @@ if (statEls.length && !REDUCE) {
     const parts = finalText.split(NUM).map((str, i) => {
       if (i % 2 === 0) return { str };
       const dec = str.includes('.') ? str.split('.')[1].length : 0;
-      return { target: parseFloat(str.replace(/,/g, '')), dec, grouped: str.includes(',') };
+      /* 1,25,000 is grouped the Indian way, so it counts up the Indian way too */
+      return { target: parseFloat(str.replace(/,/g, '')), dec, grouped: str.includes(','), locale: /\d,\d\d,/.test(str) ? 'en-IN' : 'en-US' };
     });
     const render = k => parts.map(part => {
       if (part.str !== undefined) return part.str;
       const v = part.target * k;
       if (part.dec) return v.toFixed(part.dec);
-      return part.grouped ? Math.round(v).toLocaleString('en-US') : String(Math.round(v));
+      return part.grouped ? Math.round(v).toLocaleString(part.locale) : String(Math.round(v));
     }).join('');
 
     const real = document.createElement('span');
@@ -262,6 +277,8 @@ if (statEls.length && !REDUCE) {
 
     let t0 = 0;
     const tick = now => {
+      /* a tool can write a new result over the figure while it is still counting: stop quietly */
+      if (live.parentNode !== el) { if (!el.querySelector(':scope > .cu-live')) el.classList.remove('cu-on'); return; }   /* unless a new count has already started on it */
       if (!t0) t0 = now;
       const p = Math.min((now - t0) / DUR, 1);
       if (p < 1) {
@@ -288,6 +305,26 @@ if (statEls.length && !REDUCE) {
     });
   }, { threshold: 0.6, rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
+  /* a tool whose result starts at 0 (the scorecard) counts again when its number changes.
+     Not set under reduced motion, so the new number simply shows. */
+  window.svCountUp = countUp;
+})();
+
+/* ─── [NEED] notes: for the owner only ───────────────
+   The build writes an open [NEED: ...] note into the page as an HTML comment, so a
+   visitor never sees it. On localhost the notes show as yellow boxes, so an
+   unfinished page is easy to spot before it goes live. */
+(function () {
+  if (!/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
+  const notes = [];
+  while (walker.nextNode()) if (/^NEED:/.test(walker.currentNode.data)) notes.push(walker.currentNode);
+  notes.forEach(c => {
+    const mark = document.createElement('mark');
+    mark.className = 'need';
+    mark.textContent = '[' + c.data + ']';
+    c.parentNode.insertBefore(mark, c);
+  });
 })();
 
 /* ─── Receipts spotlight: a soft glow follows the cursor ──
@@ -381,17 +418,17 @@ if (statEls.length && !REDUCE) {
    from. Every WhatsApp and email link, bare or prefilled, then ends with the
    "Came via" line. Done on load and again on click, so a link that a script builds
    later gets the line too. */
-const withLeadLine = a => {
-  const href = a.getAttribute('href') || '';
+const leadHref = href => {
+  href = href || '';
   const isWa = /^https:\/\/wa\.me\//i.test(href), isMail = /^mailto:/i.test(href);
-  if (!isWa && !isMail) return;
+  if (!isWa && !isMail) return href;
   const cut = href.indexOf('?');
   const base = cut < 0 ? href : href.slice(0, cut);
   let params;
-  try { params = new URLSearchParams(cut < 0 ? '' : href.slice(cut + 1)); } catch (e) { return; }
+  try { params = new URLSearchParams(cut < 0 ? '' : href.slice(cut + 1)); } catch (e) { return href; }
   const key = isWa ? 'text' : 'body';
   let text = params.get(key) || '';
-  if (text.indexOf('Came via: ') !== -1) return;
+  if (text.indexOf('Came via: ') !== -1) return href;
   if (isWa && !text) {
     const canon = document.querySelector('link[rel="canonical"]');
     text = 'Hi Shubham, I found you on ' + ((canon && canon.href) || window.location.href);
@@ -401,8 +438,26 @@ const withLeadLine = a => {
   params.set(key, text);
   const out = [];
   params.forEach((v, k) => out.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)));
-  a.setAttribute('href', base + '?' + out.join('&'));
+  return base + '?' + out.join('&');
 };
+const withLeadLine = a => {
+  const href = a.getAttribute('href') || '', next = leadHref(href);
+  if (next !== href) a.setAttribute('href', next);
+};
+
+/* ─── Tool share buttons ──────────────────────────────
+   A tool's "Send me this on WhatsApp" message holds the visitor's numbers and result. Analytics tools read
+   link addresses (GA4 on an outbound click, Clarity on a click and in its page recording), so that message is
+   never left in the link. It is kept here in memory, the link in the page stays a plain WhatsApp link, and the
+   message is put together only when the visitor presses the button. With JavaScript off the link in the HTML
+   still carries the example result, and no analytics runs. */
+const setShare = (a, url) => { if (a) a.svHref = String(url || ''); };
+document.querySelectorAll('a[data-tool-share]').forEach(a => {
+  const href = a.getAttribute('href') || '';
+  if (!a.svHref) setShare(a, href);
+  a.setAttribute('href', href.split('?')[0]);
+});
+window.svShare = setShare;
 document.querySelectorAll('a[href^="https://wa.me/"], a[href^="mailto:"]').forEach(withLeadLine);
 
 /* ─── Click events ────────────────────────────────────
@@ -410,7 +465,17 @@ document.querySelectorAll('a[href^="https://wa.me/"], a[href^="mailto:"]').forEa
 document.addEventListener('click', e => {
   const t = e.target;
   if (!t || !t.closest) return;
-  if (t.closest('[data-tool-share]')) track('tool_share_whatsapp', { location: 'tool', tool_name: TOOL_NAME });
+  const share = t.closest('a[data-tool-share]');
+  if (share) {
+    track('tool_share_whatsapp', { location: 'tool', tool_name: TOOL_NAME });
+    track('whatsapp_click', { location: placeOf(share) });
+    if (share.svHref) {
+      e.preventDefault();
+      share.svSent = leadHref(share.svHref);
+      window.open(share.svSent, '_blank', 'noopener');
+    }
+    return;
+  }
   const a = t.closest('a[href]');
   if (!a) return;
   const href = a.getAttribute('href') || '';

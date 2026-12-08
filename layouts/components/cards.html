@@ -6,7 +6,7 @@
 {{/if}}    <div class="list-grid{{#if flush}} pg-flush{{/if}}"{{#if filterable}} data-filter-list{{/if}}>
 {{#each cards}}      <a class="list-card{{#if spot}} spot-card{{/if}} rv" href="{{url}}"{{#if hub}} data-hub="{{hub}}"{{/if}}>
         <div class="list-kind">{{kind}}</div>
-        <h3 class="list-title">{{title}}</h3>
+        <{{h}} class="list-title">{{title}}</{{h}}>
         <p class="list-desc">{{desc}}</p>
         <div class="list-go">{{go}}</div>
       </a>

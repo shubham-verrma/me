@@ -357,6 +357,8 @@ function cardsData(heading, groups, chips = []) {
   groups = groups.filter(g => g.cards.length);
   if (!groups.length) return null;
   groups.forEach((g, i) => { g.flush = !heading && !chips.length && !g.name && i === 0; });
+  // card titles sit one level under whatever heading is above them, so a list with no heading does not jump from h1 to h3
+  groups.forEach(g => { g.cards = g.cards.map(c => ({ ...c, h: !heading && !g.name ? 'h2' : 'h3' })); });
   return { heading_html: heading ? inline(heading) : '', groups, chips, chips_flush: !heading, filterable: chips.length > 0 };
 }
 function cardsSection(heading, groups, chips) {
@@ -513,7 +515,9 @@ function jsonld(p, crumbs, image) {
       else graph.push({ ...person, url: p.canonical });
     } else {
       node.author = personRef();
-      if (p.layout === 'location') node.about = personRef();   // the Person on the home page carries the Gurugram address
+      if (p.layout === 'location') node.about = personRef();
+      // a free tool is also described as a web application (no price, no rating: it is free and has no reviews)
+      if (p.layout === 'tool') graph.push({ '@type': 'WebApplication', '@id': p.canonical + '#app', name: p.h1Plain, url: p.canonical, description: p.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, inLanguage: 'en-IN', author: personRef() });   // the Person on the home page carries the Gurugram address
       graph.push(node);
     }
   }
@@ -595,7 +599,11 @@ function renderPage(p) {
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
   }
 
-  let main = render(p.layout, data).replace(/\[NEED:[^\]]*\]/g, m => `<mark class="need">${m}</mark>`);
+  // An open [NEED: ...] note is a note to the owner. It goes into the page as an HTML comment, so a visitor never sees it.
+  // portfolio.js shows these comments as yellow boxes on localhost only. The note still keeps the page out of search (below).
+  const rendered = render(p.layout, data);
+  p.needs = [...rendered.matchAll(/\[NEED:\s*([^\]]*)\]/g)].map(m => unesc(m[1]).trim());
+  let main = rendered.replace(/\[NEED:\s*([^\]]*)\]/g, (m, t) => `<!--NEED: ${unesc(t).trim().replace(/-{2,}/g, '-').replace(/>/g, '')}-->`);
   // a text link to a planned page shows as plain words until that page exists
   main = main.replace(/<a href="(\/[^"#?]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, inner) => {
     if (exists.has(href) || !PLANNED.has(href)) return all;
@@ -608,8 +616,7 @@ function renderPage(p) {
   const script = fm.script ? String(fm.script) : '';
   if (script && !linkOk(script)) fail(p.rel, `script ${script} does not exist`);
 
-  // an open [NEED: ...] note is shown marked up, and keeps the page out of search until it is answered
-  p.needs = [...main.matchAll(/\[NEED:\s*([^\]]*)\]/g)].map(m => unesc(m[1]).trim());
+  // an open [NEED: ...] note keeps the page out of search until it is answered
   for (const n of p.needs) warn(p.rel, `open [NEED: ${n}]. The page is built with noindex until it is filled in.`);
   // a list page with nothing real to list stays out of search until it has something
   p.noindex = !!fm.noindex || p.needs.length > 0 || (p.isIndex && p.listedPages.length === 0);
@@ -626,6 +633,9 @@ function renderPage(p) {
 
 /* ─── Checks ────────────────────────────────────────── */
 const GA_TAG = /googletagmanager\.com\/gtag\/js\?id=G-/g;   // the analytics tag: once per page, never twice
+const CLARITY_TAG = /clarity\.ms\/tag\//g;                  // Microsoft Clarity: the same rule
+const inHead = (html, re) => ((html.split('</head>')[0] || '').match(re) || []).length;
+const inPage = (html, re) => (html.match(re) || []).length;
 const DASH = /[\u2013\u2014]/;
 function dashWhere(text) {
   const i = text.search(DASH);
@@ -666,6 +676,7 @@ function isCommonWord(w) {
 function visibleText(html) {
   return unesc(html
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')                                                  // comments, which is where [NEED] notes to the owner live
     .replace(/<\/(p|h[1-6]|li|td|th|div|blockquote|tr|figcaption|ol|ul|section|option|label|button|dt|dd|summary|legend|caption)>|<br\s*\/?>/g, '\n')
     .replace(/<[^>]+>/g, ' '))
     .replace(/https?:\/\/\S+/g, ' ').replace(/\S+@\S+\.\S+/g, ' ');
@@ -705,6 +716,11 @@ function checkPage(p, r) {
   if (DATED.has(p.layout) && !p.date) fail(where, `a ${p.layout} needs "date: YYYY-MM-DD"`);
   if (/<h1[\s>]/.test(r.main.replace(/<h1 class="pg-h1">[\s\S]*?<\/h1>/, ''))) fail(where, 'the body has a second H1. The page title comes from the front matter; start body headings at ##.');
   if (/<i[\s>]|font-style\s*:\s*italic/i.test(r.main)) fail(where, 'italics found. The site never uses italic text.');
+  // a [NEED] note may only ever reach a visitor's browser inside an HTML comment
+  if (/\[NEED\b/.test(r.html.replace(/<!--[\s\S]*?-->/g, ''))) fail(where, 'a [NEED: ...] note would be visible in the built page. Notes work in the page body only, not in the title, description or other front matter.');
+  if (/="[^"<>]*<!--NEED/.test(r.html)) fail(where, 'a [NEED: ...] note sits inside an HTML attribute. Move it into the text.');
+  if (inPage(r.html, GA_TAG) !== 1 || inHead(r.html, GA_TAG) !== 1) fail(where, 'the GA4 tag has to be in <head> exactly once. It comes from layouts/base.html.');
+  if (inPage(r.html, CLARITY_TAG) !== 1 || inHead(r.html, CLARITY_TAG) !== 1) fail(where, 'the Microsoft Clarity tag has to be in <head> exactly once. It comes from layouts/base.html.');
   if (DASH.test(p.raw)) fail(where, `an em dash or en dash appears in the source, near "${dashWhere(p.raw)}"`);
   else if (DASH.test(r.html)) fail(where, `an em dash or en dash appears in the built page, near "${dashWhere(r.html)}"`);
 
@@ -771,7 +787,8 @@ for (const f of staticPages) {
     else text = withStrip;
   }
   if (DASH.test(text) && !DASH.test(before)) fail(f, `the build would add an em dash or en dash, near "${dashWhere(text)}"`);
-  if ((text.match(GA_TAG) || []).length !== 1) fail(f, 'the GA4 tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
+  if (inPage(text, GA_TAG) !== 1 || inHead(text, GA_TAG) !== 1) fail(f, 'the GA4 tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
+  if (inPage(text, CLARITY_TAG) !== 1 || inHead(text, CLARITY_TAG) !== 1) fail(f, 'the Microsoft Clarity tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);
@@ -802,8 +819,8 @@ if (hasFeed) {
 {
   const line = p => `- [${p.cardTitle}](${p.canonical}): ${p.description}`;
   const block = (title, list) => list.length ? `## ${title}\n${list.map(line).join('\n')}\n\n` : '';
-  const of = layout => live.filter(p => p.layout === layout && !p.fm.noindex).sort((a, b) => a.url.localeCompare(b.url));
-  const best = [...posts.filter(p => p.fm.featured), ...posts.filter(p => !p.fm.featured)].filter(p => !p.fm.noindex).slice(0, 10);
+  const of = layout => live.filter(p => p.layout === layout && !p.fm.noindex && !p.noindex).sort((a, b) => a.url.localeCompare(b.url));
+  const best = [...posts.filter(p => p.fm.featured), ...posts.filter(p => !p.fm.featured)].filter(p => !p.fm.noindex && !p.noindex).slice(0, 10);
   const generated = block('Service pages', of('service')) + block('Topics', of('hub')) + block('Free tools', of('tool')) + block('Case studies', of('case')) + block('Best posts', best);
   const src = read('layouts', 'llms.txt');
   if (!src.includes('{{{generated}}}')) fail('layouts/llms.txt', 'the {{{generated}}} marker is missing');

@@ -1,0 +1,145 @@
+    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-example" id="imw-example">Example values. Put in your own numbers for a real answer.</p>
+      <form class="tool-panel calc-panel" id="imw-form" novalidate>
+        <div class="calc-group" role="group" aria-labelledby="imw-im-h">
+          <h3 class="calc-group-h" id="imw-im-h">IndiaMART</h3>
+          <div class="tool-field">
+            <label for="imw-im-cost">IndiaMART package per year (Rs)</label>
+            <input id="imw-im-cost" name="imw-im-cost" type="number" inputmode="decimal" min="0" step="1000" value="40000"/>
+          </div>
+          <div class="tool-field">
+            <label for="imw-im-enq">Enquiries per month from IndiaMART</label>
+            <input id="imw-im-enq" name="imw-im-enq" type="number" inputmode="decimal" min="0" step="1" value="40"/>
+          </div>
+        </div>
+        <div class="calc-group" role="group" aria-labelledby="imw-web-h">
+          <h3 class="calc-group-h" id="imw-web-h">Your own website</h3>
+          <div class="tool-field">
+            <label for="imw-web-build">Website one time build cost (Rs)</label>
+            <input id="imw-web-build" name="imw-web-build" type="number" inputmode="decimal" min="0" step="1000" value="60000" aria-describedby="imw-web-build-hint"/>
+            <p class="calc-hint" id="imw-web-build-hint">Rs 60,000 once. Over 3 years that is Rs 20,000 a year</p>
+          </div>
+          <div class="tool-field">
+            <label for="imw-web-upkeep">Upkeep and basic SEO per month (Rs)</label>
+            <input id="imw-web-upkeep" name="imw-web-upkeep" type="number" inputmode="decimal" min="0" step="500" value="3000" aria-describedby="imw-web-upkeep-hint"/>
+            <p class="calc-hint" id="imw-web-upkeep-hint">Rs 36,000 a year</p>
+          </div>
+          <div class="tool-field">
+            <label for="imw-web-enq">Enquiries per month from your website</label>
+            <input id="imw-web-enq" name="imw-web-enq" type="number" inputmode="decimal" min="0" step="1" value="12"/>
+          </div>
+        </div>
+        <div class="calc-wide">
+          <div class="tool-field">
+            <label for="imw-aov">Average order value (Rs)</label>
+            <input id="imw-aov" name="imw-aov" type="number" inputmode="decimal" min="0" step="1000" value="50000"/>
+          </div>
+        </div>
+        <details class="calc-more">
+          <summary>Adjust assumptions</summary>
+          <div class="calc-more-grid">
+            <div class="tool-field">
+              <label for="imw-web-ads">Ads per month, if you run any (Rs)</label>
+              <input id="imw-web-ads" name="imw-web-ads" type="number" inputmode="decimal" min="0" step="1000" value="0" aria-describedby="imw-web-ads-hint"/>
+              <p class="calc-hint" id="imw-web-ads-hint">Optional. Leave it at 0 if you run no ads</p>
+            </div>
+            <div class="tool-field">
+              <label for="imw-web-growth">Assumption: website enquiries grow each year as Google finds you (%)</label>
+              <input id="imw-web-growth" name="imw-web-growth" type="number" inputmode="decimal" min="0" max="200" step="1" value="25" aria-describedby="imw-web-growth-hint"/>
+              <p class="calc-hint" id="imw-web-growth-hint">An assumption, not a promise. 12 a month in year 1, 15 in year 2, 18.8 in year 3, 29.3 in year 5</p>
+            </div>
+            <p class="calc-more-note">The close rate for IndiaMART starts lower than for your website. IndiaMART says a <a href="https://help.indiamart.com/knowledge-base/buy-lead" target="_blank" rel="noopener">BuyLead</a> is shared with the suppliers dealing in that product. An enquiry on your own website comes only to you.</p>
+            <div class="tool-field">
+              <label for="imw-im-junk">IndiaMART: junk or price only enquiries (%)</label>
+              <input id="imw-im-junk" name="imw-im-junk" type="number" inputmode="decimal" min="0" max="100" step="1" value="60"/>
+            </div>
+            <div class="tool-field">
+              <label for="imw-web-junk">Website: junk enquiries (%)</label>
+              <input id="imw-web-junk" name="imw-web-junk" type="number" inputmode="decimal" min="0" max="100" step="1" value="30"/>
+            </div>
+            <div class="tool-field">
+              <label for="imw-im-close">IndiaMART: close rate on real enquiries (%)</label>
+              <input id="imw-im-close" name="imw-im-close" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"/>
+            </div>
+            <div class="tool-field">
+              <label for="imw-web-close">Website: close rate on real enquiries (%)</label>
+              <input id="imw-web-close" name="imw-web-close" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="15"/>
+            </div>
+            <div class="tool-field">
+              <label for="imw-minutes">Time spent on each enquiry (minutes)</label>
+              <input id="imw-minutes" name="imw-minutes" type="number" inputmode="decimal" min="0" step="1" value="15"/>
+            </div>
+            <div class="tool-field">
+              <label for="imw-staff">Monthly cost of the person handling leads (Rs)</label>
+              <input id="imw-staff" name="imw-staff" type="number" inputmode="decimal" min="0" step="1000" value="25000" aria-describedby="imw-staff-hint"/>
+              <p class="calc-hint" id="imw-staff-hint">Rs 120 an hour, at 26 days of 8 hours. That is Rs 30 of staff time for each enquiry</p>
+            </div>
+          </div>
+        </details>
+        <div class="tool-result calc-compare" id="imw-result" role="region" aria-label="Result">
+          <p class="calc-kicker" id="imw-kicker">With these example numbers,</p>
+          <p class="calc-headline calc-win" id="imw-headline" aria-live="polite"><span id="imw-head-pre">Over 5 years your own website brings</span> <span class="calc-headline-n" id="imw-head-n" data-count>Rs 14 lakh</span> <span id="imw-head-post">more in sales</span></p>
+          <p class="calc-keep" id="imw-keep" hidden></p>
+          <p class="calc-spend" id="imw-spend"><span id="imw-spend-lead">About the same spend: Rs 2.7 lakh on IndiaMART vs Rs 2.8 lakh on your website.</span> <span class="calc-win" id="imw-spend-more">28 more orders</span><span id="imw-spend-tail">, and every lead is only yours.</span></p>
+          <p class="calc-assumes" id="imw-assumes">Assumes website enquiries grow 25% a year and website leads close at 15% vs 10% on shared IndiaMART leads. Change them under Adjust assumptions.</p>
+          <div class="calc-cpo">
+            <p class="calc-cpo-h">Cost per order over 5 years</p>
+            <p class="calc-cpo-i"><span class="calc-cpo-k">IndiaMART</span> <span class="calc-cpo-n" id="imw-cpo-im">Rs 2,835</span></p>
+            <p class="calc-cpo-i"><span class="calc-cpo-k">Your own website</span> <span class="calc-cpo-n calc-win" id="imw-cpo-web">Rs 2,220</span></p>
+          </div>
+          <div class="calc-periods">
+            <table class="calc-table">
+              <caption>Over 5 years</caption>
+              <thead><tr><th scope="col">&nbsp;</th><th scope="col">IndiaMART</th><th scope="col">Your website</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Total cost</th><td id="imw-y5-im-cost">Rs 2.7 lakh</td><td id="imw-y5-web-cost">Rs 2.8 lakh</td></tr>
+                <tr><th scope="row">Cost per real enquiry</th><td id="imw-y5-im-real">Rs 283</td><td id="imw-y5-web-real">Rs 333</td></tr>
+                <tr><th scope="row">Orders</th><td id="imw-y5-im-orders">96</td><td id="imw-y5-web-orders" class="calc-win">124</td></tr>
+                <tr><th scope="row">Cost per order</th><td id="imw-y5-im-order">Rs 2,835</td><td id="imw-y5-web-order" class="calc-win">Rs 2,220</td></tr>
+                <tr><th scope="row">Sales</th><td id="imw-y5-im-sales">Rs 48 lakh</td><td id="imw-y5-web-sales" class="calc-win">Rs 62 lakh</td></tr>
+                <tr><th scope="row">Revenue per rupee spent</th><td id="imw-y5-im-rev">Rs 17.64</td><td id="imw-y5-web-rev" class="calc-win">Rs 22.52</td></tr>
+              </tbody>
+            </table>
+            <table class="calc-table">
+              <caption>Over 3 years</caption>
+              <thead><tr><th scope="col">&nbsp;</th><th scope="col">IndiaMART</th><th scope="col">Your website</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Total cost</th><td id="imw-y3-im-cost">Rs 1.6 lakh</td><td id="imw-y3-web-cost">Rs 1.8 lakh</td></tr>
+                <tr><th scope="row">Cost per real enquiry</th><td id="imw-y3-im-real">Rs 283</td><td id="imw-y3-web-real">Rs 480</td></tr>
+                <tr><th scope="row">Orders</th><td id="imw-y3-im-orders">57.6</td><td id="imw-y3-web-orders">57.6</td></tr>
+                <tr><th scope="row">Cost per order</th><td id="imw-y3-im-order">Rs 2,835</td><td id="imw-y3-web-order">Rs 3,201</td></tr>
+                <tr><th scope="row">Sales</th><td id="imw-y3-im-sales">Rs 29 lakh</td><td id="imw-y3-web-sales">Rs 29 lakh</td></tr>
+                <tr><th scope="row">Revenue per rupee spent</th><td id="imw-y3-im-rev">Rs 17.64</td><td id="imw-y3-web-rev">Rs 15.62</td></tr>
+              </tbody>
+            </table>
+            <table class="calc-table">
+              <caption>Over 1 year</caption>
+              <thead><tr><th scope="col">&nbsp;</th><th scope="col">IndiaMART</th><th scope="col">Your website</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Total cost</th><td id="imw-y1-im-cost">Rs 54,423</td><td id="imw-y1-web-cost">Rs 1 lakh</td></tr>
+                <tr><th scope="row">Cost per real enquiry</th><td id="imw-y1-im-real">Rs 283</td><td id="imw-y1-web-real">Rs 995</td></tr>
+                <tr><th scope="row">Orders</th><td id="imw-y1-im-orders">19.2</td><td id="imw-y1-web-orders">15.1</td></tr>
+                <tr><th scope="row">Cost per order</th><td id="imw-y1-im-order">Rs 2,835</td><td id="imw-y1-web-order">Rs 6,635</td></tr>
+                <tr><th scope="row">Sales</th><td id="imw-y1-im-sales">Rs 9.6 lakh</td><td id="imw-y1-web-sales">Rs 7.6 lakh</td></tr>
+                <tr><th scope="row">Revenue per rupee spent</th><td id="imw-y1-im-rev">Rs 17.64</td><td id="imw-y1-web-rev">Rs 7.54</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="calc-run calc-win" id="imw-run">From year 2 your website costs only Rs 3,451 a month to run. IndiaMART costs Rs 54,423 a year, every year.</p>
+          <p class="calc-run-note" id="imw-run-note">That is Rs 41,409 a year for the website. Both figures include your team's time on enquiries. The website figure leaves out the build cost.</p>
+          <div class="calc-gains">
+            <h3 class="calc-gains-h">What your website gives you that IndiaMART cannot</h3>
+            <ul>
+              <li><strong>Leads that come only to you</strong><br/><b id="imw-gain-year">144</b> enquiries in the first year from your own website, not shared with other suppliers.</li>
+              <li><strong>Enquiries keep coming if you stop paying</strong><br/>Your IndiaMART package brings <b id="imw-gain-im">40</b> enquiries a month, and it ends when you stop paying. Your website stays yours.</li>
+              <li><strong>You own the list</strong><br/><b id="imw-gain-list">549</b> contacts over 3 years that you can follow up and remarket to.</li>
+              <li><strong>Every rupee also builds your brand on Google</strong></li>
+            </ul>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-dk" id="imw-share" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20are%20my%20numbers%20from%20the%20IndiaMART%20vs%20own%20website%20calculator.%0A%0AIndiaMART%3A%20Rs%2040%2C000%20a%20year%2C%2040%20enquiries%20a%20month.%0AOwn%20website%3A%20Rs%2060%2C000%20to%20build%2C%20Rs%203%2C000%20a%20month%20for%20upkeep%20and%20basic%20SEO%2C%20Rs%200%20a%20month%20on%20ads%2C%2012%20enquiries%20a%20month%20in%20year%201.%0AAverage%20order%20value%3A%20Rs%2050%2C000.%0AAssumptions%3A%20website%20enquiries%20grow%2025%25%20a%20year%2C%20junk%2060%25%20on%20IndiaMART%20and%2030%25%20on%20the%20website%2C%20close%20rate%2010%25%20and%2015%25%2C%2015%20minutes%20an%20enquiry%2C%20staff%20cost%20Rs%2025%2C000%20a%20month.%0A%0AOver%205%20years%20your%20own%20website%20brings%20Rs%2014%20lakh%20more%20in%20sales%0AAbout%20the%20same%20spend%3A%20Rs%202.7%20lakh%20on%20IndiaMART%20vs%20Rs%202.8%20lakh%20on%20your%20website.%2028%20more%20orders%2C%20and%20every%20lead%20is%20only%20yours.%0A%0AOver%205%20years%0ATotal%20cost%3A%20IndiaMART%20Rs%202.7%20lakh%2C%20website%20Rs%202.8%20lakh.%0ACost%20per%20real%20enquiry%3A%20IndiaMART%20Rs%20283%2C%20website%20Rs%20333.%0AOrders%3A%20IndiaMART%2096%2C%20website%20124.%0ACost%20per%20order%3A%20IndiaMART%20Rs%202%2C835%2C%20website%20Rs%202%2C220.%0ASales%3A%20IndiaMART%20Rs%2048%20lakh%2C%20website%20Rs%2062%20lakh.%0ARevenue%20per%20rupee%20spent%3A%20IndiaMART%20Rs%2017.64%2C%20website%20Rs%2022.52.%0A%0AOver%203%20years%0ATotal%20cost%3A%20IndiaMART%20Rs%201.6%20lakh%2C%20website%20Rs%201.8%20lakh.%0ACost%20per%20real%20enquiry%3A%20IndiaMART%20Rs%20283%2C%20website%20Rs%20480.%0AOrders%3A%20IndiaMART%2057.6%2C%20website%2057.6.%0ACost%20per%20order%3A%20IndiaMART%20Rs%202%2C835%2C%20website%20Rs%203%2C201.%0ASales%3A%20IndiaMART%20Rs%2029%20lakh%2C%20website%20Rs%2029%20lakh.%0ARevenue%20per%20rupee%20spent%3A%20IndiaMART%20Rs%2017.64%2C%20website%20Rs%2015.62.%0A%0AOver%201%20year%0ATotal%20cost%3A%20IndiaMART%20Rs%2054%2C423%2C%20website%20Rs%201%20lakh.%0ACost%20per%20real%20enquiry%3A%20IndiaMART%20Rs%20283%2C%20website%20Rs%20995.%0AOrders%3A%20IndiaMART%2019.2%2C%20website%2015.1.%0ACost%20per%20order%3A%20IndiaMART%20Rs%202%2C835%2C%20website%20Rs%206%2C635.%0ASales%3A%20IndiaMART%20Rs%209.6%20lakh%2C%20website%20Rs%207.6%20lakh.%0ARevenue%20per%20rupee%20spent%3A%20IndiaMART%20Rs%2017.64%2C%20website%20Rs%207.54.%0A%0AFrom%20year%202%20your%20website%20costs%20only%20Rs%203%2C451%20a%20month%20to%20run.%20IndiaMART%20costs%20Rs%2054%2C423%20a%20year%2C%20every%20year.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Findiamart-vs-website-calculator%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </form>
+    </div>

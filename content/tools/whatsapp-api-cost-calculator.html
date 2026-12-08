@@ -1,0 +1,73 @@
+    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>messages</em></h2>
+      <p class="calc-example" id="wac-example">Example values. Put in your own numbers for a real answer.</p>
+      <form class="tool-panel calc-panel" id="wac-form" novalidate data-rates="{&quot;rates&quot;:{&quot;marketing&quot;:0.8631,&quot;utility&quot;:0.115,&quot;authentication&quot;:0.115,&quot;service&quot;:0.115},&quot;free_service_messages_per_month&quot;:1000,&quot;gst_percent&quot;:18}">
+        <div class="tool-field">
+          <label for="wac-marketing">Marketing messages per month</label>
+          <input id="wac-marketing" name="wac-marketing" type="number" inputmode="decimal" min="0" step="100" value="5000"/>
+        </div>
+        <div class="tool-field">
+          <label for="wac-utility">Utility messages per month</label>
+          <input id="wac-utility" name="wac-utility" type="number" inputmode="decimal" min="0" step="100" value="2000"/>
+        </div>
+        <div class="tool-field">
+          <label for="wac-auth">Authentication messages per month</label>
+          <input id="wac-auth" name="wac-auth" type="number" inputmode="decimal" min="0" step="100" value="0"/>
+        </div>
+        <div class="tool-field">
+          <label for="wac-service">Service messages per month</label>
+          <input id="wac-service" name="wac-service" type="number" inputmode="decimal" min="0" step="100" value="1500" aria-describedby="wac-service-hint"/>
+          <p class="calc-hint" id="wac-service-hint">1,000 free, 500 charged</p>
+        </div>
+        <div class="tool-field">
+          <label for="wac-markup">Provider markup on message charges (%)</label>
+          <input id="wac-markup" name="wac-markup" type="number" inputmode="decimal" min="0" step="1" value="0"/>
+        </div>
+        <div class="tool-field">
+          <label class="calc-check" for="wac-gst"><input type="checkbox" id="wac-gst" name="wac-gst" checked/><span>Add 18% GST</span></label>
+        </div>
+        <div class="tool-result" id="wac-result" role="region" aria-label="Result">
+          <div class="calc-heads">
+            <div>
+              <p class="calc-head-k">Each month</p>
+              <p class="tool-result-n" id="wac-out-month" data-count>Rs 5,432</p>
+              <p class="tool-result-l">for these messages</p>
+            </div>
+            <div>
+              <p class="calc-head-k">Each year</p>
+              <p class="tool-result-n calc-len-m" id="wac-out-year" data-count>Rs 65,178</p>
+              <p class="tool-result-l">at the same volume</p>
+            </div>
+          </div>
+          <table class="calc-table calc-table-2">
+            <tbody>
+              <tr><th scope="row">Marketing</th><td id="wac-out-marketing">Rs 4,316</td></tr>
+              <tr><th scope="row">Utility</th><td id="wac-out-utility">Rs 230.00</td></tr>
+              <tr><th scope="row">Authentication</th><td id="wac-out-authentication">Rs 0</td></tr>
+              <tr><th scope="row">Service, after the free messages</th><td id="wac-out-service">Rs 57.50</td></tr>
+              <tr><th scope="row">Meta charges</th><td id="wac-out-meta">Rs 4,603</td></tr>
+              <tr><th scope="row">Provider markup</th><td id="wac-out-markup">Rs 0</td></tr>
+              <tr><th scope="row">GST</th><td id="wac-out-gst">Rs 828.54</td></tr>
+              <tr><th scope="row">Average for each message</th><td id="wac-out-perMessage">Rs 0.64</td></tr>
+            </tbody>
+          </table>
+          <p class="calc-verdict" id="wac-verdict" aria-live="polite">With these example numbers, 8,500 messages a month cost about Rs 5,432 a month and Rs 65,178 a year, with GST. That is Rs 0.64 a message on average.</p>
+          <div class="btn-row">
+            <a class="btn btn-dk" id="wac-share" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20are%20my%20numbers%20from%20the%20WhatsApp%20Business%20API%20cost%20calculator.%0A%0AMessages%20a%20month%3A%20marketing%205%2C000%2C%20utility%202%2C000%2C%20authentication%200%2C%20service%201%2C500.%0AProvider%20markup%3A%200%25.%20GST%3A%20added.%0A%0AResult%0AMeta%20charges%3A%20Rs%204%2C603.%20Provider%20markup%3A%20Rs%200.%20GST%3A%20Rs%20828.54.%0ATotal%3A%20Rs%205%2C432%20a%20month%2C%20Rs%2065%2C178%20a%20year.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Fwhatsapp-api-cost-calculator%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </form>
+      <p class="calc-source" id="wac-source">Rates for India as published for 1 October 2026 (<a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">Meta WhatsApp Business Platform</a>). Confirm with your provider before budgeting.</p>
+      <div class="calc-rates md" id="rates">
+        <h3>Rates used, for messages to India</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Message type</th><th>Rate for each message, before GST</th></tr></thead>
+          <tbody>
+            <tr><td>Marketing</td><td>Rs 0.8631</td></tr>
+            <tr><td>Utility</td><td>Rs 0.115</td></tr>
+            <tr><td>Authentication</td><td>Rs 0.115</td></tr>
+            <tr><td>Service</td><td>Rs 0.115, after the first 1,000 each month</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
