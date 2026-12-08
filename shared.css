@@ -187,6 +187,7 @@ nav.nav-light .burger.open span { background: var(--white); }
 #mob-overlay.open .mob-link:nth-child(4){transition-delay:.20s}
 #mob-overlay.open .mob-link:nth-child(5){transition-delay:.26s}
 #mob-overlay.open .mob-link:nth-child(6){transition-delay:.32s}
+#mob-overlay.open .mob-link:nth-child(7){transition-delay:.38s}
 .mob-link:hover { color: var(--orange); }
 .mob-email {
   margin-top: 32px; font-size: .85rem; font-weight: 600;
@@ -1326,4 +1327,69 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   }
   .case-row { position: static !important; }
   #work .work-poster { position: static; }
+}
+
+/* ── Footer: Resources column ───────────────────────
+   Second footer row: this column on the left, the registered office on the right.
+   The links are written by the build and only name pages that exist. */
+.f-res { margin-top: 28px; text-align: left; }
+.f-res a {
+  display: block; padding: 4px 0;
+  font-family: 'Manrope', sans-serif; font-weight: 400; font-size: .85rem; line-height: 1.6;
+  color: var(--paper-60); transition: color .2s;
+}
+.f-res a:hover { color: var(--white); }
+@media (min-width: 541px) {
+  /* the first row ends after the social links; the column, the office and the copyright line follow */
+  footer::after { content: ''; flex-basis: 100%; order: 1; }
+  .f-res, .f-res ~ .f-office, .f-res ~ div:last-child { order: 2; }
+  .f-res { min-width: 220px; align-self: flex-start; }
+  .f-res ~ .f-office { align-self: flex-start; }
+}
+@media (max-width: 767px) {
+  .f-res { width: 100%; margin-top: 24px; align-self: stretch; }
+  .f-res a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+}
+
+/* ── Link cards (guide, tool and case lists, the home Guides strip) ── */
+.list-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.list-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; min-height: 230px;
+  background: #111111; border-radius: var(--r-card); padding: 32px;
+  transition: background .35s var(--ease);
+}
+.list-card > * { position: relative; z-index: 1; }
+.list-kind { font-family: 'Manrope', sans-serif; font-size: .8rem; font-weight: 600; color: var(--paper-60); margin-bottom: 16px; }
+.list-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; color: var(--orange); margin-bottom: 12px; }
+.list-desc { font-size: .92rem; line-height: 1.65; color: var(--paper-60); flex: 1; margin-bottom: 24px; }
+.list-go { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--white); }
+@media (min-width: 768px) { .list-card:hover { background: #1b1b1b; } .list-card:hover .list-go { color: var(--orange); } }
+/* Spotlight Card: the receipts glow, for index page cards (script adds the span on mouse devices) */
+.spot-card > .nc-glow {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  width: 640px; height: 640px; margin: -320px 0 0 -320px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 90 31 / .42), rgb(255 90 31 / .15) 42%, rgb(255 90 31 / 0));
+  mix-blend-mode: screen;
+  opacity: 0; transition: opacity .45s var(--ease);
+}
+.spot-card.is-lit > .nc-glow { opacity: 1; }
+.guides-more { margin: 40px 0 0; }
+@media (max-width: 900px) { .list-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .list-grid { grid-template-columns: 1fr; margin-top: 40px; }
+  .list-card { min-height: 0; padding: 28px; }
+}
+/* Mobile menu with six links: on shorter phones the stack tightens so it stays between
+   the close button and the WhatsApp button. Tall phones (over 820px) are unchanged. */
+.mob-close { z-index: 2; }
+@media (max-height: 820px) and (max-width: 880px) {
+  #mob-overlay { padding-top: calc(74px + env(safe-area-inset-top, 0px)); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .mob-link { line-height: 1.25; }
+}
+@media (max-height: 700px) and (max-width: 880px) { .mob-link { font-size: 1.9rem; padding: 10px 0; } }
+@media (max-height: 610px) and (max-width: 880px) {
+  .mob-link { font-size: 1.6rem; padding: 8px 0; }
+  .mob-email { margin-top: 20px; }
 }

@@ -335,6 +335,25 @@ if (statEls.length && !REDUCE) {
   });
 })();
 
+/* ─── Topic filter chips (guides index) ──────────────
+   A chip shows the cards of one topic. "All" shows everything.
+   Without this script every card simply stays visible. */
+document.querySelectorAll('.filter-chips').forEach(group => {
+  const sec = group.closest('.sec-inner') || document;
+  const cards = sec.querySelectorAll('[data-filter-list] > .list-card');
+  const chips = group.querySelectorAll('.chip');
+  let settled = false;
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const want = chip.dataset.filter;
+    chips.forEach(c => { const on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    /* cards still waiting for their scroll reveal are shown at once, so none stays invisible */
+    if (!settled && window.gsap) { gsap.killTweensOf(cards); gsap.set(cards, { clearProps: 'opacity,visibility,transform' }); }
+    settled = true;
+    cards.forEach(card => { card.hidden = !!want && card.dataset.hub !== want; });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }));
+});
+
 /* ─── Enquiry form (no backend) ────────────────────── */
 document.querySelectorAll('.enquiry').forEach(form => {
   const toggles = form.querySelectorAll('.eq-toggle');

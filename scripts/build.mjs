@@ -6,8 +6,13 @@
 // Every content file needs front matter with: layout, url, title, description, primary_query.
 // A page is written to <url>/index.html. Nothing is written if any check fails.
 //
-// Also regenerated on every run: sitemap.xml, llms.txt (from layouts/llms.txt), feed.xml
-// and /blog/index.html (both only once a post exists).
+// Also regenerated on every run: sitemap.xml, llms.txt (from layouts/llms.txt), /blog/index.html,
+// feed.xml (once a post exists), the Resources column in every footer and the Guides strip on the
+// home page. Those last two sit between <!-- build:... --> markers in the hand made pages.
+//
+// One rule for links the build writes: only pages that exist are linked. A topic hub exists once it
+// has 3 posts. A list page that lists nothing yet (/blog/, /tools/, /case-studies/, /resources/) is
+// still built, but with noindex and left out of sitemap.xml until it lists one real page.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +41,17 @@ const KIND = {
   location: ['Location', 'See the page'], page: ['Page', 'Open'],
 };
 const EYEBROW = { comparison: 'Comparison', case: 'Case note', tool: 'Free tool' };
+// The footer's Resources column, in this order. A link shows only while its page exists.
+const FOOTER_RESOURCES = [
+  ['Guides', '/blog/'], ['Free tools', '/tools/'], ['Case notes', '/case-studies/'],
+  ['B2B leads for manufacturers', '/topics/b2b-leads/'], ['Sales systems', '/topics/sales-systems/'], ['AI for SME owners', '/topics/ai-for-smes/'],
+];
+// Short names for the topic filter chips on /blog/. A hub page can set its own with "chip:".
+const HUB_CHIPS = {
+  'b2b-leads': 'B2B leads', 'dealers-distributors': 'Dealers and distributors', 'sales-systems': 'Sales systems', 'gtm-strategy': 'Go to market',
+  'ai-for-smes': 'AI for SMEs', 'family-business': 'Family business', 'msme-subsidies': 'MSME subsidies',
+};
+const EMPTY_NOTE = 'Nothing is published here yet. If you have a question now, send it using the form below.';
 const RESERVED_IDS = new Set(['nav', 'burger', 'mob-overlay', 'mob-cta-bar', 'cta-sec', 'hero', 'faq']);
 
 const errors = [], warnings = [];
@@ -236,7 +252,7 @@ const findService = ref => !ref ? null : live.find(p => p.layout === 'service' &
 const findHub = slug => !slug ? null : live.find(p => p.layout === 'hub' && p.hub === slug);
 
 // /blog/ lists every post. It is made here until a content file claims the url.
-if (posts.length && !liveUrl('/blog/')) {
+if (!liveUrl('/blog/')) {
   live.push(shape({
     rel: '(generated) /blog/', raw: '', auto: true, layout: 'page', url: '/blog/', body: '[[list:posts]]',
     fm: {
@@ -245,9 +261,13 @@ if (posts.length && !liveUrl('/blog/')) {
       h1: 'Guides for *SME owners*',
       answer: 'Plain answers to the questions owners ask about leads, dealers, sales systems, go to market and AI. Newest first.',
       crumb: 'Guides',
+      empty_note: 'No guides are published yet. If you have a question now, send it using the form below.',
     },
   }));
 }
+// A list page is a page layout built around [[list:...]] blocks.
+for (const p of live) { p.isIndex = p.layout === 'page' && /^\[\[list:/m.test(p.body); p.listedPages = []; p.cardCount = 0; }
+const isReal = q => !q.fm.noindex;                   // a test page marked noindex does not count as content
 
 /* ─── What exists after this build (for link checks and breadcrumbs) ── */
 const staticPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
@@ -262,8 +282,31 @@ function linkOk(href) {
   return fs.existsSync(file) && fs.statSync(file).isFile();
 }
 
+/* ─── Regions the build fills in hand made pages ────── */
+// <!-- build:name ... --> ... <!-- /build:name -->   Everything between the two markers is replaced.
+function fillRegion(text, name, inner) {
+  const re = new RegExp(`([ \\t]*)(<!-- build:${name}\\b[^>]*-->)[\\s\\S]*?<!-- /build:${name} -->`);
+  if (!re.test(text)) return null;
+  const body = inner ? inner.replace(/\n+$/, '') + '\n' : '';
+  return text.replace(re, (m, pad, open) => `${pad}${open}\n${body}${pad}<!-- /build:${name} -->`);
+}
+const footerLinks = FOOTER_RESOURCES.filter(([, url]) => exists.has(url)).map(([label, url]) => ({ label, url }));
+const footerResources = () => footerLinks.length ? render('components/footer-resources', { links: footerLinks }) : '';
+{
+  const filled = fillRegion(partial.footer, 'footer-resources', footerResources());
+  if (filled === null) fail('partials/footer.html', 'the <!-- build:footer-resources --> markers are missing. Add them to the footer in index.html, then run `npm run partials`.');
+  else partial.footer = filled;
+}
+
 /* ─── Cards and related links ───────────────────────── */
-const card = (p, spot) => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], spot });
+const card = (p, spot) => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], spot, hub: isPost(p) ? p.hub : '' });
+const hubLabel = slug => {
+  const h = findHub(slug);
+  if (h && h.fm.chip) return String(h.fm.chip);
+  if (HUB_CHIPS[slug]) return HUB_CHIPS[slug];
+  const words = slug.replace(/-/g, ' ');
+  return words[0].toUpperCase() + words.slice(1);
+};
 function relatedFor(p) {
   const out = [], seen = new Set([p.url]);
   const add = q => { if (q && !seen.has(q.url)) { seen.add(q.url); out.push(card(q, false)); } };
@@ -289,25 +332,36 @@ function wrapSections(list, prev) {
   });
   return { html, prev };
 }
-function cardsSection(heading, groups) {
+function cardsData(heading, groups, chips = []) {
   groups = groups.filter(g => g.cards.length);
   if (!groups.length) return null;
-  groups.forEach((g, i) => { g.flush = !heading && !g.name && i === 0; });
-  return { surface: 'black', inner: render('components/cards', { heading_html: heading ? inline(heading) : '', groups }) };
+  groups.forEach((g, i) => { g.flush = !heading && !chips.length && !g.name && i === 0; });
+  return { heading_html: heading ? inline(heading) : '', groups, chips, chips_flush: !heading, filterable: chips.length > 0 };
+}
+function cardsSection(heading, groups, chips) {
+  const data = cardsData(heading, groups, chips);
+  return data ? { surface: 'black', inner: render('components/cards', data) } : null;
 }
 function listSection(p, kind, heading) {
   const spot = true;
+  // what a list page lists decides whether it is indexed (see the rule at the top of this file)
+  const note = set => { p.cardCount += set.length; p.listedPages.push(...set.filter(isReal)); return set; };
   if (kind === 'posts') {
-    const set = p.layout === 'hub' ? posts.filter(q => q.hub === p.hub) : posts;
+    const set = note(p.layout === 'hub' ? posts.filter(q => q.hub === p.hub) : posts);
     if (p.layout === 'hub') {
       const names = [...new Set(set.map(q => q.fm.subtopic || ''))];
       return cardsSection(heading, names.map(name => ({ name, cards: set.filter(q => (q.fm.subtopic || '') === name).map(q => card(q, spot)) })));
     }
-    return cardsSection(heading, [{ name: '', cards: set.map(q => card(q, spot)) }]);
+    // filter chips: one per topic that has a post here, in the order of HUB_CHIPS, once there are two topics
+    const order = Object.keys(HUB_CHIPS);
+    const rank = h => (order.indexOf(h) + 1) || order.length + 1;
+    const hubs = [...new Set(set.map(q => q.hub).filter(Boolean))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+    const chips = hubs.length < 2 ? [] : [{ slug: '', label: 'All', on: true }, ...hubs.map(h => ({ slug: h, label: hubLabel(h), on: false }))];
+    return cardsSection(heading, [{ name: '', cards: set.map(q => card(q, spot)) }], chips);
   }
   const pick = { tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' }[kind];
   if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use posts, tools, cases, services or hubs.`); return null; }
-  return cardsSection(heading, [{ name: '', cards: live.filter(pick).sort((a, b) => a.url.localeCompare(b.url)).map(q => card(q, spot)) }]);
+  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => a.url.localeCompare(b.url))).map(q => card(q, spot)) }]);
 }
 function blockSection(p, name, arg, ids) {
   const fm = p.fm;
@@ -415,7 +469,7 @@ function jsonld(p, crumbs, image) {
   } else if (p.layout === 'service') {
     graph.push({ '@type': 'Service', ...base, name: p.serviceName, serviceType: p.serviceName, provider: personRef(), areaServed: 'IN' });
   } else {
-    const type = p.fm.schema === 'ProfilePage' ? 'ProfilePage' : (p.layout === 'hub' || p.url === '/blog/' ? 'CollectionPage' : 'WebPage');
+    const type = p.fm.schema === 'ProfilePage' ? 'ProfilePage' : (p.layout === 'hub' || p.isIndex ? 'CollectionPage' : 'WebPage');
     const node = { '@type': type, ...base, isPartOf: { '@id': `${SITE}/#website` } };
     if (type === 'ProfilePage') node.mainEntity = { '@id': `${SITE}/#person` }; else node.author = personRef();
     graph.push(node);
@@ -483,7 +537,9 @@ function renderPage(p) {
     const w = wrapSections(blocks.filter(Boolean), prev);
     data.sections = w.html; prev = w.prev;
   } else if (!reading) {
-    const w = wrapSections(bodySections(p, ids), prev);
+    const blocks = bodySections(p, ids);
+    if (p.isIndex && p.cardCount === 0) blocks.push({ surface: 'white', inner: render('components/empty', { note_html: inline(fm.empty_note || EMPTY_NOTE) }) });
+    const w = wrapSections(blocks, prev);
     data.sections = w.html; prev = w.prev;
     if (showAuthor) {
       const a = wrapSections([{ surface: 'white', inner: render('components/author', data) }], prev);
@@ -503,9 +559,11 @@ function renderPage(p) {
   const script = fm.script ? String(fm.script) : '';
   if (script && !linkOk(script)) fail(p.rel, `script ${script} does not exist`);
 
+  // a list page with nothing real to list stays out of search until it has something
+  p.noindex = !!fm.noindex || (p.isIndex && p.listedPages.length === 0);
   const html = render('base', {
     title: p.title, description: p.description, canonical: p.canonical,
-    robots: fm.noindex ? 'noindex, follow' : 'index, follow',
+    robots: p.noindex ? 'noindex, follow' : 'index, follow',
     og_type: reading ? 'article' : 'website', og_image: image,
     has_feed: hasFeed, jsonld: jsonld(p, crumbs, image), page_script: script,
     main, ...fitted,
@@ -607,7 +665,7 @@ function checkPage(p, r) {
   if (!p.auto) {
     if (!p.query) fail(where, 'primary_query is missing');
     const internal = new Set([...r.linkRegion.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map(m => m[1]).filter(h => h !== p.url));
-    if (internal.size < 3) fail(where, `${internal.size} internal link(s) in the page body and related links. The minimum is 3.`);
+    if (!p.isIndex && internal.size < 3) fail(where, `${internal.size} internal link(s) in the page body and related links. The minimum is 3.`);
     if (!fm_answerOk(p)) warn(where, 'no "answer" in the front matter. Posts, comparisons and service pages open with a 40 to 60 word answer.');
   }
 
@@ -645,6 +703,24 @@ for (const p of live.filter(p => !p.auto && p.query)) {
   else queries.set(k, p.rel);
 }
 
+/* Hand made pages: the footer's Resources column everywhere, the Guides strip on the home page */
+const featured = posts.filter(p => p.fm.featured && isReal(p)).slice(0, 3);
+const guidesStrip = featured.length < 3 ? '' : render('components/home-guides', cardsData('Guides for *SME owners*', [{ name: '', cards: featured.map(q => card(q, true)) }]));
+if (featured.length && featured.length < 3) warn('index.html', `${featured.length} featured post(s). The home page Guides strip shows at 3, so it is hidden.`);
+for (const f of staticPages) {
+  const before = read(f);
+  let text = fillRegion(before, 'footer-resources', footerResources());
+  if (text === null) { warn(f, 'no <!-- build:footer-resources --> markers in the footer, so it has no Resources column'); text = before; }
+  if (f === 'index.html') {
+    const withStrip = fillRegion(text, 'guides', guidesStrip);
+    if (withStrip === null) fail(f, 'the <!-- build:guides --> markers are missing. They go right above the contact section.');
+    else text = withStrip;
+  }
+  if (DASH.test(text) && !DASH.test(before)) fail(f, `the build would add an em dash or en dash, near "${dashWhere(text)}"`);
+  outputs.set(f, text);
+}
+outputs.set('partials/footer.html', partial.footer);
+
 /* sitemap.xml: the hand made pages, then everything built */
 const urls = [];
 for (const f of staticPages) {
@@ -653,9 +729,9 @@ for (const f of staticPages) {
 }
 const latest = list => list.map(q => q.lastmod).filter(Boolean).sort().pop() || today();
 for (const p of [...live].sort((a, b) => a.url.localeCompare(b.url))) {
-  if (p.fm.noindex) continue;
+  if (p.noindex) continue;
   // a list page is as fresh as the newest thing it lists
-  const lastmod = p.auto ? latest(posts) : (p.layout === 'hub' ? latest([p, ...posts.filter(q => q.hub === p.hub)]) : p.lastmod);
+  const lastmod = p.isIndex ? latest([p, ...p.listedPages]) : (p.layout === 'hub' ? latest([p, ...posts.filter(q => q.hub === p.hub)]) : p.lastmod);
   urls.push({ loc: p.canonical, lastmod });
 }
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
@@ -663,7 +739,7 @@ outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmln
 /* feed.xml: posts and comparisons, newest first */
 if (hasFeed) {
   const rfc = iso => new Date(`${iso}T00:00:00+05:30`).toUTCString();
-  const items = posts.filter(p => !p.fm.noindex).slice(0, 30).map(p => `    <item>\n      <title>${esc(p.h1Plain)}</title>\n      <link>${p.canonical}</link>\n      <guid isPermaLink="true">${p.canonical}</guid>\n      <pubDate>${rfc(p.date || today())}</pubDate>\n      <description>${esc(p.description)}</description>\n    </item>`).join('\n');
+  const items = posts.filter(isReal).slice(0, 30).map(p => `    <item>\n      <title>${esc(p.h1Plain)}</title>\n      <link>${p.canonical}</link>\n      <guid isPermaLink="true">${p.canonical}</guid>\n      <pubDate>${rfc(p.date || today())}</pubDate>\n      <description>${esc(p.description)}</description>\n    </item>`).join('\n');
   outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Shubham Verma: guides</title>\n    <link>${SITE}/blog/</link>\n    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n    <description>Guides on leads, dealers, sales systems, go to market and AI for Indian SME owners.</description>\n    <language>en-IN</language>\n${items}\n  </channel>\n</rss>\n`);
 }
 
@@ -689,7 +765,8 @@ if (errors.length) {
   console.error('');
   process.exit(1);
 }
-const ALWAYS = new Set(['sitemap.xml', 'llms.txt']);                 // kept even when /content is empty
+// never listed in the manifest, so never removed: the files the build edits but does not own
+const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', ...staticPages]);
 const made = [...outputs.keys()].filter(f => !ALWAYS.has(f)).sort();
 const stale = oldManifest.filter(f => !outputs.has(f));
 if (CHECK_ONLY) {
@@ -708,7 +785,7 @@ for (const [file, text] of outputs) {
 // pages whose content file is gone: remove the page, then any folder left empty
 for (const file of stale) {
   const full = at(file);
-  if (!/(^|\/)index\.html$|^feed\.xml$/.test(file) || !fs.existsSync(full)) continue;
+  if (ALWAYS.has(file) || !/(^|\/)index\.html$|^feed\.xml$/.test(file) || !fs.existsSync(full)) continue;
   fs.rmSync(full);
   console.log(`  removed  ${file}`);
   let dir = path.dirname(full);
