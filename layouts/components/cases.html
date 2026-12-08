@@ -5,10 +5,12 @@
 {{#if cat}}          <div class="case-cat">{{cat}}</div>
 {{/if}}          <h3 class="case-title">{{title}}</h3>
           <p class="case-desc">{{desc}}</p>
-{{#if url}}          <p class="case-more"><a href="{{url}}">Read the case note</a></p>
+{{#if url}}          <p class="case-more"><a href="{{url}}">{{#if more}}{{more}}{{else}}Read the case note{{/if}}</a></p>
 {{/if}}        </div>
 {{#if nums}}        <div class="case-nums">
 {{#each nums}}          <div class="cn"><div class="cn-v">{{v}}</div><div class="cn-l">{{l}}</div></div>
 {{/each}}        </div>
 {{/if}}      </div>
 {{/each}}    </div>
+{{#if all_cases}}    <p class="case-more case-all rv"><a href="{{all_cases}}">All case notes</a></p>
+{{/if}}

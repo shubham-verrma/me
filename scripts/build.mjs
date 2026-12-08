@@ -298,6 +298,25 @@ const footerResources = () => footerLinks.length ? render('components/footer-res
   else partial.footer = filled;
 }
 
+/* ─── Pages that are planned but not built yet ──────── */
+// seo/seo_page_map.csv is the plan. A related link or tool card that points at a planned page is left
+// out until that page exists, with a warning. A url that is in neither place is a mistake and fails.
+const PLANNED = new Set();
+if (fs.existsSync(at('seo', 'seo_page_map.csv'))) {
+  for (const line of read('seo', 'seo_page_map.csv').split('\n')) {
+    const m = line.match(/^[^,]*,[^,]*,[^,]*,[^,]*,(\/[^,]*\/),/);
+    if (m) PLANNED.add(m[1]);
+  }
+}
+function whenLive(p, url, what) {
+  url = String(url || '');
+  const q = liveUrl(url);
+  if (q) return q;
+  if (PLANNED.has(url)) warn(p.rel, `${what} ${url} is planned but not built yet, so it is left out for now`);
+  else fail(p.rel, `${what} ${url} does not exist and is not in seo/seo_page_map.csv`);
+  return null;
+}
+
 /* ─── Cards and related links ───────────────────────── */
 const card = (p, spot) => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], spot, hub: isPost(p) ? p.hub : '' });
 const hubLabel = slug => {
@@ -310,7 +329,9 @@ const hubLabel = slug => {
 function relatedFor(p) {
   const out = [], seen = new Set([p.url]);
   const add = q => { if (q && !seen.has(q.url)) { seen.add(q.url); out.push(card(q, false)); } };
-  if (p.hub) posts.filter(q => q.hub === p.hub && q.url !== p.url && !q.skip).slice(0, 3).forEach(add);
+  // links named in the front matter come first; each one shows once its page exists
+  for (const url of [].concat(p.fm.related || [])) add(whenLive(p, url, 'related link'));
+  if (p.hub) posts.filter(q => q.hub === p.hub && q.url !== p.url && !q.skip).slice(0, Math.max(0, 3 - out.filter(c => c.hub).length)).forEach(add);
   add(findHub(p.hub));
   if (p.layout === 'service') live.filter(q => q.layout === 'case' && findService(q.fm.service) === p).slice(0, 2).forEach(add);
   else add(findService(p.fm.service));
@@ -375,16 +396,21 @@ function blockSection(p, name, arg, ids) {
       return { surface: 'bone', inner: render('components/pains', { pains_label: fm.pains_label || 'Is this you?', pains: fm.pains.map((text, i) => ({ text, dim: i % 2 === 1 })) }) };
     case 'steps':
       if (!need('steps')) return null;
-      return { surface: 'white', inner: render('components/steps', { steps_title_html: inline(fm.steps_title || 'How it *works*'), steps_intro: fm.steps_intro || '', steps: fm.steps.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') })) }) };
+      return { surface: 'white', inner: render('components/steps', { steps_title_html: inline(fm.steps_title || 'How it *works*'), steps_intro: fm.steps_intro || '', steps: fm.steps.map((s, i) => ({ ...s, d_html: inline(s.d), num: String(i + 1).padStart(2, '0') })) }) };
     case 'cases':
       if (!need('cases')) return null;
-      return { surface: 'black', inner: render('components/cases', { cases_title_html: inline(fm.cases_title || 'Case *notes*'), cases: fm.cases }) };
+      return { surface: 'black', inner: render('components/cases', {
+        cases_title_html: inline(fm.cases_title || 'Case *notes*'),
+        cases: fm.cases.map(c => ({ cat: '', url: '', more: '', nums: [], ...c })),
+        all_cases: p.url !== '/case-studies/' && liveUrl('/case-studies/') ? '/case-studies/' : '',
+      }) };
     case 'faq':
       if (!need('faq')) return null;
       return { surface: 'white', inner: render('components/faq', { faq_title_html: inline(fm.faq_title || 'Questions owners *ask*'), faq: fm.faq.map(f => ({ q: f.q, a_html: md(f.a, ids) })) }) };
     case 'tool': {
-      const t = liveUrl(String(fm.tool || ''));
-      if (!t) { fail(p.rel, `[[tool]] needs "tool: /tools/<slug>/" in the front matter, pointing at a tool page that exists`); return null; }
+      if (!fm.tool) { fail(p.rel, `[[tool]] needs "tool: /tools/<slug>/" in the front matter`); return null; }
+      const t = whenLive(p, fm.tool, 'tool card');
+      if (!t) return null;
       return { surface: 'black', inner: render('components/tool-card', { tool: { url: t.url, title: t.cardTitle, desc: t.description } }) };
     }
     case 'office':
@@ -565,15 +591,24 @@ function renderPage(p) {
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
   }
 
-  const main = render(p.layout, data);
+  let main = render(p.layout, data).replace(/\[NEED:[^\]]*\]/g, m => `<mark class="need">${m}</mark>`);
+  // a text link to a planned page shows as plain words until that page exists
+  main = main.replace(/<a href="(\/[^"#?]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, inner) => {
+    if (exists.has(href) || !PLANNED.has(href)) return all;
+    warn(p.rel, `text link to ${href} is planned but not built yet, so the words show without a link for now`);
+    return inner;
+  });
   const fitted = fitPartials(p, main, serviceName);
   const image = fm.image ? SITE + encodeURI(String(fm.image)) : DEFAULT_IMAGE;
   if (fm.image && !linkOk(String(fm.image))) fail(p.rel, `image ${fm.image} does not exist`);
   const script = fm.script ? String(fm.script) : '';
   if (script && !linkOk(script)) fail(p.rel, `script ${script} does not exist`);
 
+  // an open [NEED: ...] note is shown marked up, and keeps the page out of search until it is answered
+  p.needs = [...main.matchAll(/\[NEED:\s*([^\]]*)\]/g)].map(m => unesc(m[1]).trim());
+  for (const n of p.needs) warn(p.rel, `open [NEED: ${n}]. The page is built with noindex until it is filled in.`);
   // a list page with nothing real to list stays out of search until it has something
-  p.noindex = !!fm.noindex || (p.isIndex && p.listedPages.length === 0);
+  p.noindex = !!fm.noindex || p.needs.length > 0 || (p.isIndex && p.listedPages.length === 0);
   const html = render('base', {
     title: p.title, description: p.description, canonical: p.canonical,
     robots: p.noindex ? 'noindex, follow' : 'index, follow',

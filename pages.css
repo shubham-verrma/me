@@ -116,6 +116,11 @@
 
 /* ── Case rows: the optional link under a case ───── */
 .case-more { margin-top: 18px; font-size: .92rem; font-weight: 700; }
+.case-all { margin-top: 32px; }
+.pstep p a { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.pstep p a:hover { color: var(--orange-deep); }
+/* an unanswered [NEED: ...] note, so it cannot be missed in review */
+.need { background: #FFE9A8; color: #060606; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
 .case-more a { color: var(--orange); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ── Tool card: the mid page link to a free tool ─── */
