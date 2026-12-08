@@ -799,8 +799,8 @@ html.pin-mode .num-wrap { overflow: hidden; }
 }
 .dont-line.dim { color: var(--bone-mute); }
 
-/* ── Work (black): sticky stacked cards ──────────── */
-#work .work-poster { position: sticky; top: 90px; z-index: 0; color: var(--white); }
+/* ── Work (black): a normal list of case cards ───── */
+#work .work-poster { color: var(--white); }
 .work-sub { margin-top: 16px; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--paper-60); font-weight: 600; letter-spacing: -0.02em; position: relative; z-index: 0; }
 .work-sub em { color: var(--orange); }
 .work-list { margin-top: 72px; position: relative; z-index: 1; }
@@ -811,9 +811,6 @@ html.pin-mode .num-wrap { overflow: hidden; }
   display: grid; grid-template-columns: 1fr auto;
   gap: 48px; align-items: center;
   margin-bottom: 36px;
-}
-@media (min-width: 768px) {
-  .case-row { position: sticky; top: 140px; min-height: 54vh; }
 }
 .case-cat {
   font-family: 'Manrope', sans-serif;
@@ -926,6 +923,8 @@ footer {
 .f-links { display: flex; gap: 26px; }
 .f-links a { color: var(--paper-60); transition: color .2s; }
 .f-links a:hover { color: var(--white); }
+.f-privacy { color: var(--paper-60); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.f-privacy:hover { color: var(--white); }
 .f-office { flex-basis: 100%; max-width: 420px; margin-top: 28px; }
 .f-office-label {
   display: block;
@@ -1302,9 +1301,6 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   .co-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.2); margin: 0; padding: 20px 16px 20px 0; flex: none; }
   .learn-card h3, .learn-card h4 { font-size: 1.4rem; }
 
-  /* work header: no sticky poster on mobile, it collides with the subheading */
-  #work .work-poster { position: static; }
-
   /* nav: 64px bar, readable logo */
   nav {
     height: calc(64px + env(safe-area-inset-top, 0px));
@@ -1325,8 +1321,6 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
     animation: none !important;
     transition: none !important;
   }
-  .case-row { position: static !important; }
-  #work .work-poster { position: static; }
 }
 
 /* ── Footer: Resources column ───────────────────────

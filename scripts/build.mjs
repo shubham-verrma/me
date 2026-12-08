@@ -511,7 +511,11 @@ function jsonld(p, crumbs, image) {
       const person = homePerson();
       if (!person) fail(p.rel, 'could not read the Person from the structured data in index.html, so the ProfilePage has no one to point at');
       else graph.push({ ...person, url: p.canonical });
-    } else { node.author = personRef(); graph.push(node); }
+    } else {
+      node.author = personRef();
+      if (p.layout === 'location') node.about = personRef();   // the Person on the home page carries the Gurugram address
+      graph.push(node);
+    }
   }
   graph.push({
     '@type': 'BreadcrumbList', '@id': p.canonical + '#breadcrumb',
@@ -614,12 +618,14 @@ function renderPage(p) {
     robots: p.noindex ? 'noindex, follow' : 'index, follow',
     og_type: reading ? 'article' : 'website', og_image: image,
     has_feed: hasFeed, jsonld: jsonld(p, crumbs, image), page_script: script,
+    tool_name: p.layout === 'tool' ? p.url.split('/').filter(Boolean).pop() : '',   // read by the analytics code in portfolio.js
     main, ...fitted,
   });
   return { html, main, linkRegion };
 }
 
 /* ─── Checks ────────────────────────────────────────── */
+const GA_TAG = /googletagmanager\.com\/gtag\/js\?id=G-/g;   // the analytics tag: once per page, never twice
 const DASH = /[\u2013\u2014]/;
 function dashWhere(text) {
   const i = text.search(DASH);
@@ -765,6 +771,7 @@ for (const f of staticPages) {
     else text = withStrip;
   }
   if (DASH.test(text) && !DASH.test(before)) fail(f, `the build would add an em dash or en dash, near "${dashWhere(text)}"`);
+  if ((text.match(GA_TAG) || []).length !== 1) fail(f, 'the GA4 tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);

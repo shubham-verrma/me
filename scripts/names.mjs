@@ -19,13 +19,15 @@ const SEED_THIRD_PARTY = [
   'IndiaMART', 'TradeIndia', 'JustDial', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
   'Meta', 'Microsoft', 'NITI Aayog', 'LinkedIn', 'Zoho', 'AiSensy', 'Shark Tank India', 'Sony', 'Y Combinator',
   // named in seo/PROOF_BRIEFS.md Part 1
-  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads',
+  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'Microsoft Clarity', 'Clarity', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL',
 ];
 const SEED_ORDINARY = [
   // places
   'India', 'Indian', 'Indians', 'Bharat', 'Delhi', 'NCR', 'Haryana', 'Gurugram', 'Gurgaon', 'Manesar', 'Udyog Vihar', 'Faridabad', 'Sonipat', 'Bawal', 'Maharashtra',
   // Shubham's own role titles, as FACTS.md writes them (Part 1a and Part 3)
   'Co-Founder', 'Founder', 'CEO', 'Consultant', 'Growth Consultant', 'Intern', 'Strategy Associate', 'New Verticals', 'Founding Team', 'Lead',
+  // events Shubham ran, as PROOF_BRIEFS.md Part 1 names them
+  'The Rise', 'The Opportunity Exchange', 'Building Wealth That Lasts',
   // language and calendar
   'English', 'Hindi', 'Hinglish', 'Diwali',
   'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December',

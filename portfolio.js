@@ -7,6 +7,59 @@ const MOBILE = window.matchMedia('(max-width: 767px)').matches;
 const COARSE = window.matchMedia('(pointer: coarse)').matches;
 const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
+/* ─── Analytics events (GA4) ──────────────────────────
+   The tag sits in each page's <head> and loads only on shubhamverma.in. Anywhere
+   else window.gtag sends nothing and prints the event in the console.
+   Every event carries page_path and "location": where on the page it happened
+   (contact_form, nav, footer, mobile_bar, tool, service_cta, or body for anything else).
+   Tool pages: <body data-tool="slug"> names the tool, and the share button carries
+   data-tool-share. Tool scripts can call window.svTrack and window.svLeadLine. */
+const track = (name, params) => {
+  try {
+    if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ page_path: window.location.pathname }, params || {}));
+  } catch (e) { /* analytics must never break the page */ }
+};
+const TOOL_NAME = (document.body && document.body.getAttribute('data-tool')) || '';
+const placeOf = el => {
+  if (!el || !el.closest) return 'body';
+  if (el.closest('#cta-sec')) return 'contact_form';
+  if (el.closest('#mob-cta-bar')) return 'mobile_bar';
+  if (el.closest('#nav, #mob-overlay')) return 'nav';
+  if (el.closest('footer')) return 'footer';
+  if (TOOL_NAME) return 'tool';
+  if (el.closest('.pg-hero')) return 'service_cta';
+  return 'body';
+};
+
+/* ─── Lead source ─────────────────────────────────────
+   On the first page of a visit, remember where the visitor landed and where they
+   came from. It lives in sessionStorage, so it is gone when the tab closes. One line
+   of it goes into every WhatsApp and email message, after the Source line. */
+const lead = (() => {
+  const KEY = 'sv_lead';
+  const tidy = s => String(s || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 80);
+  let d = null;
+  try { d = JSON.parse(window.sessionStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+  if (!d || !d.landing) {
+    let ref = '';
+    try {
+      const own = window.location.hostname.replace(/^www\./, '');
+      const host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+      if (host && host !== own) ref = host;
+    } catch (e) { ref = ''; }
+    let q = { get: () => '' };
+    try { q = new URLSearchParams(window.location.search); } catch (e) { /* keep the empty reader */ }
+    d = {
+      landing: window.location.pathname, referrer: ref,
+      utm_source: tidy(q.get('utm_source')), utm_medium: tidy(q.get('utm_medium')), utm_campaign: tidy(q.get('utm_campaign'))
+    };
+    try { window.sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* storage blocked: the line still works on this page */ }
+  }
+  return { data: d, line: () => 'Came via: ' + (tidy(d.utm_source) || tidy(d.referrer) || 'direct') + ', landed on ' + tidy(d.landing) };
+})();
+window.svTrack = track;
+window.svLeadLine = lead.line;
+
 /* ─── Nav surface: solid black over dark sections, white over light ── */
 const navEl = document.getElementById('nav');
 const navH = () => (navEl ? navEl.offsetHeight : 72);
@@ -323,17 +376,66 @@ if (statEls.length && !REDUCE) {
   io.observe(grid);
 })();
 
-/* ─── Plain WhatsApp links ────────────────────────────
-   Nav, footer, mobile bar and any other bare wa.me link open the chat
-   with the page it came from. Links that already carry a message are left alone. */
-(() => {
-  const canon = document.querySelector('link[rel="canonical"]');
-  const page = (canon && canon.href) || window.location.href;
-  const text = encodeURIComponent('Hi Shubham, I found you on ' + page);
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
-    if (a.getAttribute('href').indexOf('?') === -1) a.setAttribute('href', a.getAttribute('href') + '?text=' + text);
-  });
-})();
+/* ─── WhatsApp and email links ────────────────────────
+   A bare wa.me link (nav, footer, mobile bar) opens the chat with the page it came
+   from. Every WhatsApp and email link, bare or prefilled, then ends with the
+   "Came via" line. Done on load and again on click, so a link that a script builds
+   later gets the line too. */
+const withLeadLine = a => {
+  const href = a.getAttribute('href') || '';
+  const isWa = /^https:\/\/wa\.me\//i.test(href), isMail = /^mailto:/i.test(href);
+  if (!isWa && !isMail) return;
+  const cut = href.indexOf('?');
+  const base = cut < 0 ? href : href.slice(0, cut);
+  let params;
+  try { params = new URLSearchParams(cut < 0 ? '' : href.slice(cut + 1)); } catch (e) { return; }
+  const key = isWa ? 'text' : 'body';
+  let text = params.get(key) || '';
+  if (text.indexOf('Came via: ') !== -1) return;
+  if (isWa && !text) {
+    const canon = document.querySelector('link[rel="canonical"]');
+    text = 'Hi Shubham, I found you on ' + ((canon && canon.href) || window.location.href);
+  }
+  /* an empty email keeps two blank lines on top for the visitor to write in */
+  text += (text ? '\n' : '\n\n') + lead.line();
+  params.set(key, text);
+  const out = [];
+  params.forEach((v, k) => out.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)));
+  a.setAttribute('href', base + '?' + out.join('&'));
+};
+document.querySelectorAll('a[href^="https://wa.me/"], a[href^="mailto:"]').forEach(withLeadLine);
+
+/* ─── Click events ────────────────────────────────────
+   One listener for the whole page, in the capture phase so nothing can swallow it. */
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('[data-tool-share]')) track('tool_share_whatsapp', { location: 'tool', tool_name: TOOL_NAME });
+  const a = t.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) { withLeadLine(a); track('whatsapp_click', { location: placeOf(a) }); }
+  else if (/^mailto:/i.test(href)) { withLeadLine(a); track('email_click', { location: placeOf(a) }); }
+  else if (/^tel:/i.test(href)) track('phone_click', { location: placeOf(a) });
+}, true);
+
+/* ─── Tool pages: the first change to any input ──────
+   Once per visit per tool. The numbers a visitor types are never sent. */
+if (TOOL_NAME) {
+  const FLAG = 'sv_tool_' + TOOL_NAME;
+  let used = false;
+  try { used = window.sessionStorage.getItem(FLAG) === '1'; } catch (e) { used = false; }
+  const firstChange = e => {
+    const t = e.target;
+    if (used || !t || !t.closest || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    if (t.closest('#cta-sec, #nav, #mob-overlay, footer')) return;
+    used = true;
+    try { window.sessionStorage.setItem(FLAG, '1'); } catch (err) { /* storage blocked: counted once per page */ }
+    track('tool_used', { location: 'tool', tool_name: TOOL_NAME });
+  };
+  document.addEventListener('input', firstChange, true);
+  document.addEventListener('change', firstChange, true);
+}
 
 /* ─── Topic filter chips (guides index) ──────────────
    A chip shows the cards of one topic. "All" shows everything.
@@ -379,14 +481,24 @@ document.querySelectorAll('.enquiry').forEach(form => {
     const canon = document.querySelector('link[rel="canonical"]');
     const source = val('.eq-source') || (canon && canon.href) || window.location.href;
     text += '\n\nSource: ' + source;
+    text += '\n' + lead.line();
     return text;
+  };
+  /* "I'm a founder" or "I'm an SME owner", as the toggle stands when the form is sent */
+  const visitorType = () => {
+    const on = form.querySelector('.eq-toggle.on') || toggles[0];
+    return /sme/i.test(on ? on.textContent : '') ? 'sme' : 'founder';
   };
   const wa = form.querySelector('.eq-wa');
   if (wa) wa.addEventListener('click', () => {
+    track('whatsapp_click', { location: 'contact_form' });
+    track('form_send', { location: 'contact_form', visitor_type: visitorType(), method: 'whatsapp' });
     window.open('https://wa.me/919591111111?text=' + encodeURIComponent(buildMessage()), '_blank', 'noopener');
   });
   const mail = form.querySelector('.eq-mail');
   if (mail) mail.addEventListener('click', () => {
+    track('email_click', { location: 'contact_form' });
+    track('form_send', { location: 'contact_form', visitor_type: visitorType(), method: 'email' });
     const name = val('.eq-name');
     const subject = 'Enquiry' + (name ? ' from ' + name : '') + ' via shubhamverma.in';
     window.location.href = 'mailto:shubh.ve@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMessage());
@@ -536,24 +648,8 @@ if (HAS_GSAP && !REDUCE) {
         });
     });
 
-    /* "What I don't do" lines slide in */
-    gsap.utils.toArray('.dont-line').forEach(line => {
-      gsap.from(line, {
-        x: -80, autoAlpha: 0, ease: 'none',
-        scrollTrigger: { trigger: line, start: 'top 92%', end: 'top 62%', scrub: true }
-      });
-    });
-
-    /* Work stacked cards: previous scales down and dims */
-    const cases = gsap.utils.toArray('.case-row');
-    cases.forEach((card, i) => {
-      const next = cases[i + 1];
-      if (!next) return;
-      gsap.to(card, {
-        scale: 0.94, opacity: 0.5, transformOrigin: 'center top', ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 140px', scrub: true }
-      });
-    });
+    /* Case cards (.case-row), on the home page and on built pages, are a normal list.
+       Their only motion is the generic .rv reveal above. */
 
     /* Process rules draw in sequence */
     const rules = gsap.utils.toArray('.pstep-rule');
@@ -566,13 +662,22 @@ if (HAS_GSAP && !REDUCE) {
     }
   } else {
     /* Mobile: simple one-time fades instead of pins and scrubs */
-    gsap.utils.toArray('#about-story .story-line, .dont-line').forEach(el => {
+    gsap.utils.toArray('#about-story .story-line').forEach(el => {
       gsap.from(el, {
         autoAlpha: 0, y: 24, duration: 0.6, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
     });
   }
+
+  /* Home page "Things I'm not great at" lines: one short fade up each, once, on every
+     screen size. No line sits half faded or shifted while it is on screen. */
+  gsap.utils.toArray('#dont .dont-line').forEach(el => {
+    gsap.from(el, {
+      autoAlpha: 0, y: 24, duration: 0.6, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    });
+  });
 
   /* ── 3. Sort by document position, then settle layout ── */
   ScrollTrigger.sort();
