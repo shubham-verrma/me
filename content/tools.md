@@ -5,7 +5,7 @@ title: "Free tools for SME owners | Shubham Verma"
 description: "Free business tools for manufacturers and SME owners in India: calculators, a scorecard and a lead register template. Your numbers, in INR. No sign up."
 primary_query: free business tools for manufacturers india
 h1: "Free tools for *SME owners*"
-answer: "Free business tools for manufacturers and SME owners in India. Each one answers a single question with your own numbers, in rupees, on the page. There is no sign up and no form before the result. Nothing you type is stored."
+answer: "Free business tools for manufacturers and SME owners in India. Each one answers a single question with your own numbers, in rupees, on the page. There is no sign up and no form before the result. Nothing you type is stored. The Growth Leak Report is the one exception. It saves your details only when you ask for the PDF."
 crumb: Free tools
 author: true
 empty_note: "No tools are published yet. If you have a question now, send it using the form below."

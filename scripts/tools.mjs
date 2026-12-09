@@ -406,7 +406,7 @@ ${T.QUESTIONS.map(step).join('\n')}
           <div class="calc-score"><p class="tool-result-n" id="glr-score-n" data-focus tabindex="-1">0</p><p class="tool-result-l">out of 100</p></div>
           <p class="calc-band" id="glr-band"></p>
           <p class="glr-headline" id="glr-headline"></p>
-          <p class="glr-weakest" id="glr-weakest"></p>
+          <p class="glr-biggest" id="glr-biggest"></p>
           <div class="glr-leak" id="glr-leak1">
             <p class="glr-leak-k">Your number 1 leak</p>
             <h3 class="glr-leak-t" id="glr-l1-title"></h3>

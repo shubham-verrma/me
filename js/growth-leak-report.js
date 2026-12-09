@@ -543,7 +543,7 @@
     n.classList.remove('cu-on'); n.textContent = String(rep.score);
     /* the one effect on this page: the score counts up (portfolio.js leaves svCountUp unset under reduced motion) */
     if (fresh !== false && rep.score > 0 && root.svCountUp) root.svCountUp(n);
-    put('glr-band', rep.band.name); put('glr-headline', rep.headline); put('glr-weakest', rep.weakest);
+    put('glr-band', rep.band.name); put('glr-headline', rep.headline); put('glr-biggest', rep.biggest);
     var one = rep.top[0];
     $('glr-leak1').hidden = !one; $('glr-noleak').hidden = !!one;
     if (!one && rep.keeps[0]) { put('glr-nl-t', rep.keeps[0].title); put('glr-nl-d', rep.keeps[0].line); }
