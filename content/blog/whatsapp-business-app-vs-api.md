@@ -8,6 +8,7 @@ h1: "WhatsApp Business app vs API: which one does a distributor led business *ne
 crumb: WhatsApp Business app vs API
 answer: "WhatsApp Business app vs API: if one or two people reply to dealers by hand, stay on the free app. Move to the API when you must message hundreds of dealers, when more people need the same number, or when order updates should go out on their own. The API charges for each message."
 hub: sales-systems
+subtopic: "Which tool do you need, and when?"
 service: sales-system-setup
 tool: /tools/whatsapp-api-cost-calculator/
 date: 2026-12-09

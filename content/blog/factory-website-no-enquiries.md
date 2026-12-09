@@ -8,6 +8,7 @@ h1: "Why your factory website gets no *enquiries*"
 crumb: Why your factory website gets no enquiries
 answer: "A factory website gets no enquiries for one of three reasons: buyers cannot find it, do not trust it, or cannot reach you from it. Check in that order. Search site:yourdomain.com on Google first. If nothing shows, Google does not have your pages, and no redesign will fix that."
 hub: b2b-leads
+subtopic: "How do you get found and catch every enquiry?"
 service: b2b-lead-generation-for-manufacturers
 tool: /tools/indiamart-vs-website-calculator/
 date: 2026-12-09

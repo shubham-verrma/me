@@ -2,7 +2,8 @@
 layout: page
 url: /resources/
 title: "Resources for Indian SME owners | Shubham Verma"
-description: "{Sections} for Indian SME owners on leads, dealers, sales systems, go to market and AI. By Shubham Verma."
+description: "{Sections} for Indian SME owners on {topics}. By Shubham Verma."
+cover_title: "Free guides and tools for *SME owners*"
 primary_query: sme growth resources india
 h1: "Resources: {sections} for *SME owners*"
 answer: "{Sections} for Indian SME owners, in one place. {Actions}."

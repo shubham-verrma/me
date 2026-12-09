@@ -8,6 +8,7 @@ h1: "How fast should you respond to an IndiaMART *enquiry*?"
 crumb: How fast to respond to an IndiaMART enquiry
 answer: "Call an IndiaMART enquiry within the hour, and send the quotation the same day. IndiaMART tells sellers to reply instantly, but gives no target in hours. Its help page says a BuyLead can expire as soon as a 6th supplier buys it, and it expires on the third day after posting in any case."
 hub: sales-systems
+subtopic: "How fast and how often should you follow up?"
 service: sales-system-setup
 tool: /tools/follow-up-leak-calculator/
 date: 2026-12-10

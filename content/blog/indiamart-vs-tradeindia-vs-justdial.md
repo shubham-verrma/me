@@ -9,6 +9,7 @@ h1: "IndiaMART vs TradeIndia vs JustDial: which brings real B2B *leads*?"
 crumb: IndiaMART vs TradeIndia vs JustDial
 answer: "IndiaMART vs TradeIndia vs JustDial: for most manufacturers selling to other businesses across India, IndiaMART is the first portal to test, because it is the largest by its own published numbers. TradeIndia is a second listing when exports matter. JustDial suits buyers in your own city. None of them fixes slow follow up."
 hub: b2b-leads
+subtopic: "Is IndiaMART working for you?"
 service: b2b-lead-generation-for-manufacturers
 tool: /tools/indiamart-vs-website-calculator/
 date: 2026-12-09

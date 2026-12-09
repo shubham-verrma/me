@@ -224,7 +224,6 @@ const OFFICE = (() => {
 })();
 const LINKEDIN = (partial.footer.match(/https:\/\/www\.linkedin\.com\/in\/[^"\/]+\//) || [])[0];
 if (!WA || !MAIL || !LINKEDIN) throw new Error('build: could not read the WhatsApp number, email or LinkedIn link from partials/footer.html. Run `npm run partials`.');
-const DEFAULT_IMAGE = `${SITE}/website%20logo/logo_stacked_transparent.png`;
 const AUTHOR_PHOTO = fs.existsSync(at('journey', 'shubham-verma.webp'))
   ? { photo: '/journey/shubham-verma.webp', photo_alt: 'Shubham Verma' }
   : { photo: '/website logo/logo_monogram_dark.png', photo_alt: 'Shubham Verma monogram' };
@@ -312,9 +311,10 @@ if (!liveUrl('/blog/')) {
     rel: '(generated) /blog/', raw: '', auto: true, layout: 'page', url: '/blog/', body: '[[list:posts]]',
     fm: {
       title: 'Guides for Indian SME owners | Shubham Verma',
-      description: 'Guides on B2B leads, dealer networks, sales systems, go to market and AI for Indian SME owners. Written by Shubham Verma.',
+      description: 'Guides on {topics} for Indian SME owners. Written by Shubham Verma.',
       h1: 'Guides for *SME owners*',
-      answer: 'Plain answers to the questions owners ask about leads, dealers, sales systems, go to market and AI. Newest first.',
+      answer: 'Plain answers to the questions owners ask about {topics}. Newest first.',
+      cover_title: 'Guides for Indian *SME owners*',
       crumb: 'Guides',
       empty_note: 'No guides are published yet. If you have a question now, send it using the form below.',
     },
@@ -350,8 +350,8 @@ function linkOk(href) {
 /* ─── Share covers (scripts/covers.mjs) ─────────────── */
 // Guides, comparisons and case notes get the full set: the share picture, a WebP for the page and its card, and three
 // shapes for the Article "image" field. Every other page that shows as a card (tool, service, location, topic) gets the
-// share picture and the WebP for its card, so all the cards in a row look the same. A page layout gets a share picture
-// once it has a "cover_title" (About). The home page is hand made: its cover is HOME_COVER below.
+// share picture and the WebP for its card, so all the cards in a row look the same. Every other page gets the share
+// picture alone, with the words of its "cover_title" or its h1. The hand made pages are in STATIC_COVERS below.
 // Background: guides and comparisons take turns by publish date (the oldest is black, the next bone), so neighbours on
 // /blog/ always differ and a new post never changes an old cover. Case notes take turns the same way. Tools are black,
 // services and locations bone. "cover_theme: bone" overrides it, "cover_title" gives the cover its own words, and a
@@ -362,8 +362,7 @@ const coverTurn = new Map();
 for (const list of [posts, live.filter(p => p.layout === 'case').sort(newest)]) [...list].reverse().forEach((p, i) => coverTurn.set(p, i % 2 ? 'bone' : 'black'));
 const coverText = title => plain(inline(String(title).replace(/\s*\n\s*/g, ' ')));
 for (const p of live) {
-  const set = COVER_SET[p.layout] || (p.fm.cover_title ? 'share' : '');
-  if (!set) continue;
+  const set = COVER_SET[p.layout] || 'share';     // every page shares with its own cover; there is no logo to fall back on
   const theme = ['black', 'bone'].includes(p.fm.cover_theme) ? p.fm.cover_theme : coverTurn.get(p) || COVER_THEME[p.layout] || 'black';
   const title = p.fm.cover_title || p.h1;
   try {
@@ -372,8 +371,29 @@ for (const p of live) {
     for (const f of Object.values(p.cover.files)) exists.add('/' + f);
   } catch (e) { fail(p.rel, e.message); }
 }
-const HOME_COVER = { where: 'index.html', alt: 'Growth for Indian SMEs. Shubham Verma.', cover: null };
-try { HOME_COVER.cover = coverSpec({ id: 'home', title: 'Growth for Indian *SMEs*.\nShubham Verma.', label: '', theme: 'black', set: 'share' }); } catch (e) { fail('index.html', e.message); }
+// The hand made pages (the home page and the six venture pages) have their <head> written by hand, so the build cannot
+// put the tags in. It draws each one's cover and fails if the page does not share with it. A new hand made page needs a line here.
+const STATIC_COVERS = {
+  'index.html': { id: 'home', title: 'Growth for Indian *SMEs*.\nShubham Verma.', alt: 'Growth for Indian SMEs. Shubham Verma.' },
+  'aspora.html': { id: 'aspora', title: 'Aspora: what I *built*' },
+  'aural.html': { id: 'aural', title: 'Aural: what I *built*' },
+  'exly.html': { id: 'exly', title: 'Exly: what I *built*' },
+  'gaps.html': { id: 'gaps', title: 'GAPS: what I *built*' },
+  'grantsetu.html': { id: 'grantsetu', title: 'GrantSetu: what I *built*' },
+  'shakti.html': { id: 'shakti', title: 'The Shakti Collective: what I *built*' },
+};
+const staticCovers = [];
+for (const f of staticPages) {
+  const c = STATIC_COVERS[f];
+  if (!c) { fail(f, 'no cover for this hand made page. Add a line for it to STATIC_COVERS in scripts/build.mjs, so it shares with its own picture.'); continue; }
+  try {
+    const cover = coverSpec({ id: c.id, title: c.title, label: '', theme: 'black', set: 'share' });
+    staticCovers.push({ where: f, alt: c.alt || coverText(c.title), cover });
+    for (const file of Object.values(cover.files)) exists.add('/' + file);
+  } catch (e) { fail(f, e.message); }
+}
+// the tags a hand made page has to carry in its <head>
+const staticCoverTags = c => [`<meta property="og:image" content="${SITE}/${c.cover.files.og}"/>`, `<meta name="twitter:image" content="${SITE}/${c.cover.files.og}"/>`, `<meta property="og:image:alt" content="${c.alt}"/>`];
 // what a page or a card shows: the WebP, with the page title as its alt text
 const coverImg = p => p.cover && p.cover.files.webp ? { src: '/' + p.cover.files.webp, w: p.cover.shapes.webp.w, h: p.cover.shapes.webp.h, alt: p.h1Plain } : null;
 
@@ -402,6 +422,35 @@ for (const p of live.filter(q => q.isIndex)) {
   const use = shown.length ? shown : kinds;              // a page with nothing to list yet says what it is for
   const sections = inWords(use.map(k => LIST_WORDS[k][0]), 'and'), actions = inWords(use.map(k => LIST_WORDS[k][1]), 'or');
   for (const k of keys) p.fm[k] = String(p.fm[k]).replace(/\{sections\}/g, sections).replace(/\{Sections\}/g, capital(sections)).replace(/\{Actions\}/g, capital(actions));
+  shape(p);
+}
+
+// {topics} in a description or an answer: the topics that are live on that page, in words. On a list of guides it is
+// every topic with a published guide, on a list of tools every topic with a tool, and on a topic hub the sub questions
+// that have a guide (their "short" words). So "dealer networks" is never promised before a dealer guide is live.
+// a hub's sub question is a line of text, or { q: the question, short: a few words for the description }
+const subQ = s => String(s && typeof s === 'object' ? s.q ?? '' : s ?? '');
+const TOPIC_WORDS = { 'b2b-leads': 'B2B leads', 'dealers-distributors': 'dealer networks', 'sales-systems': 'sales systems', 'gtm-strategy': 'go to market', 'ai-for-smes': 'AI', 'family-business': 'family business', 'msme-subsidies': 'MSME subsidies' };
+const BYLINE = / (By|Written by) Shubham Verma\.$/;
+for (const p of live.filter(q => q.isIndex || q.layout === 'hub')) {
+  const keys = ['description', 'answer'].filter(k => /\{topics\}/.test(String(p.fm[k] ?? '')));
+  if (!keys.length) continue;
+  let words = [];
+  if (p.layout === 'hub') {
+    const subs = [].concat(p.fm.subtopics || []);
+    words = subs.filter(s => posts.some(q => q.hub === p.hub && isReal(q) && String(q.fm.subtopic || '') === subQ(s))).map(s => String(s.short || '')).filter(Boolean);
+    if (!words.length) fail(p.rel, '{topics} needs sub questions with a "short" name and at least one published guide each');
+  } else {
+    const kinds = listKinds(p);
+    const from = [...(kinds.some(k => k === 'guides' || k === 'posts') ? posts.filter(isReal) : []), ...(kinds.includes('tools') ? live.filter(q => q.layout === 'tool' && isReal(q)) : [])];
+    words = Object.keys(TOPIC_WORDS).filter(h => from.some(q => q.hub === h)).map(h => TOPIC_WORDS[h]);
+    if (!words.length) words = ['growth'];      // nothing is live yet: the page still reads as a sentence
+  }
+  for (const k of keys) {
+    let s = String(p.fm[k]).replace(/\{topics\}/g, inWords(words, 'and'));
+    if (k === 'description' && s.length > 155) s = s.replace(BYLINE, '');     // a long list of topics drops the byline first
+    p.fm[k] = s;
+  }
   shape(p);
 }
 
@@ -450,6 +499,9 @@ function whenLive(p, url, what) {
 /* ─── Cards and related links ───────────────────────── */
 // every card is the same .list-card, so the cursor spotlight (shared.css, portfolio.js) is on all of them
 const card = p => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], hub: isPost(p) ? p.hub : '', cover: coverImg(p) });
+// No card sits alone on the last row of the 3 column grid: with 1 or 4 cards the first is the full row wide, with
+// 2 or 5 it is 2 columns wide. Same rule as the lead card of the guides list.
+const fillRow = cards => cards.map((c, i) => ({ ...c, wide: i === 0 && cards.length % 3 ? `span-${cards.length % 3 === 2 ? 2 : 3}` : '' }));
 const hubLabel = slug => {
   const h = findHub(slug);
   if (h && h.fm.chip) return String(h.fm.chip);
@@ -564,8 +616,16 @@ function listSection(p, kind, heading, opts = []) {
   if (kind === 'posts') {
     const set = note(p.layout === 'hub' ? posts.filter(q => q.hub === p.hub) : posts);
     if (p.layout === 'hub') {
-      const names = [...new Set(set.map(q => q.fm.subtopic || ''))];
-      return cardsSection(heading, names.map(name => ({ name, cards: set.filter(q => (q.fm.subtopic || '') === name).map(q => card(q)) })));
+      // grouped by sub question. The hub lists its sub questions in order ("subtopics"), and every post of the hub
+      // carries one of them ("subtopic"), so a post can never drop out of its hub or land in an unnamed group.
+      const order = [].concat(p.fm.subtopics || []).map(subQ);
+      for (const q of set) {
+        const s = String(q.fm.subtopic || '');
+        if (!s) fail(q.rel, `this post is in the hub "${p.hub}", which is live, so it needs a "subtopic": one of ${order.map(o => `"${o}"`).join(', ') || 'the sub questions in the hub file'}`);
+        else if (order.length && !order.includes(s)) fail(q.rel, `subtopic "${s}" is not one of the sub questions in ${p.rel}: ${order.map(o => `"${o}"`).join(', ')}`);
+      }
+      const names = order.length ? order : [...new Set(set.map(q => q.fm.subtopic || ''))];
+      return cardsSection(heading, names.map(name => ({ name, cards: fillRow(set.filter(q => String(q.fm.subtopic || '') === name).map(q => card(q))) })));
     }
     // filter chips: one per topic that has a post here, in the order of HUB_CHIPS, once there are two topics
     const order = Object.keys(HUB_CHIPS);
@@ -797,8 +857,15 @@ function renderPage(p) {
     prev = { surface: 'white' };
   }
   if (p.layout === 'hub') {
-    const blocks = [listSection(p, 'posts', fm.list_title || 'Every guide on this *topic*')];
-    blocks.push(cardsSection(fm.service_title || 'Where I can *help*', [{ name: '', cards: live.filter(q => q.layout === 'service' && q.hub === p.hub).map(q => card(q)) }]));
+    // the matching service page is the first card, then every guide and comparison by sub question, then the tools
+    const named = fm.service ? [findService(fm.service) || whenLive(p, `/services/${fm.service}/`, 'service card')].filter(Boolean) : [];
+    const services = [...new Set([...named, ...live.filter(q => q.layout === 'service' && q.hub === p.hub)])];
+    if (!services.length) fail(p.rel, `no live service page for the hub "${p.hub}". A hub opens with its service card: set "service" in the front matter.`);
+    const hubTools = Array.isArray(fm.tools) ? fm.tools.map(u => whenLive(p, u, 'tool card')).filter(Boolean) : live.filter(q => q.layout === 'tool' && q.hub === p.hub);
+    p.listedPages.push(...services, ...hubTools);
+    const blocks = [cardsSection(fm.service_title || 'Where I can *help*', [{ name: '', cards: fillRow(services.map(q => card(q))) }])];
+    blocks.push(listSection(p, 'posts', fm.list_title || 'Every guide on this *topic*'));
+    blocks.push(cardsSection(fm.tools_title || 'Free tools for this *topic*', [{ name: '', cards: fillRow(hubTools.map(q => card(q))) }]));
     const w = wrapSections(blocks.filter(Boolean), prev);
     data.sections = w.html; prev = w.prev;
   } else if (!reading) {
@@ -839,9 +906,10 @@ function renderPage(p) {
     return inner;
   });
   const fitted = fitPartials(p, main, serviceName);
-  // og:image and twitter:image: "image" in the front matter, else the cover the build draws, else the logo
+  // og:image and twitter:image: "image" in the front matter, else the cover the build draws. There is no fallback.
   const ownCover = !fm.image && p.cover ? p.cover : null;
-  const image = fm.image ? SITE + encodeURI(String(fm.image)) : ownCover ? `${SITE}/${ownCover.files.og}` : DEFAULT_IMAGE;
+  const image = fm.image ? SITE + encodeURI(String(fm.image)) : ownCover ? `${SITE}/${ownCover.files.og}` : '';
+  if (!image) fail(p.rel, 'no cover was drawn for this page, so it has nothing to share with');
   // the Article "image" field: the 1x1, 4x3 and 16x9 shapes, as Google recommends
   const schemaImage = ownCover && ownCover.set === 'article' ? ['1x1', '4x3', '16x9'].map(k => `${SITE}/${ownCover.files[k]}`) : image;
   if (fm.image && !linkOk(String(fm.image))) fail(p.rel, `image ${fm.image} does not exist`);
@@ -1084,9 +1152,10 @@ for (const f of staticPages) {
   const before = read(f);
   let text = fillRegion(before, 'footer-resources', footerResources());
   if (text === null) { warn(f, 'no <!-- build:footer-resources --> markers in the footer, so it has no Resources column'); text = before; }
+  const own = staticCovers.find(c => c.where === f);
+  if (own) for (const tag of staticCoverTags(own))
+    if (!text.includes(tag)) fail(f, `this page has to share with its own cover. This line is missing from <head>: ${tag}`);
   if (f === 'index.html') {
-    if (HOME_COVER.cover) for (const tag of [`<meta property="og:image" content="${SITE}/${HOME_COVER.cover.files.og}"/>`, `<meta name="twitter:image" content="${SITE}/${HOME_COVER.cover.files.og}"/>`, `<meta property="og:image:alt" content="${HOME_COVER.alt}"/>`])
-      if (!text.includes(tag)) fail(f, `the home page has to share with its own cover. This line is missing from <head>: ${tag}`);
     const withStrip = fillRegion(text, 'guides', guidesStrip);
     if (withStrip === null) fail(f, 'the <!-- build:guides --> markers are missing. They go right above the contact section.');
     else text = withStrip;
@@ -1148,7 +1217,7 @@ if (hasFeed) {
 // A cover is drawn again only when its text, colours or scripts/covers.mjs change. `npm run check` draws in memory.
 const coverBytes = new Map();     // cover file -> Buffer, for the covers drawn in this run
 const coverHashes = {};           // cover file -> hash, kept in the manifest
-for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: q.rel, cover: q.cover })), HOME_COVER].filter(c => c.cover)) {
+for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: q.rel, cover: q.cover })), ...staticCovers].filter(c => c.cover)) {
   const files = Object.values(cover.files);
   for (const f of files) coverHashes[f] = cover.hash;
   if (files.every(f => oldCovers[f] === cover.hash && fs.existsSync(at(f)))) continue;
@@ -1160,6 +1229,7 @@ for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: 
    exists, and is no heavier than 300 KB (LinkedIn's limit). The same file has to be the twitter:image. */
 {
   const relOf = new Map(live.map(p => [p.out, p.rel]));
+  const ogSeen = new Map();         // og:image -> the first page that uses it
   const bytesOf = f => coverBytes.has(f) ? coverBytes.get(f).length : (fs.existsSync(at(f)) && fs.statSync(at(f)).isFile() ? fs.statSync(at(f)).size : -1);
   for (const [file, text] of outputs) {
     if (!file.endsWith('.html') || file.startsWith('partials/')) continue;
@@ -1173,6 +1243,10 @@ for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: 
     let rel = '';
     try { rel = decodeURI(og.slice(SITE.length + 1)); } catch { /* reported as missing below */ }
     const bytes = rel ? bytesOf(rel) : -1;
+    // its own picture: never the logo, and never the picture of another page
+    if (/logo/i.test(rel)) fail(where, `the og:image is the logo (${rel}). Every page that can be indexed shares with a cover of its own.`);
+    if (ogSeen.has(og)) fail(where, `the og:image is also the og:image of ${ogSeen.get(og)}. Every page that can be indexed needs a cover of its own.`);
+    else ogSeen.set(og, where);
     if (bytes < 0) fail(where, `the og:image file is missing: ${rel || og}`);
     else if (!/\.(png|jpe?g)$/i.test(rel)) fail(where, `the og:image has to be a PNG or JPG (LinkedIn does not take other kinds): ${rel}`);
     else if (bytes > MAX_BYTES) fail(where, `the og:image is ${Math.round(bytes / 1024)} KB (limit ${MAX_BYTES / 1024} KB): ${rel}`);

@@ -8,6 +8,7 @@ h1: "Why your IndiaMART leads are not *converting*"
 crumb: Why IndiaMART leads are not converting
 answer: "An IndiaMART lead is shared. IndiaMART's own help page says a BuyLead stays open until a 6th supplier buys it, so the buyer is hearing from other sellers too. Leads stop converting when the call is slow, the quotation is late, nobody follows up, or your category and location settings pull in the wrong buyers."
 hub: b2b-leads
+subtopic: "Is IndiaMART working for you?"
 service: b2b-lead-generation-for-manufacturers
 tool: /tools/indiamart-vs-website-calculator/
 date: 2026-12-09

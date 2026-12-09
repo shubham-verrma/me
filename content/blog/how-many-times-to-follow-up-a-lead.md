@@ -8,6 +8,7 @@ h1: "How many times should you follow up a B2B lead before *giving up*?"
 crumb: How many times to follow up a B2B lead
 answer: "There is no proven number. The line that 80% of sales need five follow ups is credited to a 1942 survey of fewer than 40 people. Follow up on a fixed schedule until the buyer says yes, no or later. Start with four touches in seven days."
 hub: sales-systems
+subtopic: "How fast and how often should you follow up?"
 service: sales-system-setup
 tool: /tools/follow-up-leak-calculator/
 date: 2026-12-10

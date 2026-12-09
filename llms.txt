@@ -35,6 +35,10 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 - [Go to market for a new product line or a new state](https://shubhamverma.in/services/go-to-market-strategy/): Go to market strategy for Indian manufacturers launching a new product line or entering a new state. Buyers first, one narrow segment, a price on value.
 - [Sales system setup: follow up, CRM, IndiaMART and WhatsApp](https://shubhamverma.in/services/sales-system-setup/): Sales system setup for Indian SMEs: one lead register, a response time rule, follow up across calls, IndiaMART and WhatsApp, and a CRM only when needed.
 
+## Topics
+- [B2B leads for manufacturers](https://shubhamverma.in/topics/b2b-leads/): Guides on B2B leads for manufacturers in India: catching every enquiry and making IndiaMART work. By Shubham Verma.
+- [Sales systems: follow up, CRM and WhatsApp](https://shubhamverma.in/topics/sales-systems/): Guides on sales systems for Indian SMEs: follow up timing and when to move to a CRM or the WhatsApp API. By Shubham Verma.
+
 ## Free tools
 - [AI readiness scorecard for SME owners](https://shubhamverma.in/tools/ai-readiness-scorecard/): A free AI readiness checklist for SME owners in India. Tick 15 lines, get a score out of 100, your band and the first three uses to try. No sign up.
 - [How much revenue slow follow up is costing you](https://shubhamverma.in/tools/follow-up-leak-calculator/): Free lead follow up calculator. See the orders and revenue you lose each month and each year when enquiries wait more than an hour for a reply. In INR.

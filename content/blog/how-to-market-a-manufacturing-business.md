@@ -8,6 +8,7 @@ h1: "How to market a manufacturing business when all customers come from *referr
 crumb: How to market a manufacturing business
 answer: "Keep the referrals and add one way for strangers to find you. Start with three things: a free Google Business Profile, a website with a working enquiry form, and one person who answers every lead. Add one channel at a time after that, and only when every enquiry is being answered."
 hub: b2b-leads
+subtopic: "How do you get found and catch every enquiry?"
 service: b2b-lead-generation-for-manufacturers
 tool: /tools/indiamart-vs-website-calculator/
 date: 2026-12-09

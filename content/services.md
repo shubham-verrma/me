@@ -5,6 +5,7 @@ title: "Sales and marketing consultant for SMEs | Shubham Verma"
 description: "Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."
 primary_query: sales and marketing consultant for smes india
 h1: "Sales and marketing consultant for *SMEs*"
+cover_title: "Growth services for *Indian SMEs*"
 crumb: Services
 answer: "I am a sales and marketing consultant for SMEs in India, mostly manufacturers. I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time as a fractional CMO. First step: WhatsApp me your current numbers."
 updated: 2026-12-09

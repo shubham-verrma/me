@@ -30,10 +30,14 @@
     "tools/index.html",
     "tools/indiamart-vs-website-calculator/index.html",
     "tools/lead-register-template/index.html",
-    "tools/whatsapp-api-cost-calculator/index.html"
+    "tools/whatsapp-api-cost-calculator/index.html",
+    "topics/b2b-leads/index.html",
+    "topics/sales-systems/index.html"
   ],
   "covers": {
     "assets/covers/about.png": "2ea406c341d8",
+    "assets/covers/aspora.png": "c182e3931916",
+    "assets/covers/aural.png": "9a43fafec11e",
     "assets/covers/blog-crm-vs-spreadsheet-for-indiamart-leads-16x9.webp": "f2d48489dbe1",
     "assets/covers/blog-crm-vs-spreadsheet-for-indiamart-leads-1x1.webp": "f2d48489dbe1",
     "assets/covers/blog-crm-vs-spreadsheet-for-indiamart-leads-4x3.webp": "f2d48489dbe1",
@@ -84,9 +88,16 @@
     "assets/covers/blog-why-indiamart-leads-not-converting-4x3.webp": "aa50e0c54bbd",
     "assets/covers/blog-why-indiamart-leads-not-converting.png": "aa50e0c54bbd",
     "assets/covers/blog-why-indiamart-leads-not-converting.webp": "aa50e0c54bbd",
+    "assets/covers/blog.png": "652b8d54879f",
+    "assets/covers/case-studies.png": "2e46540ef1d1",
+    "assets/covers/exly.png": "95c894a4c0d1",
+    "assets/covers/gaps.png": "54a6bc450888",
+    "assets/covers/grantsetu.png": "5ce628b8eb3e",
     "assets/covers/home.png": "4a35f9868239",
     "assets/covers/locations-gurugram.png": "74115ed148f9",
     "assets/covers/locations-gurugram.webp": "74115ed148f9",
+    "assets/covers/privacy.png": "266aefeec957",
+    "assets/covers/resources.png": "d4766b57af0e",
     "assets/covers/services-ai-adoption-for-msme.png": "6d52e2a23d3b",
     "assets/covers/services-ai-adoption-for-msme.webp": "6d52e2a23d3b",
     "assets/covers/services-b2b-lead-generation-for-manufacturers.png": "9547097dcbd4",
@@ -97,6 +108,8 @@
     "assets/covers/services-go-to-market-strategy.webp": "25fb053855e7",
     "assets/covers/services-sales-system-setup.png": "688c309ddf8f",
     "assets/covers/services-sales-system-setup.webp": "688c309ddf8f",
+    "assets/covers/services.png": "571c57143ac2",
+    "assets/covers/shakti.png": "21558914ed04",
     "assets/covers/tools-ai-readiness-scorecard.png": "0c5ff60de459",
     "assets/covers/tools-ai-readiness-scorecard.webp": "0c5ff60de459",
     "assets/covers/tools-follow-up-leak-calculator.png": "67763bcdaaa5",
@@ -108,6 +121,11 @@
     "assets/covers/tools-lead-register-template.png": "f31983ec7b83",
     "assets/covers/tools-lead-register-template.webp": "f31983ec7b83",
     "assets/covers/tools-whatsapp-api-cost-calculator.png": "fbcf97b225ff",
-    "assets/covers/tools-whatsapp-api-cost-calculator.webp": "fbcf97b225ff"
+    "assets/covers/tools-whatsapp-api-cost-calculator.webp": "fbcf97b225ff",
+    "assets/covers/tools.png": "1890df91090c",
+    "assets/covers/topics-b2b-leads.png": "28cf21d0b14e",
+    "assets/covers/topics-b2b-leads.webp": "28cf21d0b14e",
+    "assets/covers/topics-sales-systems.png": "98bcc05ee1ae",
+    "assets/covers/topics-sales-systems.webp": "98bcc05ee1ae"
   }
 }

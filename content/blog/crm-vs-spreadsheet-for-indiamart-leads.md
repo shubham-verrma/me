@@ -8,6 +8,7 @@ h1: "CRM or spreadsheet for IndiaMART *leads*?"
 crumb: CRM or spreadsheet for IndiaMART leads
 answer: "CRM or spreadsheet for IndiaMART leads: for most manufacturers a shared sheet is enough, if every enquiry goes in the day it arrives and one person owns each row. Move to a CRM when leads must arrive on their own, or when volume is more than a sheet can handle."
 hub: sales-systems
+subtopic: "Which tool do you need, and when?"
 service: sales-system-setup
 tool: /tools/lead-register-template/
 date: 2026-12-09
