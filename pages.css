@@ -81,6 +81,8 @@
 .read-rail a:hover { color: var(--orange-text); }
 .prose { font-size: 18px; line-height: 1.75; color: rgba(6,6,6,.8); max-width: 70ch; }
 .prose > .md + .md { margin-top: 2.6em; }
+/* The cover the build draws for a guide, comparison or case note (scripts/covers.mjs): first thing in the reading column */
+.post-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: var(--r-card); margin-bottom: 2.4em; outline: 1px solid rgba(6,6,6,.08); outline-offset: -1px; }
 .read-grid.no-rail { grid-template-columns: minmax(0, 1fr); }
 .office-map { color: var(--orange-text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
@@ -390,4 +392,6 @@
 
 /* the line under a service page's tool card, and the hero line on the home page, that point to the Growth Leak Report */
 .tool-more { font-size: 1.02rem; line-height: 1.6; color: var(--paper-60); margin-top: 22px; }
+/* "Based in Gurugram" under a service page's related cards */
+.based-line { margin-top: 32px; }
 .tool-more a { color: var(--orange); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

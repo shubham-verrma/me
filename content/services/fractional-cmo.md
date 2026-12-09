@@ -13,6 +13,7 @@ updated: 2026-12-08
 rupee_figures_ok:
   - "Rs 5 crore"
 tool: /tools/indiamart-vs-website-calculator/
+related_tool: /tools/growth-leak-report/
 related:
   - /blog/fractional-cmo-vs-full-time-marketing-head/
   - /blog/growth-consultant-vs-marketing-agency/

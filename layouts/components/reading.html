@@ -11,7 +11,8 @@
       </aside>
 {{/if}}      <article class="read-main">
         <div class="prose">
-{{{content_html}}}
+{{#if cover}}          <img class="post-cover" src="{{cover.src}}" width="{{cover.w}}" height="{{cover.h}}" alt="{{cover.alt}}" decoding="async"/>
+{{/if}}{{{content_html}}}
         </div>
 {{#if show_author}}{{> components/author}}
 {{/if}}      </article>

@@ -15,6 +15,7 @@ related:
   - /blog/how-to-use-ai-in-small-business-india/
   - /blog/chatgpt-for-manufacturing-business/
   - /blog/ai-programmes-for-msme/
+  - /blog/whatsapp-business-app-vs-api/
   - /locations/gurugram/
 proof:
   - n: "6,000+"

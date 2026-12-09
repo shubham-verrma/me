@@ -5,6 +5,7 @@ title: "About Shubham Verma | GTM and Growth Consultant"
 description: "Shubham Verma is a GTM and growth consultant in Gurugram, on the founding team at GAPS. He cofounded Aural at 19 and has worked at Exly and Aspora."
 primary_query: shubham verma
 h1: "About *Shubham Verma*"
+cover_title: "Shubham Verma.\nGrowth consultant, *Gurugram*."
 answer: "I am Shubham Verma, a growth and GTM consultant based in Gurugram. I am on the founding team at GAPS, the Growth Accelerator Program for SMEs built with Rajiv K. Chawla, where I lead the Digital Growth and AI panel. I have spoken to 6,000+ SME founders."
 crumb: About
 schema: ProfilePage

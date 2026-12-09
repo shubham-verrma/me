@@ -21,6 +21,7 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { coverSpec, drawCover, COVER_DIR, MAX_BYTES } from './covers.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://shubhamverma.in';
@@ -36,6 +37,7 @@ const DATED = new Set(['post', 'comparison', 'case']);
 const NO_RUPEE_PRICES = new Set(['service', 'location']);
 // Urls that pages may link to before they are built: the build warns instead of failing. Empty now that /about/ exists.
 const PENDING = new Set();
+const BASED_URL = '/locations/gurugram/';           // the "Based in Gurugram" line on every service page
 const REPORT_URL = '/tools/growth-leak-report/';   // the lead magnet: linked from every service page and the footer
 const SECTION_NAMES = { '/blog/': 'Guides', '/services/': 'Services', '/tools/': 'Free tools', '/case-studies/': 'Case notes', '/resources/': 'Resources' };
 const KIND = {
@@ -180,7 +182,9 @@ const AUTHOR_PHOTO = fs.existsSync(at('journey', 'shubham-verma.webp'))
   : { photo: '/website logo/logo_monogram_dark.png', photo_alt: 'Shubham Verma monogram' };
 
 const manifestPath = at('scripts', 'build-manifest.json');
-const oldManifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')).files || [] : [];
+const manifestWas = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
+const oldManifest = manifestWas.files || [];
+const oldCovers = manifestWas.covers || {};        // cover file -> hash of the text and colours it was drawn from
 
 /* ─── Read /content ─────────────────────────────────── */
 function walk(dir) {
@@ -295,6 +299,36 @@ function linkOk(href) {
   return fs.existsSync(file) && fs.statSync(file).isFile();
 }
 
+/* ─── Share covers (scripts/covers.mjs) ─────────────── */
+// Guides, comparisons and case notes get the full set: the share picture, a WebP for the page and its card, and three
+// shapes for the Article "image" field. Every other page that shows as a card (tool, service, location, topic) gets the
+// share picture and the WebP for its card, so all the cards in a row look the same. A page layout gets a share picture
+// once it has a "cover_title" (About). The home page is hand made: its cover is HOME_COVER below.
+// Background: guides and comparisons take turns by publish date (the oldest is black, the next bone), so neighbours on
+// /blog/ always differ and a new post never changes an old cover. Case notes take turns the same way. Tools are black,
+// services and locations bone. "cover_theme: bone" overrides it, "cover_title" gives the cover its own words, and a
+// line break in "cover_title" starts a new line on the cover.
+const COVER_SET = { post: 'article', comparison: 'article', case: 'article', tool: 'card', service: 'card', location: 'card', hub: 'card' };
+const COVER_THEME = { tool: 'black', service: 'bone', location: 'bone', hub: 'black' };
+const coverTurn = new Map();
+for (const list of [posts, live.filter(p => p.layout === 'case').sort(newest)]) [...list].reverse().forEach((p, i) => coverTurn.set(p, i % 2 ? 'bone' : 'black'));
+const coverText = title => plain(inline(String(title).replace(/\s*\n\s*/g, ' ')));
+for (const p of live) {
+  const set = COVER_SET[p.layout] || (p.fm.cover_title ? 'share' : '');
+  if (!set) continue;
+  const theme = ['black', 'bone'].includes(p.fm.cover_theme) ? p.fm.cover_theme : coverTurn.get(p) || COVER_THEME[p.layout] || 'black';
+  const title = p.fm.cover_title || p.h1;
+  try {
+    p.cover = coverSpec({ id: p.url.split('/').filter(Boolean).join('-'), title, label: COVER_SET[p.layout] ? KIND[p.layout][0] : '', theme, set });
+    p.coverAlt = coverText(title);
+    for (const f of Object.values(p.cover.files)) exists.add('/' + f);
+  } catch (e) { fail(p.rel, e.message); }
+}
+const HOME_COVER = { where: 'index.html', alt: 'Growth for Indian SMEs. Shubham Verma.', cover: null };
+try { HOME_COVER.cover = coverSpec({ id: 'home', title: 'Growth for Indian *SMEs*.\nShubham Verma.', label: '', theme: 'black', set: 'share' }); } catch (e) { fail('index.html', e.message); }
+// what a page or a card shows: the WebP, with the page title as its alt text
+const coverImg = p => p.cover && p.cover.files.webp ? { src: '/' + p.cover.files.webp, w: p.cover.shapes.webp.w, h: p.cover.shapes.webp.h, alt: p.h1Plain } : null;
+
 /* ─── Sections that are still empty ─────────────────── */
 // A list page that lists no indexable page yet is "closed": built with noindex and linked from nowhere.
 // Nothing here is switched by hand. The first build after one indexable page is listed opens it again.
@@ -341,7 +375,7 @@ function whenLive(p, url, what) {
 
 /* ─── Cards and related links ───────────────────────── */
 // every card is the same .list-card, so the cursor spotlight (shared.css, portfolio.js) is on all of them
-const card = p => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], hub: isPost(p) ? p.hub : '' });
+const card = p => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], hub: isPost(p) ? p.hub : '', cover: coverImg(p) });
 const hubLabel = slug => {
   const h = findHub(slug);
   if (h && h.fm.chip) return String(h.fm.chip);
@@ -361,9 +395,9 @@ function postRelated(p) {
   const tool = (p.fm.tool && whenLive(p, String(p.fm.tool), 'tool')) || null;
   const service = findService(p.fm.service);
   const spare = guide ? null : (tool && tool.url !== REPORT_URL ? liveUrl(REPORT_URL) : tools.find(q => !tool || q.url !== tool.url)) || null;
-  const cards = [guide || spare, tool, service].filter(Boolean).map(q => ({ ...card(q), kind: isPost(q) ? 'Guide' : KIND[q.layout][0] }));
+  const cards = [guide || spare, tool, service].filter(Boolean).map(q => card(q));
   const mix = cards.map(c => c.kind).join(', ');
-  if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || mix !== (guide ? 'Guide, Free tool, Service' : 'Free tool, Free tool, Service'))
+  if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || !(guide ? /^(Guide|Comparison), Free tool, Service$/ : /^Free tool, Free tool, Service$/).test(mix))
     fail(p.rel, `the Related section needs exactly 3 cards (a guide, then the tool named under "tool", then the service). It has ${cards.length}: ${mix || 'none'}. Check "tool" and "service" in the front matter.`);
   return cards;
 }
@@ -395,11 +429,34 @@ function toolRelated(p) {
   const published = q => q && isPost(q) && isReal(q);
   const post = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(published)[0] || posts.filter(q => q.hub === p.hub && published(q))[0] || null;
   const service = findService(p.fm.service);
-  const cards = [report || nextTool(), post || nextTool(), service].filter(Boolean).map(q => ({ ...card(q), kind: isPost(q) ? 'Guide' : KIND[q.layout][0] }));
+  const cards = [report || nextTool(), post || nextTool(), service].filter(Boolean).map(q => card(q));
   const mix = cards.map(c => c.kind).join(', ');
-  if (cards.length !== 3 || mix !== (post ? 'Free tool, Guide, Service' : 'Free tool, Free tool, Service'))
+  if (cards.length !== 3 || !(post ? /^Free tool, (Guide|Comparison), Service$/ : /^Free tool, Free tool, Service$/).test(mix))
     fail(p.rel, `the Related section needs exactly 3 cards (a free tool, then a guide or a second tool, then the service). It has ${cards.length}: ${mix || 'none'}. Check "service" and "related_tools" in the front matter.`);
   return { heading: post ? 'Keep *reading*' : 'Try another free *tool*', cards };
+}
+
+/* The Related section of a service page: always exactly 3 cards, picked by topic.
+   Card 1 is a guide: the first published one named under "related", then one on the page's topic, then one written for this service, then the newest.
+   Card 2 is a free tool: the one named under "related_tool", then the one under "tool", then one on the same topic, then the Growth Leak Report.
+   Card 3 is another service on the same topic. Where there is none it is the Growth Leak Report, and if card 2 already is the report, another service. */
+function serviceRelated(p) {
+  const published = q => q && isPost(q) && isReal(q);
+  const named = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(Boolean);
+  const guide = named.find(published) || posts.find(q => published(q) && q.hub === p.hub) || posts.find(q => published(q) && findService(q.fm.service) === p) || posts.find(published) || null;
+  const tools = live.filter(q => q.layout === 'tool');
+  const report = liveUrl(REPORT_URL) || null;
+  const own = p.fm.tool ? liveUrl(String(p.fm.tool)) : null;      // the [[tool]] block has already said so if this one is not built yet
+  const picked = p.fm.related_tool ? whenLive(p, String(p.fm.related_tool), 'related tool') : null;
+  const tool = [picked, own].find(q => q && q.layout === 'tool') || tools.find(q => q.hub === p.hub && q !== report) || report || tools[0] || null;
+  const services = live.filter(q => q.layout === 'service' && q.url !== p.url);
+  const third = services.find(q => q.hub === p.hub) || (report && tool !== report ? report : null) || named.find(q => q.layout === 'service' && q.url !== p.url) || services[0] || null;
+  const first = guide || tools.find(q => q !== tool && q !== third) || null;      // until a guide is published: a second tool
+  const cards = [first, tool, third].filter(Boolean).map(q => card(q));
+  const mix = cards.map(c => c.kind).join(', ');
+  if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || !/^(Guide|Comparison|Free tool), Free tool, (Service|Free tool)$/.test(mix))
+    fail(p.rel, `the Related section needs exactly 3 cards (a guide, then a free tool, then another service or the Growth Leak Report). It has ${cards.length}: ${mix || 'none'}. Check "related", "related_tool", "tool" and "hub" in the front matter.`);
+  return cards;
 }
 
 /* ─── Sections for the layouts that are built from blocks ── */
@@ -615,6 +672,7 @@ function renderPage(p) {
     h1_html: inline(p.h1),
     answer_html: fm.answer ? inline(fm.answer) : '',
     byline: reading,
+    cover: reading ? coverImg(p) : null,          // under the title, first thing in the reading column
     date: p.date, date_text: p.date ? dateText(p.date) : '',
     updated: p.updated, updated_text: p.updated ? dateText(p.updated) : '',
     box_updated_text: !reading && p.updated ? dateText(p.updated) : '',
@@ -659,10 +717,13 @@ function renderPage(p) {
   }
   linkRegion += data.sections || '';
   if ((p.layout !== 'hub' && p.layout !== 'page') || (p.layout === 'page' && Array.isArray(fm.related))) {
-    const tr = p.layout === 'tool' ? toolRelated(p) : isPost(p) ? { heading: fm.related_title || 'Keep *reading*', cards: postRelated(p) } : null;
+    const tr = p.layout === 'tool' ? toolRelated(p) : isPost(p) ? { heading: fm.related_title || 'Keep *reading*', cards: postRelated(p) }
+      : p.layout === 'service' ? { heading: fm.related_title || 'Keep *reading*', cards: serviceRelated(p) } : null;
     const rel = tr ? cardsSection(tr.heading, [{ name: '', cards: tr.cards }]) : cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
+    // every service page says where I am based, in one line under its related cards, once the Gurugram page exists
+    if (rel && p.layout === 'service' && linkable(BASED_URL)) rel.inner = rel.inner.replace(/\n*$/, '\n') + render('components/based', { url: BASED_URL });
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
-    // the same rule on the finished HTML: a tool page, a guide or a comparison never goes out with fewer or more than 3 related cards
+    // the same rule on the finished HTML: a tool page, a guide, a comparison or a service page never goes out with fewer or more than 3 related cards
     if (tr && ((data.related_section || '').match(/class="list-card/g) || []).length !== 3) fail(p.rel, `the Related section of a ${p.layout} page must render exactly 3 cards`);
   }
 
@@ -682,7 +743,11 @@ function renderPage(p) {
     return inner;
   });
   const fitted = fitPartials(p, main, serviceName);
-  const image = fm.image ? SITE + encodeURI(String(fm.image)) : DEFAULT_IMAGE;
+  // og:image and twitter:image: "image" in the front matter, else the cover the build draws, else the logo
+  const ownCover = !fm.image && p.cover ? p.cover : null;
+  const image = fm.image ? SITE + encodeURI(String(fm.image)) : ownCover ? `${SITE}/${ownCover.files.og}` : DEFAULT_IMAGE;
+  // the Article "image" field: the 1x1, 4x3 and 16x9 shapes, as Google recommends
+  const schemaImage = ownCover && ownCover.set === 'article' ? ['1x1', '4x3', '16x9'].map(k => `${SITE}/${ownCover.files[k]}`) : image;
   if (fm.image && !linkOk(String(fm.image))) fail(p.rel, `image ${fm.image} does not exist`);
   const script = fm.script ? String(fm.script) : '';
   if (script && !linkOk(script)) fail(p.rel, `script ${script} does not exist`);
@@ -698,7 +763,8 @@ function renderPage(p) {
     title: p.title, description: p.description, canonical: p.canonical,
     robots: p.noindex ? 'noindex, follow' : 'index, follow',
     og_type: reading ? 'article' : 'website', og_image: image,
-    has_feed: hasFeed, jsonld: jsonld(p, crumbs, image), page_script: script,
+    og_cover: ownCover ? { w: ownCover.shapes.og.w, h: ownCover.shapes.og.h, alt: p.coverAlt } : null,
+    has_feed: hasFeed, jsonld: jsonld(p, crumbs, schemaImage), page_script: script,
     tool_name: p.layout === 'tool' ? p.url.split('/').filter(Boolean).pop() : '',   // read by the analytics code in portfolio.js
     clarity_on: !clarityOff(p),   // "clarity: off" in the front matter leaves Microsoft Clarity out of that one page
     main, ...fitted,
@@ -853,6 +919,11 @@ function checkPage(p, r) {
   if (DASH.test(p.raw)) fail(where, `an em dash or en dash appears in the source, near "${dashWhere(p.raw)}"`);
   else if (DASH.test(r.html)) fail(where, `an em dash or en dash appears in the built page, near "${dashWhere(r.html)}"`);
 
+  // every card in a row looks the same: in one list, either every card shows its cover or none does
+  for (const grid of r.main.split('<div class="list-grid').slice(1)) {
+    const cards = (grid.match(/class="list-card/g) || []).length, covers = (grid.match(/class="list-cover"/g) || []).length;
+    if (covers && covers !== cards) fail(where, `a row of cards mixes cards with a cover and cards without one (${covers} of ${cards} have one). Every page that shows as a card there needs a cover: see COVER_SET in scripts/build.mjs.`);
+  }
   // links: everything internal has to exist
   const hrefs = [...r.html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
   for (const href of new Set(hrefs)) {
@@ -913,6 +984,8 @@ for (const f of staticPages) {
   let text = fillRegion(before, 'footer-resources', footerResources());
   if (text === null) { warn(f, 'no <!-- build:footer-resources --> markers in the footer, so it has no Resources column'); text = before; }
   if (f === 'index.html') {
+    if (HOME_COVER.cover) for (const tag of [`<meta property="og:image" content="${SITE}/${HOME_COVER.cover.files.og}"/>`, `<meta name="twitter:image" content="${SITE}/${HOME_COVER.cover.files.og}"/>`, `<meta property="og:image:alt" content="${HOME_COVER.alt}"/>`])
+      if (!text.includes(tag)) fail(f, `the home page has to share with its own cover. This line is missing from <head>: ${tag}`);
     const withStrip = fillRegion(text, 'guides', guidesStrip);
     if (withStrip === null) fail(f, 'the <!-- build:guides --> markers are missing. They go right above the contact section.');
     else text = withStrip;
@@ -960,6 +1033,41 @@ if (hasFeed) {
   outputs.set('llms.txt', text);
 }
 
+/* ─── Share covers: draw the ones that changed ──────── */
+// A cover is drawn again only when its text, colours or scripts/covers.mjs change. `npm run check` draws in memory.
+const coverBytes = new Map();     // cover file -> Buffer, for the covers drawn in this run
+const coverHashes = {};           // cover file -> hash, kept in the manifest
+for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: q.rel, cover: q.cover })), HOME_COVER].filter(c => c.cover)) {
+  const files = Object.values(cover.files);
+  for (const f of files) coverHashes[f] = cover.hash;
+  if (files.every(f => oldCovers[f] === cover.hash && fs.existsSync(at(f)))) continue;
+  try { for (const [f, buf] of await drawCover(cover)) coverBytes.set(f, buf); }
+  catch (e) { fail(where, `cover: ${e.message}`); }
+}
+
+/* Every page that can be indexed has to share with a picture: an og:image that is a PNG or JPG file on this site,
+   exists, and is no heavier than 300 KB (LinkedIn's limit). The same file has to be the twitter:image. */
+{
+  const relOf = new Map(live.map(p => [p.out, p.rel]));
+  const bytesOf = f => coverBytes.has(f) ? coverBytes.get(f).length : (fs.existsSync(at(f)) && fs.statSync(at(f)).isFile() ? fs.statSync(at(f)).size : -1);
+  for (const [file, text] of outputs) {
+    if (!file.endsWith('.html') || file.startsWith('partials/')) continue;
+    if (/<meta name="robots" content="noindex/i.test(text)) continue;
+    const where = relOf.get(file) || file;
+    const og = (text.match(/<meta property="og:image" content="([^"]*)"/) || [])[1] || '';
+    const tw = (text.match(/<meta name="twitter:image" content="([^"]*)"/) || [])[1] || '';
+    if (!og) { fail(where, 'no og:image. Every page that can be indexed needs one, so it shares with a picture on LinkedIn and WhatsApp.'); continue; }
+    if (tw !== og) fail(where, 'twitter:image has to be the same file as og:image');
+    if (!og.startsWith(SITE + '/')) { fail(where, `og:image has to be a file on ${SITE}. It is ${og}`); continue; }
+    let rel = '';
+    try { rel = decodeURI(og.slice(SITE.length + 1)); } catch { /* reported as missing below */ }
+    const bytes = rel ? bytesOf(rel) : -1;
+    if (bytes < 0) fail(where, `the og:image file is missing: ${rel || og}`);
+    else if (!/\.(png|jpe?g)$/i.test(rel)) fail(where, `the og:image has to be a PNG or JPG (LinkedIn does not take other kinds): ${rel}`);
+    else if (bytes > MAX_BYTES) fail(where, `the og:image is ${Math.round(bytes / 1024)} KB (limit ${MAX_BYTES / 1024} KB): ${rel}`);
+  }
+}
+
 /* ─── Report, then write ────────────────────────────── */
 for (const w of warnings) console.warn(`  warning  ${w}`);
 if (errors.length) {
@@ -972,8 +1080,9 @@ if (errors.length) {
 const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', ...staticPages]);
 const made = [...outputs.keys()].filter(f => !ALWAYS.has(f)).sort();
 const stale = oldManifest.filter(f => !outputs.has(f));
+const staleCovers = Object.keys(oldCovers).filter(f => !coverHashes[f] && f.startsWith(COVER_DIR + '/'));
 if (CHECK_ONLY) {
-  console.log(`Check passed. ${live.length} page(s) would be built, ${stale.length} old file(s) removed. Nothing was written.`);
+  console.log(`Check passed. ${live.length} page(s) would be built, ${coverBytes.size} cover file(s) drawn, ${stale.length + staleCovers.length} old file(s) removed. Nothing was written.`);
   process.exit(0);
 }
 let written = 0;
@@ -984,6 +1093,20 @@ for (const [file, text] of outputs) {
   fs.writeFileSync(full, text);
   written++;
   console.log(`  wrote    ${file}`);
+}
+for (const [file, buf] of coverBytes) {
+  const full = at(file);
+  if (fs.existsSync(full) && fs.readFileSync(full).equals(buf)) continue;
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, buf);
+  written++;
+  console.log(`  wrote    ${file}`);
+}
+// covers of pages that are gone, or that no longer get one. Only files this build drew are ever removed.
+for (const file of staleCovers) {
+  if (!fs.existsSync(at(file))) continue;
+  fs.rmSync(at(file));
+  console.log(`  removed  ${file}`);
 }
 // pages whose content file is gone: remove the page, then any folder left empty
 for (const file of stale) {
@@ -997,5 +1120,5 @@ for (const file of stale) {
     dir = path.dirname(dir);
   }
 }
-fs.writeFileSync(manifestPath, JSON.stringify({ _about: 'Files made by scripts/build.mjs. The build removes a file listed here when its content file is deleted. Do not edit.', files: made }, null, 2) + '\n');
-console.log(`Build done. ${live.length} page(s) from /content, ${written} file(s) changed, ${stale.length} removed.`);
+fs.writeFileSync(manifestPath, JSON.stringify({ _about: 'Files made by scripts/build.mjs. The build removes a file listed here when its content file is deleted. Do not edit.', files: made, covers: Object.fromEntries(Object.entries(coverHashes).sort(([a], [b]) => a.localeCompare(b))) }, null, 2) + '\n');
+console.log(`Build done. ${live.length} page(s) from /content, ${written} file(s) changed, ${stale.length + staleCovers.length} removed.`);

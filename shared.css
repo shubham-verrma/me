@@ -1354,6 +1354,8 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   transition: background .35s var(--ease);
 }
 .list-card > * { position: relative; z-index: 1; }
+/* A guide's cover, drawn by the build, at the top of its card */
+.list-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 10px; margin-bottom: 24px; outline: 1px solid rgb(255 255 255 / .1); outline-offset: -1px; }
 .list-kind { font-family: 'Manrope', sans-serif; font-size: .8rem; font-weight: 600; color: var(--paper-60); margin-bottom: 16px; }
 .list-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; color: var(--orange); margin-bottom: 12px; }
 .list-desc { font-size: .92rem; line-height: 1.65; color: var(--paper-60); flex: 1; margin-bottom: 24px; }

@@ -10,7 +10,9 @@
     "tools": "node scripts/tools.mjs"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "gray-matter": "^4.0.3",
-    "marked": "^18.4.1"
+    "marked": "^18.4.1",
+    "sharp": "^0.35.6"
   }
 }

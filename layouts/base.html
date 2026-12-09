@@ -23,14 +23,19 @@
   <meta property="og:title" content="{{title}}"/>
   <meta property="og:description" content="{{description}}"/>
   <meta property="og:image" content="{{og_image}}"/>
-  <meta property="og:type" content="{{og_type}}"/>
+{{#if og_cover}}  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="{{og_cover.w}}"/>
+  <meta property="og:image:height" content="{{og_cover.h}}"/>
+  <meta property="og:image:alt" content="{{og_cover.alt}}"/>
+{{/if}}  <meta property="og:type" content="{{og_type}}"/>
   <meta property="og:url" content="{{canonical}}"/>
   <meta property="og:site_name" content="Shubham Verma"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="{{title}}"/>
   <meta name="twitter:description" content="{{description}}"/>
   <meta name="twitter:image" content="{{og_image}}"/>
-<script type="application/ld+json">
+{{#if og_cover}}  <meta name="twitter:image:alt" content="{{og_cover.alt}}"/>
+{{/if}}<script type="application/ld+json">
 {{{jsonld}}}
 </script>
 </head>
