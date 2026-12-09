@@ -340,7 +340,8 @@ function whenLive(p, url, what) {
 }
 
 /* ─── Cards and related links ───────────────────────── */
-const card = (p, spot) => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], spot, hub: isPost(p) ? p.hub : '' });
+// every card is the same .list-card, so the cursor spotlight (shared.css, portfolio.js) is on all of them
+const card = p => ({ url: p.url, kind: KIND[p.layout][0], title: p.cardTitle, desc: p.description, go: KIND[p.layout][1], hub: isPost(p) ? p.hub : '' });
 const hubLabel = slug => {
   const h = findHub(slug);
   if (h && h.fm.chip) return String(h.fm.chip);
@@ -348,9 +349,27 @@ const hubLabel = slug => {
   const words = slug.replace(/-/g, ' ');
   return words[0].toUpperCase() + words.slice(1);
 };
+/* The Related section of a guide or comparison: exactly 3 cards, never more and never fewer.
+   Card 1 is another guide: the first published one named under "related", then one on the same topic, then the newest.
+   Card 2 is the tool named in the page's row ("tool" in the front matter). Card 3 is its service.
+   While no other guide is published, card 1 is a second free tool, so the row still holds 3. */
+function postRelated(p) {
+  const others = posts.filter(q => q.url !== p.url && isReal(q));
+  const named = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(q => q && isPost(q) && isReal(q) && q.url !== p.url);
+  const guide = named[0] || others.find(q => q.hub === p.hub) || others[0] || null;
+  const tools = live.filter(q => q.layout === 'tool');
+  const tool = (p.fm.tool && whenLive(p, String(p.fm.tool), 'tool')) || null;
+  const service = findService(p.fm.service);
+  const spare = guide ? null : (tool && tool.url !== REPORT_URL ? liveUrl(REPORT_URL) : tools.find(q => !tool || q.url !== tool.url)) || null;
+  const cards = [guide || spare, tool, service].filter(Boolean).map(q => ({ ...card(q), kind: isPost(q) ? 'Guide' : KIND[q.layout][0] }));
+  const mix = cards.map(c => c.kind).join(', ');
+  if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || mix !== (guide ? 'Guide, Free tool, Service' : 'Free tool, Free tool, Service'))
+    fail(p.rel, `the Related section needs exactly 3 cards (a guide, then the tool named under "tool", then the service). It has ${cards.length}: ${mix || 'none'}. Check "tool" and "service" in the front matter.`);
+  return cards;
+}
 function relatedFor(p) {
   const out = [], seen = new Set([p.url]);
-  const add = q => { if (q && !seen.has(q.url)) { seen.add(q.url); out.push(card(q, false)); } };
+  const add = q => { if (q && !seen.has(q.url)) { seen.add(q.url); out.push(card(q)); } };
   // links named in the front matter come first; each one shows once its page exists
   for (const url of [].concat(p.fm.related || [])) add(whenLive(p, url, 'related link'));
   if (p.hub) posts.filter(q => q.hub === p.hub && q.url !== p.url && !q.skip).slice(0, Math.max(0, 3 - out.filter(c => c.hub).length)).forEach(add);
@@ -376,7 +395,7 @@ function toolRelated(p) {
   const published = q => q && isPost(q) && isReal(q);
   const post = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(published)[0] || posts.filter(q => q.hub === p.hub && published(q))[0] || null;
   const service = findService(p.fm.service);
-  const cards = [report || nextTool(), post || nextTool(), service].filter(Boolean).map(q => ({ ...card(q, false), kind: isPost(q) ? 'Guide' : KIND[q.layout][0] }));
+  const cards = [report || nextTool(), post || nextTool(), service].filter(Boolean).map(q => ({ ...card(q), kind: isPost(q) ? 'Guide' : KIND[q.layout][0] }));
   const mix = cards.map(c => c.kind).join(', ');
   if (cards.length !== 3 || mix !== (post ? 'Free tool, Guide, Service' : 'Free tool, Free tool, Service'))
     fail(p.rel, `the Related section needs exactly 3 cards (a free tool, then a guide or a second tool, then the service). It has ${cards.length}: ${mix || 'none'}. Check "service" and "related_tools" in the front matter.`);
@@ -409,25 +428,24 @@ function cardsSection(heading, groups, chips) {
   return data ? { surface: 'black', inner: render('components/cards', data) } : null;
 }
 function listSection(p, kind, heading) {
-  const spot = true;
   // what a list page lists decides whether it is indexed (see the rule at the top of this file)
   const note = set => { p.cardCount += set.length; p.listedPages.push(...set.filter(isReal)); return set; };
   if (kind === 'posts') {
     const set = note(p.layout === 'hub' ? posts.filter(q => q.hub === p.hub) : posts);
     if (p.layout === 'hub') {
       const names = [...new Set(set.map(q => q.fm.subtopic || ''))];
-      return cardsSection(heading, names.map(name => ({ name, cards: set.filter(q => (q.fm.subtopic || '') === name).map(q => card(q, spot)) })));
+      return cardsSection(heading, names.map(name => ({ name, cards: set.filter(q => (q.fm.subtopic || '') === name).map(q => card(q)) })));
     }
     // filter chips: one per topic that has a post here, in the order of HUB_CHIPS, once there are two topics
     const order = Object.keys(HUB_CHIPS);
     const rank = h => (order.indexOf(h) + 1) || order.length + 1;
     const hubs = [...new Set(set.map(q => q.hub).filter(Boolean))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
     const chips = hubs.length < 2 ? [] : [{ slug: '', label: 'All', on: true }, ...hubs.map(h => ({ slug: h, label: hubLabel(h), on: false }))];
-    return cardsSection(heading, [{ name: '', cards: set.map(q => card(q, spot)) }], chips);
+    return cardsSection(heading, [{ name: '', cards: set.map(q => card(q)) }], chips);
   }
   const pick = LIST_PICK[kind];
   if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use posts, tools, cases, services or hubs.`); return null; }
-  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => a.url.localeCompare(b.url))).map(q => card(q, spot)) }]);
+  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => a.url.localeCompare(b.url))).map(q => card(q)) }]);
 }
 function blockSection(p, name, arg, ids) {
   const fm = p.fm;
@@ -626,7 +644,7 @@ function renderPage(p) {
   }
   if (p.layout === 'hub') {
     const blocks = [listSection(p, 'posts', fm.list_title || 'Every guide on this *topic*')];
-    blocks.push(cardsSection(fm.service_title || 'Where I can *help*', [{ name: '', cards: live.filter(q => q.layout === 'service' && q.hub === p.hub).map(q => card(q, true)) }]));
+    blocks.push(cardsSection(fm.service_title || 'Where I can *help*', [{ name: '', cards: live.filter(q => q.layout === 'service' && q.hub === p.hub).map(q => card(q)) }]));
     const w = wrapSections(blocks.filter(Boolean), prev);
     data.sections = w.html; prev = w.prev;
   } else if (!reading) {
@@ -641,11 +659,11 @@ function renderPage(p) {
   }
   linkRegion += data.sections || '';
   if ((p.layout !== 'hub' && p.layout !== 'page') || (p.layout === 'page' && Array.isArray(fm.related))) {
-    const tr = p.layout === 'tool' ? toolRelated(p) : null;
+    const tr = p.layout === 'tool' ? toolRelated(p) : isPost(p) ? { heading: fm.related_title || 'Keep *reading*', cards: postRelated(p) } : null;
     const rel = tr ? cardsSection(tr.heading, [{ name: '', cards: tr.cards }]) : cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
-    // the same rule on the finished HTML: a tool page never goes out with fewer or more than 3 related cards
-    if (tr && ((data.related_section || '').match(/class="list-card/g) || []).length !== 3) fail(p.rel, 'the Related section of a tool page must render exactly 3 cards');
+    // the same rule on the finished HTML: a tool page, a guide or a comparison never goes out with fewer or more than 3 related cards
+    if (tr && ((data.related_section || '').match(/class="list-card/g) || []).length !== 3) fail(p.rel, `the Related section of a ${p.layout} page must render exactly 3 cards`);
   }
 
   // An open [NEED: ...] note is a note to the owner. It goes into the page as an HTML comment, so a visitor never sees it.
@@ -888,7 +906,7 @@ for (const p of live.filter(p => !p.auto && p.query)) {
 
 /* Hand made pages: the footer's Resources column everywhere, the Guides strip on the home page */
 const featured = posts.filter(p => p.fm.featured && isReal(p)).slice(0, 3);
-const guidesStrip = featured.length < 3 ? '' : render('components/home-guides', cardsData('Guides for *SME owners*', [{ name: '', cards: featured.map(q => card(q, true)) }]));
+const guidesStrip = featured.length < 3 ? '' : render('components/home-guides', cardsData('Guides for *SME owners*', [{ name: '', cards: featured.map(q => card(q)) }]));
 if (featured.length && featured.length < 3) warn('index.html', `${featured.length} featured post(s). The home page Guides strip shows at 3, so it is hidden.`);
 for (const f of staticPages) {
   const before = read(f);

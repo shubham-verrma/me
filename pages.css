@@ -131,7 +131,7 @@
 
 .list-group { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 64px; }
 .list-group + .list-grid { margin-top: 22px; }
-/* The link cards (.list-grid, .list-card, .spot-card glow) live in shared.css: the home page uses them too. */
+/* The link cards (.list-grid, .list-card and its cursor glow) live in shared.css: the home page uses them too. */
 
 /* ── Registered office line (location pages) ─────── */
 .office-line { font-size: 1.02rem; line-height: 1.75; color: var(--ink-60); max-width: 60ch; }
@@ -251,6 +251,8 @@
   .pg-hero-inner { padding: 112px 20px 56px; }
   .pg-h1 { max-width: none; }
   .read-main, .prose { font-size: 17px; }
+  /* a four column comparison table keeps readable columns on a phone and scrolls sideways inside its own box */
+  .prose table:has(th:nth-child(4)) { min-width: 640px; }
   /* the byline stacks, so no divider is left hanging at the start of a line */
   .pg-meta { flex-direction: column; gap: 4px; }
   .pg-meta span + span::before, .pg-meta a + span::before { content: none; }

@@ -21,7 +21,7 @@ faq:
   - q: "Is IndiaMART worth it for a manufacturer?"
     a: "It depends on what an order costs you there, not on how many enquiries arrive. Put your yearly package cost and your monthly enquiries into the calculator above, then set your own junk share and close rate under the assumptions. If the cost per order is well under your average order value, it is paying for itself."
   - q: "How much does an IndiaMART lead cost?"
-    a: "Divide what you pay in a month by the enquiries you get in a month. IndiaMART [lists its Mini Dynamic Catalog](https://corporate.indiamart.com/indiamart-paid-service-mdc/) at Rs 40,000 a year before taxes, which is about Rs 3,333 a month. At 40 enquiries a month that is about Rs 83 an enquiry before your team's time, and more for each real one."
+    a: "Divide what you pay in a month by the enquiries you get in a month. IndiaMART [lists its Mini Dynamic Catalogue](https://corporate.indiamart.com/indiamart-paid-service-mdc/) at Rs 40,000 a year before taxes, which is about Rs 3,333 a month. At 40 enquiries a month that is about Rs 83 an enquiry before your team's time, and more for each real one."
   - q: "Why do so many IndiaMART enquiries only ask for a price?"
     a: "IndiaMART says a [BuyLead](https://help.indiamart.com/knowledge-base/buy-lead) is a buyer's requirement that it filters and shares with the suppliers dealing in that product. So the same buyer can hear from more than one seller and compare on price. An enquiry on your own website comes only to you."
   - q: "Should I stop IndiaMART and rely only on my own website?"
@@ -53,7 +53,7 @@ Only the IndiaMART numbers come from outside sources. Every other starting value
 
 | Number | Value | Source |
 |---|---|---|
-| IndiaMART package per year | Rs 40,000 before taxes | IndiaMART's listed annual price for its Mini Dynamic Catalog. The same page lists Rs 72,000 for 2 years and Rs 90,000 for 3 years. [IndiaMART](https://corporate.indiamart.com/indiamart-paid-service-mdc/) |
+| IndiaMART package per year | Rs 40,000 before taxes | IndiaMART's listed annual price for its Mini Dynamic Catalogue. The same page lists Rs 72,000 for 2 years and Rs 90,000 for 3 years. [IndiaMART](https://corporate.indiamart.com/indiamart-paid-service-mdc/) |
 | Paying suppliers on IndiaMART | 2.17 lakh at the end of September 2026 | [IndiaMART results, 27 Oct 2026](https://corporate.indiamart.com/2026/10/27/indiamart-intermesh-limited-releases-q2fy27-results-reports-consolidated-revenue-rs-429-crore-representing-a-growth-of-10/) |
 | Unique business enquiries on IndiaMART | 2.7 crore in July to September 2026 | Same IndiaMART results |
 | How a BuyLead is shared | With the suppliers dealing in that product | [IndiaMART help](https://help.indiamart.com/knowledge-base/buy-lead) |

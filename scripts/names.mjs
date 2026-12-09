@@ -16,12 +16,14 @@ const FACTS = join(ROOT, 'seo', 'FACTS.md');
 const OUT = join(ROOT, 'seo', 'allowed-names.json');
 
 const SEED_THIRD_PARTY = [
-  'IndiaMART', 'TradeIndia', 'JustDial', 'Mini Dynamic Catalog', 'BuyLead', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
+  'IndiaMART', 'TradeIndia', 'JustDial', 'Mini Dynamic Catalogue', 'BuyLead', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
   'Meta', 'Microsoft', 'NITI Aayog', 'LinkedIn', 'Zoho', 'AiSensy', 'Shark Tank India', 'Sony', 'Y Combinator',
   // named in seo/PROOF_BRIEFS.md Part 1
   'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'Microsoft Clarity', 'Clarity', 'Microsoft', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL', 'Gmail', 'JavaScript',
   // named on the free tool pages
   'Google Sheet', 'Google Sheets', 'Excel', 'WhatsApp Business Platform', 'WhatsApp Business',
+  // named on the comparison pages (outside products and plans, as market data)
+  'Lead Manager', 'BuyLeads', 'TrustSEAL Pro', 'Maximiser Pro', 'SME Biz Connect', 'SME Biz Plus', 'SME Biz Growth', 'SME Biz PRO', 'JD Mart', 'Business Standard', 'Zoho CRM', 'Zoho CRM Standard', 'Zoho CRM Professional', 'Zoho Marketplace', 'Bigin', 'Bigin Express', 'TeleCRM', 'Meta Verified', 'GB WhatsApp',
 ];
 const SEED_ORDINARY = [
   // places
@@ -49,6 +51,8 @@ const SEED_ORDINARY = [
   'email', 'emails', 'website', 'websites', 'online', 'offline', 'internet', 'app', 'apps', 'startup', 'startups', 'blog', 'software',
   'spreadsheet', 'spreadsheets', 'dashboard', 'dashboards', 'workflow', 'workflows', 'chatbot', 'chatbots', 'smartphone', 'onboarding',
   'download', 'downloads', 'upload', 'CSV', 'HDPE',
+  // capitalised words inside outside product pages quoted on the comparison pages
+  'SMS', 'CRMs', 'Paid', 'Send', 'Suppliers',
   // the five statuses in the lead register template
   'New', 'Contacted', 'Quoted', 'Won', 'Lost',
   'automation', 'automations', 'telecalling', 'telecaller', 'telecallers', 'upsell', 'checklist', 'checklists', 'webinar', 'webinars',

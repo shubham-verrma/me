@@ -5,7 +5,7 @@
   "effective_from": "2026-10-01",
   "checked_on": "2026-12-09",
   "source": "https://developers.facebook.com/docs/whatsapp/pricing",
-  "note": "On 2026-12-09 the build tools could not read the INR numbers on Meta's rate card itself. These four rates matched across other published pages, so the page says \"as published\" and tells the reader to confirm with their provider. checked_on is for the owner and is not shown on the page. Read the numbers off Meta's card on the next rate date.",
+  "note": "On 2026-12-09 the four rates were read off Meta's own INR rate card (the card in force from 1 October 2026), linked from the pricing page. The card for 1 January 2027 shows the same India numbers. The page shows checked_on as the date the rates were checked.",
   "rates": { "marketing": 0.8631, "utility": 0.115, "authentication": 0.115, "service": 0.115 },
   "free_service_messages_per_month": 1000,
   "gst_percent": 18

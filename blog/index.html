@@ -8,8 +8,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Guides on B2B leads, dealer networks, sales systems, go to market and AI for Indian SME owners. Written by Shubham Verma."/>
   <meta name="author" content="Shubham Verma"/>
-  <meta name="robots" content="noindex, follow"/>
+  <meta name="robots" content="index, follow"/>
   <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
+  <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
   <title>Guides for Indian SME owners | Shubham Verma</title>
   <link rel="canonical" href="https://shubhamverma.in/blog/"/>
   <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
@@ -113,13 +114,41 @@
   </div>
 </section>
 
-<section class="sec sec-white" data-nav="light">
+<section class="sec sec-black sec-join" data-nav="dark">
   <div class="sec-inner">
-    <div class="pg-lede">
-      <div class="md">
-        <p>No guides are published yet. If you have a question now, send it using the form below.</p>
-      </div>
+    <div class="chips filter-chips pg-flush rv" role="group" aria-label="Show guides on one topic">
+      <button type="button" class="chip on" data-filter="" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="b2b-leads" aria-pressed="false">B2B leads</button>
+      <button type="button" class="chip" data-filter="sales-systems" aria-pressed="false">Sales systems</button>
+      <button type="button" class="chip" data-filter="gtm-strategy" aria-pressed="false">Go to market</button>
     </div>
+    <div class="list-grid" data-filter-list>
+      <a class="list-card rv" href="/blog/crm-vs-spreadsheet-for-indiamart-leads/" data-hub="sales-systems">
+        <div class="list-kind">Comparison</div>
+        <h2 class="list-title">CRM or spreadsheet for IndiaMART leads?</h2>
+        <p class="list-desc">Do you need a CRM for IndiaMART leads? A sheet, IndiaMART's Lead Manager and a CRM compared on cost, how leads get in, reminders, and when to move up.</p>
+        <div class="list-go">Read the comparison</div>
+      </a>
+      <a class="list-card rv" href="/blog/growth-consultant-vs-marketing-agency/" data-hub="gtm-strategy">
+        <div class="list-kind">Comparison</div>
+        <h2 class="list-title">Growth consultant vs marketing agency: what an Indian SME actually needs</h2>
+        <p class="list-desc">Growth consultant vs marketing agency for an Indian SME: what each one does, who owns the order number, where each goes wrong, and which to hire first.</p>
+        <div class="list-go">Read the comparison</div>
+      </a>
+      <a class="list-card rv" href="/blog/indiamart-vs-tradeindia-vs-justdial/" data-hub="b2b-leads">
+        <div class="list-kind">Comparison</div>
+        <h2 class="list-title">IndiaMART vs TradeIndia vs JustDial: which brings real B2B leads?</h2>
+        <p class="list-desc">IndiaMART vs TradeIndia vs JustDial for manufacturers: who searches on each, the listed prices, how an enquiry is shared, and which one to test first.</p>
+        <div class="list-go">Read the comparison</div>
+      </a>
+      <a class="list-card rv" href="/blog/whatsapp-business-app-vs-api/" data-hub="sales-systems">
+        <div class="list-kind">Comparison</div>
+        <h2 class="list-title">WhatsApp Business app vs API: which one does a distributor led business need?</h2>
+        <p class="list-desc">WhatsApp Business app vs API for a business that sells through dealers: cost, team access, bulk messages, bans, and when moving to the API makes sense.</p>
+        <div class="list-go">Read the comparison</div>
+      </a>
+    </div>
+
   </div>
 </section>
 
@@ -182,6 +211,7 @@
   <!-- build:footer-resources (made by npm run build, edits here are overwritten) -->
   <div class="f-res">
     <span class="f-office-label">Resources</span>
+    <a href="/blog/">Guides</a>
     <a href="/tools/">Free tools</a>
     <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
   </div>

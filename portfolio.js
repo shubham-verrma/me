@@ -331,12 +331,13 @@ if (statEls.length && !REDUCE) {
   });
 })();
 
-/* ─── Receipts spotlight: a soft glow follows the cursor ──
+/* ─── Spotlight: a soft glow follows the cursor ──────────
+   On the receipts cards and on every link card (.list-card) sitewide.
    Mouse only. Touch devices and reduced motion get no element at all.
    The glow is one fixed-size disc moved with transform, so following the
    cursor never repaints the card. */
 (function () {
-  const cards = document.querySelectorAll('.num-card, .spot-card');
+  const cards = document.querySelectorAll('.num-card, .list-card');
   if (!cards.length || REDUCE) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   cards.forEach(card => {

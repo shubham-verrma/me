@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Shubham Verma: guides</title>
+    <link>https://shubhamverma.in/blog/</link>
+    <atom:link href="https://shubhamverma.in/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Guides on leads, dealers, sales systems, go to market and AI for Indian SME owners.</description>
+    <language>en-IN</language>
+    <item>
+      <title>CRM or spreadsheet for IndiaMART leads?</title>
+      <link>https://shubhamverma.in/blog/crm-vs-spreadsheet-for-indiamart-leads/</link>
+      <guid isPermaLink="true">https://shubhamverma.in/blog/crm-vs-spreadsheet-for-indiamart-leads/</guid>
+      <pubDate>Tue, 08 Dec 2026 18:30:00 GMT</pubDate>
+      <description>Do you need a CRM for IndiaMART leads? A sheet, IndiaMART's Lead Manager and a CRM compared on cost, how leads get in, reminders, and when to move up.</description>
+    </item>
+    <item>
+      <title>Growth consultant vs marketing agency: what an Indian SME actually needs</title>
+      <link>https://shubhamverma.in/blog/growth-consultant-vs-marketing-agency/</link>
+      <guid isPermaLink="true">https://shubhamverma.in/blog/growth-consultant-vs-marketing-agency/</guid>
+      <pubDate>Tue, 08 Dec 2026 18:30:00 GMT</pubDate>
+      <description>Growth consultant vs marketing agency for an Indian SME: what each one does, who owns the order number, where each goes wrong, and which to hire first.</description>
+    </item>
+    <item>
+      <title>IndiaMART vs TradeIndia vs JustDial: which brings real B2B leads?</title>
+      <link>https://shubhamverma.in/blog/indiamart-vs-tradeindia-vs-justdial/</link>
+      <guid isPermaLink="true">https://shubhamverma.in/blog/indiamart-vs-tradeindia-vs-justdial/</guid>
+      <pubDate>Tue, 08 Dec 2026 18:30:00 GMT</pubDate>
+      <description>IndiaMART vs TradeIndia vs JustDial for manufacturers: who searches on each, the listed prices, how an enquiry is shared, and which one to test first.</description>
+    </item>
+    <item>
+      <title>WhatsApp Business app vs API: which one does a distributor led business need?</title>
+      <link>https://shubhamverma.in/blog/whatsapp-business-app-vs-api/</link>
+      <guid isPermaLink="true">https://shubhamverma.in/blog/whatsapp-business-app-vs-api/</guid>
+      <pubDate>Tue, 08 Dec 2026 18:30:00 GMT</pubDate>
+      <description>WhatsApp Business app vs API for a business that sells through dealers: cost, team access, bulk messages, bans, and when moving to the API makes sense.</description>
+    </item>
+  </channel>
+</rss>

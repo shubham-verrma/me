@@ -257,9 +257,9 @@ ${row('Average for each message', 'perMessage')}
           </div>
         </div>
       </form>
-      <p class="calc-source" id="wac-source">Rates for India as published for ${date(cfg.effective_from)} (<a href="${cfg.source}" target="_blank" rel="noopener">Meta WhatsApp Business Platform</a>). Confirm with your provider before budgeting.</p>
+      <p class="calc-source" id="wac-source">Rates checked on <a href="${cfg.source}" target="_blank" rel="noopener">Meta's WhatsApp Business Platform INR rate card</a> on ${date(cfg.checked_on)}.</p>
       <div class="calc-rates md" id="rates">
-        <h3>Rates used, for messages to India</h3>
+        <h3>Rates used, for messages to India, from ${date(cfg.effective_from)}</h3>
         <div class="table-wrap"><table>
           <thead><tr><th>Message type</th><th>Rate for each message, before GST</th></tr></thead>
           <tbody>

@@ -1358,9 +1358,11 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
 .list-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; color: var(--orange); margin-bottom: 12px; }
 .list-desc { font-size: .92rem; line-height: 1.65; color: var(--paper-60); flex: 1; margin-bottom: 24px; }
 .list-go { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--white); }
-@media (min-width: 768px) { .list-card:hover { background: #1b1b1b; } .list-card:hover .list-go { color: var(--orange); } }
-/* Spotlight Card: the receipts glow, for index page cards (script adds the span on mouse devices) */
-.spot-card > .nc-glow {
+/* Hover is for a mouse only: a finger never leaves a card stuck in its hover colours */
+@media (hover: hover) and (pointer: fine) { .list-card:hover { background: #1b1b1b; } .list-card:hover .list-go { color: var(--orange); } }
+/* Spotlight: the receipts glow, on every link card sitewide. portfolio.js adds the span on mouse devices only,
+   and never with reduced motion. */
+.list-card > .nc-glow {
   position: absolute; left: 0; top: 0; z-index: 0;
   width: 640px; height: 640px; margin: -320px 0 0 -320px;
   border-radius: 50%; pointer-events: none;
@@ -1368,7 +1370,7 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   mix-blend-mode: screen;
   opacity: 0; transition: opacity .45s var(--ease);
 }
-.spot-card.is-lit > .nc-glow { opacity: 1; }
+.list-card.is-lit > .nc-glow { opacity: 1; }
 .guides-more { margin: 40px 0 0; }
 @media (max-width: 900px) { .list-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 767px) {
