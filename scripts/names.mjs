@@ -26,6 +26,7 @@ const SEED_THIRD_PARTY = [
   'Lead Manager', 'BuyLeads', 'TrustSEAL Pro', 'Maximiser Pro', 'SME Biz Connect', 'SME Biz Plus', 'SME Biz Growth', 'SME Biz PRO', 'JD Mart', 'Business Standard', 'Zoho CRM', 'Zoho CRM Standard', 'Zoho CRM Professional', 'Zoho Marketplace', 'Bigin', 'Bigin Express', 'TeleCRM', 'Meta Verified', 'GB WhatsApp',
   // named on the guide pages (sources, and IndiaMART and Google screens)
   'Gartner', 'Wunderman Thompson', 'B2B Future Shopper Report', 'PIB', 'Udyam', 'Udyam Assist Platform', 'PNS', 'BuyLead Preferences', 'Not Relevant', 'Search Console', 'URL Inspection', 'PageSpeed Insights',
+  'TRAI', 'BIS', 'CBIC', 'CGST Act', 'Lok Sabha', 'Quality Control Order', 'Procurement and Marketing Support', 'Development Commissioner', 'Lead Response Management Study', 'InsideSales', 'InsideSales.com', 'National Sales Executives Association', 'Sales and Marketing Executives International', 'Set Reminder', 'Remind',
 ];
 const SEED_ORDINARY = [
   // places
@@ -60,6 +61,7 @@ const SEED_ORDINARY = [
   'automation', 'automations', 'telecalling', 'telecaller', 'telecallers', 'upsell', 'checklist', 'checklists', 'webinar', 'webinars',
   // short forms and screen labels on the guide pages
   'OTP', 'FY',
+  'US', 'SC', 'ST', 'Gazette', 'Long Island', 'New York',
 ];
 const CAUTION = {
   'Kush Mehra': 'photo caption only, never as a client',

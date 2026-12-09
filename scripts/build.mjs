@@ -424,18 +424,25 @@ const footerResources = () => footerLinks.length ? render('components/footer-res
 /* ─── Pages that are planned but not built yet ──────── */
 // seo/seo_page_map.csv is the plan. A related link or tool card that points at a planned page is left
 // out until that page exists, with a warning. A url that is in neither place is a mistake and fails.
-const PLANNED = new Set();
+// A row whose status (the last column) starts with "dropped" will never be built: nothing may link to it or name its url.
+const PLANNED = new Set(), DROPPED = new Map();
 if (fs.existsSync(at('seo', 'seo_page_map.csv'))) {
   for (const line of read('seo', 'seo_page_map.csv').split('\n')) {
     const m = line.match(/^[^,]*,[^,]*,[^,]*,[^,]*,(\/[^,]*\/),/);
-    if (m) PLANNED.add(m[1]);
+    if (!m) continue;
+    const why = (line.trim().match(/,\s*(dropped[^,]*)$/i) || [])[1];
+    if (why) DROPPED.set(m[1], why.trim()); else PLANNED.add(m[1]);
   }
 }
+// the first dropped url a text names ('' when none)
+const droppedIn = text => [...DROPPED.keys()].find(u => text.includes(u)) || '';
+const droppedMsg = u => `${u} was taken out of the plan (${DROPPED.get(u)}), so nothing may link to it or name it. Take it out.`;
 function whenLive(p, url, what) {
   url = String(url || '');
   const q = liveUrl(url);
   if (q) return q;
-  if (PLANNED.has(url)) warn(p.rel, `${what} ${url} is planned but not built yet, so it is left out for now`);
+  if (DROPPED.has(url)) fail(p.rel, `${what}: ${droppedMsg(url)}`);
+  else if (PLANNED.has(url)) warn(p.rel, `${what} ${url} is planned but not built yet, so it is left out for now`);
   else fail(p.rel, `${what} ${url} does not exist and is not in seo/seo_page_map.csv`);
   return null;
 }
@@ -1016,6 +1023,7 @@ function checkPage(p, r) {
   // a link to another site opens in a new tab
   const sameTab = outsideLinkProblem(r.html);
   if (sameTab) fail(where, `the link to ${sameTab} leaves the site but would open in the same tab. It needs target="_blank" rel="noopener".`);
+  if (droppedIn(r.html)) fail(where, droppedMsg(droppedIn(r.html)));
   if (ownTabProblem(r.html)) fail(where, `the link to ${ownTabProblem(r.html)} is one of this site's own pages, so it has to open in the same tab. Take target="_blank" off it.`);
   // links: everything internal has to exist
   const hrefs = [...r.html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
@@ -1087,6 +1095,7 @@ for (const f of staticPages) {
   if (linkToClosed(text)) fail(f, `links to ${linkToClosed(text)}, which lists nothing yet. Take the link out; the footer link comes back by itself once that section has a published page.`);
   if (headProblem(text, false)) fail(f, headProblem(text, false) + '. Copy the first three <script> lines of <head> from layouts/base.html.');
   if (outsideLinkProblem(text)) fail(f, `the link to ${outsideLinkProblem(text)} leaves the site but would open in the same tab. Add target="_blank" rel="noopener" to it.`);
+  if (droppedIn(text)) fail(f, droppedMsg(droppedIn(text)));
   if (ownTabProblem(text)) fail(f, `the link to ${ownTabProblem(text)} is one of this site's own pages, so it has to open in the same tab. Take target="_blank" off it.`);
   outputs.set(f, text);
 }
