@@ -680,7 +680,9 @@
     document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000);
   }
   function openPdf(pdf) {
+    // a new tab, cut off from this page (what rel="noopener" does for a link). The window is still read first, so a blocked pop up is noticed.
     var w = null; try { w = root.open(pdf.url, '_blank'); } catch (e) { w = null; }
+    if (w) { try { w.opener = null; } catch (e) { /* the tab is open either way */ } }
     if (!w) { try { root.location.assign(pdf.url); } catch (e) { /* nothing more to try: the note on the page says what to do */ } }
   }
   function makeAndGive(rep, auto) {

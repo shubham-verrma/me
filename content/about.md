@@ -63,7 +63,7 @@ Founding team. I lead the Digital Growth and AI panel, and I have spoken to 6,00
 
 ## Links
 
-- [LinkedIn](https://www.linkedin.com/in/shubhamverma1410/), where 12k+ people follow my work
+- [LinkedIn](https://www.linkedin.com/in/shubhamverma1410/), where 13k+ people follow my work
 - [GAPS](https://gapsindia.com), the Growth Accelerator Program for SMEs
 
 To reach me, use the form below, or message me on WhatsApp.

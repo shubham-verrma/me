@@ -32,7 +32,6 @@ const read = (...p) => fs.readFileSync(at(...p), 'utf8');
 const LAYOUTS = ['service', 'location', 'post', 'comparison', 'tool', 'hub', 'case', 'page'];
 const READING = new Set(['post', 'comparison', 'case']);              // one calm text column
 const AUTHORED = new Set(['service', 'location', 'post', 'comparison', 'case', 'tool']);
-const AI_NOTE = new Set(['post', 'comparison', 'case']);
 const DATED = new Set(['post', 'comparison', 'case']);
 const NO_RUPEE_PRICES = new Set(['service', 'location']);
 // Urls that pages may link to before they are built: the build warns instead of failing. Empty now that /about/ exists.
@@ -79,6 +78,42 @@ function isoDate(v) {
 }
 const dateText = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+
+/* ─── Links that leave the site ─────────────────────── */
+// Every link to another site opens in a new tab: target="_blank" rel="noopener". The build adds the two attributes to
+// any outside link in a page it makes (a guide's sources, raw HTML in a post, a tool's own HTML), and then checks every
+// finished page, the hand made ones too. WhatsApp links are left as they are because they open the app, and so are
+// mailto: and tel: links. Links to this site's own pages are never touched, so they stay in the same tab.
+const OWN_HOSTS = new Set(['shubhamverma.in', 'www.shubhamverma.in']);
+const APP_HOSTS = new Set(['wa.me', 'api.whatsapp.com']);
+const leavesSite = href => {
+  const m = /^(?:https?:)?\/\/([^/?#]+)/i.exec(String(href).trim());
+  return !!m && !OWN_HOSTS.has(m[1].toLowerCase()) && !APP_HOSTS.has(m[1].toLowerCase());
+};
+const outsideScripts = (html, fn) => html.split(/(<script\b[\s\S]*?<\/script>)/).map((part, i) => (i % 2 ? part : fn(part))).join('');
+const hrefOf = tag => { const m = tag.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/); return m ? (m[1] ?? m[2]) : ''; };
+function openOutside(html) {
+  return outsideScripts(html, part => part.replace(/<a\b[^>]*>/g, tag => {
+    if (!leavesSite(hrefOf(tag))) return tag;
+    let t = tag;
+    t = /\starget="[^"]*"/.test(t) ? t.replace(/\starget="[^"]*"/, ' target="_blank"') : t.replace(/>$/, ' target="_blank">');
+    const rel = (t.match(/\srel="([^"]*)"/) || [])[1];
+    if (rel === undefined) t = t.replace(/>$/, ' rel="noopener">');
+    else if (!/\bnoopener\b/.test(rel)) t = t.replace(/\srel="[^"]*"/, ` rel="${`${rel} noopener`.trim()}"`);
+    return t;
+  }));
+}
+// the first outside link in a page that would open in the same tab, or lacks rel="noopener"; '' when there is none
+function outsideLinkProblem(html) {
+  let bad = '';
+  outsideScripts(html, part => { for (const m of part.matchAll(/<a\b[^>]*>/g)) if (!bad && leavesSite(hrefOf(m[0])) && !(/\starget="_blank"/.test(m[0]) && /\srel="[^"]*\bnoopener\b[^"]*"/.test(m[0]))) bad = hrefOf(m[0]); return part; });
+  return bad;
+}
+// the same rule for links a script writes into the page: an <a ...> inside a .js file
+function scriptLinkProblem(js) {
+  for (const m of js.matchAll(/<a\b[^>]*>/g)) if (leavesSite(hrefOf(m[0])) && !(/target="_blank"/.test(m[0]) && /rel="[^"]*noopener/.test(m[0]))) return hrefOf(m[0]);
+  return '';
+}
 
 /* ─── Templates: {{var}} escaped, {{{var}}} raw, {{> components/x}}, {{#if}} {{else}}, {{#each}} ── */
 const tplCache = new Map();
@@ -156,10 +191,8 @@ function md(text, ids) {
     return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
   });
   html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-wrap">${t}</div>`);
-  html = html.replace(/<a href="([^"]+)"/g, (_, href) => {
-    if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
-    return /^https?:/i.test(href) ? `<a href="${href}" target="_blank" rel="noopener"` : `<a href="${href}"`;
-  });
+  // a link to this site's own page is written as a path. Links to other sites get target="_blank" rel="noopener" in openOutside().
+  html = html.replace(/<a href="([^"]+)"/g, (_, href) => `<a href="${href.startsWith(SITE) ? href.slice(SITE.length) || '/' : href}"`);
   html = html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
   return html.trim();
 }
@@ -332,7 +365,7 @@ const coverImg = p => p.cover && p.cover.files.webp ? { src: '/' + p.cover.files
 /* ─── Sections that are still empty ─────────────────── */
 // A list page that lists no indexable page yet is "closed": built with noindex and linked from nowhere.
 // Nothing here is switched by hand. The first build after one indexable page is listed opens it again.
-const LIST_PICK = { posts: q => isPost(q), tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' };
+const LIST_PICK = { guides: q => isPost(q), posts: q => isPost(q), tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' };
 const listKinds = p => [...p.body.matchAll(/^\[\[list:\s*(\w+)/gm)].map(m => m[1]);
 const closed = new Set(live.filter(p => p.isIndex && !listKinds(p).some(k => LIST_PICK[k] && live.some(q => LIST_PICK[k](q) && isReal(q)))).map(p => p.url));
 const linkable = url => exists.has(url) && !closed.has(url);
@@ -467,24 +500,24 @@ function wrapSections(list, prev) {
     const join = s.surface === prev.surface;
     // the clip reveal frames a change of surface; the block right under the hero stays still
     const clip = !join && !(prev.first && i === 0);
-    html += render('components/section', { surface: s.surface, nav: NAV_OF[s.surface], join, clip, inner: s.inner.replace(/\n$/, '') });
+    html += render('components/section', { surface: s.surface, nav: NAV_OF[s.surface], join, clip, cls: s.cls || '', inner: s.inner.replace(/\n$/, '') });
     prev = { surface: s.surface };
   });
   return { html, prev };
 }
-function cardsData(heading, groups, chips = []) {
+function cardsData(heading, groups, chips = [], more = null) {
   groups = groups.filter(g => g.cards.length);
   if (!groups.length) return null;
   groups.forEach((g, i) => { g.flush = !heading && !chips.length && !g.name && i === 0; });
   // card titles sit one level under whatever heading is above them, so a list with no heading does not jump from h1 to h3
   groups.forEach(g => { g.cards = g.cards.map(c => ({ ...c, h: !heading && !g.name ? 'h2' : 'h3' })); });
-  return { heading_html: heading ? inline(heading) : '', groups, chips, chips_flush: !heading, filterable: chips.length > 0 };
+  return { heading_html: heading ? inline(heading) : '', groups, chips, chips_flush: !heading, filterable: chips.length > 0, more };
 }
-function cardsSection(heading, groups, chips) {
-  const data = cardsData(heading, groups, chips);
+function cardsSection(heading, groups, chips, more) {
+  const data = cardsData(heading, groups, chips, more);
   return data ? { surface: 'black', inner: render('components/cards', data) } : null;
 }
-function listSection(p, kind, heading) {
+function listSection(p, kind, heading, opts = []) {
   // what a list page lists decides whether it is indexed (see the rule at the top of this file)
   const note = set => { p.cardCount += set.length; p.listedPages.push(...set.filter(isReal)); return set; };
   if (kind === 'posts') {
@@ -500,9 +533,23 @@ function listSection(p, kind, heading) {
     const chips = hubs.length < 2 ? [] : [{ slug: '', label: 'All', on: true }, ...hubs.map(h => ({ slug: h, label: hubLabel(h), on: false }))];
     return cardsSection(heading, [{ name: '', cards: set.map(q => card(q)) }], chips);
   }
+  if (kind === 'guides') {
+    // The newest published guides and comparisons, 6 at most, then a link to all of them. The lead card is the newest
+    // post marked "featured: true", or the newest post, and it is wider than the rest. How wide depends on how many cards
+    // there are, so that no card ever sits alone on the last row of the 3 column grid: 2 columns for 2 or 5 cards, the
+    // full row otherwise.
+    const real = posts.filter(isReal);
+    const lead = real.find(q => q.fm.featured) || real[0];
+    const set = note(lead ? [lead, ...real.filter(q => q !== lead)].slice(0, 6) : []);
+    const span = set.length === 2 || set.length === 5 ? 2 : 3;
+    const more = set.length && linkable('/blog/') && p.url !== '/blog/' ? { url: '/blog/', label: 'All guides' } : null;
+    return cardsSection(heading, [{ name: '', cards: set.map((q, i) => ({ ...card(q), wide: i === 0 ? `span-${span}` : '' })) }], [], more);
+  }
   const pick = LIST_PICK[kind];
-  if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use posts, tools, cases, services or hubs.`); return null; }
-  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => a.url.localeCompare(b.url))).map(q => card(q)) }]);
+  if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use guides, posts, tools, cases, services or hubs.`); return null; }
+  // "report-first" after the heading puts the Growth Leak Report at the head of a tool list
+  const lead = q => (opts.includes('report-first') && q.url === REPORT_URL ? 0 : 1);
+  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => lead(a) - lead(b) || a.url.localeCompare(b.url))).map(q => card(q)) }]);
 }
 function blockSection(p, name, arg, ids) {
   const fm = p.fm;
@@ -536,12 +583,21 @@ function blockSection(p, name, arg, ids) {
       if (!main) return null;
       return { surface: 'black', inner: render('components/tool-card', { tool: { url: main.url, title: main.cardTitle, desc: main.description }, report: t && rep ? { url: rep.url } : null }) };
     }
+    case 'strip': {
+      // one slim band of text links, not a card grid: "strip:" in the front matter has title, links (label and url) and more
+      const st = fm.strip || {};
+      if (!st.title || !Array.isArray(st.links) || !st.links.length) { fail(p.rel, '[[strip]] needs "strip:" in the front matter, with a title and a list of links (label and url)'); return null; }
+      const links = st.links.map(l => ({ label: String(l.label || ''), url: String(l.url || '') })).filter(l => l.label && whenLive(p, l.url, 'strip link'));
+      const more = st.more && st.more.url && linkable(String(st.more.url)) ? { label: String(st.more.label || 'See all'), url: String(st.more.url) } : null;
+      if (!links.length) return null;
+      return { surface: 'white', cls: 'sec-strip', inner: render('components/strip', { title_html: inline(st.title), links, more }) };
+    }
     case 'office':
       if (!OFFICE) { fail(p.rel, '[[office]] could not find the registered office in partials/footer.html'); return null; }
       return { surface: 'white', inner: render('components/office', { office: OFFICE, office_title_html: fm.office_title ? inline(fm.office_title) : '', office_intro: fm.office_intro || '' }) };
     case 'list': {
-      const [kind, heading] = String(arg || '').split('|').map(s => s.trim());
-      return listSection(p, kind, heading);
+      const [kind, heading, ...opts] = String(arg || '').split('|').map(s => s.trim());
+      return listSection(p, kind, heading, opts);
     }
     case 'include': {
       const file = path.join(path.dirname(at(p.rel)), String(arg || '').trim());
@@ -549,7 +605,7 @@ function blockSection(p, name, arg, ids) {
       return { surface: 'white', inner: indent(fs.readFileSync(file, 'utf8').trim(), 4) };
     }
     default:
-      fail(p.rel, `[[${name}]] is not a block. Blocks: proof, pains, steps, cases, faq, tool, office, list:<kind>, include:<file>`);
+      fail(p.rel, `[[${name}]] is not a block. Blocks: proof, pains, steps, cases, faq, tool, office, strip, list:<kind>, include:<file>`);
       return null;
   }
 }
@@ -676,7 +732,6 @@ function renderPage(p) {
     date: p.date, date_text: p.date ? dateText(p.date) : '',
     updated: p.updated, updated_text: p.updated ? dateText(p.updated) : '',
     box_updated_text: !reading && p.updated ? dateText(p.updated) : '',
-    ai_note: fm.ai_disclosure === false ? false : AI_NOTE.has(p.layout),
     show_author: showAuthor,
   };
   if (p.layout === 'service' || p.layout === 'location' || fm.hero_cta === true) {
@@ -759,7 +814,7 @@ function renderPage(p) {
   // the two facts the "closed section" rule was worked out from before rendering have to match what rendering found
   if ((p.needs.length > 0) !== openNeed(p)) fail(p.rel, 'a [NEED: ...] note was found in the built page but not in the content file (or the other way round). Notes have to sit in the content file or a file it includes, so empty sections can be worked out before pages are built.');
   if (p.isIndex && closed.has(p.url) !== (p.listedPages.length === 0)) fail(p.rel, 'build error: this list page was judged empty before rendering and not empty after (or the other way round). See "Sections that are still empty" in scripts/build.mjs.');
-  const html = render('base', {
+  const html = openOutside(render('base', {
     title: p.title, description: p.description, canonical: p.canonical,
     robots: p.noindex ? 'noindex, follow' : 'index, follow',
     og_type: reading ? 'article' : 'website', og_image: image,
@@ -768,7 +823,7 @@ function renderPage(p) {
     tool_name: p.layout === 'tool' ? p.url.split('/').filter(Boolean).pop() : '',   // read by the analytics code in portfolio.js
     clarity_on: !clarityOff(p),   // "clarity: off" in the front matter leaves Microsoft Clarity out of that one page
     main, ...fitted,
-  });
+  }));
   return { html, main, linkRegion };
 }
 
@@ -924,6 +979,9 @@ function checkPage(p, r) {
     const cards = (grid.match(/class="list-card/g) || []).length, covers = (grid.match(/class="list-cover"/g) || []).length;
     if (covers && covers !== cards) fail(where, `a row of cards mixes cards with a cover and cards without one (${covers} of ${cards} have one). Every page that shows as a card there needs a cover: see COVER_SET in scripts/build.mjs.`);
   }
+  // a link to another site opens in a new tab
+  const sameTab = outsideLinkProblem(r.html);
+  if (sameTab) fail(where, `the link to ${sameTab} leaves the site but would open in the same tab. It needs target="_blank" rel="noopener".`);
   // links: everything internal has to exist
   const hrefs = [...r.html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
   for (const href of new Set(hrefs)) {
@@ -993,9 +1051,15 @@ for (const f of staticPages) {
   if (DASH.test(text) && !DASH.test(before)) fail(f, `the build would add an em dash or en dash, near "${dashWhere(text)}"`);
   if (linkToClosed(text)) fail(f, `links to ${linkToClosed(text)}, which lists nothing yet. Take the link out; the footer link comes back by itself once that section has a published page.`);
   if (headProblem(text, false)) fail(f, headProblem(text, false) + '. Copy the first three <script> lines of <head> from layouts/base.html.');
+  if (outsideLinkProblem(text)) fail(f, `the link to ${outsideLinkProblem(text)} leaves the site but would open in the same tab. Add target="_blank" rel="noopener" to it.`);
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);
+// links that scripts write into a page follow the same rule
+for (const f of ['portfolio.js', ...(fs.existsSync(at('js')) ? fs.readdirSync(at('js')).filter(n => n.endsWith('.js')).map(n => `js/${n}`) : [])]) {
+  const bad = fs.existsSync(at(f)) ? scriptLinkProblem(read(f)) : '';
+  if (bad) fail(f, `this script writes a link to ${bad} that would open in the same tab. Add target="_blank" rel="noopener" to it.`);
+}
 
 /* sitemap.xml: the hand made pages, then everything built */
 const urls = [];

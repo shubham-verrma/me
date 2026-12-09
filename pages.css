@@ -95,7 +95,7 @@
 .author-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .92rem; font-weight: 700; }
 .author-links a { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 6px 0; }
 .author-links a:hover { color: var(--orange-deep); }
-.ai-note { font-size: .85rem; font-weight: 600; color: var(--ink-mute); margin-top: 14px; }
+.author-updated { font-size: .85rem; font-weight: 600; color: var(--ink-mute); margin-top: 14px; }
 
 /* ── Split sections: heading left, copy right (the venture page story grid) ── */
 .pg-h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
@@ -392,6 +392,20 @@
 
 /* the line under a service page's tool card, and the hero line on the home page, that point to the Growth Leak Report */
 .tool-more { font-size: 1.02rem; line-height: 1.6; color: var(--paper-60); margin-top: 22px; }
+/* A slim band of text links between the lists and the contact section (/resources/): a heading, a few links, one "see all" */
+.sec-strip > .sec-inner { padding-top: 84px; padding-bottom: 84px; }
+.strip { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px 80px; align-items: center; }
+.strip-h { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); text-wrap: balance; }
+.strip-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 36px; }
+.strip-links a { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange-text); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: color .2s; }
+.strip-links a:hover { color: var(--orange-text); }
+.strip-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-family: 'Manrope', sans-serif; font-size: .92rem; font-weight: 700; color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.strip-more:hover { color: var(--orange-deep); }
+@media (max-width: 900px) {
+  .sec-strip > .sec-inner { padding-top: 64px; padding-bottom: 64px; }
+  .strip { grid-template-columns: 1fr; gap: 20px; }
+  .strip-links { flex-direction: column; gap: 0; }
+}
 /* "Based in Gurugram" under a service page's related cards */
 .based-line { margin-top: 32px; }
 .tool-more a { color: var(--orange); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

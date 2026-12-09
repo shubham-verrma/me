@@ -4,7 +4,7 @@ You are redesigning the site in the consulting_portfolio folder. Read this whole
 
 Reference point: opraah.in. A scroll driven, poster like design language. Flat bold colour surfaces, one expressive grotesk typeface, big confident type, sticky pinned storytelling, real photography, no decoration for its own sake.
 
-This is a visual and motion rebuild. The copy stays. Every word of existing text, every link, every href, every meta tag, the JSON-LD schema, the favicon, the OG tags, the footer contact links (LinkedIn 12k+, WhatsApp, GrantSetu) and all image files stay exactly as they are unless this brief says otherwise.
+This is a visual and motion rebuild. The copy stays. Every word of existing text, every link, every href, every meta tag, the JSON-LD schema, the favicon, the OG tags, the footer contact links (LinkedIn 13k+, WhatsApp, GrantSetu) and all image files stay exactly as they are unless this brief says otherwise.
 
 ---
 
@@ -178,10 +178,10 @@ Add this section between Services and Work. It is the Opraah "Things we're not s
   - Fields: Name, Company, "What do you need?" (select: GTM strategy and launch / Revenue operations / Automations (email and WhatsApp) / Website / Agentic AI training / Something else), "Budget range" (select: Under ₹1L / ₹1L to ₹3L / ₹3L to ₹10L / ₹10L+ / Let's discuss), and a short textarea.
   - Inputs: white background, black text, `border-radius: 14px`, no border, 18px padding.
   - Two submit buttons side by side: "Send on WhatsApp" (black pill) builds a prefilled message from the fields and opens `https://wa.me/919591111111?text=...` (URL encoded). "Send by email" (white pill) opens `mailto:shubh.ve@gmail.com` with the subject and body prefilled from the fields.
-- Below the form, the email, LinkedIn 12k+ and WhatsApp links in black Manrope 600.
+- Below the form, the email, LinkedIn 13k+ and WhatsApp links in black Manrope 600.
 
 ### 3.11 Footer (black)
-- Keep the footer markup and links exactly. Restyle: black background, white text at 60%, logo on the left. "12k+" stays orange.
+- Keep the footer markup and links exactly. Restyle: black background, white text at 60%, logo on the left. "13k+" stays orange.
 
 ---
 
