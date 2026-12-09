@@ -11,6 +11,8 @@ hub: sales-systems
 service: sales-system-setup
 updated: 2026-12-09
 script: /js/follow-up-leak-calculator.js
+related_tools:
+  - /tools/lead-register-template/
 related:
   - /blog/how-fast-to-respond-to-indiamart-enquiry/
   - /blog/how-many-times-to-follow-up-a-lead/

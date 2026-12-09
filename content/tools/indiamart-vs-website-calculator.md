@@ -11,6 +11,8 @@ hub: b2b-leads
 service: b2b-lead-generation-for-manufacturers
 updated: 2026-12-09
 script: /js/indiamart-vs-website-calculator.js
+related_tools:
+  - /tools/follow-up-leak-calculator/
 related:
   - /blog/why-indiamart-leads-not-converting/
   - /blog/indiamart-vs-tradeindia-vs-justdial/

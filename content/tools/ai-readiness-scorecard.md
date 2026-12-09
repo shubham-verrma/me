@@ -11,6 +11,8 @@ hub: ai-for-smes
 service: ai-adoption-for-msme
 updated: 2026-12-09
 script: /js/ai-readiness-scorecard.js
+related_tools:
+  - /tools/whatsapp-api-cost-calculator/
 related:
   - /blog/how-to-use-ai-in-small-business-india/
   - /blog/chatgpt-for-manufacturing-business/

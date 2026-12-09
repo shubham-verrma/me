@@ -18,8 +18,11 @@ const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigg
    data-tool-share. Tool scripts can call window.svTrack and window.svLeadLine. */
 const LIVE_HOST = /^(www\.)?shubhamverma\.in$/.test(window.location.hostname);
 const CLARITY_EVENTS = ['whatsapp_click', 'email_click', 'form_send', 'phone_click', 'tool_used', 'tool_share_whatsapp', 'report_generated'];
+/* a page built with clarity: off (the Growth Leak Report) carries data-no-clarity on <html>: nothing is sent to Clarity from it */
+const NO_CLARITY = document.documentElement.hasAttribute('data-no-clarity');
 const clarity = (...args) => {
   try {
+    if (NO_CLARITY) return;
     if (typeof window.clarity === 'function') window.clarity(...args);
     else if (!LIVE_HOST && window.console) console.log('[Clarity test]', args.join(' '));
   } catch (e) { /* Clarity blocked, missing or broken: the page carries on */ }
@@ -236,7 +239,8 @@ if (statEls.length && !REDUCE) {
 (function () {
   const els = Array.from(document.querySelectorAll('#numbers .num-n, #numbers .nc-sn, #work .cn-v, [data-count]'))
     .filter(el => !el.hasAttribute('data-nocount') && /\d/.test(el.textContent));
-  if (!els.length || REDUCE || !('IntersectionObserver' in window)) return;
+  /* no figures on this page is fine: a tool script may still call svCountUp later (the Growth Leak Report score) */
+  if (REDUCE || !('IntersectionObserver' in window)) return;
 
   const DUR = 1200;
   const SNAP = 0.9995;   /* 0.05% short of the target counts as landed */

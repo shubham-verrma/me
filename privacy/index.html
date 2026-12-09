@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* GA4: loads only on shubhamverma.in. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
-<script>/* Microsoft Clarity: loads only on shubhamverma.in. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
+<script>/* Ignore me switch: ?me=1 sets sv_internal=1 in this browser, ?me=0 clears it. While it is set, GA4 and Clarity never load here. */(function(){var on=false,m=/[?&]me=([01])(?:&|$)/.exec(location.search);if(m)on=m[1]==='1';try{if(m){if(on)localStorage.setItem('sv_internal','1');else localStorage.removeItem('sv_internal');}else on=localStorage.getItem('sv_internal')==='1';}catch(e){}window.svInternal=on;if(on&&window.console)console.log('[Tracking off: internal visitor]');})();</script>
+<script>/* GA4: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l||window.svInternal)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
+<script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="What this site tracks, what it does not store, and where your WhatsApp and email messages go."/>
+  <meta name="description" content="What this site tracks, what the Growth Leak Report saves, and where your WhatsApp and email messages go."/>
   <meta name="author" content="Shubham Verma"/>
   <meta name="robots" content="noindex, follow"/>
   <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
@@ -19,14 +20,14 @@
   <link rel="stylesheet" href="/shared.css"/>
   <link rel="stylesheet" href="/pages.css"/>
   <meta property="og:title" content="Privacy | Shubham Verma"/>
-  <meta property="og:description" content="What this site tracks, what it does not store, and where your WhatsApp and email messages go."/>
+  <meta property="og:description" content="What this site tracks, what the Growth Leak Report saves, and where your WhatsApp and email messages go."/>
   <meta property="og:image" content="https://shubhamverma.in/website%20logo/logo_stacked_transparent.png"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://shubhamverma.in/privacy/"/>
   <meta property="og:site_name" content="Shubham Verma"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Privacy | Shubham Verma"/>
-  <meta name="twitter:description" content="What this site tracks, what it does not store, and where your WhatsApp and email messages go."/>
+  <meta name="twitter:description" content="What this site tracks, what the Growth Leak Report saves, and where your WhatsApp and email messages go."/>
   <meta name="twitter:image" content="https://shubhamverma.in/website%20logo/logo_stacked_transparent.png"/>
 <script type="application/ld+json">
 {
@@ -37,7 +38,7 @@
       "@id": "https://shubhamverma.in/privacy/#main",
       "url": "https://shubhamverma.in/privacy/",
       "name": "Privacy, in plain words",
-      "description": "What this site tracks, what it does not store, and where your WhatsApp and email messages go.",
+      "description": "What this site tracks, what the Growth Leak Report saves, and where your WhatsApp and email messages go.",
       "isPartOf": {
         "@id": "https://shubhamverma.in/#website"
       },
@@ -125,6 +126,7 @@
         <li>Where visitors click and how far they scroll.</li>
         <li>Clicks on the WhatsApp, email and phone links, and when the contact form is sent.</li>
         <li>That one of the <a href="/tools/">free tools</a> was used. The numbers you type into a tool are masked.</li>
+        <li>On the <a href="/tools/growth-leak-report/">Growth Leak Report</a> page, Microsoft Clarity is switched off. Google Analytics records only that a report was started, finished and downloaded, with the score band. It never gets your answers or your contact details.</li>
         </ul>
         <p>Microsoft explains how it handles this data in the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft privacy statement</a>.</p>
       </div>
@@ -139,7 +141,31 @@
         <h2 class="pg-h2 rv" id="what-is-not-stored">What is <em>not stored</em></h2>
       </div>
       <div class="story-body md rv">
-        <p>No form data is stored on this site. The contact form has no database behind it. It writes a WhatsApp or email message on your own phone or computer, and you decide whether to send it.</p>
+        <p>The contact form stores nothing. It has no database behind it. It writes a WhatsApp or email message on your own phone or computer, and you decide whether to send it.</p>
+        <p>The free tools store nothing either, with one exception, the Growth Leak Report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="what-the-growth-leak-report-saves">What the Growth Leak Report <em>saves</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <p>The report shows your score without asking who you are. Nothing is saved at that point. Your answers sit in your own browser and are gone when you close the tab.</p>
+        <p>When you ask for the PDF, the form collects:</p>
+        <ul>
+        <li>Your name, company and WhatsApp number.</li>
+        <li>Your email, only if you choose to give it.</li>
+        <li>Your 14 answers, your score and your top leaks.</li>
+        <li>The page you first landed on, and how you reached the site.</li>
+        </ul>
+        <p><strong>Why.</strong> To make your report, to email you a copy if you asked for one, and so that I can contact you on WhatsApp or email about it.</p>
+        <p><strong>Where it is stored.</strong> In a private Google Sheet in my own Google account, and in one email that the same sheet sends to me. If you gave your email, your PDF is sent to you from my Gmail account. If the save fails, your details wait in your own browser and are sent the next time you open the report page.</p>
+        <p><strong>Deleting it.</strong> Ask me on WhatsApp or by email and I will delete your row and that email. I do not share or sell these details.</p>
       </div>
     </div>
   </div>
@@ -232,6 +258,7 @@
   <div class="f-res">
     <span class="f-office-label">Resources</span>
     <a href="/tools/">Free tools</a>
+    <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
   </div>
   <!-- /build:footer-resources -->
   <div class="f-office">

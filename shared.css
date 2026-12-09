@@ -1387,3 +1387,7 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   .mob-link { font-size: 1.6rem; padding: 8px 0; }
   .mob-email { margin-top: 20px; }
 }
+
+/* Home hero: the link to the free Growth Leak Report, first line of the meta list */
+.avail-report a { color: var(--orange); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; padding: 6px 0; }
+.avail-report a:hover, .avail-report a:focus-visible { color: var(--paper, #fff); }

@@ -19,7 +19,7 @@ const SEED_THIRD_PARTY = [
   'IndiaMART', 'TradeIndia', 'JustDial', 'Mini Dynamic Catalog', 'BuyLead', 'WhatsApp', 'ChatGPT', 'Google', 'Google Maps',
   'Meta', 'Microsoft', 'NITI Aayog', 'LinkedIn', 'Zoho', 'AiSensy', 'Shark Tank India', 'Sony', 'Y Combinator',
   // named in seo/PROOF_BRIEFS.md Part 1
-  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'Microsoft Clarity', 'Clarity', 'Microsoft', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL',
+  'GeM', 'Google Ads', 'Google Business Profile', 'Meta ads', 'IIT', 'CSIR', 'The Camellias Club', 'Google Analytics', 'Microsoft Clarity', 'Clarity', 'Microsoft', 'ChatGPT', 'Samhita-CGF', 'Atal Innovation Mission', 'Business Today', 'CyberMedia Research', 'CIOL', 'Gmail', 'JavaScript',
   // named on the free tool pages
   'Google Sheet', 'Google Sheets', 'Excel', 'WhatsApp Business Platform', 'WhatsApp Business',
 ];
@@ -40,7 +40,7 @@ const SEED_ORDINARY = [
   'FAQ', 'FAQs', 'CMO', 'CEO', 'CFO', 'COO', 'HR', 'IT', 'PDF', 'SEO', 'URL', 'USD', 'INR', 'Rs', 'Cr', 'OK', 'PLG', 'GMV', 'SaaS',
   'NRI', 'NRE', 'NRO', 'GovTech', 'FMCG', 'SOP', 'SOPs', 'ICP', 'RFQ', 'RFQs', 'PO', 'UPI', 'PAN', 'Udyam', 'Tier', 'Q1', 'Q2', 'Q3', 'Q4',
   // words on the site that take a capital
-  'Creator Incubation', 'Digital Growth', 'S2', 'Adjust', 'Start',
+  'Creator Incubation', 'Digital Growth', 'S2', 'Adjust', 'Start', 'Leak', 'Report', 'Free', 'Open',
   // Hinglish words that open a question or a sentence
   'kya', 'kaise', 'kaisa', 'kaisi', 'kyun', 'kyon', 'kab', 'kahan', 'kitna', 'kitne', 'kitni', 'kaun', 'kaunsa', 'kis', 'kisko', 'kiska',
   'yeh', 'ye', 'woh', 'aap', 'aapka', 'aapke', 'aapki', 'apna', 'apne', 'apni', 'hum', 'humara', 'sabse', 'agar', 'lekin', 'aur', 'toh',

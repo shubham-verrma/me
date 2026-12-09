@@ -17,7 +17,7 @@ empty_note: "No tools are published yet. If you have a question now, send it usi
 Every tool is built the same way.
 
 - **The answer shows at once.** You type your numbers and the result changes as you type. There is no form to fill before you see it.
-- **Nothing is stored.** The sums run in your browser. Your numbers are not saved and are not sent to me.
+- **Nothing is stored.** The sums run in your browser. Your numbers are not saved and are not sent to me. The Growth Leak Report is the one exception. It saves your details only when you ask for the PDF.
 - **Everything is in rupees.** Amounts use Indian digit grouping, such as Rs 1,00,000.
 - **The starting numbers are examples.** They are there to show how the tool works. Each page says which numbers come from an outside source, with a link, and which are only examples.
 - **The method is on the page.** Under each tool there is a plain account of the sums, so you can check them by hand.

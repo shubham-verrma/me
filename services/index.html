@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* GA4: loads only on shubhamverma.in. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
-<script>/* Microsoft Clarity: loads only on shubhamverma.in. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
+<script>/* Ignore me switch: ?me=1 sets sv_internal=1 in this browser, ?me=0 clears it. While it is set, GA4 and Clarity never load here. */(function(){var on=false,m=/[?&]me=([01])(?:&|$)/.exec(location.search);if(m)on=m[1]==='1';try{if(m){if(on)localStorage.setItem('sv_internal','1');else localStorage.removeItem('sv_internal');}else on=localStorage.getItem('sv_internal')==='1';}catch(e){}window.svInternal=on;if(on&&window.console)console.log('[Tracking off: internal visitor]');})();</script>
+<script>/* GA4: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l||window.svInternal)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
+<script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."/>
@@ -346,6 +347,7 @@
   <div class="f-res">
     <span class="f-office-label">Resources</span>
     <a href="/tools/">Free tools</a>
+    <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
   </div>
   <!-- /build:footer-resources -->
   <div class="f-office">

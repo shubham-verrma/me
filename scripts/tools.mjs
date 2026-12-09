@@ -313,3 +313,160 @@ ${T.COLUMNS.map((c, i) => `            <tr><td>${c}</td><td>${esc(WHAT[c])}</td>
     </div>
 `);
 }
+
+/* ── T06 Free Growth Leak Report ── */
+{
+  const slug = 'growth-leak-report', T = require(at('js', slug + '.js'));
+  /* the step names and proof lines the PDF quotes have to be on the service pages, word for word */
+  for (const [key, s] of Object.entries(T.SERVICES)) {
+    const page = url => fs.readFileSync(at('content', ...url.split('/').filter(Boolean)) + '.md', 'utf8');
+    const md = page(s.url), from = s.proofFrom || s.url, proofMd = page(from);
+    for (const piece of s.how) if (!md.includes(piece)) throw new Error(`tools: growth-leak-report.js quotes "${piece}" for the ${key} service, but content${s.url.replace(/\/$/, '')}.md does not say that any more`);
+    for (const piece of s.proof) if (!proofMd.includes(piece)) throw new Error(`tools: growth-leak-report.js quotes the proof "${piece}" for the ${key} service, but content${from.replace(/\/$/, '')}.md does not say that any more`);
+    /* a proof line has to carry a result. These are effort only lines from the service pages and may never be used. */
+    for (const banned of ['SME founders spoken to', 'leads followed up', 'manufacturers reached', 'and a team of 3', 'schemes mapped']) if (s.proof.join(' ').includes(banned)) throw new Error(`tools: the ${key} proof line "${s.proof.join(' ')}" is an effort only line. Use a line with a result.`);
+  }
+  /* the Related section shows the service the leaks point to most: the page's front matter has to name that one */
+  {
+    const count = {}; for (const l of T.LEAKS) count[l.service] = (count[l.service] || 0) + 1;
+    const most = Object.keys(count).sort((a, b) => count[b] - count[a])[0], want = T.SERVICES[most].url.split('/').filter(Boolean).pop();
+    const fmService = (fs.readFileSync(at('content', 'tools', slug + '.md'), 'utf8').match(/^service:\s*(\S+)/m) || [])[1];
+    if (fmService !== want) throw new Error(`tools: most leaks point to ${want}, but content/tools/${slug}.md has service: ${fmService}`);
+  }
+  const btn = (attrs, label, cls = 'btn-dk') => `<button type="button" class="btn ${cls}" ${attrs}><span class="btn-label">${label}</span>${ARROW}</button>`;
+  const err = id => `<p class="glr-err" id="${id}-err" role="alert" hidden></p>`;
+  const step = (q, i) => {
+    const head = `      <section class="glr-step" data-step="${q.id}" hidden>
+        <p class="glr-area">${T.AREAS[q.area]}</p>
+        <h3 class="glr-q" id="glr-${q.id}-h" data-focus tabindex="-1">${esc(q.text)}</h3>`;
+    if (q.kind === 'tap') return `${head}
+        <div class="glr-opts" role="group" aria-labelledby="glr-${q.id}-h">
+${q.options.map((o, k) => `          <button type="button" class="glr-opt" data-q="${q.id}" data-o="${k}" aria-pressed="false">${esc(o.t)}</button>`).join('\n')}
+        </div>
+      </section>`;
+    const input = (extra = '') => `<input id="glr-${q.id}" name="glr-${q.id}" type="text" inputmode="${q.kind === 'time' ? 'decimal' : 'numeric'}" autocomplete="off" aria-labelledby="glr-${q.id}-h" aria-describedby="glr-${q.id}-hint glr-${q.id}-err"${extra}/>`;
+    const hint = `        <p class="calc-hint" id="glr-${q.id}-hint">${esc(q.hint)}</p>`;
+    if (q.kind === 'time') return `${head}
+        <div class="glr-num">
+          ${input()}
+          <div class="glr-units" role="group" aria-label="Minutes or hours">
+            <button type="button" class="glr-unit" data-unit="m" aria-pressed="true">Minutes</button>
+            <button type="button" class="glr-unit" data-unit="h" aria-pressed="false">Hours</button>
+          </div>
+        </div>
+${hint}
+        ${err('glr-' + q.id)}
+        <div class="glr-go">${btn(`data-next="${q.id}"`, 'Next')}</div>
+      </section>`;
+    if (q.kind === 'money') return `${head}
+        <div class="glr-num"><span class="glr-pre" aria-hidden="true">Rs</span>${input()}</div>
+        <p class="glr-echo" id="glr-${q.id}-echo" aria-live="polite"></p>
+${hint}
+        ${err('glr-' + q.id)}
+        <div class="glr-go">${btn(`data-next="${q.id}"`, 'Next')}<button type="button" class="glr-link" data-skip>Skip this question</button></div>
+      </section>`;
+    return `${head}
+        <div class="glr-num">${input()}<span class="glr-post" aria-hidden="true">${q.unit}</span></div>
+${hint}
+        ${err('glr-' + q.id)}
+        <div class="glr-go">${btn(`data-next="${q.id}"`, 'Next')}</div>
+      </section>`;
+  };
+  const gate = (id, label, attrs) => `          <div class="tool-field">
+            <label for="glr-${id}">${label}</label>
+            <input id="glr-${id}" name="${id}" ${attrs} aria-describedby="glr-${id}-err"/>
+            ${err('glr-' + id)}
+          </div>`;
+  const lock = (id, k, t) => `            <div class="glr-lock" id="glr-lock-${id}"><p class="glr-leak-k" id="glr-lock-${id}-k">${k}</p><p class="glr-lock-t" id="glr-lock-${id}-t">${t}</p><p class="glr-lock-d" id="glr-lock-${id}-d"></p></div>`;
+  const generic = `Hi Shubham, I just took the Growth Leak Report. Can we talk?\n\nSource: ${T.PAGE}`;
+  /* until the Apps Script URL is in, the page stays out of search and the build says so */
+  const need = T.ENDPOINT ? '' : `\n      [NEED: paste the Apps Script web app URL into ENDPOINT at the top of js/growth-leak-report.js, then run npm run tools and npm run build. Until then leads are not saved to the Sheet.]`;
+  out(slug, `    <div class="calc rv glr" id="glr" data-clarity-mask="true" data-endpoint="${esc(T.ENDPOINT)}">
+      <noscript><p class="calc-note">This report needs JavaScript to ask the questions. If it is switched off, <a href="${WA}?text=${esc(encodeURIComponent(generic))}">message me on WhatsApp</a> and I will ask you the same ${T.QUESTIONS.length} questions.</p></noscript>
+      <div class="glr-card">
+        <div class="glr-top" id="glr-top" hidden>
+          <div class="glr-top-row">
+            <button type="button" class="glr-back" id="glr-back">Back</button>
+            <p class="glr-count" id="glr-count">Question 1 of ${T.QUESTIONS.length}</p>
+          </div>
+          <div class="glr-bar" id="glr-bar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${T.QUESTIONS.length}" aria-valuenow="0"><span id="glr-fill"></span></div>
+        </div>
+      <section class="glr-step glr-start" data-step="start">
+        <h2 class="pg-h2 calc-title" id="report">Find where your business <em>leaks growth</em></h2>
+        <p class="calc-note">${T.QUESTIONS.length} quick questions about your enquiries, follow up, website, sales system and your team's time. You get a score out of 100, your biggest leak, and a PDF report with a 30 day plan.</p>
+        <p class="glr-mins">Takes 2 minutes</p>
+        <div class="glr-go">${btn('id="glr-go"', 'Start')}</div>
+        <p class="glr-free">Free. Your score shows before any form.</p>
+        <p class="glr-free" id="glr-resume" hidden>Your earlier answers are still here.</p>
+      </section>
+${T.QUESTIONS.map(step).join('\n')}
+      <section class="glr-step" data-step="score" hidden>
+        <div class="glr-res" role="region" aria-label="Your score">
+          <p class="calc-head-k">Your Growth Leak score</p>
+          <div class="calc-score"><p class="tool-result-n" id="glr-score-n" data-focus tabindex="-1">0</p><p class="tool-result-l">out of 100</p></div>
+          <p class="calc-band" id="glr-band"></p>
+          <p class="glr-headline" id="glr-headline"></p>
+          <p class="glr-weakest" id="glr-weakest"></p>
+          <div class="glr-leak" id="glr-leak1">
+            <p class="glr-leak-k">Your number 1 leak</p>
+            <h3 class="glr-leak-t" id="glr-l1-title"></h3>
+            <dl class="glr-dl">
+              <dt>What is happening</dt><dd id="glr-l1-what"></dd>
+              <dt>What it is costing you</dt><dd><span id="glr-l1-cost"></span> <span class="glr-assume" id="glr-l1-assume"></span></dd>
+              <dt>The fix</dt><dd id="glr-l1-fix"></dd>
+              <dt>Time to fix</dt><dd id="glr-l1-time"></dd>
+            </dl>
+          </div>
+          <div class="glr-leak" id="glr-noleak" hidden>
+            <p class="glr-leak-k">No leaks on these answers</p>
+            <h3 class="glr-leak-t" id="glr-nl-t"></h3>
+            <p class="glr-nl-d" id="glr-nl-d"></p>
+          </div>
+          <div class="glr-locked">
+            <div class="glr-locks" aria-hidden="true">
+${lock('1', 'Leak 2', '')}
+${lock('2', 'Leak 3', '')}
+${lock('plan', '30 day plan', 'A checklist for each week')}
+            </div>
+            <p class="glr-teaser" id="glr-teaser">Your full report has 2 more leaks and a 30 day plan.</p>
+          </div>
+        </div>
+        <form class="glr-gate" id="glr-form" novalidate>
+          <h3 class="calc-group-h glr-wide">Get the full report as a <em>PDF</em></h3>
+          <p class="glr-gate-note glr-wide">Five pages: your score in each area, your top 3 leaks and a 30 day plan. It downloads on this page.</p>
+${gate('name', 'Your name', 'type="text" autocomplete="name" maxlength="60"')}
+${gate('company', 'Company', 'type="text" autocomplete="organization" maxlength="80"')}
+${gate('whatsapp', 'WhatsApp number', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="24"')}
+${gate('email', 'Email (optional, to get a copy in your inbox)', 'type="email" inputmode="email" autocomplete="email" maxlength="120"')}
+          <div class="glr-hp" aria-hidden="true"><label for="glr-website">Leave this empty</label><input id="glr-website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
+          <div class="glr-wide">
+            <label class="calc-check" for="glr-consent"><input type="checkbox" id="glr-consent" name="consent" aria-describedby="glr-consent-err"/><span>Shubham Verma can save these details and contact me on WhatsApp or email about this report. <a href="/privacy/">How my details are used</a></span></label>
+            ${err('glr-consent')}
+          </div>
+          <div class="glr-wide glr-go"><button type="submit" class="btn btn-dk" id="glr-send"><span class="btn-label">Get my report</span>${ARROW}</button></div>
+        </form>
+      </section>
+      <section class="glr-step" data-step="done" id="glr-done" hidden>
+        <div class="glr-res" role="region" aria-label="Your report">
+          <h3 class="glr-done-h" id="glr-done-h" data-focus tabindex="-1" aria-live="polite">Making your report</h3>
+          <p class="glr-done-p" id="glr-done-p" aria-live="polite">This takes a moment.</p>
+          <p class="glr-done-meta">Score <span id="glr-done-score"></span> out of 100. <span id="glr-done-band"></span>.</p>
+          <div class="btn-row glr-done-btns">
+            ${btn('id="glr-dl" hidden', 'Download again')}
+            ${btn('id="glr-open" hidden', 'Open your report', 'btn-out')}
+            ${btn('id="glr-retry" hidden', 'Try again')}
+          </div>
+          <p class="glr-note" id="glr-app-note" hidden>If nothing opens, this app is blocking it. Tap the menu in the corner, choose "Open in browser" and take the report there. If you gave your email, a copy is coming to your inbox too.</p>
+          <p class="glr-note" id="glr-mail-note" aria-live="polite" hidden></p>
+          <div class="glr-leak">
+            <p class="glr-leak-k">Want to talk it through?</p>
+            <p class="glr-nl-d">Send me your score on WhatsApp and we can go through your biggest leak.</p>
+            <div class="glr-go"><a class="btn btn-dk" id="glr-share" data-tool-share href="${WA}?text=${esc(encodeURIComponent(generic))}" target="_blank" rel="noopener"><span class="btn-label">Message me on WhatsApp</span>${ARROW}</a></div>
+          </div>
+          <button type="button" class="glr-link" id="glr-again">Start again with new answers</button>
+        </div>
+      </section>
+      </div>${need}
+    </div>
+`);
+}

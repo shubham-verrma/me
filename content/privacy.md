@@ -2,7 +2,7 @@
 layout: page
 url: /privacy/
 title: "Privacy | Shubham Verma"
-description: "What this site tracks, what it does not store, and where your WhatsApp and email messages go."
+description: "What this site tracks, what the Growth Leak Report saves, and where your WhatsApp and email messages go."
 primary_query: shubham verma privacy
 h1: "Privacy, in *plain words*"
 answer: "This site uses Microsoft Clarity and Google Analytics to understand how visitors use it, so I can see which pages are useful. Whatever you type into a form is masked. A WhatsApp or email message you send goes only to me."
@@ -18,12 +18,32 @@ This site uses Microsoft Clarity and Google Analytics to understand how visitors
 - Where visitors click and how far they scroll.
 - Clicks on the WhatsApp, email and phone links, and when the contact form is sent.
 - That one of the [free tools](/tools/) was used. The numbers you type into a tool are masked.
+- On the [Growth Leak Report](/tools/growth-leak-report/) page, Microsoft Clarity is switched off. Google Analytics records only that a report was started, finished and downloaded, with the score band. It never gets your answers or your contact details.
 
 Microsoft explains how it handles this data in the [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement).
 
 ## What is *not stored*
 
-No form data is stored on this site. The contact form has no database behind it. It writes a WhatsApp or email message on your own phone or computer, and you decide whether to send it.
+The contact form stores nothing. It has no database behind it. It writes a WhatsApp or email message on your own phone or computer, and you decide whether to send it.
+
+The free tools store nothing either, with one exception, the Growth Leak Report.
+
+## What the Growth Leak Report *saves*
+
+The report shows your score without asking who you are. Nothing is saved at that point. Your answers sit in your own browser and are gone when you close the tab.
+
+When you ask for the PDF, the form collects:
+
+- Your name, company and WhatsApp number.
+- Your email, only if you choose to give it.
+- Your 14 answers, your score and your top leaks.
+- The page you first landed on, and how you reached the site.
+
+**Why.** To make your report, to email you a copy if you asked for one, and so that I can contact you on WhatsApp or email about it.
+
+**Where it is stored.** In a private Google Sheet in my own Google account, and in one email that the same sheet sends to me. If you gave your email, your PDF is sent to you from my Gmail account. If the save fails, your details wait in your own browser and are sent the next time you open the report page.
+
+**Deleting it.** Ask me on WhatsApp or by email and I will delete your row and that email. I do not share or sell these details.
 
 ## Where your *message goes*
 

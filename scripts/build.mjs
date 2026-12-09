@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { marked } from 'marked';
@@ -35,6 +36,7 @@ const DATED = new Set(['post', 'comparison', 'case']);
 const NO_RUPEE_PRICES = new Set(['service', 'location']);
 // Urls that pages may link to before they are built: the build warns instead of failing. Empty now that /about/ exists.
 const PENDING = new Set();
+const REPORT_URL = '/tools/growth-leak-report/';   // the lead magnet: linked from every service page and the footer
 const SECTION_NAMES = { '/blog/': 'Guides', '/services/': 'Services', '/tools/': 'Free tools', '/case-studies/': 'Case notes', '/resources/': 'Resources' };
 const KIND = {
   post: ['Guide', 'Read the guide'], comparison: ['Comparison', 'Read the comparison'], case: ['Case note', 'Read the case note'],
@@ -44,7 +46,7 @@ const KIND = {
 const EYEBROW = { comparison: 'Comparison', case: 'Case note', tool: 'Free tool' };
 // The footer's Resources column, in this order. A link shows only while its page exists and, for a list page, lists something.
 const FOOTER_RESOURCES = [
-  ['Guides', '/blog/'], ['Free tools', '/tools/'], ['Case notes', '/case-studies/'],
+  ['Guides', '/blog/'], ['Free tools', '/tools/'], ['Free Growth Leak Report', '/tools/growth-leak-report/'], ['Case notes', '/case-studies/'],
   ['B2B leads for manufacturers', '/topics/b2b-leads/'], ['Sales systems', '/topics/sales-systems/'], ['AI for SME owners', '/topics/ai-for-smes/'],
 ];
 // Short names for the topic filter chips on /blog/. A hub page can set its own with "chip:".
@@ -360,6 +362,27 @@ function relatedFor(p) {
   return out;
 }
 
+/* The Related section of a tool page: always exactly 3 cards.
+   Card 1 is a free tool: the Growth Leak Report on every tool, and on the report itself its first related tool.
+   Card 2 is a guide once a related post is published (front matter "related" first, then the tool's topic), and until then the most related other tool.
+   Card 3 is the matching service. Front matter "related_tools" names the most related tools; other tools fill in if one is missing. */
+function toolRelated(p) {
+  const seen = new Set([p.url]), others = live.filter(q => q.layout === 'tool' && q.url !== p.url);
+  const named = [].concat(p.fm.related_tools || []).map(url => whenLive(p, url, 'related tool')).filter(q => q && q.layout === 'tool');
+  const queue = [...named, ...others.filter(q => q.hub === p.hub), ...others];
+  const nextTool = () => { const q = queue.find(t => !seen.has(t.url)); if (q) seen.add(q.url); return q; };
+  const report = p.url === REPORT_URL ? null : liveUrl(REPORT_URL);
+  if (report) seen.add(report.url);
+  const published = q => q && isPost(q) && isReal(q);
+  const post = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(published)[0] || posts.filter(q => q.hub === p.hub && published(q))[0] || null;
+  const service = findService(p.fm.service);
+  const cards = [report || nextTool(), post || nextTool(), service].filter(Boolean).map(q => ({ ...card(q, false), kind: isPost(q) ? 'Guide' : KIND[q.layout][0] }));
+  const mix = cards.map(c => c.kind).join(', ');
+  if (cards.length !== 3 || mix !== (post ? 'Free tool, Guide, Service' : 'Free tool, Free tool, Service'))
+    fail(p.rel, `the Related section needs exactly 3 cards (a free tool, then a guide or a second tool, then the service). It has ${cards.length}: ${mix || 'none'}. Check "service" and "related_tools" in the front matter.`);
+  return { heading: post ? 'Keep *reading*' : 'Try another free *tool*', cards };
+}
+
 /* ─── Sections for the layouts that are built from blocks ── */
 const NAV_OF = { black: 'dark', white: 'light', bone: 'light', orange: 'light' };
 function wrapSections(list, prev) {
@@ -432,8 +455,11 @@ function blockSection(p, name, arg, ids) {
     case 'tool': {
       if (!fm.tool) { fail(p.rel, `[[tool]] needs "tool: /tools/<slug>/" in the front matter`); return null; }
       const t = whenLive(p, fm.tool, 'tool card');
-      if (!t) return null;
-      return { surface: 'black', inner: render('components/tool-card', { tool: { url: t.url, title: t.cardTitle, desc: t.description } }) };
+      // every service page also points to the Growth Leak Report: as a line under its own tool card, or as the card when that tool is not built yet
+      const rep = p.url === REPORT_URL ? null : liveUrl(REPORT_URL);
+      const main = t || rep;
+      if (!main) return null;
+      return { surface: 'black', inner: render('components/tool-card', { tool: { url: main.url, title: main.cardTitle, desc: main.description }, report: t && rep ? { url: rep.url } : null }) };
     }
     case 'office':
       if (!OFFICE) { fail(p.rel, '[[office]] could not find the registered office in partials/footer.html'); return null; }
@@ -615,8 +641,11 @@ function renderPage(p) {
   }
   linkRegion += data.sections || '';
   if ((p.layout !== 'hub' && p.layout !== 'page') || (p.layout === 'page' && Array.isArray(fm.related))) {
-    const rel = cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
+    const tr = p.layout === 'tool' ? toolRelated(p) : null;
+    const rel = tr ? cardsSection(tr.heading, [{ name: '', cards: tr.cards }]) : cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
+    // the same rule on the finished HTML: a tool page never goes out with fewer or more than 3 related cards
+    if (tr && ((data.related_section || '').match(/class="list-card/g) || []).length !== 3) fail(p.rel, 'the Related section of a tool page must render exactly 3 cards');
   }
 
   // An open [NEED: ...] note is a note to the owner. It goes into the page as an HTML comment, so a visitor never sees it.
@@ -653,6 +682,7 @@ function renderPage(p) {
     og_type: reading ? 'article' : 'website', og_image: image,
     has_feed: hasFeed, jsonld: jsonld(p, crumbs, image), page_script: script,
     tool_name: p.layout === 'tool' ? p.url.split('/').filter(Boolean).pop() : '',   // read by the analytics code in portfolio.js
+    clarity_on: !clarityOff(p),   // "clarity: off" in the front matter leaves Microsoft Clarity out of that one page
     main, ...fitted,
   });
   return { html, main, linkRegion };
@@ -663,6 +693,60 @@ const GA_TAG = /googletagmanager\.com\/gtag\/js\?id=G-/g;   // the analytics tag
 const CLARITY_TAG = /clarity\.ms\/tag\//g;                  // Microsoft Clarity: the same rule
 const inHead = (html, re) => ((html.split('</head>')[0] || '').match(re) || []).length;
 const inPage = (html, re) => (html.match(re) || []).length;
+const clarityOff = p => String(p.fm.clarity ?? '').toLowerCase() === 'off' || p.fm.clarity === false;
+
+/* The three tracking lines at the top of <head>, read from layouts/base.html: the "ignore me" switch, GA4, Clarity.
+   Every page has to carry them word for word, the switch first. They are also run here, in a pretend browser, on every
+   build: a visitor without the flag must get both tags exactly once, the flag must switch both off, and a browser that
+   blocks localStorage must still be tracked as normal and must never see an error. */
+const headLine = marker => (read('layouts', 'base.html').split('\n').find(l => l.includes(marker)) || '').replace(/^\{\{#if clarity_on\}\}/, '');
+const HEAD = { sw: headLine('/* Ignore me switch'), ga: headLine('/* GA4:'), clarity: headLine('/* Microsoft Clarity:') };
+const headJs = line => line.replace(/^<script>/, '').replace(/<\/script>$/, '');
+function headRun({ host = 'shubhamverma.in', search = '', store = {}, blocked = '' }, lines = [HEAD.sw, HEAD.ga, HEAD.clarity]) {
+  const made = [], logs = [];
+  const no = () => { throw new Error('storage blocked'); };
+  const ls = blocked === 'calls' ? { getItem: no, setItem: no, removeItem: no }
+    : { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  const add = n => { made.push(String(n.src || '')); };
+  const document = { createElement: () => ({}), head: { appendChild: add }, getElementsByTagName: () => [{ parentNode: { insertBefore: add } }] };
+  const win = { location: { hostname: host, search }, console: { log: (...a) => logs.push(a.join(' ')) }, document, Date };
+  if (blocked === 'access') Object.defineProperty(win, 'localStorage', { get: no }); else win.localStorage = ls;
+  win.window = win;
+  let error = '';
+  try { vm.createContext(win); for (const l of lines) vm.runInContext(headJs(l), win); } catch (e) { error = e.message; }
+  return { error, off: win.svInternal === true, ga: made.filter(x => /googletagmanager\.com\/gtag\/js/.test(x)).length, clarity: made.filter(x => /clarity\.ms\/tag\//.test(x)).length, said: logs.some(l => l.includes('[Tracking off: internal visitor]')), flag: store.sv_internal || '' };
+}
+function checkHeadLines() {
+  const where = 'layouts/base.html';
+  if (!HEAD.sw || !HEAD.ga || !HEAD.clarity) { fail(where, 'the "ignore me" switch, the GA4 line or the Clarity line is missing from <head>'); return; }
+  const want = (name, got, exp) => { for (const k of Object.keys(exp)) if (got[k] !== exp[k]) fail(where, `tracking check "${name}": ${k} is ${JSON.stringify(got[k])}, expected ${JSON.stringify(exp[k])}${got.error ? ' (error: ' + got.error + ')' : ''}`); };
+  const on = { error: '', off: false, ga: 1, clarity: 1, said: false }, off = { error: '', off: true, ga: 0, clarity: 0, said: true };
+  want('a normal visitor is tracked', headRun({}), { ...on, flag: '' });
+  want('www host, normal visitor', headRun({ host: 'www.shubhamverma.in' }), on);
+  want('?me=1 switches tracking off and saves the flag', headRun({ search: '?me=1' }), { ...off, flag: '1' });
+  want('?me=1 after another parameter', headRun({ search: '?utm_source=x&me=1' }), { ...off, flag: '1' });
+  want('the saved flag keeps tracking off on later pages', headRun({ store: { sv_internal: '1' } }), { ...off, flag: '1' });
+  want('?me=0 clears the flag and tracking is back', headRun({ search: '?me=0', store: { sv_internal: '1' } }), { ...on, flag: '' });
+  want('a similar parameter does nothing', headRun({ search: '?name=1&theme=1' }), { ...on, flag: '' });
+  want('localStorage calls blocked: tracked as normal, no error', headRun({ blocked: 'calls' }), on);
+  want('localStorage itself blocked: tracked as normal, no error', headRun({ blocked: 'access' }), on);
+  want('localStorage blocked with ?me=1: off for this page, no error', headRun({ search: '?me=1', blocked: 'access' }), off);
+  want('off the live site nothing loads', headRun({ host: 'localhost' }), { error: '', ga: 0, clarity: 0 });
+  want('Clarity left out of a page: GA4 still loads', headRun({}, [HEAD.sw, HEAD.ga]), { error: '', ga: 1, clarity: 0 });
+}
+checkHeadLines();
+// the three lines in one page: all there, word for word, the switch above the two tags (Clarity may be left out on purpose)
+function headProblem(html, noClarity) {
+  const head = html.split('</head>')[0] || '';
+  const count = l => html.split(l).length - 1;
+  if (count(HEAD.sw) !== 1 || !head.includes(HEAD.sw)) return 'the "ignore me" switch has to be in <head> exactly once, word for word as in layouts/base.html';
+  if (count(HEAD.ga) !== 1 || !head.includes(HEAD.ga) || inPage(html, GA_TAG) !== 1) return 'the GA4 line has to be in <head> exactly once, word for word as in layouts/base.html';
+  if (noClarity) { if (inPage(html, CLARITY_TAG) !== 0) return 'this page has "clarity: off", but the Microsoft Clarity tag is in it'; }
+  else if (count(HEAD.clarity) !== 1 || !head.includes(HEAD.clarity) || inPage(html, CLARITY_TAG) !== 1) return 'the Microsoft Clarity line has to be in <head> exactly once, word for word as in layouts/base.html';
+  if (head.indexOf(HEAD.sw) > head.indexOf(HEAD.ga) || (!noClarity && head.indexOf(HEAD.sw) > head.indexOf(HEAD.clarity))) return 'the "ignore me" switch has to come before the GA4 and Clarity lines';
+  if (html.split('sv_internal').length !== HEAD.sw.split('sv_internal').length) return 'sv_internal should appear only in the "ignore me" switch';
+  return '';
+}
 const DASH = /[\u2013\u2014]/;
 function dashWhere(text) {
   const i = text.search(DASH);
@@ -746,8 +830,8 @@ function checkPage(p, r) {
   // a [NEED] note may only ever reach a visitor's browser inside an HTML comment
   if (/\[NEED\b/.test(r.html.replace(/<!--[\s\S]*?-->/g, ''))) fail(where, 'a [NEED: ...] note would be visible in the built page. Notes work in the page body only, not in the title, description or other front matter.');
   if (/="[^"<>]*<!--NEED/.test(r.html)) fail(where, 'a [NEED: ...] note sits inside an HTML attribute. Move it into the text.');
-  if (inPage(r.html, GA_TAG) !== 1 || inHead(r.html, GA_TAG) !== 1) fail(where, 'the GA4 tag has to be in <head> exactly once. It comes from layouts/base.html.');
-  if (inPage(r.html, CLARITY_TAG) !== 1 || inHead(r.html, CLARITY_TAG) !== 1) fail(where, 'the Microsoft Clarity tag has to be in <head> exactly once. It comes from layouts/base.html.');
+  const headBad = headProblem(r.html, clarityOff(p));
+  if (headBad) fail(where, headBad + '.');
   if (DASH.test(p.raw)) fail(where, `an em dash or en dash appears in the source, near "${dashWhere(p.raw)}"`);
   else if (DASH.test(r.html)) fail(where, `an em dash or en dash appears in the built page, near "${dashWhere(r.html)}"`);
 
@@ -817,8 +901,7 @@ for (const f of staticPages) {
   }
   if (DASH.test(text) && !DASH.test(before)) fail(f, `the build would add an em dash or en dash, near "${dashWhere(text)}"`);
   if (linkToClosed(text)) fail(f, `links to ${linkToClosed(text)}, which lists nothing yet. Take the link out; the footer link comes back by itself once that section has a published page.`);
-  if (inPage(text, GA_TAG) !== 1 || inHead(text, GA_TAG) !== 1) fail(f, 'the GA4 tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
-  if (inPage(text, CLARITY_TAG) !== 1 || inHead(text, CLARITY_TAG) !== 1) fail(f, 'the Microsoft Clarity tag has to be in <head> exactly once. Copy the one line from layouts/base.html.');
+  if (headProblem(text, false)) fail(f, headProblem(text, false) + '. Copy the first three <script> lines of <head> from layouts/base.html.');
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);
