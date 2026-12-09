@@ -22,6 +22,7 @@ import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { coverSpec, drawCover, COVER_DIR, MAX_BYTES } from './covers.mjs';
+import { KEY as INDEXNOW_KEY, KEY_FILE as INDEXNOW_FILE } from './indexnow.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://shubhamverma.in';
@@ -107,6 +108,20 @@ function openOutside(html) {
 function outsideLinkProblem(html) {
   let bad = '';
   outsideScripts(html, part => { for (const m of part.matchAll(/<a\b[^>]*>/g)) if (!bad && leavesSite(hrefOf(m[0])) && !(/\starget="_blank"/.test(m[0]) && /\srel="[^"]*\bnoopener\b[^"]*"/.test(m[0]))) bad = hrefOf(m[0]); return part; });
+  return bad;
+}
+// the other half of the rule: a link to one of this site's own pages never opens a new tab ('' when none does)
+function ownTabProblem(html) {
+  let bad = '';
+  outsideScripts(html, part => {
+    for (const m of part.matchAll(/<a\b[^>]*>/g)) {
+      const href = hrefOf(m[0]);
+      const own = /^(?:https?:)?\/\//i.test(href) ? OWN_HOSTS.has((/^(?:https?:)?\/\/([^/?#]+)/i.exec(href) || [])[1]?.toLowerCase()) : /^[/#.]|^[a-z0-9_-]+\.html/i.test(href);
+      const isPage = /(^|\/)[^/.?#]*([?#].*)?$|\.html([?#].*)?$/i.test(href);       // a page, not a file such as a PDF
+      if (!bad && own && isPage && /\starget="_blank"/.test(m[0])) bad = href;
+    }
+    return part;
+  });
   return bad;
 }
 // the same rule for links a script writes into the page: an <a ...> inside a .js file
@@ -370,6 +385,25 @@ const listKinds = p => [...p.body.matchAll(/^\[\[list:\s*(\w+)/gm)].map(m => m[1
 const closed = new Set(live.filter(p => p.isIndex && !listKinds(p).some(k => LIST_PICK[k] && live.some(q => LIST_PICK[k](q) && isReal(q)))).map(p => p.url));
 const linkable = url => exists.has(url) && !closed.has(url);
 const linkToClosed = html => [...closed].find(url => new RegExp(`<a\\s[^>]*href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["#?]`).test(html)) || '';
+
+/* ─── List pages that describe themselves ───────────── */
+// A list page may write {sections}, {Sections} and {Actions} in its title, description, h1 and answer. The build fills
+// them from the lists on that page that have something to show, so the words always match the page: "guides and free
+// tools" today, and "topics" and "case notes" join by themselves on the build that first shows those sections.
+const LIST_WORDS = { guides: ['guides', 'read a guide'], posts: ['guides', 'read a guide'], tools: ['free tools', 'open a tool'], hubs: ['topics', 'pick a topic'], cases: ['case notes', 'read how the work went'], services: ['services', 'see a service'] };
+const listShows = kind => (kind === 'guides' ? posts.some(isReal) : !!LIST_PICK[kind] && live.some(LIST_PICK[kind]));
+const inWords = (list, last) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} ${last} ${list[list.length - 1]}`);
+const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+for (const p of live.filter(q => q.isIndex)) {
+  const keys = ['title', 'description', 'h1', 'answer'].filter(k => /\{(sections|Sections|Actions)\}/.test(String(p.fm[k] ?? '')));
+  if (!keys.length) continue;
+  const kinds = [...new Set(listKinds(p))].filter(k => LIST_WORDS[k]);
+  const shown = kinds.filter(listShows);
+  const use = shown.length ? shown : kinds;              // a page with nothing to list yet says what it is for
+  const sections = inWords(use.map(k => LIST_WORDS[k][0]), 'and'), actions = inWords(use.map(k => LIST_WORDS[k][1]), 'or');
+  for (const k of keys) p.fm[k] = String(p.fm[k]).replace(/\{sections\}/g, sections).replace(/\{Sections\}/g, capital(sections)).replace(/\{Actions\}/g, capital(actions));
+  shape(p);
+}
 
 /* ─── Regions the build fills in hand made pages ────── */
 // <!-- build:name ... --> ... <!-- /build:name -->   Everything between the two markers is replaced.
@@ -982,6 +1016,7 @@ function checkPage(p, r) {
   // a link to another site opens in a new tab
   const sameTab = outsideLinkProblem(r.html);
   if (sameTab) fail(where, `the link to ${sameTab} leaves the site but would open in the same tab. It needs target="_blank" rel="noopener".`);
+  if (ownTabProblem(r.html)) fail(where, `the link to ${ownTabProblem(r.html)} is one of this site's own pages, so it has to open in the same tab. Take target="_blank" off it.`);
   // links: everything internal has to exist
   const hrefs = [...r.html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
   for (const href of new Set(hrefs)) {
@@ -1052,9 +1087,12 @@ for (const f of staticPages) {
   if (linkToClosed(text)) fail(f, `links to ${linkToClosed(text)}, which lists nothing yet. Take the link out; the footer link comes back by itself once that section has a published page.`);
   if (headProblem(text, false)) fail(f, headProblem(text, false) + '. Copy the first three <script> lines of <head> from layouts/base.html.');
   if (outsideLinkProblem(text)) fail(f, `the link to ${outsideLinkProblem(text)} leaves the site but would open in the same tab. Add target="_blank" rel="noopener" to it.`);
+  if (ownTabProblem(text)) fail(f, `the link to ${ownTabProblem(text)} is one of this site's own pages, so it has to open in the same tab. Take target="_blank" off it.`);
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);
+// IndexNow: search engines only accept what the workflow sends while the key file sits at the site root and holds the key
+if (!fs.existsSync(at(INDEXNOW_FILE)) || read(INDEXNOW_FILE).trim() !== INDEXNOW_KEY) fail(INDEXNOW_FILE, 'the IndexNow key file is missing or does not hold the key. It has to contain exactly the KEY from scripts/indexnow.mjs.');
 // links that scripts write into a page follow the same rule
 for (const f of ['portfolio.js', ...(fs.existsSync(at('js')) ? fs.readdirSync(at('js')).filter(n => n.endsWith('.js')).map(n => `js/${n}`) : [])]) {
   const bad = fs.existsSync(at(f)) ? scriptLinkProblem(read(f)) : '';

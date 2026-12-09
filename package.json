@@ -7,7 +7,8 @@
     "check": "node scripts/build.mjs --check",
     "partials": "node scripts/sync-partials.mjs",
     "names": "node scripts/names.mjs",
-    "tools": "node scripts/tools.mjs"
+    "tools": "node scripts/tools.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

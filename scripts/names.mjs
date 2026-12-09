@@ -24,6 +24,8 @@ const SEED_THIRD_PARTY = [
   'Google Sheet', 'Google Sheets', 'Excel', 'WhatsApp Business Platform', 'WhatsApp Business',
   // named on the comparison pages (outside products and plans, as market data)
   'Lead Manager', 'BuyLeads', 'TrustSEAL Pro', 'Maximiser Pro', 'SME Biz Connect', 'SME Biz Plus', 'SME Biz Growth', 'SME Biz PRO', 'JD Mart', 'Business Standard', 'Zoho CRM', 'Zoho CRM Standard', 'Zoho CRM Professional', 'Zoho Marketplace', 'Bigin', 'Bigin Express', 'TeleCRM', 'Meta Verified', 'GB WhatsApp',
+  // named on the guide pages (sources, and IndiaMART and Google screens)
+  'Gartner', 'Wunderman Thompson', 'B2B Future Shopper Report', 'PIB', 'Udyam', 'Udyam Assist Platform', 'PNS', 'BuyLead Preferences', 'Not Relevant', 'Search Console', 'URL Inspection', 'PageSpeed Insights',
 ];
 const SEED_ORDINARY = [
   // places
@@ -56,6 +58,8 @@ const SEED_ORDINARY = [
   // the five statuses in the lead register template
   'New', 'Contacted', 'Quoted', 'Won', 'Lost',
   'automation', 'automations', 'telecalling', 'telecaller', 'telecallers', 'upsell', 'checklist', 'checklists', 'webinar', 'webinars',
+  // short forms and screen labels on the guide pages
+  'OTP', 'FY',
 ];
 const CAUTION = {
   'Kush Mehra': 'photo caption only, never as a client',

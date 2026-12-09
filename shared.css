@@ -1377,14 +1377,13 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
 /* The lead card of a list (the featured guide on /resources/): 2 or 3 columns wide, its cover beside the words.
    On a phone it is a card like the rest. */
 @media (min-width: 768px) {
-  .list-card.is-wide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; column-gap: 44px; }
+  .list-card.is-wide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 44px; }
   .list-card.span-2 { grid-column: span 2; }
   .list-card.span-3 { grid-column: 1 / -1; }
   .list-card.is-wide > .list-cover { grid-column: 1; grid-row: 1 / -1; align-self: center; margin-bottom: 0; }
-  .list-card.is-wide > .list-kind, .list-card.is-wide > .list-title, .list-card.is-wide > .list-desc, .list-card.is-wide > .list-go { grid-column: 2; }
-  .list-card.is-wide > .list-kind { grid-row: 1; align-self: end; }
+  .list-card.is-wide > .list-desc, .list-card.is-wide > .list-go { grid-column: 2; }
   .list-card.is-wide > .list-desc { grid-row: 2; font-size: 1.05rem; max-width: 46ch; }
-  .list-card.is-wide > .list-go { grid-row: 3; align-self: start; }
+  .list-card.is-wide > .list-go { grid-row: 3; }
 }
 @media (max-width: 900px) { .list-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 767px) {

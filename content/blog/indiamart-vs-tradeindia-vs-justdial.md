@@ -1,5 +1,6 @@
 ---
 layout: comparison
+featured: true
 url: /blog/indiamart-vs-tradeindia-vs-justdial/
 title: "IndiaMART vs TradeIndia vs JustDial | Shubham Verma"
 description: "IndiaMART vs TradeIndia vs JustDial for manufacturers: who searches on each, the listed prices, how an enquiry is shared, and which one to test first."
@@ -11,6 +12,7 @@ hub: b2b-leads
 service: b2b-lead-generation-for-manufacturers
 tool: /tools/indiamart-vs-website-calculator/
 date: 2026-12-09
+updated: 2026-12-09
 related:
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
 ---
@@ -27,7 +29,7 @@ Every number below comes from the portal's own pages or its own results. I check
 | Who searches there | Business buyers across India. It calls itself India's largest online B2B marketplace. | Business buyers, and buyers abroad looking for Indian suppliers and exporters. | People looking for a business near them. It calls itself a local search engine company. |
 | Size, in its own numbers | 2.17 lakh paying suppliers. 2.7 crore unique business enquiries in July to September 2026. | 11.4 million+ registered users. | 57.4 million active listings and 6,56,520 active paid campaigns at 30 September 2026. |
 | Lowest listed price | Rs 40,000 a year before taxes, for the Mini Dynamic Catalogue. | Rs 48,999 for SME Biz Connect. The page does not give the term or say if tax is included. | Not covered on this page. |
-| Is one enquiry shared with other sellers? | Yes. A BuyLead goes to suppliers of that product, until a 6th supplier buys it or the third day arrives. | Yes. The buyer's form has a box to send the enquiry to other suppliers of similar products. | Not covered on this page. |
+| Is one enquiry shared with other sellers? | Yes. A BuyLead goes to suppliers of that product, until a 6th supplier buys it, the buyer closes it, the third day arrives, or a complaint is made against the buyer. | Yes. The buyer's form has a box to send the enquiry to other suppliers of similar products. | Not covered on this page. |
 | Can you push back on a wrong lead? | You can mark a BuyLead as not relevant. IndiaMART says it uses that feedback. | Its help page says there is no procedure to block unrelated enquiries. | Not covered on this page. |
 | Test it first if | You sell to other businesses across India. | Export enquiries matter to you. | Your buyers are in your own city. |
 
@@ -43,7 +45,7 @@ It publishes prices for some of its packages. Three of them, all before taxes:
 - [TrustSEAL Pro](https://corporate.indiamart.com/trustseal-pro/): Rs 60,000 a year.
 - [Maximiser Pro](https://corporate.indiamart.com/maximiser/): Rs 85,000 a year.
 
-The part owners miss is how an enquiry travels. IndiaMART says a [BuyLead](https://help.indiamart.com/knowledge-base/buy-lead) is a buyer's requirement that it filters and shares with the suppliers dealing in that product. Its help page on [BuyLead expiry](https://help.indiamart.com/knowledge-base/buy-lead-expiry-on-seller-portal/) says a BuyLead expires when a 6th supplier buys it, or on the third day after it was posted.
+The part owners miss is how an enquiry travels. IndiaMART says a [BuyLead](https://help.indiamart.com/knowledge-base/buy-lead) is a buyer's requirement that it filters and shares with the suppliers dealing in that product. Its help page on [BuyLead expiry](https://help.indiamart.com/knowledge-base/buy-lead-expiry-on-seller-portal/) says a BuyLead expires when a 6th supplier buys it, when the buyer marks it expired, on the third day after it was posted, or when IndiaMART receives a complaint against the buyer.
 
 So the buyer can hear from other sellers too, and compare on price. That is how the portal is built. It is not a fault in your listing.
 
@@ -126,7 +128,7 @@ Not at the start. Each paid listing needs someone to call its leads. Test the on
 
 ### Why do so many portal enquiries only ask for a price?
 
-Because the enquiry is shared. IndiaMART says a BuyLead goes to the suppliers dealing in that product, and it expires only when a 6th supplier buys it or on the third day. TradeIndia's buyer form can send one enquiry to other suppliers. The buyer is comparing sellers.
+Because the enquiry is shared. IndiaMART says a BuyLead goes to the suppliers dealing in that product, and it expires when a 6th supplier buys it, when the buyer marks it expired, on the third day, or when a complaint is made against the buyer. TradeIndia's buyer form can send one enquiry to other suppliers. The buyer is comparing sellers.
 
 ## What to do *next*
 

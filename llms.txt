@@ -44,10 +44,13 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 - [WhatsApp Business API cost calculator (INR, vendor neutral)](https://shubhamverma.in/tools/whatsapp-api-cost-calculator/): WhatsApp Business API cost in India, worked out in INR from your own message volumes. Vendor neutral: Meta's charges, your provider's markup and GST.
 
 ## Best posts
-- [CRM or spreadsheet for IndiaMART leads?](https://shubhamverma.in/blog/crm-vs-spreadsheet-for-indiamart-leads/): Do you need a CRM for IndiaMART leads? A sheet, IndiaMART's Lead Manager and a CRM compared on cost, how leads get in, reminders, and when to move up.
-- [Growth consultant vs marketing agency: what an Indian SME actually needs](https://shubhamverma.in/blog/growth-consultant-vs-marketing-agency/): Growth consultant vs marketing agency for an Indian SME: what each one does, who owns the order number, where each goes wrong, and which to hire first.
 - [IndiaMART vs TradeIndia vs JustDial: which brings real B2B leads?](https://shubhamverma.in/blog/indiamart-vs-tradeindia-vs-justdial/): IndiaMART vs TradeIndia vs JustDial for manufacturers: who searches on each, the listed prices, how an enquiry is shared, and which one to test first.
+- [CRM or spreadsheet for IndiaMART leads?](https://shubhamverma.in/blog/crm-vs-spreadsheet-for-indiamart-leads/): Do you need a CRM for IndiaMART leads? A sheet, IndiaMART's Lead Manager and a CRM compared on cost, how leads get in, reminders, and when to move up.
+- [Why your factory website gets no enquiries](https://shubhamverma.in/blog/factory-website-no-enquiries/): Why a factory website gets no enquiries: buyers cannot find it, do not trust it, or cannot reach you from it. A short check using Google's own tools.
+- [Growth consultant vs marketing agency: what an Indian SME actually needs](https://shubhamverma.in/blog/growth-consultant-vs-marketing-agency/): Growth consultant vs marketing agency for an Indian SME: what each one does, who owns the order number, where each goes wrong, and which to hire first.
+- [How to market a manufacturing business when all customers come from referrals](https://shubhamverma.in/blog/how-to-market-a-manufacturing-business/): How to market a manufacturing business that lives on referrals: get found on Google, catch every enquiry, then add one channel at a time.
 - [WhatsApp Business app vs API: which one does a distributor led business need?](https://shubhamverma.in/blog/whatsapp-business-app-vs-api/): WhatsApp Business app vs API for a business that sells through dealers: cost, team access, bulk messages, bans, and when moving to the API makes sense.
+- [Why your IndiaMART leads are not converting](https://shubhamverma.in/blog/why-indiamart-leads-not-converting/): Why IndiaMART leads do not convert: the enquiry is shared, replies are slow, and settings pull in wrong buyers. What IndiaMART itself says, and the fixes.
 
 ## Contact
 - Website: https://shubhamverma.in

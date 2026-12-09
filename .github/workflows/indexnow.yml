@@ -1,0 +1,55 @@
+# After every push to main: tell search engines (IndexNow) which pages are new or changed.
+# The work is in scripts/indexnow.mjs. It waits until the live site serves the new pages,
+# never sends a noindex page, and writes what it sent to the file indexnow.log on the
+# branch "indexnow-log". That branch holds only the log; the site is built from main.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write        # only used to save the log to the indexnow-log branch
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Read the log of earlier sends
+        run: |
+          mkdir -p "$RUNNER_TEMP/indexnow"
+          if git fetch --quiet origin indexnow-log:indexnow-log 2>/dev/null; then
+            git show indexnow-log:indexnow.log > "$RUNNER_TEMP/indexnow/indexnow.log"
+          fi
+
+      - name: Send new and changed pages
+        run: node scripts/indexnow.mjs --send --log "$RUNNER_TEMP/indexnow/indexnow.log" --before "${{ github.event.before }}"
+
+      - name: Save the log
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/indexnow/indexnow.log" ] || exit 0
+          if git show-ref --verify --quiet refs/heads/indexnow-log; then
+            git worktree add --quiet "$RUNNER_TEMP/log-branch" indexnow-log
+          else
+            git worktree add --quiet --detach "$RUNNER_TEMP/log-branch"
+            git -C "$RUNNER_TEMP/log-branch" checkout --quiet --orphan indexnow-log
+            git -C "$RUNNER_TEMP/log-branch" rm -rf --quiet .
+          fi
+          cp "$RUNNER_TEMP/indexnow/indexnow.log" "$RUNNER_TEMP/log-branch/indexnow.log"
+          cd "$RUNNER_TEMP/log-branch"
+          git add indexnow.log
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "IndexNow log"
+          git push --quiet origin indexnow-log
