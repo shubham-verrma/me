@@ -32,6 +32,7 @@ const SEED_THIRD_PARTY = [
   'SPJIMR', 'PwC India', 'PwC', 'John Ward', 'Family Business Magazine', 'Virasat', 'RBI', 'KYC Directions', 'KYC', 'Director Identification Number', 'Registrar', 'LLP', 'LLP Act', 'Partnership Act', 'Companies Act', 'Acts', 'Permanent Account Number',
   'Notification 05/2026 Central Tax', 'Central Tax', 'FORM GST ITC', 'FORM GST REG', 'Circular', 'CA', 'GSTIN',
   'CGTMSE', 'PMEGP', 'ZED', 'Haryana Interest Subsidy Scheme', 'Haryana Capital Investment Subsidy Scheme', 'Directorate of MSME', 'Directorate', 'Director General', 'Administrative Secretary', 'Industries and Commerce', 'Haryana Government Gazette',
+  'Harvard Business Review', 'How Part-Time Senior Leaders Can Help Your Business', "Employees' Provident Funds Scheme", 'Code on Social Security', 'Code', 'Labour Codes', 'Ministry of Labour and Employment', 'Press Information Bureau',
   'TRAI', 'BIS', 'CBIC', 'CGST Act', 'Lok Sabha', 'Quality Control Order', 'Procurement and Marketing Support', 'Development Commissioner', 'Lead Response Management Study', 'InsideSales', 'InsideSales.com', 'National Sales Executives Association', 'Sales and Marketing Executives International', 'Set Reminder', 'Remind',
 ];
 const SEED_ORDINARY = [

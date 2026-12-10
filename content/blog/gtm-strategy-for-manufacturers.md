@@ -8,6 +8,7 @@ h1: "Go to market strategy for Indian manufacturers: what do you do in the first
 crumb: Go to market strategy for manufacturers
 answer: "A go to market strategy for a manufacturing business comes down to one rule: talk to buyers before you spend. At Exly I interviewed 30+ top creators before building a new vertical, then took on 4 a quarter. Days 1 to 30, talk to buyers. Days 31 to 60, sell to one narrow segment. Days 61 to 90, measure weekly."
 hub: gtm-strategy
+subtopic: "How do you plan a launch?"
 service: go-to-market-strategy
 tool: /tools/growth-leak-report/
 date: 2026-12-10

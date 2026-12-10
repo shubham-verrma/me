@@ -8,6 +8,7 @@ h1: "Growth consultant vs marketing agency: what an Indian SME actually *needs*"
 crumb: Growth consultant vs marketing agency
 answer: "Growth consultant vs marketing agency: an agency runs a channel, such as ads or SEO. A consultant decides what to run, fixes where enquiries leak and judges the result. If you know exactly what you need run, hire an agency. If you pay for marketing and cannot tell what it brings, start with a consultant."
 hub: gtm-strategy
+subtopic: "Who should run your marketing?"
 service: fractional-cmo
 tool: /tools/growth-leak-report/
 date: 2026-12-09

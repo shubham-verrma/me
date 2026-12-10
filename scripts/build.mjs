@@ -32,7 +32,7 @@ const read = (...p) => fs.readFileSync(at(...p), 'utf8');
 
 const LAYOUTS = ['service', 'location', 'post', 'comparison', 'tool', 'hub', 'case', 'page'];
 const READING = new Set(['post', 'comparison', 'case']);              // one calm text column
-const AUTHORED = new Set(['service', 'location', 'post', 'comparison', 'case', 'tool']);
+const AUTHORED = new Set(['service', 'location', 'post', 'comparison', 'case', 'tool', 'hub']);
 const DATED = new Set(['post', 'comparison', 'case']);
 const NO_RUPEE_PRICES = new Set(['service', 'location']);
 // Urls that pages may link to before they are built: the build warns instead of failing. Empty now that /about/ exists.
@@ -226,9 +226,12 @@ const OFFICE = (() => {
 })();
 const LINKEDIN = (partial.footer.match(/https:\/\/www\.linkedin\.com\/in\/[^"\/]+\//) || [])[0];
 if (!WA || !MAIL || !LINKEDIN) throw new Error('build: could not read the WhatsApp number, email or LinkedIn link from partials/footer.html. Run `npm run partials`.');
-const AUTHOR_PHOTO = fs.existsSync(at('journey', 'shubham-verma.webp'))
-  ? { photo: '/journey/shubham-verma.webp', photo_alt: 'Shubham Verma' }
-  : { photo: '/website logo/logo_monogram_dark.png', photo_alt: 'Shubham Verma monogram' };
+// The author's portrait: the webp shows in the author box, the jpg is the "image" of the Person in the structured data.
+// Both are 800 x 800, cropped and centred. The one on the page stays under 100 KB.
+const AUTHOR_PHOTO = { photo: '/journey/shubham-verma.webp', photo_alt: 'Shubham Verma' };
+const PERSON_IMAGE = '/journey/shubham-verma.jpg';
+for (const f of [AUTHOR_PHOTO.photo, PERSON_IMAGE]) if (!fs.existsSync(at(...f.split('/').filter(Boolean)))) throw new Error(`build: ${f} is missing. The author box and the Person in the structured data both need it.`);
+if (fs.statSync(at('journey', 'shubham-verma.webp')).size > 100 * 1024) throw new Error('build: journey/shubham-verma.webp is over 100 KB. The author photo on the page must stay under 100 KB.');
 
 const manifestPath = at('scripts', 'build-manifest.json');
 const manifestWas = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
@@ -653,7 +656,10 @@ function listSection(p, kind, heading, opts = []) {
   if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use guides, posts, tools, cases, services or hubs.`); return null; }
   // "report-first" after the heading puts the Growth Leak Report at the head of a tool list
   const lead = q => (opts.includes('report-first') && q.url === REPORT_URL ? 0 : 1);
-  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => lead(a) - lead(b) || a.url.localeCompare(b.url))).map(q => card(q)) }]);
+  // topic hubs keep the order of the plan (the same order the descriptions name them in), every other list is by URL
+  const planOrder = Object.keys(TOPIC_WORDS);
+  const rank = q => (kind === 'hubs' ? (planOrder.indexOf(q.hub) + 1) || planOrder.length + 1 : 0);
+  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => lead(a) - lead(b) || rank(a) - rank(b) || a.url.localeCompare(b.url))).map(q => card(q)) }]);
 }
 function blockSection(p, name, arg, ids) {
   const fm = p.fm;
@@ -770,7 +776,7 @@ function homePerson() {
   try { person = (JSON.parse(m[1])['@graph'] || []).find(n => n['@type'] === 'Person' && n['@id'] === `${SITE}/#person`); } catch { /* reported below */ }
   return person || null;
 }
-const personRef = () => ({ '@type': 'Person', '@id': `${SITE}/#person`, name: 'Shubham Verma', url: aboutLive() ? `${SITE}/about/` : `${SITE}/` });
+const personRef = () => ({ '@type': 'Person', '@id': `${SITE}/#person`, name: 'Shubham Verma', url: aboutLive() ? `${SITE}/about/` : `${SITE}/`, image: SITE + PERSON_IMAGE });
 function jsonld(p, crumbs, image) {
   const graph = [];
   const base = { '@id': p.canonical + '#main', url: p.canonical, name: p.h1Plain, description: p.description };
@@ -855,7 +861,6 @@ function renderPage(p) {
     data.content_html = parts.map((part, i) => `          <div class="md${i ? ' rv' : ''}">\n${indent(part, 12)}\n          </div>`).join('\n');
     const heads = [...parts.join('\n').matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(m => ({ id: m[1], text: plain(m[2]) }));
     data.toc = reading && heads.length >= 3 ? heads : [];
-    if (p.layout === 'hub') data.show_author = false;
     linkRegion += data.content_html;
     prev = { surface: 'white' };
   }

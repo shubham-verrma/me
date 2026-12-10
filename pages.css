@@ -88,7 +88,7 @@
 
 /* ── Author block ────────────────────────────────── */
 .author-box { border-top: 3px solid var(--black); padding-top: 26px; margin-top: 72px; display: flex; gap: 22px; align-items: flex-start; max-width: 70ch; }
-.author-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.author-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center; flex-shrink: 0; }
 .author-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); }
 .author-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); margin: 2px 0 8px; }
 .author-bio { font-size: 1rem; line-height: 1.7; color: var(--ink-60); max-width: 60ch; }

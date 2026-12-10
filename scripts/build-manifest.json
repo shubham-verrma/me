@@ -4,6 +4,7 @@
     "about/index.html",
     "blog/crm-vs-spreadsheet-for-indiamart-leads/index.html",
     "blog/factory-website-no-enquiries/index.html",
+    "blog/fractional-cmo-vs-full-time-marketing-head/index.html",
     "blog/growth-consultant-vs-marketing-agency/index.html",
     "blog/gtm-strategy-for-manufacturers/index.html",
     "blog/how-fast-to-respond-to-indiamart-enquiry/index.html",
@@ -35,6 +36,7 @@
     "tools/lead-register-template/index.html",
     "tools/whatsapp-api-cost-calculator/index.html",
     "topics/b2b-leads/index.html",
+    "topics/gtm-strategy/index.html",
     "topics/sales-systems/index.html"
   ],
   "covers": {
@@ -51,6 +53,11 @@
     "assets/covers/blog-factory-website-no-enquiries-4x3.webp": "213e99566c5b",
     "assets/covers/blog-factory-website-no-enquiries.png": "213e99566c5b",
     "assets/covers/blog-factory-website-no-enquiries.webp": "213e99566c5b",
+    "assets/covers/blog-fractional-cmo-vs-full-time-marketing-head-16x9.webp": "1df2ac8da458",
+    "assets/covers/blog-fractional-cmo-vs-full-time-marketing-head-1x1.webp": "1df2ac8da458",
+    "assets/covers/blog-fractional-cmo-vs-full-time-marketing-head-4x3.webp": "1df2ac8da458",
+    "assets/covers/blog-fractional-cmo-vs-full-time-marketing-head.png": "1df2ac8da458",
+    "assets/covers/blog-fractional-cmo-vs-full-time-marketing-head.webp": "1df2ac8da458",
     "assets/covers/blog-growth-consultant-vs-marketing-agency-16x9.webp": "6a23625d857c",
     "assets/covers/blog-growth-consultant-vs-marketing-agency-1x1.webp": "6a23625d857c",
     "assets/covers/blog-growth-consultant-vs-marketing-agency-4x3.webp": "6a23625d857c",
@@ -143,6 +150,8 @@
     "assets/covers/tools.png": "1890df91090c",
     "assets/covers/topics-b2b-leads.png": "28cf21d0b14e",
     "assets/covers/topics-b2b-leads.webp": "28cf21d0b14e",
+    "assets/covers/topics-gtm-strategy.png": "58e0df7b8c30",
+    "assets/covers/topics-gtm-strategy.webp": "58e0df7b8c30",
     "assets/covers/topics-sales-systems.png": "98bcc05ee1ae",
     "assets/covers/topics-sales-systems.webp": "98bcc05ee1ae"
   }
