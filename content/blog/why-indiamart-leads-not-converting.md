@@ -1,5 +1,6 @@
 ---
 layout: post
+featured: true
 url: /blog/why-indiamart-leads-not-converting/
 title: "Why your IndiaMART leads are not converting | Shubham Verma"
 description: "Why IndiaMART leads do not convert: the enquiry is shared, replies are slow, and settings pull in wrong buyers. What IndiaMART itself says, and the fixes."

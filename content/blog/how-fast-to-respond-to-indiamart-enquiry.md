@@ -1,5 +1,6 @@
 ---
 layout: post
+featured: true
 url: /blog/how-fast-to-respond-to-indiamart-enquiry/
 title: "How fast to respond to an IndiaMART enquiry? | Shubham Verma"
 description: "How quickly to respond to an IndiaMART enquiry: call within the hour, quote the same day. What IndiaMART itself says, target times, and how to hit them."

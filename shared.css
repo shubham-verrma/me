@@ -98,6 +98,8 @@ section { position: relative; }
   letter-spacing: -0.035em;
   line-height: 1.0;
 }
+/* words that stay on one line together, so a heading never ends on a lone word */
+.nb { white-space: nowrap; }
 .lead { font-family: 'Manrope', sans-serif; font-size: clamp(1.15rem, 1.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.5; }
 .label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4; }
 
@@ -159,7 +161,10 @@ nav.nav-light .burger.open span { background: var(--white); }
   nav { padding-left: 20px; padding-right: 20px; }
   .nav-links, .nav-btn { display: none; }
   .burger { display: flex; }
-  .nav-logo img { height: 28px; }
+  /* The logo PNG is 700 by 320 with the wordmark in its middle 338 by 124 (from 180, 98), so at 34px high the wordmark
+     was only 36px wide. Here the link is a window on the wordmark alone, 92px wide, with 2px of air around it. */
+  .nav-logo { width: 96px; height: 38px; overflow: hidden; }
+  .nav-logo img { width: 190.5px; height: auto; max-width: none; margin: -24.7px 0 0 -47px; }
 }
 
 /* ── Mobile overlay (full screen black) ──────────── */
@@ -726,7 +731,7 @@ html.pin-mode .num-wrap { overflow: hidden; }
 }
 .jcard-blurb { font-size: .88rem; color: var(--ink-60); line-height: 1.65; flex: 1; margin-bottom: 22px; transition: color .5s var(--ease); }
 .jcard-foot {
-  display: flex; align-items: flex-end; justify-content: space-between;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
   border-top: 1px solid var(--ink-12); padding-top: 16px;
   transition: border-color .5s var(--ease);
 }
@@ -736,6 +741,7 @@ html.pin-mode .num-wrap { overflow: hidden; }
 }
 .jcard-stat-l { font-family: 'Manrope', sans-serif; font-size: .75rem; font-weight: 600; color: var(--ink-mute); margin-top: 4px; transition: color .5s var(--ease); }
 .jcard-arrow {
+  flex-shrink: 0; white-space: nowrap;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: .82rem; font-weight: 600;
   padding: 8px 18px; border-radius: var(--r-pill);
@@ -833,6 +839,9 @@ html.pin-mode .num-wrap { overflow: hidden; }
   color: var(--white);
 }
 .cn-l { font-family: 'Manrope', sans-serif; font-size: .8rem; font-weight: 600; color: var(--paper-mute); margin-top: 6px; }
+/* a case with no number carries a short word in the number's place */
+.cn-v.cn-word { font-size: clamp(1.9rem, 3vw, 2.8rem); letter-spacing: -0.03em; line-height: 1; }
+.cn-word + .cn-l { margin-top: 10px; }
 @media (max-width: 767px) {
   .case-row { grid-template-columns: 1fr; gap: 28px; padding: 32px 26px; margin-bottom: 20px; }
   .case-nums { flex-direction: row; gap: 28px; }
@@ -841,7 +850,9 @@ html.pin-mode .num-wrap { overflow: hidden; }
 
 /* ── Process (white) ─────────────────────────────── */
 .proc-grid { margin-top: 0; }
-.proc-left { max-width: 680px; margin-bottom: 72px; }
+/* the heading keeps its two lines at every width (the paragraph under it has its own measure) */
+.proc-left { margin-bottom: 72px; }
+.proc-left .sec-h2 { white-space: nowrap; }
 .proc-left p { margin-top: 18px; font-size: 1.02rem; color: var(--ink-60); line-height: 1.7; max-width: 52ch; }
 .proc-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .pstep { display: block; }
@@ -1056,8 +1067,8 @@ footer {
 footer { flex-wrap: wrap; }
 footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
 @media (max-width: 540px) {
-  footer { flex-direction: column; gap: 16px; text-align: center; padding: 28px 24px; }
-  .f-links { justify-content: center; }
+  footer { flex-direction: column; align-items: flex-start; gap: 16px; text-align: left; padding: 28px 24px; }
+  .f-links { justify-content: flex-start; flex-wrap: wrap; }
 }
 
 /* ═══════════════ SUBPAGES ═══════════════ */
@@ -1287,10 +1298,20 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   .pstep-n { font-size: 2rem; margin-bottom: 0; }
   .proc-steps { display: block; }
   .pstep + .pstep { margin-top: 36px; }
+  /* the process heading keeps its two lines, each sized to fit the screen, so neither ends on a lone word */
+  .proc-left .sec-h2 { font-size: min(2.4rem, calc((100vw - 40px) / 10.9)); }
 
   /* CTA form */
   .eq-toggles { display: flex; }
-  .eq-toggle { flex: 1; }
+  .eq-toggle { flex: 1; padding-left: 10px; padding-right: 10px; white-space: nowrap; }   /* "I'm an SME owner" stays on one line */
+  /* the heading breaks "Ready to / stop planning / and start building?": the last line is sized to fit the screen */
+  .cta-h2 { font-size: min(3.4rem, calc((100vw - 40px) / 8)); }
+  .cta-h2 em { white-space: nowrap; }
+  /* venture pages: the two line heading stays two lines on narrow phones */
+  .co-cta h2 { font-size: min(2.4rem, calc((100vw - 40px) / 9.3)); }
+  /* email and WhatsApp share the first row, LinkedIn takes the second */
+  .cta-row { gap: 0 22px; }
+  .cta-row a[href*="linkedin.com"] { order: 1; }
   .eq-actions { flex-direction: column; }
   .eq-actions .btn { width: 100%; justify-content: space-between; }
 
@@ -1308,7 +1329,6 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
     padding-top: env(safe-area-inset-top, 0px);
     align-items: center;
   }
-  .nav-logo img { height: 34px; }
 
   /* mobile menu overlay */
   #mob-overlay { padding: calc(24px + env(safe-area-inset-top, 0px)) 20px calc(96px + env(safe-area-inset-bottom, 0px)); }

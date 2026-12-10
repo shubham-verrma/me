@@ -119,7 +119,8 @@ window.addEventListener('load', fitHeroLines);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroLines);
 let heroFitT;
 window.addEventListener('resize', () => { clearTimeout(heroFitT); heroFitT = setTimeout(fitHeroLines, 120); });
-const surfEls = Array.from(document.querySelectorAll('body > section, footer'));
+/* the page's sections sit inside <main>, the footer after it */
+const surfEls = Array.from(document.querySelectorAll('main > section, footer'));
 const isDarkSurface = el =>
   el.tagName === 'FOOTER' || el.classList.contains('sec-black') || el.classList.contains('sec-vc');
 const navThemeOf = el =>
@@ -621,7 +622,7 @@ if (HAS_GSAP && !REDUCE) {
       const lineEls = gsap.utils.toArray('#about-story .story-line');
       const media = storySec.querySelector('.story-media');
       const frame = storySec.querySelector('.story-frame');
-      const photoFor = i => (i <= 4 ? 0 : (i === 5 ? 1 : 2));
+      const photoFor = i => (i <= 3 ? 0 : (i === 4 ? 1 : 2));   /* lines 0 to 3: Shark Tank photo, line 4: Kush Mehra, line 5: Shyam Bagri */
       storySec.classList.add('story-ready');
       let curLine = -1;
       const setActive = idx => {
@@ -629,7 +630,7 @@ if (HAS_GSAP && !REDUCE) {
         curLine = idx;
         lineEls.forEach((el, i) => el.classList.toggle('act', i === idx));
         if (media) media.dataset.photo = String(photoFor(idx));
-        if (frame) frame.classList.toggle('zoom', idx === 2);
+        if (frame) frame.classList.toggle('zoom', idx === 1);   /* the Shark Tank line */
       };
       setActive(0); /* line 1 active from the moment the pin starts */
       ScrollTrigger.create({

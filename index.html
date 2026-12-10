@@ -108,6 +108,8 @@
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
+<main>
+
 <!-- ── HERO (black, type only) ────────────────────── -->
 <section id="hero" class="sec-black" data-nav="dark">
   <div class="hero-inner">
@@ -150,7 +152,6 @@
 <section id="about-story" class="sec-orange" data-nav="light">
   <div class="story-pin">
     <div class="story-lines">
-      <div class="story-line"><p>Started at 19.</p></div>
       <div class="story-line"><p>Manipal. Engineering. And a startup on the side.</p></div>
       <div class="story-line"><p>Selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2.</p>
         <figure class="story-m"><div class="sm-frame"><img src="/journey/aural/sharktank.webp" alt="Three members of the Aural team beside a Shark Tank India Season 2 standee" style="object-position:50% 90%" width="1300" height="1076" decoding="async" loading="lazy"/></div><figcaption>Shark Tank India, Season 2</figcaption></figure>
@@ -569,12 +570,39 @@
 </section>
 
 <!-- build:guides (made by npm run build from posts marked featured: true, edits here are overwritten) -->
+<!-- ── GUIDES (white, three featured posts) ──────── -->
+<section id="guides" class="sec sec-white clip-reveal" data-nav="light">
+  <div class="sec-inner">
+    <h2 class="sec-h2 rv">Guides for <em>SME owners</em></h2>
+    <div class="list-grid">
+      <a class="list-card rv" href="/blog/how-fast-to-respond-to-indiamart-enquiry/" data-hub="sales-systems" aria-label="How fast should you respond to an IndiaMART enquiry?" data-kind="Guide">
+        <img class="list-cover" src="/assets/covers/blog-how-fast-to-respond-to-indiamart-enquiry.webp" width="1200" height="630" alt="How fast should you respond to an IndiaMART enquiry?" loading="lazy" decoding="async"/>
+        <p class="list-desc">How quickly to respond to an IndiaMART enquiry: call within the hour, quote the same day. What IndiaMART itself says, target times, and how to hit them.</p>
+        <div class="list-go">Read the guide</div>
+      </a>
+      <a class="list-card rv" href="/blog/indiamart-vs-tradeindia-vs-justdial/" data-hub="b2b-leads" aria-label="IndiaMART vs TradeIndia vs JustDial: which brings real B2B leads?" data-kind="Comparison">
+        <img class="list-cover" src="/assets/covers/blog-indiamart-vs-tradeindia-vs-justdial.webp" width="1200" height="630" alt="IndiaMART vs TradeIndia vs JustDial: which brings real B2B leads?" loading="lazy" decoding="async"/>
+        <p class="list-desc">IndiaMART vs TradeIndia vs JustDial for manufacturers: who searches on each, the listed prices, how an enquiry is shared, and which one to test first.</p>
+        <div class="list-go">Read the comparison</div>
+      </a>
+      <a class="list-card rv" href="/blog/why-indiamart-leads-not-converting/" data-hub="b2b-leads" aria-label="Why your IndiaMART leads are not converting" data-kind="Guide">
+        <img class="list-cover" src="/assets/covers/blog-why-indiamart-leads-not-converting.webp" width="1200" height="630" alt="Why your IndiaMART leads are not converting" loading="lazy" decoding="async"/>
+        <p class="list-desc">Why IndiaMART leads do not convert: the enquiry is shared, replies are slow, and settings pull in wrong buyers. What IndiaMART itself says, and the fixes.</p>
+        <div class="list-go">Read the guide</div>
+      </a>
+    </div>
+
+    <div class="btn-row guides-more rv">
+      <a class="btn btn-out" href="/blog/"><span class="btn-label">All guides</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </div>
+</section>
 <!-- /build:guides -->
 
 <!-- ── CTA (dark grid) ────────────────────────────── -->
 <section id="cta-sec" class="sec sec-orange clip-reveal" data-nav="light">
   <div class="sec-inner">
-    <h2 class="cta-h2 rv d1">Ready to stop planning<br/><em>and start building?</em></h2>
+    <h2 class="cta-h2 rv d1">Ready to <span class="nb">stop planning</span><br/><em>and start building?</em></h2>
     <p class="cta-sub rv d2">Taking select consulting engagements. If you are building something that actually matters and need someone who has done it before, let's talk.</p>
     <form class="enquiry rv" onsubmit="return false;">
       <input type="hidden" class="eq-source" value="https://shubhamverma.in/"/>
@@ -616,6 +644,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="f-logo">Shubham Verma</div>

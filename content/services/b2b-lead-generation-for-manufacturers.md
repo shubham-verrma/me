@@ -51,6 +51,8 @@ cases:
   - cat: "Polymer compounder, Haryana, supplying the auto industry"
     title: "Google Ads were sending buyers to a profile page, not to a form."
     desc: "The ads sent clicks to the Google Business Profile. Nothing captured the enquiry, so enquiries were lost. My plan: B2B brand basics, Google Ads to a qualifying form, a lead register with regular follow up, blogs and an SEO keyword plan, and WhatsApp broadcasts for recall. I delivered it as a written growth playbook, the team's reference."
+    label: "Playbook"
+    label_note: "Written growth plan, delivered"
   - cat: "Ready mix concrete plant, Maharashtra, selling to industrial customers"
     title: "Every customer came by word of mouth or passing traffic."
     desc: "No website, and not on Google. A large industrial group's team visited by chance, praised the plant, and said they had never heard of it. My diagnosis: a Google Business Profile, a website, Google Ads for lead capture, keyword research by volume, SEO, a plant video, and one person to work every lead, with strong follow up until conversion."

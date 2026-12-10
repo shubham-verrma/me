@@ -7,7 +7,7 @@ primary_query: fractional cmo gurgaon
 h1: "Fractional CMO for SME manufacturers in *Gurgaon and NCR*"
 service_name: Fractional CMO
 crumb: Fractional CMO
-answer: "I work as a fractional CMO in Gurgaon and NCR for SME manufacturers who need marketing run properly, without a full time hire. I audit, fix the biggest leak first, manage your agencies and review the numbers with you every week. First step: WhatsApp me your current numbers."
+answer: "I offer fractional CMO work in Gurgaon and NCR for SME manufacturers who need marketing run properly, without a full time hire. I audit, fix the biggest leak first, manage your agencies and review the numbers with you every week. First step: WhatsApp me your current numbers."
 hub: gtm-strategy
 updated: 2026-12-08
 rupee_figures_ok:
@@ -69,6 +69,8 @@ cases:
   - cat: "Polymer compounder, Haryana, supplying the auto industry"
     title: "A written growth playbook, the team's reference."
     desc: "Google Ads were sending buyers to the Google Business Profile, not to a form, so enquiries were lost. My plan covered B2B brand basics, Google Ads to a qualifying form, a lead register with regular follow up, blogs and an SEO keyword plan, and WhatsApp broadcasts for recall. I delivered it as a written growth playbook."
+    label: "Playbook"
+    label_note: "Written growth plan, delivered"
 faq_title: "Questions owners *ask*"
 faq:
   - q: "What does a fractional CMO do for an SME?"

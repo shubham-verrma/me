@@ -61,9 +61,12 @@ const HUB_CHIPS = {
 const EMPTY_NOTE = 'Nothing is published here yet. If you have a question now, send it using the form below.';
 const RESERVED_IDS = new Set(['nav', 'burger', 'mob-overlay', 'mob-cta-bar', 'cta-sec', 'hero', 'faq']);
 
-const errors = [], warnings = [];
+const errors = [], warnings = [], waiting = new Set();
 const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+// A link to a page that the plan names but that is not built yet is not a fault. Its card is left out, or its words show
+// without a link, and it comes back by itself on the build that first has the page. So it is counted, never warned about.
+const wait = (where, msg) => waiting.add(`${where}: ${msg}`);
 
 /* ─── Small helpers ─────────────────────────────────── */
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -499,7 +502,7 @@ function whenLive(p, url, what) {
   const q = liveUrl(url);
   if (q) return q;
   if (DROPPED.has(url)) fail(p.rel, `${what}: ${droppedMsg(url)}`);
-  else if (PLANNED.has(url)) warn(p.rel, `${what} ${url} is planned but not built yet, so it is left out for now`);
+  else if (PLANNED.has(url)) wait(p.rel, `${what} ${url} is planned but not built yet, so it is left out for now`);
   else fail(p.rel, `${what} ${url} does not exist and is not in seo/seo_page_map.csv`);
   return null;
 }
@@ -643,16 +646,16 @@ function listSection(p, kind, heading, opts = []) {
     return cardsSection(heading, [{ name: '', cards: set.map(q => card(q)) }], chips);
   }
   if (kind === 'guides') {
-    // The newest published guides and comparisons, 6 at most, then a link to all of them. The lead card is the newest
-    // post marked "featured: true", or the newest post, and it is wider than the rest. How wide depends on how many cards
-    // there are, so that no card ever sits alone on the last row of the 3 column grid: 2 columns for 2 or 5 cards, the
-    // full row otherwise.
+    // The newest published guides and comparisons, 7 at most, then a link to all of them. The lead card is the newest
+    // post marked "featured: true", or the newest post. It is as wide as it takes for the 3 column grid to end on a full
+    // row, so there is never an empty slot: the full row for 1, 4 or 7 cards, 2 columns for 2 or 5, and a plain card for
+    // 3 or 6. With 7 the rows are also full on the 2 column tablet grid.
     const real = posts.filter(isReal);
     const lead = real.find(q => q.fm.featured) || real[0];
-    const set = note(lead ? [lead, ...real.filter(q => q !== lead)].slice(0, 6) : []);
-    const span = set.length === 2 || set.length === 5 ? 2 : 3;
+    const set = note(lead ? [lead, ...real.filter(q => q !== lead)].slice(0, 7) : []);
+    const span = 3 - ((set.length - 1) % 3);
     const more = set.length && linkable('/blog/') && p.url !== '/blog/' ? { url: '/blog/', label: 'All guides' } : null;
-    return cardsSection(heading, [{ name: '', cards: set.map((q, i) => ({ ...card(q), wide: i === 0 ? `span-${span}` : '' })) }], [], more);
+    return cardsSection(heading, [{ name: '', cards: set.map((q, i) => ({ ...card(q), wide: i === 0 && span > 1 ? `span-${span}` : '' })) }], [], more);
   }
   const pick = LIST_PICK[kind];
   if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use guides, posts, tools, cases, services or hubs.`); return null; }
@@ -680,7 +683,15 @@ function blockSection(p, name, arg, ids) {
       if (!need('cases')) return null;
       return { surface: 'black', inner: render('components/cases', {
         cases_title_html: inline(fm.cases_title || 'Case *notes*'),
-        cases: fm.cases.map(c => ({ cat: '', url: '', more: '', nums: [], ...c })),
+        // a case with no number carries a short "label" (and a "label_note" under it) in the number's place, so no card is half empty
+        cases: fm.cases.map(c => {
+          const x = { cat: '', url: '', more: '', nums: [], ...c };
+          if (!Array.isArray(x.nums) || !x.nums.length) {
+            if (!x.label) fail(p.rel, `the case "${x.title}" has no number. Give it a short "label" (and a "label_note" if it needs one), so its card is not half empty.`);
+            x.nums = x.label ? [{ v: String(x.label), l: String(x.label_note || ''), word: true }] : [];
+          }
+          return x;
+        }),
         all_cases: p.url !== '/case-studies/' && linkable('/case-studies/') ? '/case-studies/' : '',
       }) };
     case 'faq':
@@ -912,7 +923,7 @@ function renderPage(p) {
   main = main.replace(/<a href="(\/[^"#?]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, inner) => {
     if (closed.has(href) && href !== p.url) { warn(p.rel, `text link to ${href}, which lists nothing yet, so the words show without a link for now. Wrap the sentence in [[if:${href}]] ... [[/if]] to hide it whole.`); return inner; }
     if (exists.has(href) || !PLANNED.has(href)) return all;
-    warn(p.rel, `text link to ${href} is planned but not built yet, so the words show without a link for now`);
+    wait(p.rel, `text link to ${href} is planned but not built yet, so the words show without a link for now`);
     return inner;
   });
   const fitted = fitPartials(p, main, serviceName);
@@ -1268,6 +1279,9 @@ for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: 
 
 /* ─── Report, then write ────────────────────────────── */
 for (const w of warnings) console.warn(`  warning  ${w}`);
+// links held back for planned pages: one line, or the whole list with --planned
+if (waiting.size && process.argv.includes('--planned')) for (const w of waiting) console.log(`  planned  ${w}`);
+else if (waiting.size) console.log(`  ${waiting.size} link(s) to planned pages are held back until those pages are built (see them with: node scripts/build.mjs --check --planned)`);
 if (errors.length) {
   console.error(`\nBuild failed. ${errors.length} problem(s), nothing was written:\n`);
   for (const e of errors) console.error(`  x  ${e}`);

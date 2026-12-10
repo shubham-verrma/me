@@ -69,6 +69,8 @@ cases:
   - cat: "GrantSetu: my own launch, built for manufacturers"
     title: "The problem was real. The trust was not there yet."
     desc: "I found the problem by calling manufacturers. Their accountants knew only 2 or 3 subsidy schemes. I built the product and ran the ads end to end. I paused it when owners would not trust software for money decisions. The lesson I bring to every launch now: test willingness to pay before building, and know the buyer's trust barrier."
+    label: "Own launch"
+    label_note: "Built and run by me, now paused"
     url: /grantsetu.html
     more: "Read the GrantSetu story"
 faq_title: "Questions owners *ask*"

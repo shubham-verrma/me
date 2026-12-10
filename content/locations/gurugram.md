@@ -64,6 +64,8 @@ cases:
   - cat: "Polymer compounder, Haryana, supplying the auto industry"
     title: "Google Ads were sending buyers to a profile page, not to a form."
     desc: "The ads sent clicks to the Google Business Profile. Nothing captured the enquiry, so enquiries were lost. My plan: B2B brand basics, Google Ads to a qualifying form, a lead register with regular follow up, blogs and an SEO keyword plan, and WhatsApp broadcasts for recall. I delivered it as a written growth playbook."
+    label: "Playbook"
+    label_note: "Written growth plan, delivered"
 faq_title: "Questions owners *ask*"
 faq:
   - q: "Where are you based?"

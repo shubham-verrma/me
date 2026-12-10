@@ -59,6 +59,8 @@ cases:
   - cat: "Polymer compounder, Haryana, supplying the auto industry"
     title: "The core fix was one lead register with regular follow up."
     desc: "Google Ads were sending buyers to the Google Business Profile, with nothing to capture the enquiry, so enquiries were lost. The core fix in my plan was a lead register with regular follow up. The plan also sent the ads to a qualifying form and used WhatsApp broadcasts for recall. I delivered it as a written growth playbook, the team's reference."
+    label: "Playbook"
+    label_note: "Written growth plan, delivered"
   - cat: "Exly: follow ups for creators"
     title: "The follow up tools were already there. Nobody had switched them on."
     desc: "Creators already had WhatsApp and email automation and had never used it. I switched it on. I hired and trained an associate to run creators on my playbook, and I helped design the team's incentive plan. The vertical built Rs 5 crore in creator sales (GMV) in 18 months."

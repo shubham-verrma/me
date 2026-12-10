@@ -7,8 +7,9 @@
 
   function num(v, max) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); if (!isFinite(n) || n < 0) n = 0; if (max != null && n > max) n = max; return n; }
   function inr(n) { var s = String(Math.round(n)); if (s.length <= 3) return s; return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3); }
-  /* paise matter on small bills: two decimals under Rs 1,000, whole rupees above */
-  function rupees(v) { v = Math.round(v * 100) / 100; if (v === 0) return 'Rs 0'; return v < 1000 ? 'Rs ' + v.toFixed(2) : 'Rs ' + inr(v); }
+  /* every amount shows the same way: whole rupees with Indian grouping, never ".00". A bill that is not zero never reads
+     Rs 0. Only the average for one message keeps its paise (see show), because it is under a rupee. */
+  function rupees(v) { if (!(v > 0)) return 'Rs 0'; return 'Rs ' + inr(Math.max(1, v)); }
   function count(v) { return inr(v); }
 
   function calc(input, cfg) {
@@ -23,7 +24,7 @@
     return { inputs: i, cost: c, paidService: paidService, freeService: i.service - paidService, meta: meta, markup: markup, gst: gst, month: total, year: total * 12, messages: messages, perMessage: messages > 0 ? total / messages : null };
   }
   function show(r) {
-    return { marketing: rupees(r.cost.marketing), utility: rupees(r.cost.utility), authentication: rupees(r.cost.authentication), service: rupees(r.cost.service), meta: rupees(r.meta), markup: rupees(r.markup), gst: r.inputs.gst ? rupees(r.gst) : 'Not added', month: rupees(r.month), year: rupees(r.year), perMessage: r.perMessage == null ? 'No messages' : 'Rs ' + r.perMessage.toFixed(2) };
+    return { marketing: rupees(r.cost.marketing), utility: rupees(r.cost.utility), authentication: rupees(r.cost.authentication), service: rupees(r.cost.service), meta: rupees(r.meta), markup: rupees(r.markup), gst: r.inputs.gst ? rupees(r.gst) : 'Not added', month: rupees(r.month), year: rupees(r.year), perMessage: r.perMessage == null ? 'No messages' : 'Rs ' + r.perMessage.toFixed(2).replace(/\.00$/, '') };
   }
   function verdict(r, example) {
     var s = show(r), t;

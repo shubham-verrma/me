@@ -49,16 +49,16 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 - [WhatsApp Business API cost calculator (INR, vendor neutral)](https://shubhamverma.in/tools/whatsapp-api-cost-calculator/): WhatsApp Business API cost in India, worked out in INR from your own message volumes. Vendor neutral: Meta's charges, your provider's markup and GST.
 
 ## Best posts
+- [How fast should you respond to an IndiaMART enquiry?](https://shubhamverma.in/blog/how-fast-to-respond-to-indiamart-enquiry/): How quickly to respond to an IndiaMART enquiry: call within the hour, quote the same day. What IndiaMART itself says, target times, and how to hit them.
 - [IndiaMART vs TradeIndia vs JustDial: which brings real B2B leads?](https://shubhamverma.in/blog/indiamart-vs-tradeindia-vs-justdial/): IndiaMART vs TradeIndia vs JustDial for manufacturers: who searches on each, the listed prices, how an enquiry is shared, and which one to test first.
+- [Why your IndiaMART leads are not converting](https://shubhamverma.in/blog/why-indiamart-leads-not-converting/): Why IndiaMART leads do not convert: the enquiry is shared, replies are slow, and settings pull in wrong buyers. What IndiaMART itself says, and the fixes.
 - [Fractional CMO vs full time marketing head for an SME](https://shubhamverma.in/blog/fractional-cmo-vs-full-time-marketing-head/): Fractional CMO vs full time CMO for an Indian SME: what each one is, what a hire costs beyond salary, who does the daily work, and when each option wins.
 - [Go to market strategy for Indian manufacturers: what do you do in the first 90 days?](https://shubhamverma.in/blog/gtm-strategy-for-manufacturers/): Go to market strategy for a manufacturing business in India: a 90 day plan for a new product, a new buyer or a new state, with the checks to run first.
-- [How fast should you respond to an IndiaMART enquiry?](https://shubhamverma.in/blog/how-fast-to-respond-to-indiamart-enquiry/): How quickly to respond to an IndiaMART enquiry: call within the hour, quote the same day. What IndiaMART itself says, target times, and how to hit them.
 - [How many times should you follow up a B2B lead before giving up?](https://shubhamverma.in/blog/how-many-times-to-follow-up-a-lead/): How many times to follow up a lead: there is no proven number. Start with four touches in seven days, then contact the buyer only on the date they gave.
 - [How to use AI in an Indian small business: where to start](https://shubhamverma.in/blog/how-to-use-ai-in-small-business-india/): How to use AI in a small business in India: start with one daily written task, what the tools cost in rupees, and what to keep out of them.
 - [Taking over your family business: the first year](https://shubhamverma.in/blog/take-over-family-business-first-year/): How to take over a family business in India: the papers to change in year one for a company, firm or proprietorship, then one visible fix.
 - [Why MSME subsidy claims get rejected](https://shubhamverma.in/blog/why-msme-subsidy-claims-get-rejected/): Why a subsidy claim is rejected and how to reply to an objection: the deadlines, documents and one chance rule in Haryana's 2026 schemes.
 - [CRM or spreadsheet for IndiaMART leads?](https://shubhamverma.in/blog/crm-vs-spreadsheet-for-indiamart-leads/): Do you need a CRM for IndiaMART leads? A sheet, IndiaMART's Lead Manager and a CRM compared on cost, how leads get in, reminders, and when to move up.
-- [Why your factory website gets no enquiries](https://shubhamverma.in/blog/factory-website-no-enquiries/): Why a factory website gets no enquiries: buyers cannot find it, do not trust it, or cannot reach you from it. A short check using Google's own tools.
 
 ## Contact
 - Website: https://shubhamverma.in
