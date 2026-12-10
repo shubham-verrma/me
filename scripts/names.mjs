@@ -26,6 +26,12 @@ const SEED_THIRD_PARTY = [
   'Lead Manager', 'BuyLeads', 'TrustSEAL Pro', 'Maximiser Pro', 'SME Biz Connect', 'SME Biz Plus', 'SME Biz Growth', 'SME Biz PRO', 'JD Mart', 'Business Standard', 'Zoho CRM', 'Zoho CRM Standard', 'Zoho CRM Professional', 'Zoho Marketplace', 'Bigin', 'Bigin Express', 'TeleCRM', 'Meta Verified', 'GB WhatsApp',
   // named on the guide pages (sources, and IndiaMART and Google screens)
   'Gartner', 'Wunderman Thompson', 'B2B Future Shopper Report', 'PIB', 'Udyam', 'Udyam Assist Platform', 'PNS', 'BuyLead Preferences', 'Not Relevant', 'Search Console', 'URL Inspection', 'PageSpeed Insights',
+  // named on the AI, family business and subsidy guides (tools, laws, forms, offices and surveys, each cited with a link)
+  'OpenAI', 'ChatGPT Go', 'ChatGPT Free', 'ChatGPT Business and Enterprise', 'ChatGPT Business', 'Gemini', 'Google AI Plus', 'Google AI Pro', 'Google Workspace Starter', 'Google Workspace', 'Microsoft 365 Copilot', 'Microsoft Graph', 'Microsoft Learn', 'Improve the model for everyone', 'Settings', 'Data controls',
+  'Digital Personal Data Protection Act', 'Schedule', 'Rules', 'YUVA AI for ALL', 'SOAR', 'Skill India Digital Hub', 'AI for Manufacturing', 'Microsoft AI Enablement for MSMEs', 'Vi Business',
+  'SPJIMR', 'PwC India', 'PwC', 'John Ward', 'Family Business Magazine', 'Virasat', 'RBI', 'KYC Directions', 'KYC', 'Director Identification Number', 'Registrar', 'LLP', 'LLP Act', 'Partnership Act', 'Companies Act', 'Acts', 'Permanent Account Number',
+  'Notification 05/2026 Central Tax', 'Central Tax', 'FORM GST ITC', 'FORM GST REG', 'Circular', 'CA', 'GSTIN',
+  'CGTMSE', 'PMEGP', 'ZED', 'Haryana Interest Subsidy Scheme', 'Haryana Capital Investment Subsidy Scheme', 'Directorate of MSME', 'Directorate', 'Director General', 'Administrative Secretary', 'Industries and Commerce', 'Haryana Government Gazette',
   'TRAI', 'BIS', 'CBIC', 'CGST Act', 'Lok Sabha', 'Quality Control Order', 'Procurement and Marketing Support', 'Development Commissioner', 'Lead Response Management Study', 'InsideSales', 'InsideSales.com', 'National Sales Executives Association', 'Sales and Marketing Executives International', 'Set Reminder', 'Remind',
 ];
 const SEED_ORDINARY = [
@@ -61,7 +67,7 @@ const SEED_ORDINARY = [
   'automation', 'automations', 'telecalling', 'telecaller', 'telecallers', 'upsell', 'checklist', 'checklists', 'webinar', 'webinars',
   // short forms and screen labels on the guide pages
   'OTP', 'FY',
-  'US', 'SC', 'ST', 'Gazette', 'Long Island', 'New York',
+  'US', 'SC', 'ST', 'Gazette', 'Long Island', 'New York', 'Illinois',
 ];
 const CAUTION = {
   'Kush Mehra': 'photo caption only, never as a client',

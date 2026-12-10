@@ -47,10 +47,12 @@ const KIND = {
 };
 const EYEBROW = { comparison: 'Comparison', case: 'Case note', tool: 'Free tool' };
 // The footer's Resources column, in this order. A link shows only while its page exists and, for a list page, lists something.
+// The column is fixed to these three. Topic hubs and case notes never go in the footer: hubs are linked from /resources/
+// ("Guides by topic") and from each post's breadcrumb, case notes from /resources/ only.
 const FOOTER_RESOURCES = [
-  ['Guides', '/blog/'], ['Free tools', '/tools/'], ['Free Growth Leak Report', '/tools/growth-leak-report/'], ['Case notes', '/case-studies/'],
-  ['B2B leads for manufacturers', '/topics/b2b-leads/'], ['Sales systems', '/topics/sales-systems/'], ['AI for SME owners', '/topics/ai-for-smes/'],
+  ['Guides', '/blog/'], ['Free tools', '/tools/'], ['Free Growth Leak Report', '/tools/growth-leak-report/'],
 ];
+const FOOTER_FIXED = ['/blog/', '/tools/', '/tools/growth-leak-report/'];
 // Short names for the topic filter chips on /blog/. A hub page can set its own with "chip:".
 const HUB_CHIPS = {
   'b2b-leads': 'B2B leads', 'dealers-distributors': 'Dealers and distributors', 'sales-systems': 'Sales systems', 'gtm-strategy': 'Go to market',
@@ -462,6 +464,7 @@ function fillRegion(text, name, inner) {
   const body = inner ? inner.replace(/\n+$/, '') + '\n' : '';
   return text.replace(re, (m, pad, open) => `${pad}${open}\n${body}${pad}<!-- /build:${name} -->`);
 }
+for (const [label, url] of FOOTER_RESOURCES) if (!FOOTER_FIXED.includes(url)) fail('scripts/build.mjs', `the footer list holds ${url} ("${label}"). The footer's Resources column is fixed to Guides, Free tools and the Free Growth Leak Report. Topic hubs and case notes are linked from /resources/: take it out of FOOTER_RESOURCES.`);
 const footerLinks = FOOTER_RESOURCES.filter(([, url]) => linkable(url)).map(([label, url]) => ({ label, url }));
 const footerResources = () => footerLinks.length ? render('components/footer-resources', { links: footerLinks }) : '';
 {
