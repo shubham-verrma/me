@@ -207,7 +207,9 @@ function md(text, ids) {
     ids.add(id);
     return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
   });
-  html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-wrap">${t}</div>`);
+  // A short label in the first column ("31 to 60", "After day 7") stays on one line: on a phone it used to break into three.
+  const firstCellOneLine = t => t.replace(/(<tr>\s*)<td>([^<]{1,12})<\/td>/g, (m, open, text) => (/\s/.test(text.trim()) ? `${open}<td class="cell-nw">${text}</td>` : m));
+  html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-wrap">${firstCellOneLine(t)}</div>`);
   // a link to this site's own page is written as a path. Links to other sites get target="_blank" rel="noopener" in openOutside().
   html = html.replace(/<a href="([^"]+)"/g, (_, href) => `<a href="${href.startsWith(SITE) ? href.slice(SITE.length) || '/' : href}"`);
   html = html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
@@ -941,7 +943,10 @@ function renderPage(p) {
     clarity_on: !clarityOff(p),   // "clarity: off" in the front matter leaves Microsoft Clarity out of that one page
     main, ...fitted,
   }));
-  return { html, main, linkRegion };
+  // On a list page the first card's cover is the largest thing on a phone's first screen (it was the slow element in
+  // Lighthouse on /resources/), so that one image does not wait for the lazy loader. Every other cover stays lazy.
+  const firstCoverNow = s => (p.isIndex ? s.replace(/(<img class="list-cover"[^>]*?) loading="lazy"/, '$1 loading="eager" fetchpriority="high"') : s);
+  return { html: firstCoverNow(html), main: firstCoverNow(main), linkRegion };
 }
 
 /* ─── Checks ────────────────────────────────────────── */
