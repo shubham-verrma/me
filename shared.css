@@ -1307,6 +1307,8 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   /* the heading breaks "Ready to / stop planning / and start building?": the last line is sized to fit the screen */
   .cta-h2 { font-size: min(3.4rem, calc((100vw - 40px) / 8)); }
   .cta-h2 em { white-space: nowrap; }
+  /* home About heading: sized on the narrowest phones so its last line is "people only plan.", never "plan." alone */
+  #about .sec-h2 { font-size: min(2.4rem, calc((100vw - 40px) / 7.7)); }
   /* venture pages: the two line heading stays two lines on narrow phones */
   .co-cta h2 { font-size: min(2.4rem, calc((100vw - 40px) / 9.3)); }
   /* email and WhatsApp share the first row, LinkedIn takes the second */
@@ -1426,3 +1428,18 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
 /* Home hero: the link to the free Growth Leak Report, first line of the meta list */
 .avail-report a { color: var(--orange); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; padding: 6px 0; }
 .avail-report a:hover, .avail-report a:focus-visible { color: var(--paper, #fff); }
+
+/* ── Enquiry form: the two send buttons on phones ───
+   Side by side from 390px up, stacked below that. At their normal size the pair needs 427px, so up to 479px they are
+   compact (smaller label and arrow, tighter padding, still 48px tall); from 480px they are their normal size. */
+@media (min-width: 390px) and (max-width: 767px) {
+  .eq-actions { flex-direction: row; flex-wrap: nowrap; }
+  .eq-actions .btn { width: auto; }
+}
+@media (min-width: 390px) and (max-width: 479px) {
+  /* fixed shares of the row (11 to 9, the ratio of the two labels), so the widths do not move when the web font arrives */
+  .eq-actions { display: grid; grid-template-columns: 11fr 9fr; gap: 8px; }
+  .eq-actions .btn { gap: 7px; padding: 10px 7px 10px 14px; font-size: .85rem; white-space: nowrap; }
+  .eq-actions .btn-ico { width: 28px; height: 28px; }
+  .eq-actions .btn-ico svg { width: 14px; height: 14px; }
+}
