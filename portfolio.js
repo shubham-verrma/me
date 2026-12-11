@@ -523,17 +523,73 @@ document.querySelectorAll('.filter-chips').forEach(group => {
     if (!settled && window.gsap) { gsap.killTweensOf(cards); gsap.set(cards, { clearProps: 'opacity,visibility,transform' }); }
     settled = true;
     cards.forEach(card => { card.hidden = !!want && card.dataset.hub !== want; });
+    /* a group left with no card (a topic that only one audience has) hides with its name */
+    sec.querySelectorAll('[data-filter-list]').forEach(grid => {
+      const empty = !grid.querySelector('.list-card:not([hidden])');
+      grid.hidden = empty;
+      const name = grid.previousElementSibling;
+      if (name && name.classList.contains('list-group')) name.hidden = empty;
+    });
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }));
 });
 
+/* ─── Services menu in the nav ───────────────────────
+   Hover opens it in CSS. This adds the rest: it opens while the keyboard is inside it, the small arrow opens and
+   closes it (the way in on a touch screen), and Escape or a click anywhere else closes it. */
+document.querySelectorAll('.nav-has-menu').forEach(li => {
+  const caret = li.querySelector('.nav-caret');
+  const set = open => {
+    li.classList.toggle('open', open);
+    if (caret) caret.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  let wasOpen = false;
+  if (caret) {
+    /* a press on the arrow also moves focus into the menu, which opens it: so the press goes by how it stood before */
+    caret.addEventListener('pointerdown', () => { wasOpen = li.classList.contains('open'); });
+    caret.addEventListener('click', e => {
+      const byKeyboard = e.detail === 0;
+      li.classList.remove('shut');
+      set(byKeyboard ? !li.classList.contains('open') : !wasOpen);
+    });
+  }
+  li.addEventListener('focusin', () => { if (!li.classList.contains('shut')) set(true); });
+  li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) { set(false); li.classList.remove('shut'); } });
+  li.addEventListener('mouseleave', () => li.classList.remove('shut'));
+  li.addEventListener('keydown', e => { if (e.key === 'Escape') { li.classList.add('shut'); set(false); } });
+  document.addEventListener('click', e => { if (!li.contains(e.target)) set(false); });
+});
+
+/* ─── "I run an SME" or "I am building a startup" ──────
+   A link marked data-who="sme" or data-who="founder" says who the visitor is, and so does landing on one of the two
+   sections of /services/. The choice is kept for this tab only (sessionStorage) and is never sent anywhere. Every
+   enquiry form then opens on that side. A visitor who picks the other side on the form changes it the same way. */
+const WHO_KEY = 'sv_who';
+const whoOf = toggle => (/sme/i.test(toggle.textContent) ? 'sme' : 'founder');
+function applyWho(who) {
+  document.querySelectorAll('.enquiry .eq-toggle').forEach(t => t.classList.toggle('on', whoOf(t) === who));
+}
+function rememberWho(who) {
+  if (who !== 'sme' && who !== 'founder') return;
+  try { window.sessionStorage.setItem(WHO_KEY, who); } catch (e) { /* storage blocked: the choice still holds on this page */ }
+  applyWho(who);
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest ? e.target.closest('[data-who]') : null;
+  if (el) rememberWho(el.dataset.who);
+});
+{
+  let who = null;
+  try { who = window.sessionStorage.getItem(WHO_KEY); } catch (e) { who = null; }
+  if (window.location.hash === '#for-startups') who = 'founder';
+  else if (window.location.hash === '#for-smes') who = 'sme';
+  if (who) rememberWho(who);
+}
+
 /* ─── Enquiry form (no backend) ────────────────────── */
 document.querySelectorAll('.enquiry').forEach(form => {
   const toggles = form.querySelectorAll('.eq-toggle');
-  toggles.forEach(t => t.addEventListener('click', () => {
-    toggles.forEach(x => x.classList.remove('on'));
-    t.classList.add('on');
-  }));
+  toggles.forEach(t => t.addEventListener('click', () => rememberWho(whoOf(t))));
   const val = sel => {
     const el = form.querySelector(sel);
     return el ? el.value.trim() : '';

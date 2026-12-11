@@ -1,11 +1,11 @@
 ---
 layout: page
 url: /tools/
-title: "Free tools for SME owners | Shubham Verma"
+title: "Free tools for {audience} | Shubham Verma"
 description: "Free business tools for manufacturers and SME owners in India, on {topics}. Your numbers, in INR. No sign up."
-cover_title: "Free tools for *SME owners*"
+cover_title: "Free tools for *{audience}*"
 primary_query: free business tools for manufacturers india
-h1: "Free tools for *SME owners*"
+h1: "Free tools for *{audience}*"
 answer: "Free business tools for manufacturers and SME owners in India. Each one answers a single question with your own numbers, in rupees, on the page. There is no sign up and no form before the result. Nothing you type is stored. The Growth Leak Report is the one exception. It saves your details only when you ask for the PDF."
 crumb: Free tools
 author: true

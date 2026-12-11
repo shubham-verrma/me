@@ -6,12 +6,12 @@
 <script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."/>
+  <meta name="description" content="Sales and marketing consultant for SMEs and startups in India. Leads, sales systems, go to market, pricing and AI adoption, built with your own team."/>
   <meta name="author" content="Shubham Verma"/>
   <meta name="robots" content="index, follow"/>
   <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
   <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
-  <title>Sales and marketing consultant for SMEs | Shubham Verma</title>
+  <title>Sales and marketing consultant for SMEs and startups</title>
   <link rel="canonical" href="https://shubhamverma.in/services/"/>
   <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
   <link rel="apple-touch-icon" href="/website logo/logo_monogram_dark.png"/>
@@ -20,21 +20,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/shared.css"/>
   <link rel="stylesheet" href="/pages.css"/>
-  <meta property="og:title" content="Sales and marketing consultant for SMEs | Shubham Verma"/>
-  <meta property="og:description" content="Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."/>
+  <meta property="og:title" content="Sales and marketing consultant for SMEs and startups"/>
+  <meta property="og:description" content="Sales and marketing consultant for SMEs and startups in India. Leads, sales systems, go to market, pricing and AI adoption, built with your own team."/>
   <meta property="og:image" content="https://shubhamverma.in/assets/covers/services.png"/>
   <meta property="og:image:type" content="image/png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content="Growth services for Indian SMEs"/>
+  <meta property="og:image:alt" content="Growth services for Indian SMEs and startups"/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://shubhamverma.in/services/"/>
   <meta property="og:site_name" content="Shubham Verma"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Sales and marketing consultant for SMEs | Shubham Verma"/>
-  <meta name="twitter:description" content="Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."/>
+  <meta name="twitter:title" content="Sales and marketing consultant for SMEs and startups"/>
+  <meta name="twitter:description" content="Sales and marketing consultant for SMEs and startups in India. Leads, sales systems, go to market, pricing and AI adoption, built with your own team."/>
   <meta name="twitter:image" content="https://shubhamverma.in/assets/covers/services.png"/>
-  <meta name="twitter:image:alt" content="Growth services for Indian SMEs"/>
+  <meta name="twitter:image:alt" content="Growth services for Indian SMEs and startups"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,8 +43,8 @@
       "@type": "CollectionPage",
       "@id": "https://shubhamverma.in/services/#main",
       "url": "https://shubhamverma.in/services/",
-      "name": "Sales and marketing consultant for SMEs",
-      "description": "Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team.",
+      "name": "Sales and marketing consultant for SMEs and startups",
+      "description": "Sales and marketing consultant for SMEs and startups in India. Leads, sales systems, go to market, pricing and AI adoption, built with your own team.",
       "isPartOf": {
         "@id": "https://shubhamverma.in/#website"
       },
@@ -84,7 +84,11 @@
   <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
   <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
   <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
-  <a class="mob-link" href="/services/"     onclick="closeMob()">Services</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
   <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
   <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
   <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
@@ -98,7 +102,29 @@
   <ul class="nav-links">
     <li><a href="/#about">About</a></li>
     <li><a href="/#journey">Journey</a></li>
-    <li><a href="/services/">Services</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/go-to-market-strategy/">Go to market strategy</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/fractional-cmo/">Fractional CMO</a>
+            <a href="/services/ai-adoption-for-msme/">AI adoption for MSMEs</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="#cta-sec" data-who="founder">Tell me what you are building</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
     <li><a href="/#work">Work</a></li>
     <li><a href="/resources/">Resources</a></li>
   </ul>
@@ -116,8 +142,8 @@
         <li><span aria-current="page">Services</span></li>
       </ol>
     </div>
-    <h1 class="pg-h1">Sales and marketing consultant for <em>SMEs</em></h1>
-    <p class="pg-answer">I am a sales and marketing consultant for SMEs in India, mostly manufacturers. I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time as a fractional CMO. First step: WhatsApp me your current numbers.</p>
+    <h1 class="pg-h1">Sales and marketing consultant for SMEs and <em>startups</em></h1>
+    <p class="pg-answer">I am a sales and marketing consultant for SMEs and startups in India. With SME owners, mostly manufacturers, I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time. With founders I work on go to market, pricing and growth. First step: WhatsApp me your current numbers.</p>
     <div class="btn-row">
       <a class="btn btn-dk" href="https://wa.me/919591111111?text=Hi%20Shubham.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Fservices%2F" target="_blank" rel="noopener"><span class="btn-label">WhatsApp me your current numbers</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="btn btn-out" href="mailto:shubh.ve@gmail.com?subject=Enquiry%20via%20shubhamverma.in&amp;body=Hi%20Shubham.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Fservices%2F"><span class="btn-label">Email me instead</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -147,9 +173,10 @@
   </div>
 </section>
 
-<section class="sec sec-black sec-join" data-nav="dark">
+<section id="for-smes" class="sec sec-black sec-join" data-nav="dark">
   <div class="sec-inner">
-    <h2 class="sec-h2 rv">What I <em>work on</em></h2>
+    <h2 class="sec-h2 rv">For <em>SMEs</em></h2>
+    <p class="list-intro rv">For owners of manufacturing and other SME businesses. I work with your own team on leads, sales systems, go to market and AI adoption, or run your marketing part time.</p>
     <div class="list-grid">
       <a class="list-card rv" href="/services/ai-adoption-for-msme/" aria-label="AI adoption for MSME owners: I build it with your team" data-kind="Service">
         <img class="list-cover" src="/assets/covers/services-ai-adoption-for-msme.webp" width="1200" height="630" alt="AI adoption for MSME owners: I build it with your team" loading="eager" fetchpriority="high" decoding="async"/>
@@ -178,6 +205,19 @@
       </a>
     </div>
 
+  </div>
+</section>
+
+<section id="for-startups" class="sec sec-black sec-join" data-nav="dark">
+  <div class="sec-inner">
+    <h2 class="sec-h2 rv">For <em>startups</em></h2>
+    <p class="list-intro rv">For founders of early stage startups. I work on go to market, pricing and monetisation, and growth, built on what I did at Exly, Aspora and Aural.</p>
+    <div class="lane-empty rv">
+      <p>The startup service pages are on their way. Until then, tell me what you are building and where you are stuck.</p>
+      <div class="btn-row">
+        <a class="btn btn-out" href="#cta-sec" data-who="founder"><span class="btn-label">Tell me what you are building</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -270,7 +310,7 @@
               <a href="/about/">About Shubham</a>
               <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
-            <p class="author-updated">Last updated <time datetime="2026-12-09">9 Dec 2026</time></p>
+            <p class="author-updated">Last updated <time datetime="2026-12-11">11 Dec 2026</time></p>
           </div>
         </div>
   </div>

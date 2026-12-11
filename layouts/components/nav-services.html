@@ -1,0 +1,11 @@
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+{{#each sme}}            <a href="{{url}}">{{label}}</a>
+{{/each}}            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+{{#if has_startup}}{{#each startup}}            <a href="{{url}}" data-who="founder">{{label}}</a>
+{{/each}}{{else}}            <a href="#cta-sec" data-who="founder">Tell me what you are building</a>
+{{/if}}            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>

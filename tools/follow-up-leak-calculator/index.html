@@ -108,7 +108,11 @@
   <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
   <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
   <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
-  <a class="mob-link" href="/services/"     onclick="closeMob()">Services</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
   <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
   <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
   <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
@@ -122,7 +126,29 @@
   <ul class="nav-links">
     <li><a href="/#about">About</a></li>
     <li><a href="/#journey">Journey</a></li>
-    <li><a href="/services/">Services</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/go-to-market-strategy/">Go to market strategy</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/fractional-cmo/">Fractional CMO</a>
+            <a href="/services/ai-adoption-for-msme/">AI adoption for MSMEs</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="#cta-sec" data-who="founder">Tell me what you are building</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
     <li><a href="/#work">Work</a></li>
     <li><a href="/resources/">Resources</a></li>
   </ul>

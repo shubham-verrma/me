@@ -5,6 +5,7 @@ title: "B2B lead generation for manufacturers | Shubham Verma"
 description: "B2B lead generation for manufacturers in India. I find where your enquiries leak, fix capture first, then add Google Ads, IndiaMART, LinkedIn and SEO."
 primary_query: b2b lead generation for manufacturing company india
 h1: "B2B lead generation for *manufacturers*"
+nav_label: "B2B lead generation"
 service_name: B2B lead generation for manufacturers
 crumb: B2B lead generation for manufacturers
 answer: "B2B lead generation for a manufacturing company in India starts with the enquiries you already get. I audit where your enquiries come from and where they leak, fix capture first, then add channels and follow up discipline. It is for manufacturers who have someone to call every lead. First step: WhatsApp me your current numbers."

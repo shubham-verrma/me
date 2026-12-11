@@ -129,6 +129,52 @@ nav:not(.nav-light) .nav-logo img { filter: invert(1); }
 .nav-links a:hover { color: var(--white); }
 nav.nav-light .nav-links a { color: var(--ink-60); }
 nav.nav-light .nav-links a:hover { color: var(--black); }
+/* Services opens a panel with two groups, For SMEs and For startups. It opens on hover, on keyboard focus and from the
+   small arrow (the way in on a touch screen), and takes the nav's own surface: black on a dark section, white on a light one. */
+.nav-has-menu { position: relative; padding-right: 18px; }
+.nav-caret {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: absolute; right: -6px; top: 50%; width: 24px; height: 24px; margin-top: -12px; padding: 0;
+  background: none; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--paper-60);
+  transition: transform .2s var(--ease), color .2s var(--ease);
+}
+nav.nav-light .nav-caret { color: var(--ink-60); }
+.nav-caret:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.nav-has-menu:hover .nav-caret, .nav-has-menu.open .nav-caret { transform: rotate(180deg); color: var(--white); }
+nav.nav-light .nav-has-menu:hover .nav-caret, nav.nav-light .nav-has-menu.open .nav-caret { color: var(--black); }
+.nav-menu {
+  position: absolute; top: 100%; left: 50%;
+  padding-top: 26px;                       /* the gap under the nav, kept inside the menu so the pointer can cross it */
+  transform: translate(-50%, 6px);
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s;
+}
+.nav-has-menu:hover .nav-menu, .nav-has-menu.open .nav-menu {
+  visibility: visible; opacity: 1; pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.nav-has-menu.shut .nav-menu { visibility: hidden; opacity: 0; pointer-events: none; }
+.nav-has-menu.shut .nav-caret { transform: none; }
+.nav-panel {
+  display: grid; grid-template-columns: max-content max-content; gap: 0 48px;
+  padding: 24px 28px;
+  background: var(--black); border: 1px solid var(--paper-12); border-radius: var(--r-card);
+}
+nav.nav-light .nav-panel { background: var(--white); border-color: var(--ink-12); }
+.nav-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.nav-col-h {
+  font-family: 'Manrope', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  color: var(--orange); margin-bottom: 4px;
+}
+nav.nav-light .nav-col-h { color: var(--orange-text); }
+.nav-col a { white-space: nowrap; }
+.nav-links .nav-col a.nav-all { margin-top: 6px; color: var(--white); }
+nav.nav-light .nav-links .nav-col a.nav-all { color: var(--black); }
+.nav-links .nav-col a.nav-all:hover, nav.nav-light .nav-links .nav-col a.nav-all:hover { color: var(--orange-text); }
+.nav-col a.nav-all::after { content: ' \2192'; }
+@media (prefers-reduced-motion: reduce) { .nav-menu, .nav-caret { transition: none; } }
 .nav-btn {
   font-family: 'Bricolage Grotesque', sans-serif;
   padding: 10px 24px; border-radius: var(--r-pill);
@@ -193,6 +239,21 @@ nav.nav-light .burger.open span { background: var(--white); }
 #mob-overlay.open .mob-link:nth-child(5){transition-delay:.26s}
 #mob-overlay.open .mob-link:nth-child(6){transition-delay:.32s}
 #mob-overlay.open .mob-link:nth-child(7){transition-delay:.38s}
+#mob-overlay.open .mob-link:nth-child(8){transition-delay:.44s}
+/* under Services: the two audiences, as two smaller links on one row */
+.mob-link.mob-has-sub { border-bottom: 0; padding-bottom: 2px; }
+.mob-sub {
+  display: flex; gap: 26px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--paper-12);
+  opacity: 0; transition: opacity .5s var(--ease) .26s;
+}
+#mob-overlay.open .mob-sub { opacity: 1; }
+.mob-sub a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 600;
+  color: var(--paper-60);
+}
+.mob-sub a:hover { color: var(--orange); }
 .mob-link:hover { color: var(--orange); }
 .mob-email {
   margin-top: 32px; font-size: .85rem; font-weight: 600;
@@ -414,6 +475,12 @@ nav.nav-light .burger.open span { background: var(--white); }
 .hero-sub { min-width: 0; }
 .hero-meta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .hero-desc { font-size: 1rem; line-height: 1.7; color: var(--paper-60); margin-bottom: 30px; max-width: 52ch; }
+/* the one line that names both audiences, on its own line above the paragraph */
+.hero-who {
+  display: block; margin-bottom: 14px; max-width: 26ch;
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
+  color: var(--white); text-wrap: balance;
+}
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
 .avail {
   display: inline-flex; align-items: center; gap: 10px;

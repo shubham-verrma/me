@@ -49,7 +49,7 @@ When you ask for the PDF, the form collects:
 
 WhatsApp and email messages go only to me, [Shubham Verma](/about/).
 
-Each message ends with two short lines: the page you wrote from, and how you reached the site, for example a search, a link or an ad. You can read both lines, and delete them, before you send. Your browser keeps that note only until you close the tab.
+Each message ends with two short lines: the page you wrote from, and how you reached the site, for example a search, a link or an ad. You can read both lines, and delete them, before you send. Your browser keeps that note only until you close the tab. The same goes for your choice between founder and SME owner on the form: it stays in your browser, and only until you close the tab.
 
 ## Questions
 

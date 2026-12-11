@@ -5,6 +5,7 @@ title: "AI training for MSME teams, hands on | Shubham Verma"
 description: "AI adoption for MSME owners in India. Hands on AI training inside your own quotations, follow ups and reports, built with your team. Not a general course."
 primary_query: ai training for msme
 h1: "AI adoption for MSME owners: I build it with your *team*"
+nav_label: "AI adoption for MSMEs"
 service_name: AI adoption
 crumb: AI adoption
 answer: "If you are looking for AI training for MSME owners, this is the hands on kind. I build AI into your own quotations, follow ups and reports, with your team doing the work. I lead the Digital Growth and AI panel at GAPS, and I build my own tools with AI. First step: WhatsApp me your current numbers."

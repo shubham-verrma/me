@@ -1,14 +1,22 @@
 ---
 layout: page
 url: /services/
-title: "Sales and marketing consultant for SMEs | Shubham Verma"
-description: "Sales and marketing consultant for SMEs in India. Leads, sales systems, go to market, fractional CMO and AI adoption, built with your own team."
+title: "Sales and marketing consultant for SMEs and startups"
+description: "Sales and marketing consultant for SMEs and startups in India. Leads, sales systems, go to market, pricing and AI adoption, built with your own team."
 primary_query: sales and marketing consultant for smes india
-h1: "Sales and marketing consultant for *SMEs*"
-cover_title: "Growth services for *Indian SMEs*"
+h1: "Sales and marketing consultant for SMEs and *startups*"
+cover_title: "Growth services for Indian SMEs and *startups*"
 crumb: Services
-answer: "I am a sales and marketing consultant for SMEs in India, mostly manufacturers. I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time as a fractional CMO. First step: WhatsApp me your current numbers."
-updated: 2026-12-09
+answer: "I am a sales and marketing consultant for SMEs and startups in India. With SME owners, mostly manufacturers, I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time. With founders I work on go to market, pricing and growth. First step: WhatsApp me your current numbers."
+updated: 2026-12-11
+lane_intro:
+  sme: "For owners of manufacturing and other SME businesses. I work with your own team on leads, sales systems, go to market and AI adoption, or run your marketing part time."
+  startup: "For founders of early stage startups. I work on go to market, pricing and monetisation, and growth, built on what I did at Exly, Aspora and Aural."
+lane_empty:
+  startup:
+    tool: /tools/startup-growth-leak-report/
+    text: "The startup service pages are on their way. Until then, tell me what you are building and where you are stuck."
+    label: "Tell me what you are building"
 hero_cta: true
 author: true
 rupee_figures_ok:
@@ -43,7 +51,9 @@ faq:
 ---
 [[proof]]
 
-[[list:services | What I *work on*]]
+[[list:services | For *SMEs* | lane:sme]]
+
+[[list:services | For *startups* | lane:startup]]
 
 ## Three ways to *work together*
 

@@ -39,6 +39,7 @@ const NO_RUPEE_PRICES = new Set(['service', 'location']);
 const PENDING = new Set();
 const BASED_URL = '/locations/gurugram/';           // the "Based in Gurugram" line on every service page
 const REPORT_URL = '/tools/growth-leak-report/';   // the lead magnet: linked from every service page and the footer
+const STARTUP_REPORT_URL = '/tools/startup-growth-leak-report/';   // the founders' lead magnet, once it is built: last in the Services menu's startup group
 const SECTION_NAMES = { '/blog/': 'Guides', '/services/': 'Services', '/tools/': 'Free tools', '/case-studies/': 'Case notes', '/resources/': 'Resources' };
 const KIND = {
   post: ['Guide', 'Read the guide'], comparison: ['Comparison', 'Read the comparison'], case: ['Case note', 'Read the case note'],
@@ -57,6 +58,7 @@ const FOOTER_FIXED = ['/blog/', '/tools/', '/tools/growth-leak-report/'];
 const HUB_CHIPS = {
   'b2b-leads': 'B2B leads', 'dealers-distributors': 'Dealers and distributors', 'sales-systems': 'Sales systems', 'gtm-strategy': 'Go to market',
   'ai-for-smes': 'AI for SMEs', 'family-business': 'Family business', 'msme-subsidies': 'MSME subsidies',
+  'startup-growth': 'Startup growth', 'founder-playbook': 'Founder playbook',
 };
 const EMPTY_NOTE = 'Nothing is published here yet. If you have a question now, send it using the form below.';
 const RESERVED_IDS = new Set(['nav', 'burger', 'mob-overlay', 'mob-cta-bar', 'cta-sec', 'hero', 'faq']);
@@ -320,11 +322,11 @@ if (!liveUrl('/blog/')) {
   live.push(shape({
     rel: '(generated) /blog/', raw: '', auto: true, layout: 'page', url: '/blog/', body: '[[list:posts]]',
     fm: {
-      title: 'Guides for Indian SME owners | Shubham Verma',
-      description: 'Guides on {topics} for Indian SME owners. Written by Shubham Verma.',
-      h1: 'Guides for *SME owners*',
-      answer: 'Plain answers to the questions owners ask about {topics}. Newest first.',
-      cover_title: 'Guides for Indian *SME owners*',
+      title: 'Guides for Indian {audience} | Shubham Verma',
+      description: 'Guides on {topics} for Indian {audience}. Written by Shubham Verma.',
+      h1: 'Guides for *{audience}*',
+      answer: 'Plain answers to the questions {audience} ask about {topics}. Newest first.',
+      cover_title: 'Guides for Indian *{audience}*',
       crumb: 'Guides',
       empty_note: 'No guides are published yet. If you have a question now, send it using the form below.',
     },
@@ -343,6 +345,77 @@ const openNeed = q => {
   return needSeen.get(q);
 };
 const isReal = q => !q.fm.noindex && !openNeed(q);
+
+/* ─── The plan: seo/seo_page_map.csv ────────────────── */
+// One row per page that is built or planned. The build reads three columns by name: url, status and lane.
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const PLAN = (() => {
+  if (!fs.existsSync(at('seo', 'seo_page_map.csv'))) return [];
+  const [head = [], ...rows] = parseCsv(read('seo', 'seo_page_map.csv'));
+  const col = name => head.indexOf(name);
+  for (const name of ['url', 'status', 'lane']) if (col(name) < 0) fail('seo/seo_page_map.csv', `the "${name}" column is missing`);
+  const cell = (r, name) => String(r[col(name)] ?? '').trim();
+  return rows.filter(r => r.length > 1).map((r, order) => ({ url: cell(r, 'url'), status: cell(r, 'status'), lane: cell(r, 'lane'), order }));
+})();
+
+/* ─── Who a page is for: SME owners or founders ─────── */
+// The "lane" column of the plan says who each page is written for: sme or startup. A url that sits in the plan under
+// both lanes is for both. "lane: sme", "lane: startup" or "lane: both" in the front matter wins over the plan, and a
+// page that is in neither place is an SME page. Lists, the Services menu and the word {audience} all follow from this,
+// so a "For founders" group shows by itself on the build that first has a founder page to put in it.
+const LANES = ['sme', 'startup'];
+const LANE_NAME = { sme: 'For SME owners', startup: 'For founders' };
+const LANE_ID = { sme: 'for-smes', startup: 'for-startups' };       // the two sections of /services/ that the home page and the nav link to
+const AUDIENCE = { sme: 'SME owners', startup: 'founders' };
+const planLanes = new Map(), planRank = new Map();
+for (const r of PLAN) {
+  if (!planRank.has(r.url)) planRank.set(r.url, r.order);
+  if (r.lane) planLanes.set(r.url, [...new Set([...(planLanes.get(r.url) || []), r.lane])]);
+}
+for (const p of live) {
+  const own = p.fm.lane ? (String(p.fm.lane) === 'both' ? LANES : [String(p.fm.lane)]) : (planLanes.get(p.url) || ['sme']);
+  const bad = own.find(l => !LANES.includes(l));
+  if (bad) fail(p.fm.lane ? p.rel : 'seo/seo_page_map.csv', `lane "${bad}"${p.fm.lane ? '' : ` for ${p.url}`} is not a lane. Use sme or startup${p.fm.lane ? ', or both' : ''}.`);
+  p.lanes = LANES.filter(l => own.includes(l));
+  if (!p.lanes.length) p.lanes = ['sme'];
+}
+const inLane = lane => q => q.lanes.includes(lane);
+// what each kind of list holds, and the lists a page carries
+const LIST_PICK = { guides: q => isPost(q), posts: q => isPost(q), tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' };
+const listKinds = p => [...p.body.matchAll(/^\[\[list:\s*(\w+)/gm)].map(m => m[1]);
+// {audience} in a list page's title, description, h1, answer or cover_title: who the pages it lists are written for.
+// "SME owners" while every listed page is an SME page, "SME owners and founders" from the build that lists both.
+// A title that grows past 60 characters this way drops " | Shubham Verma".
+for (const p of live.filter(q => q.isIndex)) {
+  const keys = ['title', 'description', 'h1', 'answer', 'cover_title'].filter(k => /\{audience\}/.test(String(p.fm[k] ?? '')));
+  if (!keys.length) continue;
+  const kinds = listKinds(p);
+  const listed = live.filter(q => q !== p && isReal(q) && kinds.some(k => LIST_PICK[k] && LIST_PICK[k](q)));
+  const lanes = LANES.filter(l => listed.some(inLane(l)));
+  const words = (lanes.length ? lanes : ['sme']).map(l => AUDIENCE[l]).join(' and ');
+  for (const k of keys) {
+    let v = String(p.fm[k]).replace(/\{audience\}/g, words);
+    if (k === 'title' && v.length > 60) v = v.replace(/ \| Shubham Verma$/, '');
+    p.fm[k] = v;
+  }
+  shape(p);
+}
 
 /* ─── What exists after this build (for link checks and breadcrumbs) ── */
 const staticPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
@@ -384,7 +457,7 @@ for (const p of live) {
 // The hand made pages (the home page and the six venture pages) have their <head> written by hand, so the build cannot
 // put the tags in. It draws each one's cover and fails if the page does not share with it. A new hand made page needs a line here.
 const STATIC_COVERS = {
-  'index.html': { id: 'home', title: 'Growth for Indian *SMEs*.\nShubham Verma.', alt: 'Growth for Indian SMEs. Shubham Verma.' },
+  'index.html': { id: 'home', title: 'Growth for Indian SMEs and *startups*.\nShubham Verma.', alt: 'Growth for Indian SMEs and startups. Shubham Verma.' },
   'aspora.html': { id: 'aspora', title: 'Aspora: what I *built*' },
   'aural.html': { id: 'aural', title: 'Aural: what I *built*' },
   'exly.html': { id: 'exly', title: 'Exly: what I *built*' },
@@ -410,8 +483,6 @@ const coverImg = p => p.cover && p.cover.files.webp ? { src: '/' + p.cover.files
 /* ─── Sections that are still empty ─────────────────── */
 // A list page that lists no indexable page yet is "closed": built with noindex and linked from nowhere.
 // Nothing here is switched by hand. The first build after one indexable page is listed opens it again.
-const LIST_PICK = { guides: q => isPost(q), posts: q => isPost(q), tools: q => q.layout === 'tool', cases: q => q.layout === 'case', services: q => q.layout === 'service', hubs: q => q.layout === 'hub' };
-const listKinds = p => [...p.body.matchAll(/^\[\[list:\s*(\w+)/gm)].map(m => m[1]);
 const closed = new Set(live.filter(p => p.isIndex && !listKinds(p).some(k => LIST_PICK[k] && live.some(q => LIST_PICK[k](q) && isReal(q)))).map(p => p.url));
 const linkable = url => exists.has(url) && !closed.has(url);
 const linkToClosed = html => [...closed].find(url => new RegExp(`<a\\s[^>]*href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["#?]`).test(html)) || '';
@@ -440,7 +511,7 @@ for (const p of live.filter(q => q.isIndex)) {
 // that have a guide (their "short" words). So "dealer networks" is never promised before a dealer guide is live.
 // a hub's sub question is a line of text, or { q: the question, short: a few words for the description }
 const subQ = s => String(s && typeof s === 'object' ? s.q ?? '' : s ?? '');
-const TOPIC_WORDS = { 'b2b-leads': 'B2B leads', 'dealers-distributors': 'dealer networks', 'sales-systems': 'sales systems', 'gtm-strategy': 'go to market', 'ai-for-smes': 'AI', 'family-business': 'family business', 'msme-subsidies': 'MSME subsidies' };
+const TOPIC_WORDS = { 'b2b-leads': 'B2B leads', 'dealers-distributors': 'dealer networks', 'sales-systems': 'sales systems', 'gtm-strategy': 'go to market', 'ai-for-smes': 'AI', 'family-business': 'family business', 'msme-subsidies': 'MSME subsidies', 'startup-growth': 'startup growth', 'founder-playbook': 'founder lessons' };
 const BYLINE = / (By|Written by) Shubham Verma\.$/;
 for (const p of live.filter(q => q.isIndex || q.layout === 'hub')) {
   const keys = ['description', 'answer'].filter(k => /\{topics\}/.test(String(p.fm[k] ?? '')));
@@ -481,18 +552,33 @@ const footerResources = () => footerLinks.length ? render('components/footer-res
   else partial.footer = filled;
 }
 
+// The Services menu in the nav: one group for SMEs and one for startups, each listing its live service pages in the
+// order of the plan. Until a startup service page exists that group holds one line that opens the contact form.
+const navLabel = p => String(p.fm.nav_label || p.cardTitle);
+const navServices = (() => {
+  const rank = p => planRank.has(p.url) ? planRank.get(p.url) : 9999;
+  const of = lane => live.filter(p => p.layout === 'service' && p.lanes.includes(lane)).sort((a, b) => rank(a) - rank(b) || a.url.localeCompare(b.url)).map(p => ({ url: p.url, label: navLabel(p) }));
+  const startup = of('startup');
+  const report = live.find(p => p.url === STARTUP_REPORT_URL);
+  if (report) startup.push({ url: report.url, label: `Free ${navLabel(report)}` });
+  return render('components/nav-services', { sme: of('sme'), startup, has_startup: startup.length > 0 });
+})();
+// on a page that has no contact section of its own, the line that opens the form points at the home page's
+const navServicesFor = (html, ownContact) => fillRegion(html, 'nav-services', ownContact ? navServices : navServices.replace(/href="#cta-sec"/g, 'href="/#cta-sec"'));
+{
+  const filled = navServicesFor(partial.nav, true);
+  if (filled === null) fail('partials/nav.html', 'the <!-- build:nav-services --> markers are missing. Add them to the Services menu in index.html, then run `npm run partials`.');
+  else partial.nav = filled;
+}
+
 /* ─── Pages that are planned but not built yet ──────── */
 // seo/seo_page_map.csv is the plan. A related link or tool card that points at a planned page is left
 // out until that page exists, with a warning. A url that is in neither place is a mistake and fails.
-// A row whose status (the last column) starts with "dropped" will never be built: nothing may link to it or name its url.
+// A row whose status starts with "dropped" will never be built: nothing may link to it or name its url.
 const PLANNED = new Set(), DROPPED = new Map();
-if (fs.existsSync(at('seo', 'seo_page_map.csv'))) {
-  for (const line of read('seo', 'seo_page_map.csv').split('\n')) {
-    const m = line.match(/^[^,]*,[^,]*,[^,]*,[^,]*,(\/[^,]*\/),/);
-    if (!m) continue;
-    const why = (line.trim().match(/,\s*(dropped[^,]*)$/i) || [])[1];
-    if (why) DROPPED.set(m[1], why.trim()); else PLANNED.add(m[1]);
-  }
+for (const r of PLAN) {
+  if (!/^\/.*\/$/.test(r.url)) continue;
+  if (/^dropped/i.test(r.status)) DROPPED.set(r.url, r.status); else PLANNED.add(r.url);
 }
 // the first dropped url a text names ('' when none)
 const droppedIn = text => [...DROPPED.keys()].find(u => text.includes(u)) || '';
@@ -604,22 +690,31 @@ function wrapSections(list, prev) {
     const join = s.surface === prev.surface;
     // the clip reveal frames a change of surface; the block right under the hero stays still
     const clip = !join && !(prev.first && i === 0);
-    html += render('components/section', { surface: s.surface, nav: NAV_OF[s.surface], join, clip, cls: s.cls || '', inner: s.inner.replace(/\n$/, '') });
+    html += render('components/section', { surface: s.surface, nav: NAV_OF[s.surface], join, clip, cls: s.cls || '', id: s.id || '', inner: s.inner.replace(/\n$/, '') });
     prev = { surface: s.surface };
   });
   return { html, prev };
 }
-function cardsData(heading, groups, chips = [], more = null) {
+function cardsData(heading, groups, chips = [], more = null, intro = '') {
   groups = groups.filter(g => g.cards.length);
   if (!groups.length) return null;
+  // a group's name sits one level under the section heading, or is the section's own heading when there is none
+  groups.forEach(g => { g.gh = heading ? 'h3' : 'h2'; });
   groups.forEach((g, i) => { g.flush = !heading && !chips.length && !g.name && i === 0; });
   // card titles sit one level under whatever heading is above them, so a list with no heading does not jump from h1 to h3
   groups.forEach(g => { g.cards = g.cards.map(c => ({ ...c, h: !heading && !g.name ? 'h2' : 'h3' })); });
-  return { heading_html: heading ? inline(heading) : '', groups, chips, chips_flush: !heading, filterable: chips.length > 0, more };
+  return { heading_html: heading ? inline(heading) : '', intro_html: intro ? inline(intro) : '', groups, chips, chips_flush: !heading, filterable: chips.length > 0, more };
 }
-function cardsSection(heading, groups, chips, more) {
-  const data = cardsData(heading, groups, chips, more);
-  return data ? { surface: 'black', inner: render('components/cards', data) } : null;
+function cardsSection(heading, groups, chips, more, intro, id) {
+  const data = cardsData(heading, groups, chips, more, intro);
+  return data ? { surface: 'black', id: id || '', inner: render('components/cards', data) } : null;
+}
+// A list that holds pages for SME owners and pages for founders shows them as two named groups, SME owners first.
+// A list with one kind only reads as it always has, with no group name.
+function byLane(set, toCards) {
+  const lanes = LANES.filter(l => set.some(inLane(l)));
+  if (lanes.length < 2) return [{ name: '', cards: toCards(set) }];
+  return lanes.map(l => ({ name: LANE_NAME[l], cards: toCards(set.filter(inLane(l))) }));
 }
 function listSection(p, kind, heading, opts = []) {
   // what a list page lists decides whether it is indexed (see the rule at the top of this file)
@@ -643,19 +738,21 @@ function listSection(p, kind, heading, opts = []) {
     const rank = h => (order.indexOf(h) + 1) || order.length + 1;
     const hubs = [...new Set(set.map(q => q.hub).filter(Boolean))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
     const chips = hubs.length < 2 ? [] : [{ slug: '', label: 'All', on: true }, ...hubs.map(h => ({ slug: h, label: hubLabel(h), on: false }))];
-    return cardsSection(heading, [{ name: '', cards: set.map(q => card(q)) }], chips);
+    return cardsSection(heading, byLane(set, list => list.map(q => card(q))), chips);
   }
   if (kind === 'guides') {
     // The newest published guides and comparisons, 7 at most, then a link to all of them. The lead card is the newest
     // post marked "featured: true", or the newest post. It is as wide as it takes for the 3 column grid to end on a full
     // row, so there is never an empty slot: the full row for 1, 4 or 7 cards, 2 columns for 2 or 5, and a plain card for
     // 3 or 6. With 7 the rows are also full on the 2 column tablet grid.
+    // Once there are guides for founders too, each audience gets its own group of 4 at most, built the same way.
     const real = posts.filter(isReal);
-    const lead = real.find(q => q.fm.featured) || real[0];
-    const set = note(lead ? [lead, ...real.filter(q => q !== lead)].slice(0, 7) : []);
-    const span = 3 - ((set.length - 1) % 3);
-    const more = set.length && linkable('/blog/') && p.url !== '/blog/' ? { url: '/blog/', label: 'All guides' } : null;
-    return cardsSection(heading, [{ name: '', cards: set.map((q, i) => ({ ...card(q), wide: i === 0 && span > 1 ? `span-${span}` : '' })) }], [], more);
+    const lanes = LANES.filter(l => real.some(inLane(l)));
+    const pick = (list, max) => { const lead = list.find(q => q.fm.featured) || list[0]; return note(lead ? [lead, ...list.filter(q => q !== lead)].slice(0, max) : []); };
+    const widen = set => { const span = 3 - ((set.length - 1) % 3); return set.map((q, i) => ({ ...card(q), wide: i === 0 && span > 1 ? `span-${span}` : '' })); };
+    const groups = lanes.length < 2 ? [{ name: '', cards: widen(pick(real, 7)) }] : lanes.map(l => ({ name: LANE_NAME[l], cards: widen(pick(real.filter(inLane(l)), 4)) }));
+    const more = real.length && linkable('/blog/') && p.url !== '/blog/' ? { url: '/blog/', label: 'All guides' } : null;
+    return cardsSection(heading, groups, [], more);
   }
   const pick = LIST_PICK[kind];
   if (!pick) { fail(p.rel, `[[list:${kind}]] is not a list. Use guides, posts, tools, cases, services or hubs.`); return null; }
@@ -664,7 +761,22 @@ function listSection(p, kind, heading, opts = []) {
   // topic hubs keep the order of the plan (the same order the descriptions name them in), every other list is by URL
   const planOrder = Object.keys(TOPIC_WORDS);
   const rank = q => (kind === 'hubs' ? (planOrder.indexOf(q.hub) + 1) || planOrder.length + 1 : 0);
-  return cardsSection(heading, [{ name: '', cards: note(live.filter(pick).sort((a, b) => lead(a) - lead(b) || rank(a) - rank(b) || a.url.localeCompare(b.url))).map(q => card(q)) }]);
+  const sorted = live.filter(pick).sort((a, b) => lead(a) - lead(b) || rank(a) - rank(b) || a.url.localeCompare(b.url));
+  // "lane:sme" or "lane:startup" after the heading: this section lists that audience's pages only. It always shows, takes
+  // the id the home page and the nav link to, and opens with its line from "lane_intro" in the front matter. While it has
+  // no page to list it shows what "lane_empty" names: a card to that tool once it is built, and until then a line of
+  // text with a button that opens the contact form.
+  const lane = (opts.find(o => /^lane:/.test(o)) || '').slice(5).trim();
+  if (!lane) return cardsSection(heading, byLane(note(sorted), list => list.map(q => card(q))));
+  if (!LANES.includes(lane)) { fail(p.rel, `[[list:${kind} | ... | lane:${lane}]]: the lane is sme or startup`); return null; }
+  const intro = String((p.fm.lane_intro || {})[lane] || '');
+  const set = note(sorted.filter(inLane(lane)));
+  if (set.length) return cardsSection(heading, [{ name: '', cards: set.map(q => card(q)) }], [], null, intro, LANE_ID[lane]);
+  const spare = (p.fm.lane_empty || {})[lane] || {};
+  const tool = spare.tool ? whenLive(p, String(spare.tool), 'tool card') : null;
+  if (tool) return cardsSection(heading, [{ name: '', cards: fillRow(note([tool]).map(q => card(q))) }], [], null, intro, LANE_ID[lane]);
+  if (!spare.text || !spare.label) { fail(p.rel, `[[list:${kind} | ... | lane:${lane}]] has nothing to list yet. Give it "lane_empty: ${lane}:" in the front matter, with "text" and "label" (the button), and "tool" if a tool should stand in.`); return null; }
+  return { surface: 'black', id: LANE_ID[lane], inner: render('components/lane-empty', { heading_html: heading ? inline(heading) : '', intro_html: intro ? inline(intro) : '', text_html: inline(String(spare.text)), label: String(spare.label), who: lane === 'startup' ? 'founder' : 'sme' }) };
 }
 function blockSection(p, name, arg, ids) {
   const fm = p.fm;
@@ -1179,6 +1291,9 @@ for (const f of staticPages) {
   const own = staticCovers.find(c => c.where === f);
   if (own) for (const tag of staticCoverTags(own))
     if (!text.includes(tag)) fail(f, `this page has to share with its own cover. This line is missing from <head>: ${tag}`);
+  const withMenu = navServicesFor(text, f === 'index.html');
+  if (withMenu === null) fail(f, 'the <!-- build:nav-services --> markers are missing from the Services menu in the nav. Copy the Services <li> from index.html.');
+  else text = withMenu;
   if (f === 'index.html') {
     const withStrip = fillRegion(text, 'guides', guidesStrip);
     if (withStrip === null) fail(f, 'the <!-- build:guides --> markers are missing. They go right above the contact section.');
@@ -1193,6 +1308,7 @@ for (const f of staticPages) {
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);
+outputs.set('partials/nav.html', partial.nav);
 // IndexNow: search engines only accept what the workflow sends while the key file sits at the site root and holds the key
 if (!fs.existsSync(at(INDEXNOW_FILE)) || read(INDEXNOW_FILE).trim() !== INDEXNOW_KEY) fail(INDEXNOW_FILE, 'the IndexNow key file is missing or does not hold the key. It has to contain exactly the KEY from scripts/indexnow.mjs.');
 // links that scripts write into a page follow the same rule
@@ -1220,7 +1336,7 @@ outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmln
 if (hasFeed) {
   const rfc = iso => new Date(`${iso}T00:00:00+05:30`).toUTCString();
   const items = posts.filter(isReal).slice(0, 30).map(p => `    <item>\n      <title>${esc(p.h1Plain)}</title>\n      <link>${p.canonical}</link>\n      <guid isPermaLink="true">${p.canonical}</guid>\n      <pubDate>${rfc(p.date || today())}</pubDate>\n      <description>${esc(p.description)}</description>\n    </item>`).join('\n');
-  outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Shubham Verma: guides</title>\n    <link>${SITE}/blog/</link>\n    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n    <description>Guides on leads, dealers, sales systems, go to market and AI for Indian SME owners.</description>\n    <language>en-IN</language>\n${items}\n  </channel>\n</rss>\n`);
+  outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Shubham Verma: guides</title>\n    <link>${SITE}/blog/</link>\n    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n    <description>Guides on growth and go to market for Indian SMEs and startups.</description>\n    <language>en-IN</language>\n${items}\n  </channel>\n</rss>\n`);
 }
 
 /* llms.txt: layouts/llms.txt, plus a link list for each kind of page that exists */
@@ -1289,7 +1405,7 @@ if (errors.length) {
   process.exit(1);
 }
 // never listed in the manifest, so never removed: the files the build edits but does not own
-const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', ...staticPages]);
+const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', 'partials/nav.html', ...staticPages]);
 const made = [...outputs.keys()].filter(f => !ALWAYS.has(f)).sort();
 const stale = oldManifest.filter(f => !outputs.has(f));
 const staleCovers = Object.keys(oldCovers).filter(f => !coverHashes[f] && f.startsWith(COVER_DIR + '/'));

@@ -2,11 +2,11 @@
 layout: page
 url: /about/
 title: "About Shubham Verma | GTM and Growth Consultant"
-description: "Shubham Verma is a GTM and growth consultant in Gurugram, on the founding team at GAPS. He cofounded Aural at 19 and has worked at Exly and Aspora."
+description: "Shubham Verma is a growth and go to market consultant for Indian SMEs and startups, in Gurugram. Founding team at GAPS. Cofounded Aural at 19."
 primary_query: shubham verma
 h1: "About *Shubham Verma*"
 cover_title: "Shubham Verma.\nGrowth consultant, *Gurugram*."
-answer: "I am Shubham Verma, a growth and GTM consultant based in Gurugram. I am on the founding team at GAPS, the Growth Accelerator Program for SMEs built with Rajiv K. Chawla, where I lead the Digital Growth and AI panel. I have spoken to 6,000+ SME founders."
+answer: "I am Shubham Verma, a growth and go to market consultant for Indian SMEs and startups, based in Gurugram. I am on the founding team at GAPS, the Growth Accelerator Program for SMEs, where I lead the Digital Growth and AI panel. Before GAPS I cofounded a startup, Aural, at 19, and worked on growth at Exly and Aspora."
 crumb: About
 schema: ProfilePage
 steps_title: "How I *work*"
@@ -23,27 +23,31 @@ steps:
 office_title: "Where I am *based*"
 office_intro: "I am based in Gurugram, Haryana. My registered office:"
 ---
+## With *startups*
+
+Three startups, in three roles: one I cofounded and two where I worked on growth.
+
+### Exly, 2024 to early 2026
+
+Strategy Associate, Growth and New Verticals. [Exly](/exly.html) (YC W19) is a platform with 100,000+ creators, coaches and trainers. I built its creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate went from 3.1% to 20%.
+
+### Aspora, January to May 2024
+
+Growth and PLG Intern. At [Aspora](/aspora.html) I helped grow money sent by USD 10M in 4 months, across 2 corridors, the UK and the UAE. I built the waitlist community for the NRE/NRO account launch.
+
+### Aural, 2022 to 2023
+
+Co-Founder and CEO. At 19, while studying engineering at Manipal University, I cofounded [Aural](/aural.html), a social audio app. It was Microsoft incubated, and I ran a team of 30+ at zero salaries. Aural was selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2, where we pitched to Sony's management team. We paused it in December 2023.
+
 ## What I work on *now*
 
 **GAPS.** I am on the founding team at [GAPS](/gaps.html), the Growth Accelerator Program for SMEs, built with Rajiv K. Chawla. I lead the Digital Growth and AI panel. GAPS started in April 2025 and I have been full time since February 2026.
 
 With him I built the go to market for a multi crore SME program: performance marketing, email infrastructure and the program's online and offline delivery.
 
-**Consulting.** I also take select consulting engagements. I work with SME owners and founders on GTM, lead generation, sales systems and AI adoption.
+**Consulting.** I also take select consulting engagements. I work with SME owners and startup founders on go to market, lead generation, sales systems, pricing and AI adoption.
 
-## Track record, venture by *venture*
-
-### Aural, 2022 to 2023
-
-Co-Founder and CEO. At 19, while studying engineering at Manipal University, I cofounded [Aural](/aural.html), a social audio app. It was Microsoft incubated, and I ran a team of 30+ at zero salaries. Aural was selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2, where we pitched to Sony's management team. We paused it in December 2023.
-
-### Aspora, January to May 2024
-
-Growth and PLG Intern. At [Aspora](/aspora.html) I helped grow money sent by USD 10M in 4 months, across 2 corridors, the UK and the UAE. I built the waitlist community for the NRE/NRO account launch.
-
-### Exly, 2024 to early 2026
-
-Strategy Associate, Growth and New Verticals. [Exly](/exly.html) (YC W19) is a platform with 100,000+ creators, coaches and trainers. I built its creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate went from 3.1% to 20%.
+## More of my *work*
 
 ### The Shakti Collective
 

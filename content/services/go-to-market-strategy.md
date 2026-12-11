@@ -5,6 +5,7 @@ title: "GTM strategy for Indian manufacturers | Shubham Verma"
 description: "Go to market strategy for Indian manufacturers launching a new product line or entering a new state. Buyers first, one narrow segment, a price on value."
 primary_query: gtm strategy for indian manufacturers
 h1: "Go to market for a new product line or a *new state*"
+nav_label: "Go to market strategy"
 service_name: Go to market strategy
 crumb: Go to market strategy
 answer: "A GTM strategy for Indian manufacturers who are launching a new product line or entering a new state. I talk to your buyers before you spend, pick one narrow first segment, price on value, and launch where those buyers already are. Then we measure every week. First step: WhatsApp me your current numbers."

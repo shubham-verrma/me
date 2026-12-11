@@ -5,6 +5,7 @@ title: "Sales process consultant for Indian SMEs | Shubham Verma"
 description: "Sales system setup for Indian SMEs: one lead register, a response time rule, follow up across calls, IndiaMART and WhatsApp, and a CRM only when needed."
 primary_query: sales process consultant india
 h1: "Sales system setup: follow up, CRM, IndiaMART and *WhatsApp*"
+nav_label: "Sales system setup"
 service_name: Sales system setup
 crumb: Sales system setup
 answer: "I am a sales process consultant in India for SME owners whose enquiries go cold. I set up one lead register, a response time rule and a follow up cadence across calls, IndiaMART, WhatsApp and email. A CRM or WhatsApp API comes only when volume needs it. First step: WhatsApp me your current numbers."

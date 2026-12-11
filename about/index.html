@@ -6,7 +6,7 @@
 <script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Shubham Verma is a GTM and growth consultant in Gurugram, on the founding team at GAPS. He cofounded Aural at 19 and has worked at Exly and Aspora."/>
+  <meta name="description" content="Shubham Verma is a growth and go to market consultant for Indian SMEs and startups, in Gurugram. Founding team at GAPS. Cofounded Aural at 19."/>
   <meta name="author" content="Shubham Verma"/>
   <meta name="robots" content="index, follow"/>
   <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/shared.css"/>
   <link rel="stylesheet" href="/pages.css"/>
   <meta property="og:title" content="About Shubham Verma | GTM and Growth Consultant"/>
-  <meta property="og:description" content="Shubham Verma is a GTM and growth consultant in Gurugram, on the founding team at GAPS. He cofounded Aural at 19 and has worked at Exly and Aspora."/>
+  <meta property="og:description" content="Shubham Verma is a growth and go to market consultant for Indian SMEs and startups, in Gurugram. Founding team at GAPS. Cofounded Aural at 19."/>
   <meta property="og:image" content="https://shubhamverma.in/assets/covers/about.png"/>
   <meta property="og:image:type" content="image/png"/>
   <meta property="og:image:width" content="1200"/>
@@ -32,7 +32,7 @@
   <meta property="og:site_name" content="Shubham Verma"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="About Shubham Verma | GTM and Growth Consultant"/>
-  <meta name="twitter:description" content="Shubham Verma is a GTM and growth consultant in Gurugram, on the founding team at GAPS. He cofounded Aural at 19 and has worked at Exly and Aspora."/>
+  <meta name="twitter:description" content="Shubham Verma is a growth and go to market consultant for Indian SMEs and startups, in Gurugram. Founding team at GAPS. Cofounded Aural at 19."/>
   <meta name="twitter:image" content="https://shubhamverma.in/assets/covers/about.png"/>
   <meta name="twitter:image:alt" content="Shubham Verma. Growth consultant, Gurugram."/>
 <script type="application/ld+json">
@@ -44,14 +44,14 @@
       "@id": "https://shubhamverma.in/about/#main",
       "url": "https://shubhamverma.in/about/",
       "name": "About Shubham Verma",
-      "description": "Shubham Verma is a GTM and growth consultant in Gurugram, on the founding team at GAPS. He cofounded Aural at 19 and has worked at Exly and Aspora.",
+      "description": "Shubham Verma is a growth and go to market consultant for Indian SMEs and startups, in Gurugram. Founding team at GAPS. Cofounded Aural at 19.",
       "isPartOf": {
         "@id": "https://shubhamverma.in/#website"
       },
       "mainEntity": {
         "@id": "https://shubhamverma.in/#person"
       },
-      "dateModified": "2026-12-09"
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "Person",
@@ -60,7 +60,7 @@
       "url": "https://shubhamverma.in/about/",
       "image": "https://shubhamverma.in/journey/shubham-verma.jpg",
       "jobTitle": "GTM and Growth Consultant",
-      "description": "Founding team at GAPS, where he leads the Digital Growth and AI panel. Builds GTM, lead generation and AI systems for Indian SMEs and founders.",
+      "description": "Growth and go to market consultant for Indian SMEs and startups. Founding team at GAPS, where he leads the Digital Growth and AI panel.",
       "worksFor": {
         "@type": "Organization",
         "name": "GAPS (Growth Accelerator Program for SMEs)",
@@ -77,7 +77,11 @@
         "B2B lead generation",
         "MSME growth",
         "WhatsApp automation",
-        "AI adoption for SMEs"
+        "AI adoption for SMEs",
+        "Pricing and monetisation",
+        "Startup growth",
+        "Fundraising readiness",
+        "Personal branding"
       ],
       "sameAs": [
         "https://www.linkedin.com/in/shubhamverma1410/"
@@ -111,7 +115,11 @@
   <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
   <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
   <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
-  <a class="mob-link" href="/services/"     onclick="closeMob()">Services</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
   <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
   <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
   <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
@@ -125,7 +133,29 @@
   <ul class="nav-links">
     <li><a href="/#about">About</a></li>
     <li><a href="/#journey">Journey</a></li>
-    <li><a href="/services/">Services</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/go-to-market-strategy/">Go to market strategy</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/fractional-cmo/">Fractional CMO</a>
+            <a href="/services/ai-adoption-for-msme/">AI adoption for MSMEs</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="#cta-sec" data-who="founder">Tell me what you are building</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
     <li><a href="/#work">Work</a></li>
     <li><a href="/resources/">Resources</a></li>
   </ul>
@@ -144,7 +174,7 @@
       </ol>
     </div>
     <h1 class="pg-h1">About <em>Shubham Verma</em></h1>
-    <p class="pg-answer">I am Shubham Verma, a growth and GTM consultant based in Gurugram. I am on the founding team at GAPS, the Growth Accelerator Program for SMEs built with Rajiv K. Chawla, where I lead the Digital Growth and AI panel. I have spoken to 6,000+ SME founders.</p>
+    <p class="pg-answer">I am Shubham Verma, a growth and go to market consultant for Indian SMEs and startups, based in Gurugram. I am on the founding team at GAPS, the Growth Accelerator Program for SMEs, where I lead the Digital Growth and AI panel. Before GAPS I cofounded a startup, Aural, at 19, and worked on growth at Exly and Aspora.</p>
   </div>
 </section>
 
@@ -152,12 +182,16 @@
   <div class="sec-inner">
     <div class="story-grid pg-split">
       <div>
-        <h2 class="pg-h2 rv" id="what-i-work-on-now">What I work on <em>now</em></h2>
+        <h2 class="pg-h2 rv" id="with-startups">With <em>startups</em></h2>
       </div>
       <div class="story-body md rv">
-        <p><strong>GAPS.</strong> I am on the founding team at <a href="/gaps.html">GAPS</a>, the Growth Accelerator Program for SMEs, built with Rajiv K. Chawla. I lead the Digital Growth and AI panel. GAPS started in April 2025 and I have been full time since February 2026.</p>
-        <p>With him I built the go to market for a multi crore SME program: performance marketing, email infrastructure and the program&#39;s online and offline delivery.</p>
-        <p><strong>Consulting.</strong> I also take select consulting engagements. I work with SME owners and founders on GTM, lead generation, sales systems and AI adoption.</p>
+        <p>Three startups, in three roles: one I cofounded and two where I worked on growth.</p>
+        <h3 id="exly-2024-to-early-2026">Exly, 2024 to early 2026</h3>
+        <p>Strategy Associate, Growth and New Verticals. <a href="/exly.html">Exly</a> (YC W19) is a platform with 100,000+ creators, coaches and trainers. I built its creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate went from 3.1% to 20%.</p>
+        <h3 id="aspora-january-to-may-2024">Aspora, January to May 2024</h3>
+        <p>Growth and PLG Intern. At <a href="/aspora.html">Aspora</a> I helped grow money sent by USD 10M in 4 months, across 2 corridors, the UK and the UAE. I built the waitlist community for the NRE/NRO account launch.</p>
+        <h3 id="aural-2022-to-2023">Aural, 2022 to 2023</h3>
+        <p>Co-Founder and CEO. At 19, while studying engineering at Manipal University, I cofounded <a href="/aural.html">Aural</a>, a social audio app. It was Microsoft incubated, and I ran a team of 30+ at zero salaries. Aural was selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2, where we pitched to Sony&#39;s management team. We paused it in December 2023.</p>
       </div>
     </div>
   </div>
@@ -167,15 +201,24 @@
   <div class="sec-inner">
     <div class="story-grid pg-split">
       <div>
-        <h2 class="pg-h2 rv" id="track-record-venture-by-venture">Track record, venture by <em>venture</em></h2>
+        <h2 class="pg-h2 rv" id="what-i-work-on-now">What I work on <em>now</em></h2>
       </div>
       <div class="story-body md rv">
-        <h3 id="aural-2022-to-2023">Aural, 2022 to 2023</h3>
-        <p>Co-Founder and CEO. At 19, while studying engineering at Manipal University, I cofounded <a href="/aural.html">Aural</a>, a social audio app. It was Microsoft incubated, and I ran a team of 30+ at zero salaries. Aural was selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2, where we pitched to Sony&#39;s management team. We paused it in December 2023.</p>
-        <h3 id="aspora-january-to-may-2024">Aspora, January to May 2024</h3>
-        <p>Growth and PLG Intern. At <a href="/aspora.html">Aspora</a> I helped grow money sent by USD 10M in 4 months, across 2 corridors, the UK and the UAE. I built the waitlist community for the NRE/NRO account launch.</p>
-        <h3 id="exly-2024-to-early-2026">Exly, 2024 to early 2026</h3>
-        <p>Strategy Associate, Growth and New Verticals. <a href="/exly.html">Exly</a> (YC W19) is a platform with 100,000+ creators, coaches and trainers. I built its creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate went from 3.1% to 20%.</p>
+        <p><strong>GAPS.</strong> I am on the founding team at <a href="/gaps.html">GAPS</a>, the Growth Accelerator Program for SMEs, built with Rajiv K. Chawla. I lead the Digital Growth and AI panel. GAPS started in April 2025 and I have been full time since February 2026.</p>
+        <p>With him I built the go to market for a multi crore SME program: performance marketing, email infrastructure and the program&#39;s online and offline delivery.</p>
+        <p><strong>Consulting.</strong> I also take select consulting engagements. I work with SME owners and startup founders on go to market, lead generation, sales systems, pricing and AI adoption.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="more-of-my-work">More of my <em>work</em></h2>
+      </div>
+      <div class="story-body md rv">
         <h3 id="the-shakti-collective">The Shakti Collective</h3>
         <p>Growth Consultant. <a href="/shakti.html">The Shakti Collective</a> is a music education platform. I built its launch go to market: positioning, channel strategy, launch sequence, a waitlist before launch and first cohort acquisition.</p>
         <h3 id="grantsetu-2025-to-2026-paused">GrantSetu, 2025 to 2026, paused</h3>

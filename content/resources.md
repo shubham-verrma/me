@@ -1,12 +1,12 @@
 ---
 layout: page
 url: /resources/
-title: "Resources for Indian SME owners | Shubham Verma"
-description: "{Sections} for Indian SME owners on {topics}. By Shubham Verma."
-cover_title: "Free guides and tools for *SME owners*"
+title: "Resources for Indian {audience} | Shubham Verma"
+description: "{Sections} for Indian {audience} on {topics}. By Shubham Verma."
+cover_title: "Free guides and tools for *{audience}*"
 primary_query: sme growth resources india
-h1: "Resources: {sections} for *SME owners*"
-answer: "{Sections} for Indian SME owners, in one place. {Actions}."
+h1: "Resources: {sections} for *{audience}*"
+answer: "{Sections} for Indian {audience}, in one place. {Actions}."
 crumb: Resources
 empty_note: "Nothing is published here yet. If you have a question now, send it using the form below."
 strip:

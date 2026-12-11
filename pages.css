@@ -134,6 +134,14 @@
 
 .list-group { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 64px; }
 .list-group + .list-grid { margin-top: 22px; }
+/* a card list that speaks to one audience opens with a line of its own, and says so plainly while it has no page yet */
+.list-intro { margin-top: 18px; max-width: 62ch; font-size: 1.05rem; line-height: 1.65; color: var(--paper-60); }
+.list-intro + .list-grid { margin-top: 36px; }
+.lane-empty { margin-top: 36px; max-width: 62ch; }
+.lane-empty p { font-size: 1.05rem; line-height: 1.65; color: var(--white); }
+.lane-empty .btn-row { margin: 22px 0 0; }
+/* the two audience sections of /services/ are linked to from the home page and the nav: stop clear of the fixed nav */
+#for-smes, #for-startups { scroll-margin-top: var(--navh, 72px); }
 /* The link cards (.list-grid, .list-card and its cursor glow) live in shared.css: the home page uses them too. */
 
 /* ── Registered office line (location pages) ─────── */
@@ -300,6 +308,7 @@
 .filter-chips .chip.on { background: var(--white); color: var(--black); border-color: var(--white); }
 .filter-chips .chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .list-card[hidden] { display: none; }
+.list-grid[hidden], .list-group[hidden] { display: none; }
 @media (max-width: 767px) { .filter-chips { margin-top: 40px; } .filter-chips .chip { min-height: 44px; } }
 
 /* three period tables side by side need room: below this they stack */

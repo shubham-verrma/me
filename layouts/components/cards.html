@@ -1,8 +1,9 @@
 {{#if heading_html}}    <h2 class="sec-h2 rv">{{{heading_html}}}</h2>
+{{/if}}{{#if intro_html}}    <p class="list-intro rv">{{{intro_html}}}</p>
 {{/if}}{{#if chips}}    <div class="chips filter-chips{{#if chips_flush}} pg-flush{{/if}} rv" role="group" aria-label="Show guides on one topic">
 {{#each chips}}      <button type="button" class="chip{{#if on}} on{{/if}}" data-filter="{{slug}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}}</button>
 {{/each}}    </div>
-{{/if}}{{#each groups}}{{#if name}}    <h3 class="list-group rv">{{name}}</h3>
+{{/if}}{{#each groups}}{{#if name}}    <{{gh}} class="list-group rv">{{name}}</{{gh}}>
 {{/if}}    <div class="list-grid{{#if flush}} pg-flush{{/if}}"{{#if filterable}} data-filter-list{{/if}}>
 {{#each cards}}      <a class="list-card rv{{#if wide}} is-wide {{wide}}{{/if}}" href="{{url}}"{{#if hub}} data-hub="{{hub}}"{{/if}}{{#if cover}} aria-label="{{title}}"{{/if}} data-kind="{{kind}}">
 {{#if cover}}        <img class="list-cover" src="{{cover.src}}" width="{{cover.w}}" height="{{cover.h}}" alt="{{cover.alt}}" loading="lazy" decoding="async"/>
