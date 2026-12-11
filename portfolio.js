@@ -90,6 +90,30 @@ window.addEventListener('resize', setNavhVar);
 const heroH1El = document.querySelector('.hero-h1');
 const heroLineEls = Array.from(document.querySelectorAll('.hero-h1 .hline'));
 const heroColEl = document.querySelector('.hero-left');
+/* The right column's last line sits on the baseline of the headline's last line (desktop only). Both baselines are
+   read from the layout (offsetTop), so the column's entrance, which moves it with a transform, does not count. */
+const heroSubEl = document.querySelector('.hero-sub');
+function heroBaseline(el) {
+  const probe = document.createElement('span');
+  probe.style.cssText = 'display:inline-block;width:0;height:0';
+  el.appendChild(probe);
+  let y = 0;
+  for (let n = probe; n; n = n.offsetParent) y += n.offsetTop;
+  probe.remove();
+  return y;
+}
+function alignHeroColumns() {
+  if (!heroSubEl || !heroLineEls.length) return;
+  heroSubEl.style.removeProperty('--hero-lift');
+  if (window.innerWidth <= 900) return;
+  const lastLine = heroLineEls[heroLineEls.length - 1].querySelector('.hm');
+  const metas = heroSubEl.querySelectorAll('.hero-meta .avail');
+  const lastMeta = metas[metas.length - 1];
+  if (!lastLine || !lastMeta) return;
+  heroSubEl.style.setProperty('--hero-lift', '0px');
+  const gap = heroBaseline(lastMeta.querySelector('a') || lastMeta) - heroBaseline(lastLine.querySelector('em') || lastLine);
+  heroSubEl.style.setProperty('--hero-lift', Math.max(0, gap) + 'px');
+}
 function heroWidestLine() {
   return Math.max(...heroLineEls.map(l => {
     const hm = l.querySelector('.hm');
@@ -101,7 +125,7 @@ function heroWidestLine() {
 }
 function fitHeroLines() {
   if (!heroH1El || !heroLineEls.length || !heroColEl) return;
-  if (window.innerWidth <= 900) { heroH1El.style.fontSize = ''; return; }
+  if (window.innerWidth <= 900) { heroH1El.style.fontSize = ''; alignHeroColumns(); return; }
   const target = heroColEl.clientWidth;
   const MIN = 48, MAX = 152;                    /* 3rem .. 9.5rem */
   let lo = MIN, hi = MAX, best = MIN;
@@ -113,6 +137,7 @@ function fitHeroLines() {
     if (Math.abs(w - target) <= 2) { best = mid; break; }
   }
   heroH1El.style.fontSize = Math.min(MAX, Math.max(MIN, best)) + 'px';
+  alignHeroColumns();
 }
 fitHeroLines();
 window.addEventListener('load', fitHeroLines);

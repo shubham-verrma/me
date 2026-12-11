@@ -404,11 +404,13 @@ nav.nav-light .burger.open span { background: var(--white); }
   gap: 64px; align-items: stretch;
 }
 .hero-left { min-width: 0; container-type: inline-size; }
-/* both columns share top and bottom edges: eyebrow/paragraph at the top,
-   headline/meta at the bottom, whichever column is taller sets the height */
+/* The right column is anchored to the bottom of the headline: its last line sits on the baseline of "Now I build
+   yours.". The two columns end on one edge, but the headline's big letters leave more room under their baseline than
+   the small last line does, so the right column is lifted by the difference (--hero-lift, measured in portfolio.js;
+   6px is what it comes to at the usual headline size). Whichever column is taller sets the height. */
 @media (min-width: 901px) {
   .hero-left { display: flex; flex-direction: column; justify-content: space-between; }
-  .hero-sub { display: flex; flex-direction: column; justify-content: space-between; }
+  .hero-sub { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--hero-lift, 6px); }
 }
 .hero-eye {
   font-family: 'Manrope', sans-serif;
@@ -475,12 +477,8 @@ nav.nav-light .burger.open span { background: var(--white); }
 .hero-sub { min-width: 0; }
 .hero-meta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .hero-desc { font-size: 1rem; line-height: 1.7; color: var(--paper-60); margin-bottom: 30px; max-width: 52ch; }
-/* the one line that names both audiences, on its own line above the paragraph */
-.hero-who {
-  display: block; margin-bottom: 14px; max-width: 26ch;
-  font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
-  color: var(--white); text-wrap: balance;
-}
+/* the sentence that names both audiences opens the paragraph: same size, white, medium weight */
+.hero-who { color: var(--white); font-weight: 500; }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
 .avail {
   display: inline-flex; align-items: center; gap: 10px;
