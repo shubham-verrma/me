@@ -11,6 +11,8 @@ service_name: Fractional head of growth
 crumb: Fractional head of growth
 answer: "I offer fractional head of growth work for seed to Series A startups in India. I have not held this role for a funded startup yet. What I have done is run growth end to end: a new vertical at Exly and the full marketing funnel at GAPS. First step: WhatsApp me your current numbers."
 hub: startup-growth
+tool: /tools/startup-growth-leak-report/
+related_tool: /tools/gtm-plan-template/
 updated: 2026-12-12
 rupee_figures_ok:
   - "Rs 5 crore"
@@ -122,6 +124,8 @@ faq:
 - An ads only service
 
 [[cases]]
+
+[[tool]]
 
 ## What I have *not done yet*
 

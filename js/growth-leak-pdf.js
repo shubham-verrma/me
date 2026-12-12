@@ -1,5 +1,6 @@
 /* The Growth Leak Report as a PDF: A4, five pages, drawn with jsPDF (vendored in /assets/vendor).
    build(report, deps) takes the report object from growth-leak-report.js and returns { blob, base64, pages, bytes }.
+   The startup report (startup-growth-leak-report.js) uses it too: report.title names it, and report.extra = { text, url } adds one linked line to the last page.
    Loaded only when a visitor reaches the score screen. Runs in Node too (jsPDF's node build), for _qa/glr-tests.js. */
 (function (root) {
   'use strict';
@@ -17,14 +18,15 @@
       if (f.body) { doc.addFileToVFS('Manrope-Medium.ttf', f.body); doc.addFont('Manrope-Medium.ttf', 'Manrope', 'normal'); F.body = ['Manrope', 'normal']; }
       if (f.bold) { doc.addFileToVFS('Manrope-Bold.ttf', f.bold); doc.addFont('Manrope-Bold.ttf', 'Manrope', 'bold'); F.bold = ['Manrope', 'bold']; }
     } catch (e) { F = { display: ['helvetica', 'bold'], body: ['helvetica', 'normal'], bold: ['helvetica', 'bold'] }; }
-    doc.setProperties({ title: 'Growth Leak Report', subject: 'Growth Leak Report', author: 'Shubham Verma', creator: 'shubhamverma.in' });
+    var TITLE = rep.title || 'Growth Leak Report';
+    doc.setProperties({ title: TITLE, subject: TITLE, author: 'Shubham Verma', creator: 'shubhamverma.in' });
 
     /* a name typed in another script cannot be set in the embedded fonts: it shows on the cover as a picture and is left out of sentences */
     var nameOk = LATIN.test(rep.name), coOk = LATIN.test(rep.company);
     var first = nameOk && rep.name ? rep.name.split(' ')[0] : '';
     var hey = first ? first.charAt(0).toUpperCase() + first.slice(1) + ', ' : '';
     var cap = function (s) { return first ? s : s.charAt(0).toUpperCase() + s.slice(1); };
-    var headline = coOk || !rep.company ? rep.headline : rep.headline.split(rep.company).join('Your business');
+    var headline = coOk || !rep.company ? rep.headline : rep.headline.split(rep.company).join(rep.fallback || 'Your business');
 
     /* ── drawing helpers ── */
     function font(k, size) { doc.setFont(F[k][0], F[k][1]); doc.setFontSize(size); }
@@ -55,7 +57,7 @@
     function page(bg) { fillc(bg); doc.rect(0, 0, W, H, 'F'); }
     function header(n, dark) {
       var c = dark ? PAPER_SOFT : INK_SOFT;
-      text('Growth Leak Report' + (coOk && rep.company ? ' for ' + rep.company : ''), M, 12, { font: 'bold', size: 9.5, color: c });
+      text(TITLE + (coOk && rep.company ? ' for ' + rep.company : ''), M, 12, { font: 'bold', size: 9.5, color: c });
       text(n + ' of 5', W - M, 12, { font: 'bold', size: 9.5, color: c, align: 'right' });
     }
     function link(str, x, y, o, url) { var y2 = text(str, x, y, o); font(o.font || 'body', o.size); doc.link(x, y, doc.getTextWidth(str), y2 - y, { url: url }); return y2; }
@@ -71,7 +73,7 @@
 
     /* ── page 1: cover ── */
     page(BLACK);
-    text('GROWTH LEAK REPORT', M, 20, { font: 'bold', size: 11, color: ORANGE, space: 0.5 });
+    text(TITLE.toUpperCase(), M, 20, { font: 'bold', size: 11, color: ORANGE, space: 0.5 });
     text(rep.date, W - M, 20, { font: 'bold', size: 11, color: PAPER_SOFT, align: 'right' });
     var y = 44;
     y = text('Prepared for', M, y, { font: 'bold', size: 12, color: PAPER_SOFT }) + 3;
@@ -171,7 +173,7 @@
     doc.addPage(); page(BLACK); header(5, true);
     y = text('How I fix this', M, 26, { font: 'display', size: 30, color: WHITE, lh: 1.15 }) + 4;
     var s = rep.service;
-    y = text(n ? cap(hey + 'your biggest leak points to my ' + s.name + ' work. I do it with your own team, in this order.') : cap(hey + 'nothing is leaking on your answers. If you want a second pair of eyes, this is how my ' + s.name + ' work runs.'), M, y, { size: 13.5, color: BONE, maxW: CW, lh: 1.45 }) + 8;
+    y = text(s.intro ? cap(hey + s.intro) : n ? cap(hey + 'your biggest leak points to my ' + s.name + ' work. I do it with your own team, in this order.') : cap(hey + 'nothing is leaking on your answers. If you want a second pair of eyes, this is how my ' + s.name + ' work runs.'), M, y, { size: 13.5, color: BONE, maxW: CW, lh: 1.45 }) + 8;
     s.how.forEach(function (step, i) {
       text(String(i + 1), M, y, { font: 'display', size: 17, color: ORANGE });
       y = text(step, M + 10, y + 0.4, { font: 'bold', size: 15, color: WHITE, maxW: CW - 10, lh: 1.3 }) + 4.2;
@@ -184,9 +186,10 @@
     y += ph + 7.5 + 12;
     /* the one next step, then the code and the links. The code and the WhatsApp link open the same prefilled message. */
     var NEXT = 'Send me this report on WhatsApp and I will walk you through it on a 20 minute call.';
-    var QS = 44, nh = height(NEXT, 'bold', 15.5, CW, 1.36), ny = Math.min(Math.max(y, 170), H - 34 - QS - 7 - nh);
+    var extra = rep.extra && rep.extra.text ? rep.extra : null, lift = extra ? 9 : 0;
+    var QS = 44, nh = height(NEXT, 'bold', 15.5, CW, 1.36), ny = Math.min(Math.max(y, 170 - lift), H - 34 - lift - QS - 7 - nh);
     text(NEXT, M, ny, { font: 'bold', size: 15.5, color: WHITE, maxW: CW, lh: 1.36 });
-    var qy = ny + nh + 7, waText = 'Hi Shubham, I got my Growth Leak Report' + (rep.company ? ' for ' + rep.company : '') + ', score ' + rep.score + '. Can we do the 20 minute walkthrough?';
+    var qy = ny + nh + 7, waText = 'Hi Shubham, I got my ' + TITLE + (rep.company ? ' for ' + rep.company : '') + ', score ' + rep.score + '. Can we do the 20 minute walkthrough?';
     var waUrl = 'https://wa.me/' + deps.wa + '?text=' + encodeURIComponent(waText);
     fillc(WHITE); doc.roundedRect(M, qy, QS, QS, 4, 4, 'F');
     try {
@@ -199,9 +202,11 @@
     ly = text('Talk to me', lx, ly, { font: 'display', size: 20, color: WHITE, lh: 1.2 }) + 1.5;
     ly = text('Scan the code or tap a link.', lx, ly, { size: 11.5, color: PAPER_SOFT }) + 4;
     ly = link('WhatsApp 95911 11111', lx, ly, { font: 'bold', size: 14.5, color: ORANGE }, waUrl) + 2.6;
-    if (deps.email) ly = link(deps.email, lx, ly, { font: 'bold', size: fit(deps.email, 'bold', 14.5, 10, lw), color: WHITE }, 'mailto:' + deps.email + '?subject=' + encodeURIComponent('Growth Leak Report' + (coOk && rep.company ? ' for ' + rep.company : ''))) + 2.6;
+    if (deps.email) ly = link(deps.email, lx, ly, { font: 'bold', size: fit(deps.email, 'bold', 14.5, 10, lw), color: WHITE }, 'mailto:' + deps.email + '?subject=' + encodeURIComponent(TITLE + (coOk && rep.company ? ' for ' + rep.company : ''))) + 2.6;
     var shortUrl = s.url.replace(/^https?:\/\//, '');
     link(shortUrl, lx, ly, { font: 'bold', size: fit(shortUrl, 'bold', 12.5, 7.5, lw), color: WHITE }, s.url);
+    /* one more line for this reader, with its own link, between the code and the footer */
+    if (extra) link(extra.text, M, H - 35.5, { font: 'bold', size: fit(extra.text, 'bold', 11.5, 8, CW), color: ORANGE }, extra.url);
     text('Shubham Verma. I lead the Digital Growth and AI panel at GAPS.', M, H - 24, { font: 'bold', size: 10.5, color: BONE, maxW: CW });
     link('shubhamverma.in', M, H - 17, { font: 'bold', size: 10, color: PAPER_SOFT }, deps.site);
 

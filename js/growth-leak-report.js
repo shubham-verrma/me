@@ -387,7 +387,10 @@
   function newId() {
     var a = '';
     try { var b = new Uint8Array(12); (root.crypto || root.msCrypto).getRandomValues(b); for (var i = 0; i < b.length; i++) a += ('0' + b[i].toString(16)).slice(-2); } catch (e) { a = ''; }
-    return 'glr-' + Date.now().toString(36) + '-' + (a || Math.random().toString(36).slice(2, 12));
+    /* no crypto in this browser: one Math.random() in base 36 can come out short (about 1 in 130 gives 9 characters or fewer),
+       so draw until there are 12 */
+    if (!a) { for (var n = 0; a.length < 12 && n < 40; n++) a += Math.random().toString(36).slice(2); a = (a + '000000000000').slice(0, 12); }
+    return 'glr-' + Date.now().toString(36) + '-' + a;
   }
   /* The row for the Sheet. where = { landing, source } from the visit. */
   function leadRow(a, rep, contact, where, id, when) {

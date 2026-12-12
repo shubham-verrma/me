@@ -530,6 +530,8 @@ for (const p of live.filter(q => q.isIndex || q.layout === 'hub')) {
   for (const k of keys) {
     let s = String(p.fm[k]).replace(/\{topics\}/g, inWords(words, 'and'));
     if (k === 'description' && s.length > 155) s = s.replace(BYLINE, '');     // a long list of topics drops the byline first
+    // still too long: the last topics give way to "and more", one at a time
+    for (let n = words.length - 1; k === 'description' && s.length > 155 && n >= 2; n--) s = String(p.fm[k]).replace(/\{topics\}/g, words.slice(0, n).join(', ') + ' and more').replace(BYLINE, '');
     p.fm[k] = s;
   }
   shape(p);
@@ -641,15 +643,21 @@ function relatedFor(p) {
 /* The Related section of a tool page: always exactly 3 cards.
    Card 1 is a free tool: the Growth Leak Report on every tool, and on the report itself its first related tool.
    Card 2 is a guide once a related post is published (front matter "related" first, then the tool's topic), and until then the most related other tool.
-   Card 3 is the matching service. Front matter "related_tools" names the most related tools; other tools fill in if one is missing. */
+   Card 3 is the matching service. Front matter "related_tools" names the most related tools; other tools fill in if one is missing.
+   A tool written for founders leads with the Startup Growth Leak Report, and its other cards are founders' pages too.
+   A tool written for both audiences (the GTM plan template) also leads with the founders' report, and may name the SME
+   report under "related_tools" so that each audience finds its own. */
 function toolRelated(p) {
-  const seen = new Set([p.url]), others = live.filter(q => q.layout === 'tool' && q.url !== p.url);
-  const named = [].concat(p.fm.related_tools || []).map(url => whenLive(p, url, 'related tool')).filter(q => q && q.layout === 'tool');
+  const st = inLane('startup'), forFounders = st(p), both = forFounders && p.lanes.includes('sme');
+  const fits = q => !forFounders || st(q);                 // what may fill a founders' page by itself
+  const seen = new Set([p.url]), others = live.filter(q => q.layout === 'tool' && q.url !== p.url && fits(q));
+  const named = [].concat(p.fm.related_tools || []).map(url => whenLive(p, url, 'related tool')).filter(q => q && q.layout === 'tool' && (both || fits(q)));
   const queue = [...named, ...others.filter(q => q.hub === p.hub), ...others];
   const nextTool = () => { const q = queue.find(t => !seen.has(t.url)); if (q) seen.add(q.url); return q; };
-  const report = p.url === REPORT_URL ? null : liveUrl(REPORT_URL);
+  const reportUrl = forFounders ? STARTUP_REPORT_URL : REPORT_URL;
+  const report = p.url === reportUrl ? null : liveUrl(reportUrl);
   if (report) seen.add(report.url);
-  const published = q => q && isPost(q) && isReal(q);
+  const published = q => q && isPost(q) && isReal(q) && fits(q);
   const post = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(published)[0] || posts.filter(q => q.hub === p.hub && published(q))[0] || null;
   const service = findService(p.fm.service);
   const cards = [report || nextTool(), post || nextTool(), service].filter(Boolean).map(q => card(q));
@@ -839,11 +847,15 @@ function blockSection(p, name, arg, ids) {
     case 'tool': {
       if (!fm.tool) { fail(p.rel, `[[tool]] needs "tool: /tools/<slug>/" in the front matter`); return null; }
       const t = whenLive(p, fm.tool, 'tool card');
-      // every service page also points to the Growth Leak Report: as a line under its own tool card, or as the card when that tool is not built yet
-      const rep = p.url === REPORT_URL ? null : liveUrl(REPORT_URL);
+      // every service page also points to the Growth Leak Report: as a line under its own tool card, or as the card when that tool is not built yet.
+      // A page written only for founders points to the Startup Growth Leak Report in the same way.
+      const founders = p.lanes.includes('startup') && !p.lanes.includes('sme');
+      const repUrl = founders ? STARTUP_REPORT_URL : REPORT_URL;
+      const rep = p.url === repUrl ? null : liveUrl(repUrl);
       const main = t || rep;
       if (!main) return null;
-      return { surface: 'black', inner: render('components/tool-card', { tool: { url: main.url, title: main.cardTitle, desc: main.description }, report: t && rep ? { url: rep.url } : null }) };
+      const line = founders ? { ask: 'Not sure where your startup leaks?', name: 'Startup Growth Leak Report', count: 15 } : { ask: 'Not sure where your business leaks?', name: 'Growth Leak Report', count: 14 };
+      return { surface: 'black', inner: render('components/tool-card', { tool: { url: main.url, title: main.cardTitle, desc: main.description }, report: t && rep && t !== rep ? { url: rep.url, ...line } : null }) };
     }
     case 'strip': {
       // one slim band of text links, not a card grid: "strip:" in the front matter has title, links (label and url) and more

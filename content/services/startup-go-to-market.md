@@ -11,6 +11,8 @@ service_name: Startup go to market strategy
 crumb: Startup go to market
 answer: "I build go to market plans for Indian startups and run them with the founding team. I start with the people who already use you or almost did, pick one narrow first segment, set the price and launch where that buyer already is. First step: WhatsApp me what you are building and your current numbers."
 hub: startup-growth
+tool: /tools/gtm-plan-template/
+related_tool: /tools/startup-growth-leak-report/
 updated: 2026-12-11
 rupee_figures_ok:
   - "Rs 5 crore"
@@ -120,6 +122,8 @@ faq:
 - An ads only service
 
 [[cases]]
+
+[[tool]]
 
 ## What I have *not done yet*
 

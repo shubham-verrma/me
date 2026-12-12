@@ -1,0 +1,79 @@
+    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-note trc-intro">Two ways to charge sellers or creators: a fixed monthly fee, or a % of what they sell through you. Put in your numbers to see which earns you more.</p>
+      <p class="calc-example" id="trc-example">Example values. Put in your own numbers for a real answer.</p>
+      <form class="tool-panel calc-panel" id="trc-form" novalidate>
+        <div class="tool-field">
+          <label for="trc-sellers">Number of sellers or creators</label>
+          <input id="trc-sellers" name="trc-sellers" type="number" inputmode="decimal" min="0" step="1" value="200"/>
+        </div>
+        <div class="tool-field">
+          <label for="trc-sales">One seller's monthly sales through you (Rs)</label>
+          <input id="trc-sales" name="trc-sales" type="number" inputmode="decimal" min="0" step="1000" value="150000" aria-describedby="trc-sales-hint"/>
+          <p class="calc-hint" id="trc-sales-hint">Rs 3 crore a month through you, from all sellers</p>
+        </div>
+        <div class="tool-field">
+          <label for="trc-sub">Monthly fee per seller (Rs)</label>
+          <input id="trc-sub" name="trc-sub" type="number" inputmode="decimal" min="0" step="100" value="2000" aria-describedby="trc-sub-hint"/>
+          <p class="calc-hint" id="trc-sub-hint">You keep Rs 1,944 of it after GST and the gateway fee</p>
+        </div>
+        <div class="tool-field">
+          <label for="trc-share">Your cut of sales (%)</label>
+          <input id="trc-share" name="trc-share" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"/>
+        </div>
+        <details class="calc-more" id="trc-mix">
+          <summary>Also try a mix (smaller fee plus smaller cut)</summary>
+          <div class="calc-more-grid">
+            <div class="tool-field">
+              <label for="trc-hsub">Mix: monthly fee per seller (Rs)</label>
+              <input id="trc-hsub" name="trc-hsub" type="number" inputmode="decimal" min="0" step="100" value="1000" aria-describedby="trc-hsub-hint"/>
+              <p class="calc-hint" id="trc-hsub-hint">You keep Rs 972 of it, before the cut</p>
+            </div>
+            <div class="tool-field">
+              <label for="trc-hshare">Mix: your cut of sales (%)</label>
+              <input id="trc-hshare" name="trc-hshare" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="2.5"/>
+            </div>
+          </div>
+        </details>
+        <details class="calc-more" id="trc-fine">
+          <summary>Fine print</summary>
+          <div class="calc-more-grid">
+            <div class="tool-field">
+              <label for="trc-fee">Payment gateway fee (%)</label>
+              <input id="trc-fee" name="trc-fee" type="number" inputmode="decimal" min="0" max="100" step="0.05" value="2" aria-describedby="trc-fee-hint"/>
+              <p class="calc-hint" id="trc-fee-hint">2.36% with the GST on it</p>
+            </div>
+            <div class="calc-checks">
+              <label class="calc-check" for="trc-gst-incl"><input type="checkbox" id="trc-gst-incl" name="trc-gst-incl"/><span>My prices already include 18% GST</span></label>
+              <label class="calc-check" for="trc-fee-gst"><input type="checkbox" id="trc-fee-gst" name="trc-fee-gst" checked/><span>I pay the 18% GST on the gateway fee and do not claim it back</span></label>
+              <label class="calc-check" for="trc-platform-pays"><input type="checkbox" id="trc-platform-pays" name="trc-platform-pays"/><span>I pay the gateway fee on sellers' sales</span></label>
+            </div>
+            <p class="calc-more-note" id="trc-source">The gateway fee starts at 2%, with 18% GST on it. That is what the <a href="https://razorpay.com/pricing/" target="_blank" rel="noopener">Razorpay pricing page</a> and the <a href="https://payu.in/pricing/" target="_blank" rel="noopener">PayU pricing page</a> listed on 12 December 2026. Every seller is taken to sell the same amount.</p>
+          </div>
+        </details>
+        <div class="tool-result" id="trc-result" role="region" aria-label="Result">
+          <p class="trc-winner" id="trc-winner" aria-live="polite">On these example numbers, a 5% cut earns you Rs 11,11,139 more a month than a Rs 2,000 fee.</p>
+          <div class="trc-cards" id="trc-cards">
+            <div class="trc-card" id="trc-card-sub">
+              <p class="trc-card-k">Monthly fee</p>
+              <p class="trc-card-l"><span id="trc-out-sub-verb">you earn</span> <strong class="trc-card-n" id="trc-out-sub" data-count>Rs 3,88,861</strong> a month</p>
+              <p class="trc-card-r" id="trc-out-sub-rate">You keep 1.30% of each sale</p>
+            </div>
+            <div class="trc-card" id="trc-card-share">
+              <p class="trc-card-k">Your cut</p>
+              <p class="trc-card-l"><span id="trc-out-share-verb">you earn</span> <strong class="trc-card-n" id="trc-out-share" data-count>Rs 15,00,000</strong> a month</p>
+              <p class="trc-card-r" id="trc-out-share-rate">You keep 5.00% of each sale</p>
+            </div>
+            <div class="trc-card" id="trc-card-hybrid" hidden>
+              <p class="trc-card-k">Mix</p>
+              <p class="trc-card-l"><span id="trc-out-hybrid-verb">you earn</span> <strong class="trc-card-n" id="trc-out-hybrid">Rs 9,44,430</strong> a month</p>
+              <p class="trc-card-r" id="trc-out-hybrid-rate">You keep 3.15% of each sale</p>
+            </div>
+          </div>
+          <p class="trc-be" id="trc-be">If one seller sells more than Rs 38,886 a month, your cut earns more than the fee.</p>
+          <div class="btn-row">
+            <a class="btn btn-dk" id="trc-share-btn" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20are%20my%20numbers%20from%20your%20calculator.%0A%0ASellers%20or%20creators%3A%20200.%20One%20seller's%20monthly%20sales%3A%20Rs%201%2C50%2C000.%0AMonthly%20fee%3A%20Rs%202%2C000%20a%20seller%2C%20plus%20GST.%20My%20cut%20of%20sales%3A%205%25.%0AGateway%20fee%3A%202%25%20plus%20GST%2C%20paid%20by%20the%20seller%20on%20sales.%0A%0AWhat%20I%20would%20earn%20each%20month%0AMonthly%20fee%3A%20Rs%203%2C88%2C861.%0AMy%20cut%3A%20Rs%2015%2C00%2C000.%0ABreak%20even%3A%20Rs%2038%2C886%20of%20monthly%20sales%20for%20one%20seller.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Ftake-rate-calculator%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </form>
+    </div>

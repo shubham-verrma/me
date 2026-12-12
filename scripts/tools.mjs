@@ -314,15 +314,15 @@ ${T.COLUMNS.map((c, i) => `            <tr><td>${c}</td><td>${esc(WHAT[c])}</td>
 `);
 }
 
-/* ── T06 Free Growth Leak Report ── */
-{
-  const slug = 'growth-leak-report', T = require(at('js', slug + '.js'));
+/* ── The two Growth Leak Reports: T06 for SME owners and ST1 for founders. One engine, one markup, different questions. ── */
+function reportTool(slug, o) {
+  const T = require(at('js', slug + '.js'));
   /* the step names and proof lines the PDF quotes have to be on the service pages, word for word */
   for (const [key, s] of Object.entries(T.SERVICES)) {
     const page = url => fs.readFileSync(at('content', ...url.split('/').filter(Boolean)) + '.md', 'utf8');
     const md = page(s.url), from = s.proofFrom || s.url, proofMd = page(from);
-    for (const piece of s.how) if (!md.includes(piece)) throw new Error(`tools: growth-leak-report.js quotes "${piece}" for the ${key} service, but content${s.url.replace(/\/$/, '')}.md does not say that any more`);
-    for (const piece of s.proof) if (!proofMd.includes(piece)) throw new Error(`tools: growth-leak-report.js quotes the proof "${piece}" for the ${key} service, but content${from.replace(/\/$/, '')}.md does not say that any more`);
+    for (const piece of s.how) if (!md.includes(piece)) throw new Error(`tools: ${slug}.js quotes "${piece}" for the ${key} service, but content${s.url.replace(/\/$/, '')}.md does not say that any more`);
+    for (const piece of s.proof) if (!proofMd.includes(piece)) throw new Error(`tools: ${slug}.js quotes the proof "${piece}" for the ${key} service, but content${from.replace(/\/$/, '')}.md does not say that any more`);
     /* a proof line has to carry a result. These are effort only lines from the service pages and may never be used. */
     for (const banned of ['SME founders spoken to', 'leads followed up', 'manufacturers reached', 'and a team of 3', 'schemes mapped']) if (s.proof.join(' ').includes(banned)) throw new Error(`tools: the ${key} proof line "${s.proof.join(' ')}" is an effort only line. Use a line with a result.`);
   }
@@ -337,11 +337,11 @@ ${T.COLUMNS.map((c, i) => `            <tr><td>${c}</td><td>${esc(WHAT[c])}</td>
   const err = id => `<p class="glr-err" id="${id}-err" role="alert" hidden></p>`;
   const step = (q, i) => {
     const head = `      <section class="glr-step" data-step="${q.id}" hidden>
-        <p class="glr-area">${T.AREAS[q.area]}</p>
+        <p class="glr-area">${q.label || T.AREAS[q.area]}</p>
         <h3 class="glr-q" id="glr-${q.id}-h" data-focus tabindex="-1">${esc(q.text)}</h3>`;
-    if (q.kind === 'tap') return `${head}
-        <div class="glr-opts" role="group" aria-labelledby="glr-${q.id}-h">
-${q.options.map((o, k) => `          <button type="button" class="glr-opt" data-q="${q.id}" data-o="${k}" aria-pressed="false">${esc(o.t)}</button>`).join('\n')}
+    if (q.kind === 'tap') return `${head}${q.hint ? `\n        <p class="calc-hint glr-tap-hint" id="glr-${q.id}-hint">${esc(q.hint)}</p>` : ''}
+        <div class="glr-opts" role="group" aria-labelledby="glr-${q.id}-h"${q.hint ? ` aria-describedby="glr-${q.id}-hint"` : ''}>
+${q.options.map((o, k) => `          <button type="button" class="glr-opt" data-q="${q.id}" data-o="${k}" aria-pressed="false">${esc(o.show || o.t)}</button>`).join('\n')}
         </div>
       </section>`;
     const input = (extra = '') => `<input id="glr-${q.id}" name="glr-${q.id}" type="text" inputmode="${q.kind === 'time' ? 'decimal' : 'numeric'}" autocomplete="off" aria-labelledby="glr-${q.id}-h" aria-describedby="glr-${q.id}-hint glr-${q.id}-err"${extra}/>`;
@@ -378,9 +378,9 @@ ${hint}
             ${err('glr-' + id)}
           </div>`;
   const lock = (id, k, t) => `            <div class="glr-lock" id="glr-lock-${id}"><p class="glr-leak-k" id="glr-lock-${id}-k">${k}</p><p class="glr-lock-t" id="glr-lock-${id}-t">${t}</p><p class="glr-lock-d" id="glr-lock-${id}-d"></p></div>`;
-  const generic = `Hi Shubham, I just took the Growth Leak Report. Can we talk?\n\nSource: ${T.PAGE}`;
+  const generic = `Hi Shubham, I just took the ${o.name}. Can we talk?\n\nSource: ${T.PAGE}`;
   /* until the Apps Script URL is in, the page stays out of search and the build says so */
-  const need = T.ENDPOINT ? '' : `\n      [NEED: paste the Apps Script web app URL into ENDPOINT at the top of js/growth-leak-report.js, then run npm run tools and npm run build. Until then leads are not saved to the Sheet.]`;
+  const need = T.ENDPOINT ? '' : `\n      [NEED: paste the Apps Script web app URL into ENDPOINT at the top of js/${slug}.js, then run npm run tools and npm run build. Until then leads are not saved to the Sheet.]`;
   out(slug, `    <div class="calc rv glr" id="glr" data-clarity-mask="true" data-endpoint="${esc(T.ENDPOINT)}">
       <noscript><p class="calc-note">This report needs JavaScript to ask the questions. If it is switched off, <a href="${WA}?text=${esc(encodeURIComponent(generic))}">message me on WhatsApp</a> and I will ask you the same ${T.QUESTIONS.length} questions.</p></noscript>
       <div class="glr-card">
@@ -392,8 +392,8 @@ ${hint}
           <div class="glr-bar" id="glr-bar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${T.QUESTIONS.length}" aria-valuenow="0"><span id="glr-fill"></span></div>
         </div>
       <section class="glr-step glr-start" data-step="start">
-        <h2 class="pg-h2 calc-title" id="report">Find where your business <em>leaks growth</em></h2>
-        <p class="calc-note">${T.QUESTIONS.length} quick questions about your enquiries, follow up, website, sales system and your team's time. You get a score out of 100, your biggest leak, and a PDF report with a 30 day plan.</p>
+        <h2 class="pg-h2 calc-title" id="report">${o.startH}</h2>
+        <p class="calc-note">${T.QUESTIONS.length} quick questions about ${o.about}. You get a score out of 100, your biggest leak, and a PDF report with a 30 day plan.</p>
         <p class="glr-mins">Takes 2 minutes</p>
         <div class="glr-go">${btn('id="glr-go"', 'Start')}</div>
         <p class="glr-free">Free. Your score shows before any form.</p>
@@ -402,7 +402,7 @@ ${hint}
 ${T.QUESTIONS.map(step).join('\n')}
       <section class="glr-step" data-step="score" hidden>
         <div class="glr-res" role="region" aria-label="Your score">
-          <p class="calc-head-k">Your Growth Leak score</p>
+          <p class="calc-head-k">${o.scoreLabel}</p>
           <div class="calc-score"><p class="tool-result-n" id="glr-score-n" data-focus tabindex="-1">0</p><p class="tool-result-l">out of 100</p></div>
           <p class="calc-band" id="glr-band"></p>
           <p class="glr-headline" id="glr-headline"></p>
@@ -435,7 +435,7 @@ ${lock('plan', '30 day plan', 'A checklist for each week')}
           <h3 class="calc-group-h glr-wide">Get the full report as a <em>PDF</em></h3>
           <p class="glr-gate-note glr-wide">Five pages: your score in each area, your top 3 leaks and a 30 day plan. It downloads on this page.</p>
 ${gate('name', 'Your name', 'type="text" autocomplete="name" maxlength="60"')}
-${gate('company', 'Company', 'type="text" autocomplete="organization" maxlength="80"')}
+${gate('company', o.company, 'type="text" autocomplete="organization" maxlength="80"')}
 ${gate('whatsapp', 'WhatsApp number', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="24"')}
 ${gate('email', 'Email (optional, to get a copy in your inbox)', 'type="email" inputmode="email" autocomplete="email" maxlength="120"')}
           <div class="glr-hp" aria-hidden="true"><label for="glr-website">Leave this empty</label><input id="glr-website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
@@ -467,6 +467,109 @@ ${gate('email', 'Email (optional, to get a copy in your inbox)', 'type="email" i
         </div>
       </section>
       </div>${need}
+    </div>
+`);
+}
+reportTool('growth-leak-report', { name: 'Growth Leak Report', startH: 'Find where your business <em>leaks growth</em>', about: 'your enquiries, follow up, website, sales system and your team\'s time', scoreLabel: 'Your Growth Leak score', company: 'Company' });
+/* ST1: the same report for founders. Its leads go to the "Startup leads" tab of the same Sheet. */
+reportTool('startup-growth-leak-report', { name: 'Startup Growth Leak Report', startH: 'Find where your startup <em>leaks growth</em>', about: 'your positioning, acquisition, activation, retention and pricing', scoreLabel: 'Your Startup Growth Leak score', company: 'Startup or company' });
+
+/* ── ST2 Take rate calculator ── */
+{
+  const slug = 'take-rate-calculator', T = require(at('js', slug + '.js')), d = T.DEFAULTS;
+  const r = T.calc(d), s = T.show(r), h = T.hints(r);
+  const date = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  /* the two worked examples in the method text have to be this script's own answers */
+  {
+    const md = fs.readFileSync(at('content', 'tools', slug + '.md'), 'utf8');
+    for (const [name, input] of [['example 1', d], ['example 2', T.EXAMPLE_2]]) {
+      const x = T.calc(input), v = T.show(x);
+      for (const piece of [v.sub, v.share, v.hybrid, v.subTake, v.shareTake, v.hybridTake, v.breakEven, T.money(x.gmv)]) if (!md.includes(piece)) throw new Error(`tools: content/tools/${slug}.md does not show "${piece}" for ${name}. The worked examples have to match js/${slug}.js.`);
+    }
+    for (const src of T.FEE_SOURCES.list) if (!md.includes(src.url)) throw new Error(`tools: content/tools/${slug}.md has to link ${src.url}, where the starting gateway fee comes from`);
+    if (!md.includes(date(T.FEE_SOURCES.checked_on))) throw new Error(`tools: content/tools/${slug}.md has to say the gateway fee pages were checked on ${date(T.FEE_SOURCES.checked_on)}`);
+  }
+  const check = (id, on, label) => `              <label class="calc-check" for="${id}"><input type="checkbox" id="${id}" name="${id}"${on ? ' checked' : ''}/><span>${label}</span></label>`;
+  /* one result card: "Monthly fee: you earn Rs X a month", and under it the share of each sale that is */
+  const all = T.cards(r, true);
+  const card = (c, hidden) => `            <div class="trc-card" id="trc-card-${c.key}"${hidden ? ' hidden' : ''}>
+              <p class="trc-card-k">${c.name}</p>
+              <p class="trc-card-l"><span id="trc-out-${c.key}-verb">${c.verb}</span> <strong class="trc-card-n" id="trc-out-${c.key}"${hidden ? '' : ' data-count'}>${c.amount}</strong> ${c.per}</p>
+              <p class="trc-card-r" id="trc-out-${c.key}-rate"${c.rate ? '' : ' hidden'}>${c.rate}</p>
+            </div>`;
+  const [rz, pu] = T.FEE_SOURCES.list;
+  out(slug, `    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-note trc-intro">Two ways to charge sellers or creators: a fixed monthly fee, or a % of what they sell through you. Put in your numbers to see which earns you more.</p>
+      <p class="calc-example" id="trc-example">${EXAMPLE}</p>
+      <form class="tool-panel calc-panel" id="trc-form" novalidate>
+${pad(field('trc-sellers', 'Number of sellers or creators', d.sellers, 'step="1"'), 8)}
+${pad(field('trc-sales', 'One seller\'s monthly sales through you (Rs)', d.sales, 'step="1000"', h.sales), 8)}
+${pad(field('trc-sub', 'Monthly fee per seller (Rs)', d.sub, 'step="100"', h.sub), 8)}
+${pad(field('trc-share', 'Your cut of sales (%)', d.share, 'max="100" step="0.5"'), 8)}
+        <details class="calc-more" id="trc-mix">
+          <summary>Also try a mix (smaller fee plus smaller cut)</summary>
+          <div class="calc-more-grid">
+${pad(field('trc-hsub', 'Mix: monthly fee per seller (Rs)', d.hSub, 'step="100"', h.hSub), 12)}
+${pad(field('trc-hshare', 'Mix: your cut of sales (%)', d.hShare, 'max="100" step="0.5"'), 12)}
+          </div>
+        </details>
+        <details class="calc-more" id="trc-fine">
+          <summary>Fine print</summary>
+          <div class="calc-more-grid">
+${pad(field('trc-fee', 'Payment gateway fee (%)', d.fee, 'max="100" step="0.05"', h.fee), 12)}
+            <div class="calc-checks">
+${check('trc-gst-incl', d.gstIncl, `My prices already include ${T.GST}% GST`)}
+${check('trc-fee-gst', d.feeGst, `I pay the ${T.GST}% GST on the gateway fee and do not claim it back`)}
+${check('trc-platform-pays', d.platformPays, 'I pay the gateway fee on sellers\' sales')}
+            </div>
+            <p class="calc-more-note" id="trc-source">The gateway fee starts at ${d.fee}%, with ${T.GST}% GST on it. That is what the <a href="${rz.url}" target="_blank" rel="noopener">${rz.name} pricing page</a> and the <a href="${pu.url}" target="_blank" rel="noopener">${pu.name} pricing page</a> listed on ${date(T.FEE_SOURCES.checked_on)}. Every seller is taken to sell the same amount.</p>
+          </div>
+        </details>
+        <div class="tool-result" id="trc-result" role="region" aria-label="Result">
+          <p class="trc-winner" id="trc-winner" aria-live="polite">${T.winner(r, false, true)}</p>
+          <div class="trc-cards" id="trc-cards">
+${card(all[0], false)}
+${card(all[1], false)}
+${card(all[2], true)}
+          </div>
+          <p class="trc-be" id="trc-be">${T.breakEvenLine(r)}</p>
+          <div class="btn-row">
+            ${shareBtn('trc-share-btn', T.message(r, `${SITE}/tools/${slug}/`, false))}
+          </div>
+        </div>
+      </form>
+    </div>
+`);
+}
+
+/* ── ST3 and T08: one page GTM plan template, a founder version and an SME version ── */
+{
+  const slug = 'gtm-plan-template', T = require(at('js', slug + '.js'));
+  const text = `Hi Shubham. I am filling in your one page GTM plan template. Can you take a look at it?\n\nSource: ${SITE}/tools/${slug}/`;
+  const cell = list => list.map(esc).join('<br/>');
+  const rows = T.SECTIONS.map(x => [x.n + '. ' + x.name, cell(x.founder), cell(x.sme)])
+    .concat([[T.WEEKS.n + '. ' + T.WEEKS.name, `${T.WEEKS.founder.length} rows, one for each week. Week 1 example: ${esc(T.WEEKS.founder[0])}`, `${T.WEEKS.sme.length} rows, one for each week. Week 1 example: ${esc(T.WEEKS.sme[0])}`],
+      [T.MEASURES.n + '. ' + T.MEASURES.name, cell(T.MEASURES.founder), cell(T.MEASURES.sme)]]);
+  out(slug, `    <div class="calc rv" id="gtm" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="template">Get the <em>template</em></h2>
+      <div class="calc-actions">
+        <a class="btn btn-dk" id="gtm-copy" href="${T.SHEET}" target="_blank" rel="noopener"><span class="btn-label">Make a copy in Google Sheets</span>${ARROW}</a>
+        <button type="button" class="btn btn-out" data-gtm-pdf="founder"><span class="btn-label">Download the founder PDF</span>${ARROW}</button>
+        <button type="button" class="btn btn-out" data-gtm-pdf="sme"><span class="btn-label">Download the SME PDF</span>${ARROW}</button>
+        ${shareBtn('gtm-share', text).replace('class="btn btn-dk"', 'class="btn btn-out"')}
+      </div>
+      <p class="calc-actions-note">Make a copy opens Google Sheets and asks you to sign in. The Sheet has two tabs: ${T.VERSIONS.founder.tab} and ${T.VERSIONS.sme.tab}. The copy is yours. I cannot see it.</p>
+      <p class="calc-actions-note" id="gtm-note" aria-live="polite">Each PDF is one A4 page, made in your browser, to print and fill in by hand.</p>
+      <div class="calc-rates md" id="sections">
+        <h3>The ${rows.length} sections</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Section</th><th>${T.VERSIONS.founder.name}</th><th>${T.VERSIONS.sme.name}</th></tr></thead>
+          <tbody>
+${rows.map(x => `            <tr><td>${esc(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('\n')}
+          </tbody>
+        </table></div>
+      </div>
     </div>
 `);
 }

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* Ignore me switch: ?me=1 sets sv_internal=1 in this browser, ?me=0 clears it. While it is set, GA4 and Clarity never load here. */(function(){var on=false,m=/[?&]me=([01])(?:&|$)/.exec(location.search);if(m)on=m[1]==='1';try{if(m){if(on)localStorage.setItem('sv_internal','1');else localStorage.removeItem('sv_internal');}else on=localStorage.getItem('sv_internal')==='1';}catch(e){}window.svInternal=on;if(on&&window.console)console.log('[Tracking off: internal visitor]');})();</script>
+<script>/* GA4: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l||window.svInternal)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
+<script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Free take rate calculator in INR. Compare a monthly subscription fee with a revenue share cut for a creator, marketplace or platform startup, with GST."/>
+  <meta name="author" content="Shubham Verma"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
+  <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
+  <title>Take rate calculator: subscription or share | Shubham Verma</title>
+  <link rel="canonical" href="https://shubhamverma.in/tools/take-rate-calculator/"/>
+  <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="apple-touch-icon" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/shared.css"/>
+  <link rel="stylesheet" href="/pages.css"/>
+  <meta property="og:title" content="Take rate calculator: subscription or share | Shubham Verma"/>
+  <meta property="og:description" content="Free take rate calculator in INR. Compare a monthly subscription fee with a revenue share cut for a creator, marketplace or platform startup, with GST."/>
+  <meta property="og:image" content="https://shubhamverma.in/assets/covers/tools-take-rate-calculator.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Take rate calculator"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://shubhamverma.in/tools/take-rate-calculator/"/>
+  <meta property="og:site_name" content="Shubham Verma"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Take rate calculator: subscription or share | Shubham Verma"/>
+  <meta name="twitter:description" content="Free take rate calculator in INR. Compare a monthly subscription fee with a revenue share cut for a creator, marketplace or platform startup, with GST."/>
+  <meta name="twitter:image" content="https://shubhamverma.in/assets/covers/tools-take-rate-calculator.png"/>
+  <meta name="twitter:image:alt" content="Take rate calculator"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://shubhamverma.in/tools/take-rate-calculator/#app",
+      "name": "Take rate and revenue share vs subscription calculator",
+      "url": "https://shubhamverma.in/tools/take-rate-calculator/",
+      "description": "Free take rate calculator in INR. Compare a monthly subscription fee with a revenue share cut for a creator, marketplace or platform startup, with GST.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-IN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://shubhamverma.in/tools/take-rate-calculator/#main",
+      "url": "https://shubhamverma.in/tools/take-rate-calculator/",
+      "name": "Take rate and revenue share vs subscription calculator",
+      "description": "Free take rate calculator in INR. Compare a monthly subscription fee with a revenue share cut for a creator, marketplace or platform startup, with GST.",
+      "isPartOf": {
+        "@id": "https://shubhamverma.in/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shubhamverma.in/tools/take-rate-calculator/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shubhamverma.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free tools",
+          "item": "https://shubhamverma.in/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Take rate calculator",
+          "item": "https://shubhamverma.in/tools/take-rate-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-tool="take-rate-calculator">
+
+<div id="mob-overlay">
+  <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
+  <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
+  <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
+  <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
+  <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
+  <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
+  <span class="mob-email">shubh.ve@gmail.com</span>
+  <a class="mob-email" href="https://wa.me/919591111111" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp me</a>
+  <a class="mob-cta" href="https://wa.me/919591111111" target="_blank" rel="noopener" onclick="closeMob()">WhatsApp me</a>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="/"><img src="/website logo/logo_stacked_transparent.png" alt="Shubham Verma" decoding="async" width="700" height="320"/></a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#journey">Journey</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/go-to-market-strategy/">Go to market strategy</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/fractional-cmo/">Fractional CMO</a>
+            <a href="/services/ai-adoption-for-msme/">AI adoption for MSMEs</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="/services/startup-go-to-market/" data-who="founder">Startup go to market</a>
+            <a href="/services/pricing-and-monetisation/" data-who="founder">Pricing and monetisation</a>
+            <a href="/services/fractional-growth-lead/" data-who="founder">Fractional growth lead</a>
+            <a href="/services/pitch-deck-review/" data-who="founder">Pitch deck review</a>
+            <a href="/tools/startup-growth-leak-report/" data-who="founder">Free Startup Growth Leak Report</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/resources/">Resources</a></li>
+  </ul>
+  <a class="nav-btn" href="#cta-sec">Let's Talk</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+<!-- ── PAGE HERO (black, short) ───────────────────── -->
+<section class="pg-hero sec-black" data-nav="dark">
+  <div class="pg-hero-inner">
+    <div class="crumbs" role="navigation" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/tools/">Free tools</a></li>
+        <li><span aria-current="page">Take rate calculator</span></li>
+      </ol>
+    </div>
+    <p class="pg-eyebrow">Free tool</p>
+    <h1 class="pg-h1">Take rate and revenue share vs subscription <em>calculator</em></h1>
+    <p class="pg-answer">Take rate is the share of each sale you keep. This calculator compares two ways to charge sellers or creators: a fixed monthly fee, or a cut of what they sell through you. Put in your numbers to see what each earns you in a month. Your cut earns more once one seller&#39;s sales pass the break even point.</p>
+  </div>
+</section>
+
+<section class="sec sec-white" data-nav="light">
+  <div class="sec-inner">
+    <div class="calc rv" data-clarity-mask="true">
+          <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+          <p class="calc-note trc-intro">Two ways to charge sellers or creators: a fixed monthly fee, or a % of what they sell through you. Put in your numbers to see which earns you more.</p>
+          <p class="calc-example" id="trc-example">Example values. Put in your own numbers for a real answer.</p>
+          <form class="tool-panel calc-panel" id="trc-form" novalidate>
+            <div class="tool-field">
+              <label for="trc-sellers">Number of sellers or creators</label>
+              <input id="trc-sellers" name="trc-sellers" type="number" inputmode="decimal" min="0" step="1" value="200"/>
+            </div>
+            <div class="tool-field">
+              <label for="trc-sales">One seller's monthly sales through you (Rs)</label>
+              <input id="trc-sales" name="trc-sales" type="number" inputmode="decimal" min="0" step="1000" value="150000" aria-describedby="trc-sales-hint"/>
+              <p class="calc-hint" id="trc-sales-hint">Rs 3 crore a month through you, from all sellers</p>
+            </div>
+            <div class="tool-field">
+              <label for="trc-sub">Monthly fee per seller (Rs)</label>
+              <input id="trc-sub" name="trc-sub" type="number" inputmode="decimal" min="0" step="100" value="2000" aria-describedby="trc-sub-hint"/>
+              <p class="calc-hint" id="trc-sub-hint">You keep Rs 1,944 of it after GST and the gateway fee</p>
+            </div>
+            <div class="tool-field">
+              <label for="trc-share">Your cut of sales (%)</label>
+              <input id="trc-share" name="trc-share" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"/>
+            </div>
+            <details class="calc-more" id="trc-mix">
+              <summary>Also try a mix (smaller fee plus smaller cut)</summary>
+              <div class="calc-more-grid">
+                <div class="tool-field">
+                  <label for="trc-hsub">Mix: monthly fee per seller (Rs)</label>
+                  <input id="trc-hsub" name="trc-hsub" type="number" inputmode="decimal" min="0" step="100" value="1000" aria-describedby="trc-hsub-hint"/>
+                  <p class="calc-hint" id="trc-hsub-hint">You keep Rs 972 of it, before the cut</p>
+                </div>
+                <div class="tool-field">
+                  <label for="trc-hshare">Mix: your cut of sales (%)</label>
+                  <input id="trc-hshare" name="trc-hshare" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="2.5"/>
+                </div>
+              </div>
+            </details>
+            <details class="calc-more" id="trc-fine">
+              <summary>Fine print</summary>
+              <div class="calc-more-grid">
+                <div class="tool-field">
+                  <label for="trc-fee">Payment gateway fee (%)</label>
+                  <input id="trc-fee" name="trc-fee" type="number" inputmode="decimal" min="0" max="100" step="0.05" value="2" aria-describedby="trc-fee-hint"/>
+                  <p class="calc-hint" id="trc-fee-hint">2.36% with the GST on it</p>
+                </div>
+                <div class="calc-checks">
+                  <label class="calc-check" for="trc-gst-incl"><input type="checkbox" id="trc-gst-incl" name="trc-gst-incl"/><span>My prices already include 18% GST</span></label>
+                  <label class="calc-check" for="trc-fee-gst"><input type="checkbox" id="trc-fee-gst" name="trc-fee-gst" checked/><span>I pay the 18% GST on the gateway fee and do not claim it back</span></label>
+                  <label class="calc-check" for="trc-platform-pays"><input type="checkbox" id="trc-platform-pays" name="trc-platform-pays"/><span>I pay the gateway fee on sellers' sales</span></label>
+                </div>
+                <p class="calc-more-note" id="trc-source">The gateway fee starts at 2%, with 18% GST on it. That is what the <a href="https://razorpay.com/pricing/" target="_blank" rel="noopener">Razorpay pricing page</a> and the <a href="https://payu.in/pricing/" target="_blank" rel="noopener">PayU pricing page</a> listed on 12 December 2026. Every seller is taken to sell the same amount.</p>
+              </div>
+            </details>
+            <div class="tool-result" id="trc-result" role="region" aria-label="Result">
+              <p class="trc-winner" id="trc-winner" aria-live="polite">On these example numbers, a 5% cut earns you Rs 11,11,139 more a month than a Rs 2,000 fee.</p>
+              <div class="trc-cards" id="trc-cards">
+                <div class="trc-card" id="trc-card-sub">
+                  <p class="trc-card-k">Monthly fee</p>
+                  <p class="trc-card-l"><span id="trc-out-sub-verb">you earn</span> <strong class="trc-card-n" id="trc-out-sub" data-count>Rs 3,88,861</strong> a month</p>
+                  <p class="trc-card-r" id="trc-out-sub-rate">You keep 1.30% of each sale</p>
+                </div>
+                <div class="trc-card" id="trc-card-share">
+                  <p class="trc-card-k">Your cut</p>
+                  <p class="trc-card-l"><span id="trc-out-share-verb">you earn</span> <strong class="trc-card-n" id="trc-out-share" data-count>Rs 15,00,000</strong> a month</p>
+                  <p class="trc-card-r" id="trc-out-share-rate">You keep 5.00% of each sale</p>
+                </div>
+                <div class="trc-card" id="trc-card-hybrid" hidden>
+                  <p class="trc-card-k">Mix</p>
+                  <p class="trc-card-l"><span id="trc-out-hybrid-verb">you earn</span> <strong class="trc-card-n" id="trc-out-hybrid">Rs 9,44,430</strong> a month</p>
+                  <p class="trc-card-r" id="trc-out-hybrid-rate">You keep 3.15% of each sale</p>
+                </div>
+              </div>
+              <p class="trc-be" id="trc-be">If one seller sells more than Rs 38,886 a month, your cut earns more than the fee.</p>
+              <div class="btn-row">
+                <a class="btn btn-dk" id="trc-share-btn" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20are%20my%20numbers%20from%20your%20calculator.%0A%0ASellers%20or%20creators%3A%20200.%20One%20seller's%20monthly%20sales%3A%20Rs%201%2C50%2C000.%0AMonthly%20fee%3A%20Rs%202%2C000%20a%20seller%2C%20plus%20GST.%20My%20cut%20of%20sales%3A%205%25.%0AGateway%20fee%3A%202%25%20plus%20GST%2C%20paid%20by%20the%20seller%20on%20sales.%0A%0AWhat%20I%20would%20earn%20each%20month%0AMonthly%20fee%3A%20Rs%203%2C88%2C861.%0AMy%20cut%3A%20Rs%2015%2C00%2C000.%0ABreak%20even%3A%20Rs%2038%2C886%20of%20monthly%20sales%20for%20one%20seller.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Ftake-rate-calculator%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              </div>
+            </div>
+          </form>
+        </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="how-it-works">How it <em>works</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <p>The calculator shows what you would earn in a month under each way of charging.</p>
+        <ul>
+        <li><strong>Sales through you.</strong> Your number of sellers or creators, multiplied by one seller&#39;s monthly sales through you.</li>
+        <li><strong>Gateway fee.</strong> The fee in the fine print. If you pay the GST on it and do not claim it back, it is multiplied by 1.18. At 2% that makes 2.36%.</li>
+        <li><strong>What you keep from one monthly fee.</strong> The fee before GST, minus the gateway fee on the amount the seller is charged.</li>
+        <li><strong>Monthly fee.</strong> Your sellers, multiplied by what you keep from one fee.</li>
+        <li><strong>Your cut of sales.</strong> Your cut, as a percent of sales through you.</li>
+        <li><strong>Mix.</strong> The smaller fee, worked out the same way, plus the smaller cut of sales.</li>
+        <li><strong>Gateway fee on sellers&#39; sales.</strong> If you pay it, it comes off all three. If the seller pays it, it does not.</li>
+        <li><strong>What you keep of each sale.</strong> What you earn, divided by sales through you.</li>
+        <li><strong>Break even point.</strong> What you keep from one monthly fee, divided by your cut. A seller who sells more than this in a month pays you more under the cut.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="two-worked-examples">Two worked <em>examples</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <p>Both examples use invented round numbers. They are not any company&#39;s real prices.</p>
+        <p><strong>Example 1: a creator platform where the seller pays the gateway fee on sales.</strong> 200 creators sell Rs 1,50,000 a month each, so Rs 3 crore passes through the platform. The monthly fee is Rs 2,000 plus GST. The cut is 5%. The mix is Rs 1,000 a month plus 2.5%. These are the starting values in the calculator.</p>
+        <div class="table-wrap"><table>
+        <thead>
+        <tr>
+        <th>Way of charging</th>
+        <th>You earn each month</th>
+        <th>You keep of each sale</th>
+        </tr>
+        </thead>
+        <tbody><tr>
+        <td class="cell-nw">Monthly fee</td>
+        <td>Rs 3,88,861</td>
+        <td>1.30%</td>
+        </tr>
+        <tr>
+        <td>Your cut of sales</td>
+        <td>Rs 15,00,000</td>
+        <td>5.00%</td>
+        </tr>
+        <tr>
+        <td>Mix</td>
+        <td>Rs 9,44,430</td>
+        <td>3.15%</td>
+        </tr>
+        </tbody></table></div>
+        <p>A 5% cut earns Rs 11,11,139 more a month than a Rs 2,000 fee. The break even point is Rs 38,886 of monthly sales for each creator.</p>
+        <p><strong>Example 2: a marketplace that pays the gateway fee on sales itself.</strong> 1,000 sellers sell Rs 20,000 a month each, so Rs 2 crore passes through the platform. The monthly fee is Rs 999 including GST. The cut is 8%. The mix is Rs 499 a month plus 4%. The gateway fee on sales comes to Rs 4,72,000 a month, and the platform pays it.</p>
+        <div class="table-wrap"><table>
+        <thead>
+        <tr>
+        <th>Way of charging</th>
+        <th>You earn each month</th>
+        <th>You keep of each sale</th>
+        </tr>
+        </thead>
+        <tbody><tr>
+        <td class="cell-nw">Monthly fee</td>
+        <td>Rs 3,51,034</td>
+        <td>1.76%</td>
+        </tr>
+        <tr>
+        <td>Your cut of sales</td>
+        <td>Rs 11,28,000</td>
+        <td>5.64%</td>
+        </tr>
+        <tr>
+        <td>Mix</td>
+        <td>Rs 7,39,105</td>
+        <td>3.70%</td>
+        </tr>
+        </tbody></table></div>
+        <p>An 8% cut earns Rs 7,76,966 more a month than a Rs 999 fee. The break even point is Rs 10,288 of monthly sales for each seller.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="starting-values-and-where-they-come-from">Starting values and <em>where they come from</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <p>Only the gateway fee comes from an outside source. Every other starting value is an example or a starting choice you can change.</p>
+        <div class="table-wrap"><table>
+        <thead>
+        <tr>
+        <th>Number</th>
+        <th>Starting value</th>
+        <th>Where it comes from</th>
+        </tr>
+        </thead>
+        <tbody><tr>
+        <td>Sellers or creators</td>
+        <td>200</td>
+        <td>Example</td>
+        </tr>
+        <tr>
+        <td>One seller&#39;s monthly sales</td>
+        <td>Rs 1,50,000</td>
+        <td>Example</td>
+        </tr>
+        <tr>
+        <td class="cell-nw">Monthly fee</td>
+        <td>Rs 2,000 a seller</td>
+        <td>Example</td>
+        </tr>
+        <tr>
+        <td>Your cut of sales</td>
+        <td>5%</td>
+        <td>Example</td>
+        </tr>
+        <tr>
+        <td>Mix</td>
+        <td>Rs 1,000 a month plus 2.5%</td>
+        <td>Example</td>
+        </tr>
+        <tr>
+        <td>Payment gateway fee</td>
+        <td>2%</td>
+        <td>The <a href="https://razorpay.com/pricing/" target="_blank" rel="noopener">Razorpay pricing page</a> and the <a href="https://payu.in/pricing/" target="_blank" rel="noopener">PayU pricing page</a>, checked on 12 December 2026</td>
+        </tr>
+        <tr>
+        <td>GST on the gateway fee</td>
+        <td>18%, paid and not claimed back</td>
+        <td>Razorpay&#39;s page says 18% GST applies on the fee. PayU&#39;s page says GST is extra. Untick the box if you claim it back</td>
+        </tr>
+        <tr>
+        <td>GST on your prices</td>
+        <td>18%, added on top</td>
+        <td>A starting choice. Tick the box if your prices already include GST</td>
+        </tr>
+        <tr>
+        <td>Who pays the gateway fee on sales</td>
+        <td>The seller</td>
+        <td>A starting choice. Tick the box if you pay it</td>
+        </tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="what-it-leaves-out">What it <em>leaves out</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <ul>
+        <li><strong>TDS.</strong> It is not covered.</li>
+        <li><strong>Sellers who leave.</strong> A change in how you charge can make some sellers leave. The calculator keeps the same number of sellers in all three.</li>
+        <li><strong>Uneven sellers.</strong> It treats every seller as selling the same amount. The totals do not change if your sellers are uneven, but the break even point then applies seller by seller. Your big sellers are above it and your small ones are below.</li>
+        <li><strong>GST advice.</strong> The tick boxes only show what each choice does to the numbers. How GST applies to your business is a question for a chartered accountant.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="what-to-do-with-the-result">What to do with the <em>result</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <p>If your sellers are well above the break even point and you charge a flat fee, what you earn is capped. At Exly (YC W19), a creator platform, the share of creator sales it kept went from 3.1% to 20% after it began to charge creators a share of their sales.</p>
+        <p>Do not change how you charge for everyone at once. Ask your best customers first, then test the new way on a few. That is the order on my <a href="/services/pricing-and-monetisation/">pricing</a> page.</p>
+        <p>To find the other leaks in your startup, take the free <a href="/tools/startup-growth-leak-report/">Startup Growth Leak Report</a>. More are on the <a href="/tools/">free tools</a> page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="faq">Questions founders <em>ask</em></h2>
+      </div>
+      <div class="pg-faq">
+        <div class="pg-faq-item rv">
+          <h3>What numbers do I need?</h3>
+          <div class="md"><p>Four. How many sellers or creators you have, what one of them sells through you in a month, the monthly fee you would charge, and the cut of sales you would take. A rough number is fine for each. The gateway fee and GST have starting values, and you can change them in the fine print.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>When does a cut of sales earn more than a monthly fee?</h3>
+          <div class="md"><p>When one seller&#39;s monthly sales are above the break even point. That point is what you keep from one monthly fee, divided by your cut. Below it, the fee pays you more. Above it, your cut pays you more, and it keeps growing as the seller grows.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>Where does the 2% gateway fee come from?</h3>
+          <div class="md"><p>From the public pricing pages of <a href="https://razorpay.com/pricing/" target="_blank" rel="noopener">Razorpay</a> and <a href="https://payu.in/pricing/" target="_blank" rel="noopener">PayU</a>, read on 12 December 2026. Both list 2% for standard domestic payments, with GST added on the fee. Your own rate can differ by payment method and by the terms you have signed, so type in the rate on your own contract.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>How does the calculator treat GST?</h3>
+          <div class="md"><p>It has two tick boxes in the fine print. One says whether your prices already include 18% GST or have it added on top. The other says whether you pay the GST on the gateway fee and do not claim it back. It does not cover TDS. How GST applies to your business is a question for a chartered accountant.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>What is the mix?</h3>
+          <div class="md"><p>The mix charges a smaller monthly fee and a smaller cut together. The fee gives you a floor from every seller, and the cut grows with the sellers who do well. Open the mix in the calculator and set both parts yourself to see what it earns.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+        <div class="author-box rv">
+          <img class="author-photo" src="/journey/shubham-verma.webp" alt="Shubham Verma" width="72" height="72" loading="lazy" decoding="async"/>
+          <div>
+            <div class="author-label">Written by</div>
+            <div class="author-name">Shubham Verma</div>
+            <p class="author-bio">On the founding team at GAPS, where I lead the Digital Growth and AI panel. I build GTM, lead generation and AI systems for Indian SMEs and founders.</p>
+            <div class="author-links">
+              <a href="/about/">About Shubham</a>
+              <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p class="author-updated">Last updated <time datetime="2026-12-12">12 Dec 2026</time></p>
+          </div>
+        </div>
+  </div>
+</section>
+
+
+<section class="sec sec-black clip-reveal" data-nav="dark">
+  <div class="sec-inner">
+    <h2 class="sec-h2 rv">Try another free <em>tool</em></h2>
+    <div class="list-grid">
+      <a class="list-card rv" href="/tools/startup-growth-leak-report/" aria-label="Startup Growth Leak Report" data-kind="Free tool">
+        <img class="list-cover" src="/assets/covers/tools-startup-growth-leak-report.webp" width="1200" height="630" alt="Startup Growth Leak Report" loading="lazy" decoding="async"/>
+        <p class="list-desc">Answer 15 quick questions and see where your startup leaks growth. A free score out of 100, your biggest leak, and a PDF report with a 30 day plan.</p>
+        <div class="list-go">Open the tool</div>
+      </a>
+      <a class="list-card rv" href="/tools/gtm-plan-template/" aria-label="One page GTM plan template" data-kind="Free tool">
+        <img class="list-cover" src="/assets/covers/tools-gtm-plan-template.webp" width="1200" height="630" alt="One page GTM plan template" loading="lazy" decoding="async"/>
+        <p class="list-desc">Free one page go to market plan template: a Google Sheet and a printable PDF, with a founder version and an SME version. Seven sections, 90 days by week.</p>
+        <div class="list-go">Open the tool</div>
+      </a>
+      <a class="list-card rv" href="/services/pricing-and-monetisation/" aria-label="Pricing and monetisation for Indian startups" data-kind="Service">
+        <img class="list-cover" src="/assets/covers/services-pricing-and-monetisation.webp" width="1200" height="630" alt="Pricing and monetisation for Indian startups" loading="lazy" decoding="async"/>
+        <p class="list-desc">Pricing and monetisation for Indian startups: subscription, commission, revenue share or a mix. Built on customer interviews and tested on a few first.</p>
+        <div class="list-go">See the service</div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="cta-sec" class="sec sec-orange clip-reveal" data-nav="light">
+  <div class="sec-inner">
+    <h2 class="cta-h2 rv d1">Ready to <span class="nb">stop planning</span><br/><em>and start building?</em></h2>
+    <p class="cta-sub rv d2">Taking select consulting engagements. If you are building something that actually matters and need someone who has done it before, let's talk.</p>
+    <form class="enquiry rv" onsubmit="return false;">
+      <input type="hidden" class="eq-source" value="https://shubhamverma.in/tools/take-rate-calculator/"/>
+      <div class="eq-toggles">
+        <button type="button" class="eq-toggle on">I'm a founder</button>
+        <button type="button" class="eq-toggle">I'm an SME owner</button>
+      </div>
+      <div class="eq-grid">
+        <input class="eq-field eq-name" type="text" placeholder="Name"/>
+        <input class="eq-field eq-company" type="text" placeholder="Company"/>
+        <select class="eq-field eq-need" required>
+          <option value="" disabled>What do you need?</option>
+          <option selected>Pricing and monetisation</option>
+          <option>GTM strategy and launch</option>
+          <option>Revenue operations</option>
+          <option>Automations (email and WhatsApp)</option>
+          <option>Website</option>
+          <option>Agentic AI training</option>
+          <option>Something else</option>
+        </select>
+        <select class="eq-field eq-budget" required>
+          <option value="" disabled selected>Budget range</option>
+          <option>Under ₹1L</option>
+          <option>₹1L to ₹3L</option>
+          <option>₹3L to ₹10L</option>
+          <option>₹10L+</option>
+          <option>Let's discuss</option>
+        </select>
+        <textarea class="eq-field eq-area eq-msg" rows="4" placeholder="What are you building?"></textarea>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="btn btn-tc eq-wa"><span class="btn-label">Send on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button type="button" class="btn btn-wht eq-mail"><span class="btn-label">Send by email</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
+    <div class="cta-row rv d3">
+      <a class="cta-email" href="mailto:shubh.ve@gmail.com">shubh.ve@gmail.com</a>
+      <a class="cta-email" href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:#060606;font-weight:700">13k+</span></a>
+      <a class="cta-email" href="https://wa.me/919591111111" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-logo">Shubham Verma</div>
+  <div class="f-links">
+    <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:var(--orange)">13k+</span></a>
+    <a href="https://wa.me/919591111111" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    <a href="https://gapsindia.com" target="_blank" rel="noopener">GAPS</a>
+  </div>
+  <!-- build:footer-resources (made by npm run build, edits here are overwritten) -->
+  <div class="f-res">
+    <span class="f-office-label">Resources</span>
+    <a href="/blog/">Guides</a>
+    <a href="/tools/">Free tools</a>
+    <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
+  </div>
+  <!-- /build:footer-resources -->
+  <div class="f-office">
+    <span class="f-office-label">Registered office</span>
+    <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Emaar+Palm+Square+Sector+66+Gurugram" target="_blank" rel="noopener">2nd Floor, Suite No: 5 02-007, Emar The Palm Square, Sector 66, Golf Course Road, Extension, Gurugram, Haryana, 122101</a></address>
+  </div>
+  <div>© 2026 Shubham Verma · <a class="f-privacy" href="/privacy/">Privacy</a></div>
+</footer>
+
+<div id="mob-cta-bar">
+  <a class="mcb-wa" href="https://wa.me/919591111111" target="_blank" rel="noopener">WhatsApp me</a>
+  <a class="mcb-mail" href="mailto:shubh.ve@gmail.com">Email</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/portfolio.js"></script>
+<script src="/js/take-rate-calculator.js"></script>
+</body>
+</html>

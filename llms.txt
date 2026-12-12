@@ -48,8 +48,11 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 - [AI readiness scorecard for SME owners](https://shubhamverma.in/tools/ai-readiness-scorecard/): A free AI readiness checklist for SME owners in India. Tick 15 lines, get a score out of 100, your band and the first three uses to try. No sign up.
 - [How much revenue slow follow up is costing you](https://shubhamverma.in/tools/follow-up-leak-calculator/): Free lead follow up calculator. See the orders and revenue you lose each month and each year when enquiries wait more than an hour for a reply. In INR.
 - [Free Growth Leak Report](https://shubhamverma.in/tools/growth-leak-report/): Answer 14 quick questions and see where your business leaks growth. A free score out of 100, your biggest leak, and a PDF report with a 30 day plan.
+- [One page GTM plan template](https://shubhamverma.in/tools/gtm-plan-template/): Free one page go to market plan template: a Google Sheet and a printable PDF, with a founder version and an SME version. Seven sections, 90 days by week.
 - [IndiaMART vs your own website: cost per real enquiry](https://shubhamverma.in/tools/indiamart-vs-website-calculator/): Free calculator: IndiaMART vs your own website. See sales, orders, cost per real enquiry and cost per order over 1, 3 and 5 years, from your own numbers.
 - [Free lead register template for manufacturers (Google Sheet)](https://shubhamverma.in/tools/lead-register-template/): Free lead tracker template for manufacturers: 11 columns, five statuses and a 10 minute daily routine. Download the CSV or copy the Google Sheet.
+- [Startup Growth Leak Report](https://shubhamverma.in/tools/startup-growth-leak-report/): Answer 15 quick questions and see where your startup leaks growth. A free score out of 100, your biggest leak, and a PDF report with a 30 day plan.
+- [Take rate calculator](https://shubhamverma.in/tools/take-rate-calculator/): Free take rate calculator in INR. Compare a monthly subscription fee with a revenue share cut for a creator, marketplace or platform startup, with GST.
 - [WhatsApp Business API cost calculator (INR, vendor neutral)](https://shubhamverma.in/tools/whatsapp-api-cost-calculator/): WhatsApp Business API cost in India, worked out in INR from your own message volumes. Vendor neutral: Meta's charges, your provider's markup and GST.
 
 ## Best posts

@@ -11,6 +11,8 @@ service_name: Pitch deck and investor story review
 crumb: Pitch deck review
 answer: "I review pitch decks and investor stories for Indian founders. I pitched 100+ investors for Aural and did not raise. So this review is built on the questions investors asked me, not on deals I closed. I find the objection your deck does not answer yet. First step: WhatsApp me your deck."
 hub: founder-playbook
+tool: /tools/startup-growth-leak-report/
+related_tool: /tools/take-rate-calculator/
 updated: 2026-12-12
 cta_label: "WhatsApp me your deck"
 proof:
@@ -115,6 +117,8 @@ It is not built on deals I closed.
 - Legal documents
 
 [[cases]]
+
+[[tool]]
 
 ## What I have *not done*
 
