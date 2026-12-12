@@ -404,14 +404,6 @@ nav.nav-light .burger.open span { background: var(--white); }
   gap: 64px; align-items: stretch;
 }
 .hero-left { min-width: 0; container-type: inline-size; }
-/* The right column is anchored to the bottom of the headline: its last line sits on the baseline of "Now I build
-   yours.". The two columns end on one edge, but the headline's big letters leave more room under their baseline than
-   the small last line does, so the right column is lifted by the difference (--hero-lift, measured in portfolio.js;
-   6px is what it comes to at the usual headline size). Whichever column is taller sets the height. */
-@media (min-width: 901px) {
-  .hero-left { display: flex; flex-direction: column; justify-content: space-between; }
-  .hero-sub { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--hero-lift, 6px); }
-}
 .hero-eye {
   font-family: 'Manrope', sans-serif;
   font-size: .85rem; font-weight: 600;
@@ -476,6 +468,11 @@ nav.nav-light .burger.open span { background: var(--white); }
 }
 .hero-sub { min-width: 0; }
 .hero-meta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+/* the three small lines under the report link share one row, with a dot between them. They wrap when the row is too
+   narrow. A dot that would start a row falls in the strip the clip path cuts off, so no row opens with a dot. */
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; margin-left: -13px; clip-path: inset(-12px -12px -12px 9px); }
+.hero-row .avail { position: relative; padding-left: 13px; gap: 6px; font-size: .8125rem; white-space: nowrap; }   /* 13px at every width */
+.hero-row .avail::before { content: ''; position: absolute; left: 4px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: var(--paper-60); }
 .hero-desc { font-size: 1rem; line-height: 1.7; color: var(--paper-60); margin-bottom: 30px; max-width: 52ch; }
 /* the sentence that names both audiences opens the paragraph: same size, white, medium weight */
 .hero-who { color: var(--white); font-weight: 500; }
@@ -488,6 +485,40 @@ nav.nav-light .burger.open span { background: var(--white); }
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: 44px; padding: 48px 20px; align-items: start; }
   .hero-h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 1.0; }
+}
+/* Tablets and small laptops: one column, everything on the left edge. Headline, then the paragraph, the buttons and
+   the links. The headline is sized to the screen here, not fitted to a column (portfolio.js leaves it alone). */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; align-items: start; }
+  .hero-h1 { font-size: clamp(4rem, 6.6vw, 5.25rem); }
+  .hero-desc { max-width: 62ch; }
+}
+/* Desktop, 1024 wide and up: two blocks side by side, each centred on the other. Nothing is lined up top or bottom.
+   Left block: the label, 16px, the headline. Right block: the paragraph, the two buttons, the report link, then one
+   row of three small links.
+   The hero fills the first screen: it is as tall as the viewport (the nav sits over its top padding) and the two
+   blocks are centred in what is left under the nav.
+   The headline is 94px at 1440 wide and up and scales with the screen below that (6.528vw). The left column is as
+   wide as the headline. The right block takes the rest, always keeps at least 484px (the width the row of three 13px
+   links needs) and is never wider than 560px. Under about 1215 wide the two no longer fit side by side at that size,
+   so the left column gives way and portfolio.js fits the headline to it.
+   The size written here is a close guess for the moment before the script runs; the script sets the exact one. */
+@media (min-width: 1024px) {
+  #hero { min-height: 100svh; }
+  .hero-inner {
+    --hero-gap: clamp(32px, calc(32px + (100vw - 1024px) * 0.0385), 48px);
+    grid-template-columns: minmax(0, max-content) minmax(484px, 1fr);
+    gap: var(--hero-gap);
+    align-items: center;
+  }
+  .hero-left { container-type: normal; }   /* a size container has no width of its own, and this column takes its width from the headline */
+  /* 16px from the label to the top of the headline's capitals: the headline's first line box starts about .18em above them */
+  .hero-eye { margin-bottom: 16px; }
+  .hero-h1 { font-size: clamp(3rem, min(6.528vw, calc((100vw - 604px - var(--hero-gap)) / 7.6)), 94px); margin-top: -.18em; }
+  .hero-sub { max-width: 560px; }
+  .hero-desc { font-size: .9375rem; line-height: 1.55; margin-bottom: 22px; max-width: none; text-wrap: pretty; }   /* pretty: no single word left alone on the last line */
+  .hero-sub .btn-row { margin-bottom: 18px; }
+  .hero-meta { gap: 6px; }
 }
 
 /* ── About: pinned story (orange) ────────────────── */
