@@ -11,7 +11,7 @@ service_name: Fractional head of growth
 crumb: Fractional head of growth
 answer: "I offer fractional head of growth work for seed to Series A startups in India. I have not held this role for a funded startup yet. What I have done is run growth end to end: a new vertical at Exly and the full marketing funnel at GAPS. First step: WhatsApp me your current numbers."
 hub: startup-growth
-updated: 2026-12-11
+updated: 2026-12-12
 rupee_figures_ok:
   - "Rs 5 crore"
 proof:
@@ -74,7 +74,7 @@ faq:
   - q: "What does a fractional head of growth do?"
     a: "I run growth part time, as the one lead. I audit the funnel, call users, fix the biggest leak first, and run the work with your team and agencies every week. We work on one priority at a time, and I review the numbers with the founders every week."
   - q: "Have you been a fractional head of growth for a funded startup?"
-    a: "Not yet. What I have done is run growth end to end in two places. At [Exly](/exly.html) I built a new vertical from zero. At [GAPS](/gaps.html), a program for SME owners, I run the full marketing funnel with two agencies and a team of 3. I also have no D2C or B2B SaaS case, and I have not raised a round."
+    a: "Not yet. What I have done is run growth end to end in two places. At [Exly](/exly.html) I built a new vertical from zero. At [GAPS](/gaps.html), a program for SME owners, I run the full marketing funnel with two agencies and a team of 3. I also have no D2C or B2B SaaS case."
   - q: "Should we hire a fractional head of growth or a full time one?"
     a: "If you want a full time employee, this is not that. This fits the stage where growth needs one owner and a full time hire is still early. I work part time as the lead, and I hand over a playbook when you hire."
   - q: "We already have an agency. Do we still need a growth lead?"
@@ -127,7 +127,7 @@ faq:
 
 I have not been a fractional head of growth for a funded startup yet.
 
-I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspora as an intern. I also have no D2C or B2B SaaS case, and I have not raised a round.
+I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspora as an intern. I also have no D2C or B2B SaaS case.
 
 ## Who this is *not for*
 
