@@ -478,7 +478,7 @@ for (const f of staticPages) {
 // the tags a hand made page has to carry in its <head>
 const staticCoverTags = c => [`<meta property="og:image" content="${SITE}/${c.cover.files.og}"/>`, `<meta name="twitter:image" content="${SITE}/${c.cover.files.og}"/>`, `<meta property="og:image:alt" content="${c.alt}"/>`];
 // what a page or a card shows: the WebP, with the page title as its alt text
-const coverImg = p => p.cover && p.cover.files.webp ? { src: '/' + p.cover.files.webp, w: p.cover.shapes.webp.w, h: p.cover.shapes.webp.h, alt: p.h1Plain } : null;
+const coverImg = p => p.cover && p.cover.files.webp ? { src: '/' + p.cover.files.webp, w: p.cover.shapes.webp.w, h: p.cover.shapes.webp.h, alt: p.fm.cover_title ? p.coverAlt : p.h1Plain } : null;      // the alt says the words on the cover
 
 /* ─── Sections that are still empty ─────────────────── */
 // A list page that lists no indexable page yet is "closed": built with noindex and linked from nowhere.
@@ -664,6 +664,7 @@ function toolRelated(p) {
    Card 2 is a free tool: the one named under "related_tool", then the one under "tool", then one on the same topic, then the Growth Leak Report.
    Card 3 is another service on the same topic. Where there is none it is the Growth Leak Report, and if card 2 already is the report, another service. */
 function serviceRelated(p) {
+  if (p.lanes.includes('startup') && !p.lanes.includes('sme')) return startupServiceRelated(p);
   const published = q => q && isPost(q) && isReal(q);
   const named = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(Boolean);
   const guide = named.find(published) || posts.find(q => published(q) && q.hub === p.hub) || posts.find(q => published(q) && findService(q.fm.service) === p) || posts.find(published) || null;
@@ -679,6 +680,27 @@ function serviceRelated(p) {
   const mix = cards.map(c => c.kind).join(', ');
   if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || !/^(Guide|Comparison|Free tool), Free tool, (Service|Free tool)$/.test(mix))
     fail(p.rel, `the Related section needs exactly 3 cards (a guide, then a free tool, then another service or the Growth Leak Report). It has ${cards.length}: ${mix || 'none'}. Check "related", "related_tool", "tool" and "hub" in the front matter.`);
+  return cards;
+}
+
+/* The Related section of a startup service page: always exactly 3 cards, all written for founders.
+   Card 1 is a startup guide once one is published, card 2 a startup tool once one is live. The other startup services
+   fill the places that are left, same topic first, then in the order of the plan. The Growth Leak Report never shows
+   here: its questions are written for SME owners. */
+function startupServiceRelated(p) {
+  const st = inLane('startup');
+  const published = q => q && isPost(q) && isReal(q) && st(q);
+  const named = [].concat(p.fm.related || []).map(url => whenLive(p, url, 'related link')).filter(Boolean);
+  const guide = named.find(published) || posts.find(q => published(q) && q.hub === p.hub) || posts.find(published) || null;
+  const tools = live.filter(q => q.layout === 'tool' && st(q));
+  const picked = p.fm.related_tool ? whenLive(p, String(p.fm.related_tool), 'related tool') : null;
+  const tool = [picked].find(q => q && q.layout === 'tool' && st(q)) || tools.find(q => q.hub === p.hub) || tools.find(q => q.url === STARTUP_REPORT_URL) || tools[0] || null;
+  const rank = q => (q.hub === p.hub ? 0 : 10000) + (planRank.has(q.url) ? planRank.get(q.url) : 9999);
+  const services = live.filter(q => q.layout === 'service' && q.url !== p.url && st(q)).sort((a, b) => rank(a) - rank(b) || a.url.localeCompare(b.url));
+  const cards = [guide, tool, ...services].filter(Boolean).slice(0, 3).map(q => card(q));
+  const mix = cards.map(c => c.kind).join(', ');
+  if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || !/^((Guide|Comparison), )?(Free tool, )?Service(, Service)*$/.test(mix))
+    fail(p.rel, `the Related section of a startup service page needs exactly 3 cards (a startup guide and a startup tool once they exist, then other startup services). It has ${cards.length}: ${mix || 'none'}. It fills by itself once 3 other startup pages are live.`);
   return cards;
 }
 
@@ -770,8 +792,13 @@ function listSection(p, kind, heading, opts = []) {
   if (!lane) return cardsSection(heading, byLane(note(sorted), list => list.map(q => card(q))));
   if (!LANES.includes(lane)) { fail(p.rel, `[[list:${kind} | ... | lane:${lane}]]: the lane is sme or startup`); return null; }
   const intro = String((p.fm.lane_intro || {})[lane] || '');
-  const set = note(sorted.filter(inLane(lane)));
-  if (set.length) return cardsSection(heading, [{ name: '', cards: set.map(q => card(q)) }], [], null, intro, LANE_ID[lane]);
+  // The founders' services follow the order of the plan, like the Services menu; the SME section keeps the order it went
+  // live with. A card never sits alone on the last row: with 4 or 7 cards the first one is the full row wide.
+  const planned = q => (planRank.has(q.url) ? planRank.get(q.url) : 9999);
+  const inOrder = kind === 'services' && lane === 'startup' ? sorted.filter(inLane(lane)).sort((a, b) => planned(a) - planned(b)) : sorted.filter(inLane(lane));
+  const set = note(inOrder);
+  const laid = list => (list.length % 3 === 1 ? fillRow(list) : list);
+  if (set.length) return cardsSection(heading, [{ name: '', cards: laid(set.map(q => card(q))) }], [], null, intro, LANE_ID[lane]);
   const spare = (p.fm.lane_empty || {})[lane] || {};
   const tool = spare.tool ? whenLive(p, String(spare.tool), 'tool card') : null;
   if (tool) return cardsSection(heading, [{ name: '', cards: fillRow(note([tool]).map(q => card(q))) }], [], null, intro, LANE_ID[lane]);
@@ -1016,8 +1043,10 @@ function renderPage(p) {
     const tr = p.layout === 'tool' ? toolRelated(p) : isPost(p) ? { heading: fm.related_title || 'Keep *reading*', cards: postRelated(p) }
       : p.layout === 'service' ? { heading: fm.related_title || 'Keep *reading*', cards: serviceRelated(p) } : null;
     const rel = tr ? cardsSection(tr.heading, [{ name: '', cards: tr.cards }]) : cardsSection(fm.related_title || 'Keep *reading*', [{ name: '', cards: relatedFor(p) }]);
-    // every service page says where I am based, in one line under its related cards, once the Gurugram page exists
-    if (rel && p.layout === 'service' && linkable(BASED_URL)) rel.inner = rel.inner.replace(/\n*$/, '\n') + render('components/based', { url: BASED_URL });
+    // every service page says where I am based, in one line under its related cards, once the Gurugram page exists.
+    // A page written only for founders says where, and leaves out the words about SMEs.
+    const basedText = p.lanes.includes('sme') ? 'Based in Gurugram, working with SMEs across India' : 'Based in Gurugram';
+    if (rel && p.layout === 'service' && linkable(BASED_URL)) rel.inner = rel.inner.replace(/\n*$/, '\n') + render('components/based', { url: BASED_URL, text: basedText });
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
     // the same rule on the finished HTML: a tool page, a guide, a comparison or a service page never goes out with fewer or more than 3 related cards
     if (tr && ((data.related_section || '').match(/class="list-card/g) || []).length !== 3) fail(p.rel, `the Related section of a ${p.layout} page must render exactly 3 cards`);
