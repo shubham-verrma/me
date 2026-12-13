@@ -14,6 +14,8 @@ tool: /tools/growth-leak-report/
 date: 2026-12-10
 related:
   - /blog/growth-consultant-vs-marketing-agency/
+cover_theme: bone
+published_order: 14
 ---
 I offer fractional CMO work, so weigh this with that in mind.
 

@@ -16,6 +16,8 @@ date: 2026-12-09
 updated: 2026-12-09
 related:
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
+cover_theme: black
+published_order: 3
 ---
 A portal listing is one of the first things an owner asks me about. Which one, and is it worth the money?
 

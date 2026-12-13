@@ -30,6 +30,7 @@ faq:
     a: "So I can message you about your report and answer questions about your biggest leak. Your name, company, number and answers are saved to a private sheet in my own account. I do not share or sell them. Ask me on WhatsApp or by email and I will delete your details."
   - q: "The download did not start. What should I do?"
     a: "Press the download button again, or the open button, on the last screen. If you opened this page inside LinkedIn or WhatsApp, the app may block downloads. Tap its menu, choose to open the page in your browser, and take the report there. If you gave your email, a copy comes to your inbox too."
+cover_theme: black
 ---
 [[include:growth-leak-report.html]]
 

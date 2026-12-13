@@ -28,6 +28,7 @@ faq:
     a: "For Google Sheets you do not need the CSV: use the make a copy button above. In Excel, open the downloaded file directly. The first row of the CSV holds the 11 column names and the second row is an example. Delete the example row before you add your own enquiries."
   - q: "What should I look at each week?"
     a: "Four things. How many new enquiries came in, by source. How many open rows have a next action date that has passed. How many were won and lost. And the lost reasons, counted. If one reason keeps coming up, such as price or no reply, that is the thing to fix next."
+cover_theme: black
 ---
 [[include:lead-register-template.html]]
 

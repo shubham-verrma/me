@@ -18,6 +18,8 @@ related:
   - /blog/indiamart-vs-tradeindia-vs-justdial/
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
   - /blog/how-to-market-a-manufacturing-business/
+cover_theme: black
+published_order: 1
 ---
 An owner pays for IndiaMART. The leads come. Very few turn into orders. Owners often tell me their IndiaMART leads go nowhere.
 

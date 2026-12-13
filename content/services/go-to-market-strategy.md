@@ -88,6 +88,7 @@ faq:
     a: "Yes, if you go where your buyers already are. I cofounded [Aural](/aural.html) and we launched it with no ad budget. Campus creators made reels that got 10,000+ views each, we built a 1,000 person waitlist, and we reached 1,000+ downloads through pitches at college events."
   - q: "Have you launched a product for a manufacturer?"
     a: "Not as a full launch yet. My launches were at Exly, Aspora, Aural and GrantSetu. With manufacturers, my work so far is leads and sales systems, like [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/). The method is the same: buyers first, one narrow segment, a price on value, and weekly numbers."
+cover_theme: bone
 ---
 [[proof]]
 

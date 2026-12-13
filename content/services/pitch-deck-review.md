@@ -78,6 +78,7 @@ faq:
     a: "No. Valuation, dilution, the financial model and legal documents are not part of this review. Those are for your CA and your lawyer."
   - q: "How does the review run?"
     a: "It is a one off working session on your deck, with the founders. I read the deck before we meet. You leave with a written list of the questions to answer before you pitch."
+cover_theme: bone
 ---
 [[proof]]
 

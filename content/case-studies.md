@@ -8,5 +8,6 @@ h1: "Case *notes*"
 answer: "Short notes on real work: the problem, what I did, and the numbers after."
 crumb: Case notes
 empty_note: "No case notes are published yet. If you have a question now, send it using the form below."
+cover_theme: black
 ---
 [[list:cases]]

@@ -30,6 +30,7 @@ faq:
     a: "It has two tick boxes in the fine print. One says whether your prices already include 18% GST or have it added on top. The other says whether you pay the GST on the gateway fee and do not claim it back. It does not cover TDS. How GST applies to your business is a question for a chartered accountant."
   - q: "What is the mix?"
     a: "The mix charges a smaller monthly fee and a smaller cut together. The fee gives you a floor from every seller, and the cut grows with the sellers who do well. Open the mix in the calculator and set both parts yourself to see what it earns."
+cover_theme: black
 ---
 [[include:take-rate-calculator.html]]
 

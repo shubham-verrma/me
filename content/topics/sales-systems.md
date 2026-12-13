@@ -17,6 +17,7 @@ tools:
   - /tools/lead-register-template/
   - /tools/whatsapp-api-cost-calculator/
 updated: 2026-12-10
+cover_theme: black
 ---
 You do not need a CRM to stop losing leads. You need a list, a rule and a rhythm. A shared sheet with every enquiry on the day it arrives. A rule for how fast someone replies. A follow up schedule that runs whether the owner remembers or not.
 

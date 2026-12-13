@@ -80,6 +80,7 @@ faq:
     a: "No. I wrote a growth plan for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. I work with owners online, so the plant does not have to be near me. My base, my registered office and the events I run are in Gurugram."
   - q: "What have you done for SME owners in NCR?"
     a: "I ran three events at The Camellias Club, Gurugram. The Rise had 500 attendees. The Opportunity Exchange put 20 IIT and CSIR researchers in a room with 75 manufacturers. Building Wealth That Lasts was a closed door session for 75 GAPS members on wealth and succession."
+cover_theme: bone
 ---
 [[proof]]
 

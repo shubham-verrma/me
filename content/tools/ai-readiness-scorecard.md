@@ -28,6 +28,7 @@ faq:
     a: "Usually not at the start. A general assistant such as ChatGPT, used on your own quotations, follow ups and reports, is enough to learn what works. Buy a specialised tool only after one task has run well for a month and you can say exactly what the new tool must do better."
   - q: "Is anything I tick stored?"
     a: "The scorecard runs in your browser, and this site has no database behind it. The site's analytics record clicks and scrolls, so a session recording can show which boxes were ticked, without your name. If you press the WhatsApp button, your score and band go into a message that you choose to send."
+cover_theme: black
 ---
 [[include:ai-readiness-scorecard.html]]
 

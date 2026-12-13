@@ -81,6 +81,7 @@ faq:
     a: "Not yet. I have no D2C or B2B SaaS case. My pricing work was on a creator platform and a money transfer app. The steps are the same for any model: find the cap, ask your best customers, choose the model, test on a few."
   - q: "Do you advise on GST for the new pricing?"
     a: "No. How GST applies to a commission or a revenue share is a question for your CA. I work on what you charge, who pays it and how it is tested."
+cover_theme: bone
 ---
 [[proof]]
 

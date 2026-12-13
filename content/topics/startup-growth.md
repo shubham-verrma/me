@@ -20,6 +20,7 @@ tools:
   - /tools/take-rate-calculator/
   - /tools/gtm-plan-template/
 updated: 2026-12-13
+cover_theme: black
 ---
 Most early teams do not have a growth problem. They have a listening problem. At Aspora the positioning that worked came from calling users, not from a brainstorm. At Exly the new revenue line came from asking our best creators what they would pay for. At Aural most of the first 1,000 people came from campus creator reels, with zero ad spend.
 

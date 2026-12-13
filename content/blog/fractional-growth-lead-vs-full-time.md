@@ -18,6 +18,8 @@ related:
   - /blog/win-back-churned-users/
   - /blog/build-waitlist-before-launch/
   - /blog/marketplace-take-rate/
+cover_theme: black
+published_order: 17
 ---
 I offer fractional growth work, so weigh this with that in mind.
 

@@ -21,6 +21,7 @@ strip:
   more:
     label: See all services
     url: /services/
+cover_theme: black
 ---
 [[list:guides | Latest *guides*]]
 

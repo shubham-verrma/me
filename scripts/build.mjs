@@ -267,11 +267,21 @@ for (const file of walk(at('content')).sort()) {
   pages.push(p);
 }
 // Last change of a file: its last commit, or the file date while it has uncommitted edits.
+// The two lines the build stores in a content file by itself ("published_order" and "cover_theme", see "Stored once"
+// below) are not a change to the page. An edit or a commit that only adds them does not move the date.
+const withoutStored = text => text.replace(/^(published_order|cover_theme):.*\r?\n/gm, '');
 function fileDate(file) {
   try {
-    const dirty = execFileSync('git', ['status', '--porcelain', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
-    const d = dirty ? '' : execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
-    if (d) return d;
+    const git = args => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const stored = file.endsWith('.md');      // only content files carry the stored lines
+    const at_ = rev => { try { return withoutStored(git(['show', `${rev}:${file.split(path.sep).join('/')}`])); } catch { return null; } };
+    const dirty = git(['status', '--porcelain', '--', file]).trim();
+    if (!dirty || (stored && at_('HEAD') === withoutStored(fs.readFileSync(at(file), 'utf8')))) {
+      const log = git(['log', '--format=%H %cs', '--', file]).trim().split('\n').filter(Boolean).map(l => l.split(' '));
+      for (const [i, [hash, day]] of log.entries()) {
+        if (!stored || i === log.length - 1 || at_(hash) !== at_(log[i + 1][0])) return day;
+      }
+    }
   } catch { /* no git: fall through to the file date */ }
   const t = fs.statSync(at(file)).mtime;
   return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -304,7 +314,33 @@ for (const p of pages) {
 }
 
 const isPost = p => p.layout === 'post' || p.layout === 'comparison';
-const newest = (a, b) => (b.date || '').localeCompare(a.date || '') || a.url.localeCompare(b.url);
+
+/* ─── Stored once: publish order and cover colour ───── */
+// The first time a page is built, the build writes two lines into its front matter. After that it only reads them, so
+// neither can change by itself once the page is published (_qa/cover-freeze-check.js fails if one does).
+//   published_order   guides, comparisons and case notes: 1 for the first one published, counting up. Lists show the
+//                     newest date first and, within one date, the highest number first. So a new page always lands in
+//                     front of the pages published before it, and never between two of them.
+//   cover_theme       every page: black or bone, the background of its cover (see "Share covers" below).
+// Do not edit either line by hand on a published page. To take a page out of the count, delete the page.
+const stamps = new Map();      // page -> the lines this build adds to its front matter
+const stamp = (p, key, value) => { p.fm[key] = value; stamps.set(p, { ...(stamps.get(p) || {}), [key]: value }); };
+const hasOrder = p => isPost(p) || p.layout === 'case';
+{
+  const used = new Map();
+  const fresh = [];
+  for (const p of pages.filter(hasOrder)) {
+    const n = p.fm.published_order;
+    if (n === undefined || n === null) { fresh.push(p); continue; }
+    if (!Number.isInteger(n) || n < 1) fail(p.rel, `published_order is "${n}". It is a whole number the build writes by itself. Leave the line out on a new page.`);
+    else if (used.has(n)) fail(p.rel, `published_order ${n} is already used by ${used.get(n).rel}. Leave the line out on a new page and the build numbers it.`);
+    else used.set(n, p);
+  }
+  // New pages of one build: the later date is the newer page. On one date they are numbered so they list in url order.
+  let last = Math.max(0, ...used.keys());
+  for (const p of fresh.sort((a, b) => (a.date || '').localeCompare(b.date || '') || b.url.localeCompare(a.url))) stamp(p, 'published_order', ++last);
+}
+const newest = (a, b) => (b.date || '').localeCompare(a.date || '') || (Number(b.fm.published_order) || 0) - (Number(a.fm.published_order) || 0) || a.url.localeCompare(b.url);
 let posts = pages.filter(isPost).sort(newest);
 
 // A hub ships only when 3 of its posts exist (brief, section 5).
@@ -327,6 +363,7 @@ if (!liveUrl('/blog/')) {
       h1: 'Guides for *{audience}*',
       answer: 'Plain answers to the questions {audience} ask about {topics}. Newest first.',
       cover_title: 'Guides for Indian *{audience}*',
+      cover_theme: 'black',
       crumb: 'Guides',
       empty_note: 'No guides are published yet. If you have a question now, send it using the form below.',
     },
@@ -435,18 +472,36 @@ function linkOk(href) {
 // shapes for the Article "image" field. Every other page that shows as a card (tool, service, location, topic) gets the
 // share picture and the WebP for its card, so all the cards in a row look the same. Every other page gets the share
 // picture alone, with the words of its "cover_title" or its h1. The hand made pages are in STATIC_COVERS below.
-// Background: guides and comparisons take turns by publish date (the oldest is black, the next bone), so neighbours on
-// /blog/ always differ and a new post never changes an old cover. Case notes take turns the same way. Tools are black,
-// services and locations bone. "cover_theme: bone" overrides it, "cover_title" gives the cover its own words, and a
-// line break in "cover_title" starts a new line on the cover.
+// Background: black or bone, read from "cover_theme" in the page's front matter. A page that has no such line yet is
+// new: the build picks its colour once, here, and writes the line, so a published cover never changes colour again.
+//   a guide or comparison   the other colour than the guide just behind it in its group on /blog/ (the guides for SME
+//                           owners are one group, the guides for founders the other). A new guide is the newest of its
+//                           group, so every group keeps alternating. The first guide of a group is black.
+//   a case note             the same, among the case notes
+//   a tool, a topic         black
+//   a service, a location   bone
+//   any other page          black
+// The pages with no content file keep their colour in this file: /blog/ above, the hand made pages in STATIC_COVERS.
+// "cover_title" gives the cover its own words, and a line break in "cover_title" starts a new line on the cover.
 const COVER_SET = { post: 'article', comparison: 'article', case: 'article', tool: 'card', service: 'card', location: 'card', hub: 'card' };
 const COVER_THEME = { tool: 'black', service: 'bone', location: 'bone', hub: 'black' };
-const coverTurn = new Map();
-for (const list of [posts, live.filter(p => p.layout === 'case').sort(newest)]) [...list].reverse().forEach((p, i) => coverTurn.set(p, i % 2 ? 'bone' : 'black'));
+const THEMES = ['black', 'bone'];
+const themed = p => THEMES.includes(p.fm.cover_theme);
+for (const p of live) if (p.fm.cover_theme !== undefined && !themed(p)) fail(p.rel, `cover_theme is "${p.fm.cover_theme}". It is black or bone, and the build writes it by itself. Leave the line out on a new page.`);
+// each group, oldest first: a page with no colour yet takes the other colour than the page behind it
+for (const group of [...LANES.map(l => posts.filter(q => q.lanes[0] === l)), live.filter(p => p.layout === 'case').sort(newest)]) {
+  const turn = [...group].reverse();
+  turn.forEach((p, i) => {
+    if (p.fm.cover_theme !== undefined) return;
+    const near = turn[i - 1] || (turn[i + 1] && themed(turn[i + 1]) ? turn[i + 1] : null);     // the page behind it, or for the very oldest the page in front
+    stamp(p, 'cover_theme', near && themed(near) ? THEMES.find(t => t !== near.fm.cover_theme) : 'black');
+  });
+}
+for (const p of live) if (p.fm.cover_theme === undefined) stamp(p, 'cover_theme', COVER_THEME[p.layout] || 'black');
 const coverText = title => plain(inline(String(title).replace(/\s*\n\s*/g, ' ')));
 for (const p of live) {
   const set = COVER_SET[p.layout] || 'share';     // every page shares with its own cover; there is no logo to fall back on
-  const theme = ['black', 'bone'].includes(p.fm.cover_theme) ? p.fm.cover_theme : coverTurn.get(p) || COVER_THEME[p.layout] || 'black';
+  const theme = themed(p) ? p.fm.cover_theme : 'black';     // not black or bone: the build has already failed above
   const title = p.fm.cover_title || p.h1;
   try {
     p.cover = coverSpec({ id: p.url.split('/').filter(Boolean).join('-'), title, label: COVER_SET[p.layout] ? KIND[p.layout][0] : '', theme, set });
@@ -456,21 +511,23 @@ for (const p of live) {
 }
 // The hand made pages (the home page and the six venture pages) have their <head> written by hand, so the build cannot
 // put the tags in. It draws each one's cover and fails if the page does not share with it. A new hand made page needs a line here.
+// "theme" is the cover colour of the page. It is written down per page, like "cover_theme" in a content file, and is never changed.
 const STATIC_COVERS = {
-  'index.html': { id: 'home', title: 'Growth for Indian SMEs and *startups*.\nShubham Verma.', alt: 'Growth for Indian SMEs and startups. Shubham Verma.' },
-  'aspora.html': { id: 'aspora', title: 'Aspora: what I *built*' },
-  'aural.html': { id: 'aural', title: 'Aural: what I *built*' },
-  'exly.html': { id: 'exly', title: 'Exly: what I *built*' },
-  'gaps.html': { id: 'gaps', title: 'GAPS: what I *built*' },
-  'grantsetu.html': { id: 'grantsetu', title: 'GrantSetu: what I *built*' },
-  'shakti.html': { id: 'shakti', title: 'The Shakti Collective: what I *built*' },
+  'index.html': { id: 'home', theme: 'black', title: 'Growth for Indian SMEs and *startups*.\nShubham Verma.', alt: 'Growth for Indian SMEs and startups. Shubham Verma.' },
+  'aspora.html': { id: 'aspora', theme: 'black', title: 'Aspora: what I *built*' },
+  'aural.html': { id: 'aural', theme: 'black', title: 'Aural: what I *built*' },
+  'exly.html': { id: 'exly', theme: 'black', title: 'Exly: what I *built*' },
+  'gaps.html': { id: 'gaps', theme: 'black', title: 'GAPS: what I *built*' },
+  'grantsetu.html': { id: 'grantsetu', theme: 'black', title: 'GrantSetu: what I *built*' },
+  'shakti.html': { id: 'shakti', theme: 'black', title: 'The Shakti Collective: what I *built*' },
 };
 const staticCovers = [];
 for (const f of staticPages) {
   const c = STATIC_COVERS[f];
   if (!c) { fail(f, 'no cover for this hand made page. Add a line for it to STATIC_COVERS in scripts/build.mjs, so it shares with its own picture.'); continue; }
   try {
-    const cover = coverSpec({ id: c.id, title: c.title, label: '', theme: 'black', set: 'share' });
+    if (!THEMES.includes(c.theme)) throw new Error(`STATIC_COVERS in scripts/build.mjs has no cover colour for this page. Add theme: 'black' or theme: 'bone'.`);
+    const cover = coverSpec({ id: c.id, title: c.title, label: '', theme: c.theme, set: 'share' });
     staticCovers.push({ where: f, alt: c.alt || coverText(c.title), cover });
     for (const file of Object.values(cover.files)) exists.add('/' + file);
   } catch (e) { fail(f, e.message); }
@@ -1450,9 +1507,20 @@ const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', 'part
 const made = [...outputs.keys()].filter(f => !ALWAYS.has(f)).sort();
 const stale = oldManifest.filter(f => !outputs.has(f));
 const staleCovers = Object.keys(oldCovers).filter(f => !coverHashes[f] && f.startsWith(COVER_DIR + '/'));
+// The lines a new page gets in its front matter, added at the end of the block. The generated /blog/ page has no file.
+const stampLines = add => ['published_order', 'cover_theme'].filter(k => add[k] !== undefined).map(k => `${k}: ${add[k]}`);
+const toStamp = [...stamps].filter(([p]) => !p.auto && live.includes(p));
 if (CHECK_ONLY) {
+  for (const [p, add] of toStamp) console.log(`  would store  ${p.rel}: ${stampLines(add).join(', ')}`);
   console.log(`Check passed. ${live.length} page(s) would be built, ${coverBytes.size} cover file(s) drawn, ${stale.length + staleCovers.length} old file(s) removed. Nothing was written.`);
   process.exit(0);
+}
+for (const [p, add] of toStamp) {
+  const head = p.raw.match(/^---\r?\n[\s\S]*?\r?\n(?=---[ \t]*(\r?\n|$))/);
+  if (!head) { console.error(`\nBuild failed: ${p.rel} has no front matter block to store ${stampLines(add).join(', ')} in. Nothing was written.\n`); process.exit(1); }
+  const eol = head[0].includes('\r\n') ? '\r\n' : '\n';
+  fs.writeFileSync(at(p.rel), p.raw.slice(0, head[0].length) + stampLines(add).join(eol) + eol + p.raw.slice(head[0].length));
+  console.log(`  stored   ${p.rel}: ${stampLines(add).join(', ')}`);
 }
 let written = 0;
 for (const [file, text] of outputs) {

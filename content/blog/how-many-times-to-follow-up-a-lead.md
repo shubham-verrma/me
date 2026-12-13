@@ -17,6 +17,8 @@ related:
   - /blog/how-fast-to-respond-to-indiamart-enquiry/
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
   - /blog/whatsapp-business-app-vs-api/
+cover_theme: black
+published_order: 11
 ---
 Owners want one number. Five follow ups? Seven? Twelve?
 

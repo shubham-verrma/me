@@ -28,6 +28,7 @@ faq:
     a: "No. The weeks in the template are examples that show a shape: talk to buyers first, then choose the segment and the price, then start in one channel, then review. Replace each line with what your team will really do, and put one name next to every week."
   - q: "How do I print it or share it with my team?"
     a: "The PDF is one A4 page, made in your browser. Print it and fill it in by hand. The Google Sheet copy is yours. Fill the Your answer column, then share it with your team from Google Sheets. I cannot see your copy unless you send it to me."
+cover_theme: black
 ---
 [[include:gtm-plan-template.html]]
 

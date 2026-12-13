@@ -9,6 +9,7 @@ answer: "This site uses Microsoft Clarity and Google Analytics to understand how
 crumb: Privacy
 updated: 2026-12-12
 noindex: true
+cover_theme: black
 ---
 ## What is *tracked*
 

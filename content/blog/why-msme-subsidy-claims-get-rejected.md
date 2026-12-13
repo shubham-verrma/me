@@ -16,6 +16,8 @@ related:
   - /blog/gtm-strategy-for-manufacturers/
   - /blog/how-to-market-a-manufacturing-business/
   - /blog/growth-consultant-vs-marketing-agency/
+cover_theme: bone
+published_order: 8
 ---
 Haryana replaced its MSME policy on 29 July 2026. The new scheme rules were published in the state Gazette on 16 November 2026.
 

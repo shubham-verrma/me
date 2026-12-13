@@ -18,6 +18,8 @@ related:
   - /blog/marketplace-take-rate/
   - /blog/win-back-churned-users/
   - /blog/fractional-growth-lead-vs-full-time/
+cover_theme: bone
+published_order: 18
 ---
 I cofounded Aural, a social audio app, and was its CEO from 2022 to 2023.
 

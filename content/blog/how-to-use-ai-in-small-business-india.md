@@ -16,6 +16,8 @@ related:
   - /blog/whatsapp-business-app-vs-api/
   - /blog/how-many-times-to-follow-up-a-lead/
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
+cover_theme: bone
+published_order: 10
 ---
 The usual first question about AI is: which tool should I buy?
 

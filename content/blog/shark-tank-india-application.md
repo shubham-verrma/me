@@ -18,6 +18,8 @@ related:
   - /blog/pitched-100-investors-never-raised/
   - /blog/build-waitlist-before-launch/
   - /blog/fractional-growth-lead-vs-full-time/
+cover_theme: bone
+published_order: 20
 ---
 Shark Tank India takes applications through SonyLIV. The rules are in Sony's own FAQ, and they change a little every season.
 

@@ -18,6 +18,8 @@ related:
   - /blog/how-many-times-to-follow-up-a-lead/
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
   - /blog/why-indiamart-leads-not-converting/
+cover_theme: bone
+published_order: 12
 ---
 Owners ask me this often. How quickly do we really need to reply to an IndiaMART enquiry?
 

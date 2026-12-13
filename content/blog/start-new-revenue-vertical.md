@@ -18,6 +18,8 @@ related:
   - /blog/marketplace-take-rate/
   - /blog/win-back-churned-users/
   - /blog/build-waitlist-before-launch/
+cover_theme: black
+published_order: 19
 ---
 A new revenue vertical is a new way for the same company to earn, with its own customers, its own offer and its own price.
 

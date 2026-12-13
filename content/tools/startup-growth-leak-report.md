@@ -31,6 +31,7 @@ faq:
     a: "Those two questions carry no points. What you are building tells me which kind of product your answers belong to. If you plan to raise in the next six months, the last page of your PDF adds one line that points to my pitch deck review. Both answers are saved with your details when you ask for the PDF."
   - q: "What happens to my details?"
     a: "Your answers stay in your browser until you ask for the PDF. Then your name, startup, WhatsApp number, email if you gave one, your answers and your score are saved to a private sheet in my own account. I do not share or sell them. Ask me on WhatsApp or by email and I will delete them."
+cover_theme: black
 ---
 [[include:startup-growth-leak-report.html]]
 

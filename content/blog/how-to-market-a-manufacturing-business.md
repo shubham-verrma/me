@@ -17,6 +17,8 @@ related:
   - /blog/factory-website-no-enquiries/
   - /blog/why-indiamart-leads-not-converting/
   - /blog/indiamart-vs-tradeindia-vs-justdial/
+cover_theme: bone
+published_order: 4
 ---
 Referrals are the best customers a factory gets. They arrive trusting you, and they argue less on price.
 

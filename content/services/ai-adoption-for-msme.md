@@ -77,6 +77,7 @@ faq:
     a: "I will. I lead the Digital Growth and AI panel at [GAPS](/gaps.html), the Growth Accelerator Program for SMEs, where I have spoken to 6,000+ SME founders. I work with your team directly, on your own workflows. I embed and build. I do not advise from the sidelines."
   - q: "We are a small business. Are we too early for AI?"
     a: "No. In a June 2026 CyberMedia Research study, 55% of MSMEs were exploring AI. The same study found that 26% lack internal digital expertise and 20% struggle to identify the right technology, as [CIOL reported](https://www.ciol.com/digital-transformation/msme-day-2026-india-small-businesses-ai-digital-adoption-12111317). So start small, with two or three of your own workflows."
+cover_theme: bone
 ---
 [[proof]]
 

@@ -28,6 +28,7 @@ faq:
     a: "Most providers charge more than Meta's message charges. Some add a markup on every message. Many charge a monthly platform fee, and a few charge for setup. This calculator covers the message charges, the markup and GST. Ask your provider for a bill that shows Meta's charges and their own fees on separate lines."
   - q: "How often do WhatsApp API rates change?"
     a: "[Meta says](https://developers.facebook.com/docs/whatsapp/pricing) it may update pricing only on the first day of a quarter: 1 January, 1 April, 1 July and 1 October. The same page says there is no change to rates for messages to India in INR on 1 January 2027. This page shows the date its rates apply from."
+cover_theme: black
 ---
 [[include:whatsapp-api-cost-calculator.html]]
 

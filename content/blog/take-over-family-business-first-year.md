@@ -16,6 +16,8 @@ related:
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
   - /blog/how-fast-to-respond-to-indiamart-enquiry/
   - /blog/gtm-strategy-for-manufacturers/
+cover_theme: black
+published_order: 9
 ---
 Most advice on succession is written for large business families with lawyers and a family office.
 

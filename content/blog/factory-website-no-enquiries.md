@@ -17,6 +17,8 @@ related:
   - /blog/how-to-market-a-manufacturing-business/
   - /blog/why-indiamart-leads-not-converting/
   - /blog/indiamart-vs-tradeindia-vs-justdial/
+cover_theme: bone
+published_order: 6
 ---
 Many factory websites were built once and then left alone. A few years later the owner tells me the website does not work.
 

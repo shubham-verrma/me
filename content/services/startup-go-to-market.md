@@ -86,6 +86,7 @@ faq:
     a: "There are three ways: a monthly retainer with targets agreed at the start and a weekly review, a fixed 90 day sprint on one problem, or a one off working session with your team on one topic, using your own data."
   - q: "Have you done this for a D2C or B2B SaaS startup?"
     a: "Not yet. I have no D2C or B2B SaaS case to show. My launches were a creator vertical at Exly, a social audio app at Aural, and growth work at [Aspora](/aspora.html), a money transfer app. The method is the same: users first, one narrow segment, a price on value, and weekly numbers."
+cover_theme: bone
 ---
 [[proof]]
 

@@ -10,6 +10,7 @@ answer: "Free business tools for {audience} in India. Each one answers a single 
 crumb: Free tools
 author: true
 empty_note: "No tools are published yet. If you have a question now, send it using the form below."
+cover_theme: black
 ---
 [[list:tools | Pick a *tool*]]
 

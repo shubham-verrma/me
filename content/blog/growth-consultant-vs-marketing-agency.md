@@ -14,6 +14,8 @@ tool: /tools/growth-leak-report/
 date: 2026-12-09
 related:
   - /blog/indiamart-vs-tradeindia-vs-justdial/
+cover_theme: black
+published_order: 5
 ---
 I am a consultant, so weigh this with that in mind. I also hire agencies.
 

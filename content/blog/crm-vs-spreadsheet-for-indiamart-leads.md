@@ -14,6 +14,8 @@ tool: /tools/lead-register-template/
 date: 2026-12-09
 related:
   - /blog/indiamart-vs-tradeindia-vs-justdial/
+cover_theme: black
+published_order: 7
 ---
 Do you need a CRM for IndiaMART leads? Usually not at the start.
 

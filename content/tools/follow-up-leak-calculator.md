@@ -28,6 +28,7 @@ faq:
     a: "No, and this calculator does not assume it. It uses the two close rates you type in. If your late close rate is the same as your fast one, the result is zero. Speed tends to matter most when a buyer is comparing several suppliers, and less when you are the only one who can supply."
   - q: "What should I fix first if the number is big?"
     a: "Start with one lead register and one owner for every enquiry. Then set a response time rule and a follow up plan for each channel. A CRM or the WhatsApp API comes later, only when your volume needs it. That is the order I follow when I set up a sales system for an SME."
+cover_theme: black
 ---
 [[include:follow-up-leak-calculator.html]]
 

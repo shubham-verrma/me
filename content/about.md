@@ -22,6 +22,7 @@ steps:
     d: "Dashboards, feedback loops and learning systems, so growth keeps compounding after the engagement ends. The goal is momentum you own, not dependency."
 office_title: "Where I am *based*"
 office_intro: "I am based in Gurugram, Haryana. My registered office:"
+cover_theme: black
 ---
 ## With *startups*
 

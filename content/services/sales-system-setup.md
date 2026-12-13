@@ -84,6 +84,7 @@ faq:
     a: "I set up the sales system and train the person who runs it. I do not make your calls. At Exly I hired and trained an associate to run creators on my playbook. Someone on your team has to own every lead, and my job is to give them a system to work in."
   - q: "How do we win back customers who stopped buying?"
     a: "Call them, and listen first. At [Aspora](/aspora.html) I split lapsed users by how long they had been away and called users in each group. Angry users were heard out, given 5 free transfers as an apology, and shown what top users loved. 10 to 15% of lapsed users came back every month."
+cover_theme: bone
 ---
 [[proof]]
 

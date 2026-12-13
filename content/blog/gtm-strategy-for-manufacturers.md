@@ -17,6 +17,8 @@ related:
   - /blog/growth-consultant-vs-marketing-agency/
   - /blog/how-to-market-a-manufacturing-business/
   - /blog/indiamart-vs-tradeindia-vs-justdial/
+cover_theme: black
+published_order: 13
 ---
 Much of what you find on go to market strategy is written for foreign companies entering India.
 

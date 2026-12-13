@@ -15,6 +15,7 @@ subtopics:
 tools:
   - /tools/growth-leak-report/
 updated: 2026-12-10
+cover_theme: black
 ---
 Most launches fail before the first ad runs. The owner picks the product, the price and the market alone, then spends to find out if anyone wanted it.
 

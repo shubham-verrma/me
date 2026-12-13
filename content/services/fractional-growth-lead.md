@@ -87,6 +87,7 @@ faq:
     a: "An audit of the funnel and the data, calls with users, and one leak chosen to fix first. At [Aspora](/aspora.html) the calls mattered most. Lapsed users were heard out, and 10 to 15% of lapsed users came back every month."
   - q: "How do we work together?"
     a: "Most often as a monthly retainer, with targets agreed at the start and a weekly review. A fixed 90 day sprint on one problem is the other way to start."
+cover_theme: bone
 ---
 [[proof]]
 

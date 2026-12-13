@@ -18,6 +18,8 @@ related:
   - /blog/fractional-growth-lead-vs-full-time/
   - /blog/build-waitlist-before-launch/
   - /blog/marketplace-take-rate/
+cover_theme: black
+published_order: 15
 ---
 It is easy to treat a churned user as a lost one. Send a discount by email, and move on.
 

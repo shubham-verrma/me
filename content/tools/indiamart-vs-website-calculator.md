@@ -28,6 +28,7 @@ faq:
     a: "Not on one number. Compare sales and cost per order on both over 5 years, using your own figures. If IndiaMART brings more, keep it for volume and build your website alongside it. And check that your website can catch an enquiry. One polymer compounder I worked with sent Google Ads clicks to a page with no form."
   - q: "What counts as a real enquiry?"
     a: "One you would spend time on: a buyer who needs what you make, in a quantity you supply, in a place you can deliver to, and who answers when you call back. Wrong products, students, job seekers, competitors checking prices and one line price requests with no reply count as junk."
+cover_theme: black
 ---
 [[include:indiamart-vs-website-calculator.html]]
 

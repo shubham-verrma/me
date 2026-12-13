@@ -18,6 +18,8 @@ related:
   - /blog/build-waitlist-before-launch/
   - /blog/win-back-churned-users/
   - /blog/fractional-growth-lead-vs-full-time/
+cover_theme: bone
+published_order: 16
 ---
 Take rate comes up in every marketplace pitch. It is also the number that showed me a pricing model had stopped working.
 

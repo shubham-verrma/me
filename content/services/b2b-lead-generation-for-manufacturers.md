@@ -82,6 +82,7 @@ faq:
     a: "Usually because the ad platform is chasing the wrong number. At [GAPS](/gaps.html) I found Meta was optimising for cheap webinar registrations, not for buyers. The fix was to judge the funnel on cost per registration and on how many registrations closed, not on the return the platform itself reported."
   - q: "What do you need from our side?"
     a: "Your current numbers and one person. Send me where your enquiries come from today and what happens to them. Then name one person on your team who will call and work every lead. If nobody calls the leads, more enquiries will not turn into more orders."
+cover_theme: bone
 ---
 [[proof]]
 

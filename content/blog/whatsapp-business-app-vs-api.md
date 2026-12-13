@@ -14,6 +14,8 @@ tool: /tools/whatsapp-api-cost-calculator/
 date: 2026-12-09
 related:
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
+cover_theme: bone
+published_order: 2
 ---
 The free WhatsApp Business app is enough for many small teams. The API earns its cost when volume, several team members or automatic follow ups need it.
 
