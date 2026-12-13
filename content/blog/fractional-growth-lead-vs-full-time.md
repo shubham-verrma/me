@@ -9,6 +9,7 @@ h1: "Fractional head of growth vs full time head of growth vs *growth agency*"
 crumb: Fractional vs full time head of growth
 answer: "Fractional vs full time head of growth: hire full time when growth is daily work with a team to lead. Go fractional when you need one owner for the plan and the weekly numbers, not a full week. Use an agency to execute a plan, never to write it."
 hub: founder-playbook
+subtopic: "Who should you hire for growth?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13

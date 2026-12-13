@@ -50,8 +50,10 @@
     "tools/take-rate-calculator/index.html",
     "tools/whatsapp-api-cost-calculator/index.html",
     "topics/b2b-leads/index.html",
+    "topics/founder-playbook/index.html",
     "topics/gtm-strategy/index.html",
-    "topics/sales-systems/index.html"
+    "topics/sales-systems/index.html",
+    "topics/startup-growth/index.html"
   ],
   "covers": {
     "assets/covers/about.png": "2ea406c341d8",
@@ -213,9 +215,13 @@
     "assets/covers/tools.png": "88d522da14aa",
     "assets/covers/topics-b2b-leads.png": "28cf21d0b14e",
     "assets/covers/topics-b2b-leads.webp": "28cf21d0b14e",
+    "assets/covers/topics-founder-playbook.png": "68f337a69976",
+    "assets/covers/topics-founder-playbook.webp": "68f337a69976",
     "assets/covers/topics-gtm-strategy.png": "58e0df7b8c30",
     "assets/covers/topics-gtm-strategy.webp": "58e0df7b8c30",
     "assets/covers/topics-sales-systems.png": "98bcc05ee1ae",
-    "assets/covers/topics-sales-systems.webp": "98bcc05ee1ae"
+    "assets/covers/topics-sales-systems.webp": "98bcc05ee1ae",
+    "assets/covers/topics-startup-growth.png": "448d1ad448d9",
+    "assets/covers/topics-startup-growth.webp": "448d1ad448d9"
   }
 }

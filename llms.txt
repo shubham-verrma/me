@@ -41,8 +41,10 @@ Shubham Verma is a serial founder, GTM architect, and revenue operator with over
 
 ## Topics
 - [B2B leads for manufacturers](https://shubhamverma.in/topics/b2b-leads/): Guides on B2B leads for manufacturers in India: catching every enquiry and making IndiaMART work. By Shubham Verma.
+- [Founder playbook](https://shubhamverma.in/topics/founder-playbook/): Guides for Indian founders on raising money, applying to Shark Tank India and who to hire for growth. By Shubham Verma.
 - [Go to market for SMEs](https://shubhamverma.in/topics/gtm-strategy/): Guides on go to market for Indian SMEs: planning a launch and who should run your marketing. By Shubham Verma.
 - [Sales systems: follow up, CRM and WhatsApp](https://shubhamverma.in/topics/sales-systems/): Guides on sales systems for Indian SMEs: follow up timing and when to move to a CRM or the WhatsApp API. By Shubham Verma.
+- [Startup growth](https://shubhamverma.in/topics/startup-growth/): Guides on startup growth for Indian founders: winning back users, pricing and new revenue and first users with no ad budget. By Shubham Verma.
 
 ## Free tools
 - [AI readiness scorecard for SME owners](https://shubhamverma.in/tools/ai-readiness-scorecard/): A free AI readiness checklist for SME owners in India. Tick 15 lines, get a score out of 100, your band and the first three uses to try. No sign up.

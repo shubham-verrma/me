@@ -9,6 +9,7 @@ h1: "How do you win back churned users? A call plus one offer brought back *10 t
 crumb: How to win back churned users
 answer: "To win back churned users, call, listen first, then make one offer. At Aspora (then Vance), 10 to 15% of all lapsed users came back each month while we called them, heard them out and offered 5 free transfers. In a Journal of Marketing study, customers with a stronger first relationship were more likely to accept a win back offer."
 hub: startup-growth
+subtopic: "Where do users drop off, and how do you win them back?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13

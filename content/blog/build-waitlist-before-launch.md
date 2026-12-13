@@ -9,6 +9,7 @@ h1: "How do you build a waitlist before an app launch with *zero ad budget*?"
 crumb: Build a waitlist before an app launch
 answer: "To build a waitlist before an app launch with no ad budget, go where your first users already are and ask them directly. For Aural, campus creators with 20,000+ followers made reels and the waitlist reached 1,000 people. Google Play allows pre-registration for only 90 days before you must launch."
 hub: startup-growth
+subtopic: "How do you get first users with no ad budget?"
 service: startup-go-to-market
 tool: /tools/gtm-plan-template/
 date: 2026-12-13
