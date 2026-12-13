@@ -39,6 +39,11 @@ const SEED_THIRD_PARTY = [
   'Google Play', 'Play Console Help', 'MeitY', 'Ministry of Electronics and Information Technology', 'Journal of Marketing', 'Kumar', 'Yashoda Bhagwat', 'Xi', 'Alan', 'Zhang',
   'World Bank', 'Remittance Prices Worldwide', 'UN', 'United Nations', 'Sustainable Development Goal', 'Second Amendment', 'Promotional Voice Call', 'Voice Call', 'Consent Register', 'Subscribers', 'Consent',
   'Notification 11/2017 Central Tax (Rate)', 'Rate', 'Ministry of Finance', 'Central Goods and Services Tax Act',
+  // named on the founder guides of step 6 (authors, papers and Sony's own documents, each cited with a link)
+  'Paul Graham', 'How to Convince Investors', 'Jean-Charles Rochet', 'Jean Tirole', 'Rochet', 'Tirole', 'Journal of the European Economic Association', 'Platform Competition in Two-Sided Markets',
+  'Bernard Caillaud', 'Bruno Jullien', 'Caillaud', 'Jullien', 'RAND Journal of Economics', 'Chicken & Egg: Competition among Intermediation Service Providers',
+  'SonyLIV', 'CMEPL', 'CFR', 'Culver Max Entertainment Private Limited', 'Sony Pictures Networks India Private Limited', 'Campus Special', 'Sharks',
+  'Gérard Cachon', 'Gérard P. Cachon', 'Martin Lariviere', 'Martin A. Lariviere', 'Cachon', 'Lariviere', 'Management Science', 'Supply Chain Coordination with Revenue-Sharing Contracts: Strengths and Limitations',
 ];
 const SEED_ORDINARY = [
   // places
@@ -76,6 +81,7 @@ const SEED_ORDINARY = [
   'US', 'SC', 'ST', 'Gazette', 'Long Island', 'New York', 'Illinois',
   // words that open a quoted line on the startup guides, and one more Hinglish opener
   'Offers', 'Other', 'States', 'purane',
+  'Company', 'MB', 'Chief Strategy Officer', 'Winter', 'TV',
 ];
 const CAUTION = {
   'Kush Mehra': 'photo caption only, never as a client',

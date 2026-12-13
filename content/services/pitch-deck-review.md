@@ -13,6 +13,8 @@ answer: "I review pitch decks and investor stories for Indian founders. I pitche
 hub: founder-playbook
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/take-rate-calculator/
+related:
+  - /blog/pitched-100-investors-never-raised/
 updated: 2026-12-12
 cta_label: "WhatsApp me your deck"
 proof:
