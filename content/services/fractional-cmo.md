@@ -26,7 +26,7 @@ proof:
     d: "On the founding team at GAPS, the Growth Accelerator Program for SMEs."
   - n: "Rs 5 crore"
     l: "in creator sales (GMV) in 18 months"
-    d: "At Exly. The take rate went from 3.1% to 20%."
+    d: "At Exly. The take rate in my vertical went from 3.1% to 20%."
   - n: "2 agencies"
     l: "and a team of 3, which I lead at GAPS"
     d: "A performance marketer, a creative director and a member support officer."
@@ -61,7 +61,7 @@ cases:
     more: "Read the GAPS story"
   - cat: "Exly: a new vertical, built from zero"
     title: "One vertical, built from zero and run end to end."
-    desc: "I built the creator incubation vertical at Exly from zero. I took ownership of creators' sales: rebuilt websites, switched on WhatsApp and email follow ups they had never used, and taught webinar selling. I also managed an outside agency. The take rate went from 3.1% to 20%."
+    desc: "I built the creator incubation vertical at Exly from zero. I took ownership of creators' sales: rebuilt websites, switched on WhatsApp and email follow ups they had never used, and taught webinar selling. I also managed an outside agency. The take rate in my vertical went from 3.1% to 20%."
     nums:
       - v: "Rs 5 crore"
         l: "Creator sales in 18 months"

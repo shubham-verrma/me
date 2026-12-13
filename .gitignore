@@ -16,3 +16,4 @@ node_modules/
 _backup_pre_redesign/
 _qa/
 .venv-qa/
+REDESIGN_BRIEF.md

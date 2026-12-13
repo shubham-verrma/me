@@ -50,7 +50,7 @@ cases_title: "Case *notes*"
 cases:
   - cat: "Exly (YC W19): a new revenue vertical from zero"
     title: "30+ interviews first. Then a model built on what they said."
-    desc: "I interviewed 30+ top creators earning Rs 5 lakh+ a month. I asked what stopped them growing, and when they would share revenue. Their answer: help me grow and take a cut. I picked 4 of about 15 applicants a quarter and took ownership of their sales. Exly charged 15 to 30% per creator once results showed. The take rate went from 3.1% to 20%."
+    desc: "I interviewed 30+ top creators earning Rs 5 lakh+ a month. I asked what stopped them growing, and when they would share revenue. Their answer: help me grow and take a cut. I picked 4 of about 15 applicants a quarter and took ownership of their sales. Exly charged 15 to 30% per creator once results showed. The take rate in my vertical went from 3.1% to 20%."
     nums:
       - v: "Rs 5 crore"
         l: "Creator sales in 18 months"

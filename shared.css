@@ -410,6 +410,8 @@ nav.nav-light .burger.open span { background: var(--white); }
   color: var(--paper-60);
   margin-bottom: 26px; display: block;
 }
+/* a label never breaks in the middle: when the three sit side by side and the row is too narrow, the break falls between labels */
+.hero-eye .he-w { white-space: nowrap; }
 /* Rotating roles: all three sit in one grid cell and take turns, 2.5s each,
    with a half-second vertical slide. They go round twice (15s) and then the
    badge rests on the first role for good. The cell is as wide as the longest

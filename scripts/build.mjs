@@ -1300,6 +1300,87 @@ function unknownNames(text) {
 const RUPEE = /(?:₹|\bRs\.?|\bINR)\s?\d[\d,.]*(?:\s?(?:crores?|cr|lakhs?|lacs?|l|k)\b)?|\b\d[\d,.]*\s?(?:rupees\b|\/-)/gi;
 const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 
+/* ─── FACTS wording: every page, the hand made ones too ── */
+// seo/FACTS.md holds the approved names, numbers and wording. Below are the wordings it retired. A page that carries
+// one fails the build, wherever it sits: title, descriptions, share text, structured data, alt text or body. The home
+// page and the venture pages were written before FACTS.md existed, so they are checked here like every built page.
+// [pattern, what to write instead]. "strict" rules run on the hand made pages only, where no context can excuse them.
+const FACTS_RULES = [
+  [/\bfinalists?\b|\bfinals\b/i, 'Shark Tank India is "the in person final", never "finalist" or "finals" (FACTS C10)'],
+  [/\b200,000\b/, 'the Shark Tank figure is "about 2,00,000 applicants" (FACTS C10)'],
+  [/\brun[- ]rate\b/i, 'no run rate figure is approved. Exly is "Rs 5 crore in creator sales (GMV) in 18 months" (FACTS C1)'],
+  [/\bprogramme/i, 'the spelling is "program" (FACTS Part 5 rule 9)'],
+  [/Grantsetu/, 'the spelling is "GrantSetu" (FACTS C20)'],
+  [/I [Aa]m SME of India|IamSME of India/, 'the spelling is "IamSMEofIndia" (FACTS C21)'],
+  [/\b30[- ]person\b/i, 'the Aural team is "a team of 30+" (FACTS C6)'],
+  [/\b2x Corridors/i, 'Aspora is "2 corridors", never "2x" (FACTS C4)'],
+  [/lakh crore|\b5L Cr\b|lakhs of crores/i, 'the Rs 5 lakh crore figure has no source and is never used (FACTS C7)'],
+  [/\b1B\+|billion streams/i, 'the Spotify streams claim is removed until there is a source (FACTS C15)'],
+  [/India.s (?:first|premier|premium) music/i, 'The Shakti Collective is "a music education platform" (FACTS C14)'],
+  [/PLG waitlist engine/i, 'Aspora work is "Built the waitlist community for the NRE/NRO account launch" (FACTS C2)'],
+  [/\$10M\+|over \$10 ?(?:M\b|million)/i, 'Aspora is "USD 10M growth in money sent in 4 months", with "helped grow" (FACTS C2)'],
+  [/(?<!co)(?<!co-)(?<!Co)(?<!Co-)\bfounded Aural/, 'write "I cofounded Aural" (FACTS Part 5 rule 10)'],
+  [/\bIt failed\b|Aural failed/i, 'Aural "paused", never "failed" (FACTS C11)'],
+  [/2022 to 2024/, 'Aural ran 2022 to 2023 (FACTS C5)'],
+  [/engagements this quarter/i, 'availability is "Taking select consulting engagements", with no number of slots (FACTS C26)'],
+  [/\b200\+\s+(?:government\s+|active\s+)?schemes/i, 'GrantSetu is "68+ central and Haryana schemes mapped", never "200+" (FACTS Part 5 rule 11)'],
+  [/years of experience/i, 'no length of experience is approved (FACTS, left open on 8 Dec 2026)'],
+  [/(?<!Aspora \(then )\bVance\b/, '"Vance" only as "Aspora (then Vance)" (FACTS 6f rule 7)'],
+  [/serial founder|GTM architect|revenue operator/i, 'the labels are "Growth and GTM consultant", "Cofounder, Aural" and "Ex Exly (YC W19), Aspora" (FACTS 6i rule 11)'],
+  [/before anyone else (?:did|saw)|identified this opportunity|identified the revenue ceiling|Pitched, got buy-in/i, 'it is "Exly\'s Chief Strategy Officer and I spotted the revenue ceiling", then "I built" (FACTS 6h rule 10, 6i rule 12)'],
+];
+const FACTS_STRICT = [
+  [/(?:₹|\bRs\.?|\bINR)\s?1[02]\s?(?:cr\b|crores?\b)/i, 'Exly is "Rs 5 crore in creator sales (GMV)", never Rs 10 or 12 crore (FACTS C1)'],
+];
+// the words a visitor, a search engine or a share preview can read: head text, structured data, alt text and the body
+function factsHead(html) {
+  const parts = [];
+  const keep = v => { if (v && !/^https?:\/\//.test(v)) parts.push(v); };
+  for (const m of html.matchAll(/<title>([\s\S]*?)<\/title>/g)) keep(m[1]);
+  for (const m of html.matchAll(/<meta\s+(?:name|property)="[^"]+"\s+content="([^"]*)"/g)) keep(m[1]);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { (function walk(o) { if (typeof o === 'string') keep(o); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => { if (!k.startsWith('@')) walk(v); }); })(JSON.parse(m[1])); } catch { keep(m[1]); }
+  }
+  for (const m of html.matchAll(/\s(?:alt|aria-label|title|placeholder)="([^"]*)"/g)) keep(m[1]);
+  return parts.map(unesc);
+}
+const bodyOf = html => (html.indexOf('<body') < 0 ? html : html.slice(html.indexOf('<body')));
+const factsText = html => [...factsHead(html), visibleText(bodyOf(html))].join('\n');
+// the same words, one entry per block of the page: a paragraph, a heading, a list item, a table row, one cell of a stat
+const factsBlocks = html => [...factsHead(html), ...bodyOf(html).replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
+  .split(/<\/(?:p|h[1-6]|li|tr|div|blockquote|figcaption|dt|dd|summary|caption)>|<br\s*\/?>/)
+  .map(b => unesc(b.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()).filter(Boolean)];
+function factsProblems(html, strict) {
+  const isPage = /<html[\s>]/i.test(html);
+  const text = isPage ? factsText(html) : html, out = [];
+  const near = i => text.slice(Math.max(0, i - 40), i + 60).replace(/\s+/g, ' ').trim();
+  for (const [re, rule] of [...FACTS_RULES, ...(strict ? FACTS_STRICT : [])]) {
+    const m = re.exec(text);
+    if (m) out.push(`FACTS: ${rule}. Found near "${near(m.index)}"`);
+  }
+  // On a built page Rs 10 crore can be someone else's number (a turnover band, say). It fails only next to Exly's sales.
+  if (!strict) for (const m of text.matchAll(new RegExp(FACTS_STRICT[0][0].source, 'gi'))) {
+    if (/Exly|GMV|creator sales/i.test(text.slice(Math.max(0, m.index - 160), m.index + 160))) { out.push(`FACTS: ${FACTS_STRICT[0][1]}. Found near "${near(m.index)}"`); break; }
+  }
+  // The take rate is measured on the creators in the incubation vertical, and every mention says so (FACTS 6g rule 1).
+  // The base has to be in the same block as the figure, or in the label or detail right under a stat.
+  const lines = isPage ? factsBlocks(html) : text.split('\n').map(l => l.trim()).filter(Boolean);
+  const bare = lines.findIndex((l, i) => /3\.1%/.test(l) && !/vertical/i.test(lines.slice(i, i + 3).join(' ')));
+  if (bare >= 0) out.push(`FACTS: the 3.1% to 20% take rate is "on the creators in the incubation vertical" (or "in my vertical") every time it appears (FACTS 6g rule 1). Found near "${lines.slice(bare, bare + 2).join(' / ').slice(0, 110)}"`);
+  // No keyword lists and no text that only a search engine can see.
+  if (/<meta\s+name="keywords"/i.test(html)) out.push('a keywords tag is in <head>. The site carries no keyword lists.');
+  const hidden = /style="[^"]*(?:clip:\s*rect|(?:width|height):\s*1px|(?:left|top|text-indent):\s*-\d{3,}|font-size:\s*0[;"]|visibility:\s*hidden|opacity:\s*0[;"])[^"]*"[^>]*>\s*[^<\s][^<]{20,}/i.exec(html);
+  if (hidden) out.push(`text is hidden from visitors with an inline style, near "${hidden[0].slice(-60)}". No hidden text anywhere on the site.`);
+  return out;
+}
+// "Gurugram" is the spelling. People also search "Gurgaon", so the home page and the about page say it once, in a sentence.
+function bothCityNames(html) {
+  const body = visibleText(html.slice(Math.max(0, html.indexOf('<body'))));
+  const n = (body.match(/\bGurgaon\b/g) || []).length;
+  if (n !== 1) return `"Gurgaon" appears ${n} time(s) in the page text. This page says it once, in a sentence, next to "Gurugram".`;
+  return /\bGurugram\b/.test(body) ? '' : '"Gurugram" is missing from the page text.';
+}
+
 function checkPage(p, r) {
   const where = p.rel;
   if (!p.title) fail(where, 'title is missing');
@@ -1344,6 +1425,8 @@ function checkPage(p, r) {
     if (!fm_answerOk(p)) warn(where, 'no "answer" in the front matter. Posts, comparisons and service pages open with a 40 to 60 word answer.');
   }
 
+  for (const msg of factsProblems(r.html, false)) fail(where, msg);
+  if (p.url === '/about/' && bothCityNames(r.html)) fail(where, bothCityNames(r.html));
   const text = visibleText(r.main);
   if (NO_RUPEE_PRICES.has(p.layout)) {
     const ok = new Set((p.fm.rupee_figures_ok || []).map(norm));
@@ -1403,6 +1486,10 @@ for (const f of staticPages) {
   if (outsideLinkProblem(text)) fail(f, `the link to ${outsideLinkProblem(text)} leaves the site but would open in the same tab. Add target="_blank" rel="noopener" to it.`);
   if (droppedIn(text)) fail(f, droppedMsg(droppedIn(text)));
   if (ownTabProblem(text)) fail(f, `the link to ${ownTabProblem(text)} is one of this site's own pages, so it has to open in the same tab. Take target="_blank" off it.`);
+  // the same FACTS and name checks a built page gets
+  for (const msg of factsProblems(text, true)) fail(f, msg);
+  if (f === 'index.html' && bothCityNames(text)) fail(f, bothCityNames(text));
+  for (const [name, near] of unknownNames(factsText(text))) fail(f, `"${name}" is not in seo/allowed-names.json (near "${near}"). A client or company has to be in FACTS.md Part 1. An outside product goes in third_party, an ordinary word or place in ordinary.`);
   outputs.set(f, text);
 }
 outputs.set('partials/footer.html', partial.footer);
@@ -1448,6 +1535,7 @@ if (hasFeed) {
   if (!src.includes('{{{generated}}}')) fail('layouts/llms.txt', 'the {{{generated}}} marker is missing');
   const text = src.replace('{{{generated}}}', generated);
   if (DASH.test(text)) fail('layouts/llms.txt', `an em dash or en dash appears near "${dashWhere(text)}"`);
+  for (const msg of factsProblems(text, true)) fail('layouts/llms.txt', msg);
   outputs.set('llms.txt', text);
 }
 
@@ -1488,6 +1576,45 @@ for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: 
     if (bytes < 0) fail(where, `the og:image file is missing: ${rel || og}`);
     else if (!/\.(png|jpe?g)$/i.test(rel)) fail(where, `the og:image has to be a PNG or JPG (LinkedIn does not take other kinds): ${rel}`);
     else if (bytes > MAX_BYTES) fail(where, `the og:image is ${Math.round(bytes / 1024)} KB (limit ${MAX_BYTES / 1024} KB): ${rel}`);
+  }
+}
+
+/* ─── Nothing internal gets published ───────────────── */
+// GitHub Pages serves every file in the repository, whatever its type. So every file git tracks (or is about to: new
+// files that are not git-ignored count too) has to be one of these:
+//   a page                 the hand made pages and everything this build writes
+//   what a page loads      stylesheets, scripts, pictures, fonts and their licence texts, the tool data file
+//   what a crawler reads   robots.txt, sitemap.xml, feed.xml, llms.txt, the IndexNow key file, CNAME
+//   the build's sources    /content, /layouts, /partials, /scripts, package.json and its lock, requirements-dev.txt
+// Anything else fails the build: a brief, a note, a spreadsheet, an export. Those belong in seo/ (git-ignored).
+const PICTURE = /\.(png|webp|jpe?g|svg|ico|gif|avif)$/i;
+const PUBLISHED_OK = [
+  f => ['.gitignore', '.nojekyll', 'CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'llms.txt', INDEXNOW_FILE, 'package.json', 'package-lock.json', 'requirements-dev.txt', 'shared.css', 'pages.css', 'portfolio.js'].includes(f),
+  f => staticPages.includes(f) || outputs.has(f),
+  f => /^(logos|journey|website logo)\//.test(f) && PICTURE.test(f),
+  f => /^assets\/covers\//.test(f) && PICTURE.test(f),
+  f => /^assets\/fonts\/[^/]+\.(ttf|otf|woff2?)$/.test(f) || /^assets\/fonts\/OFL-[^/]+\.txt$/.test(f),
+  f => /^assets\/vendor\/[^/]+\.js$/.test(f) || /^assets\/vendor\/LICENSE-[^/]+\.txt$/.test(f),
+  f => /^assets\//.test(f) && PICTURE.test(f),
+  f => /^js\/[^/]+\.js$/.test(f),
+  f => /^data\/[^/]+\.json$/.test(f),
+  f => /^content\/(?:.+\/)?[^/]+\.(md|html)$/.test(f) || f === 'content/.gitkeep' || /^content\/(?:.+\/)?\.gitkeep$/.test(f),
+  f => /^layouts\/(?:.+\/)?[^/]+\.html$/.test(f) || f === 'layouts/llms.txt',
+  f => /^partials\/[^/]+\.html$/.test(f),
+  f => /^scripts\/[^/]+\.mjs$/.test(f) || f === 'scripts/build-manifest.json',
+  f => /^\.github\//.test(f),
+];
+{
+  let tracked = null;
+  try { tracked = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).split('\0').filter(Boolean); } catch { warn('git', 'not available, so the check for internal files that would be published did not run'); }
+  for (const f of tracked || []) {
+    if (!fs.existsSync(at(f))) continue;                       // deleted, and the deletion is not committed yet
+    if (PUBLISHED_OK.some(ok => ok(f))) continue;
+    fail(f, 'this file would be published: the live site serves every file in the repository. It is not a page, something a page loads, a crawler file or a build source. An internal brief or note belongs in seo/, which is git-ignored. If the site needs this file, add it to PUBLISHED_OK in scripts/build.mjs.');
+  }
+  // a content file has to be a page source: a brief saved under /content would be served as it is
+  for (const f of (tracked || []).filter(f => /^content\/.+\.md$/.test(f) && fs.existsSync(at(f)))) {
+    if (!/^---\r?\n[\s\S]*?^layout:\s*\S+/m.test(read(f))) fail(f, 'a .md file under /content has to be a page source with front matter and a layout. Anything else would be published as it is. Notes belong in seo/.');
   }
 }
 

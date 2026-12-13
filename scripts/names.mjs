@@ -44,6 +44,8 @@ const SEED_THIRD_PARTY = [
   'Bernard Caillaud', 'Bruno Jullien', 'Caillaud', 'Jullien', 'RAND Journal of Economics', 'Chicken & Egg: Competition among Intermediation Service Providers',
   'SonyLIV', 'CMEPL', 'CFR', 'Culver Max Entertainment Private Limited', 'Sony Pictures Networks India Private Limited', 'Campus Special', 'Sharks',
   'Gérard Cachon', 'Gérard P. Cachon', 'Martin Lariviere', 'Martin A. Lariviere', 'Cachon', 'Lariviere', 'Management Science', 'Supply Chain Coordination with Revenue-Sharing Contracts: Strengths and Limitations',
+  // a Not A Certified credit on the home page: the tour, next to Anuv Jain (FACTS 1c)
+  'Dastakhat Tour',
 ];
 const SEED_ORDINARY = [
   // places
@@ -82,6 +84,17 @@ const SEED_ORDINARY = [
   // words that open a quoted line on the startup guides, and one more Hinglish opener
   'Offers', 'Other', 'States', 'purane',
   'Company', 'MB', 'Chief Strategy Officer', 'Winter', 'TV',
+  // The home page and the six venture pages (hand made, checked by the build since 14 Dec 2026) write headings and stat
+  // labels in Title Case. These are the ordinary words in them. 'Setu' is the second half of the GrantSetu wordmark.
+  'ABM', 'Access', 'Achieved', 'Achievers', 'Activated', 'Activation', 'Advisory', 'Agentic', 'Agents', 'Architect', 'Architecture', 'Artist', 'Assisted', 'At',
+  'Attribution', 'Audio', 'BUILD', 'Banking', 'Before', 'Believed', 'Beneficiaries', 'Billion', 'Brand', 'Built', 'CBO', 'Chairman', 'Channels', 'Coaches',
+  'Coaching', 'Cofounded', 'Collaborations', 'Community', 'Conversion', 'Credibility', 'Crore', 'CxO', 'Defined', 'Deployed', 'Discipline', 'Economy', 'Education', 'Empathy',
+  'Events', 'Executive', 'Expansion', 'FOMO', 'Filing', 'Final', 'First', 'Follow', 'Forecasting', 'Founders', 'GDP', 'Generation', 'Had', 'Human',
+  'IPO', 'Infrastructure', 'LLM', 'LMS', 'LTV', 'Launch', 'Launched', 'Led', 'Length', 'Level', 'Leveraged', 'Localisation', 'MBA', 'Man',
+  'Manufacturers', 'Mapped', 'Match', 'Member', 'Messaging', 'Million', 'Money', 'Months', 'NRIs', 'Neobank', 'Operations', 'Operator', 'Outbound', 'Pages',
+  'Panel', 'Pedigree', 'Person', 'Portfolio', 'Positioning', 'Premium', 'Prep', 'Preparation', 'President', 'Privacy', 'Project', 'RECEIPTS', 'Salary', 'Say',
+  'Schemes', 'Sent', 'Setu', 'Stack', 'Status', 'Story', 'Summary', 'Supervised', 'Taking', 'Talk', 'Tea', 'Tech', 'Through', 'Trainers',
+  'Training', 'Underserved', 'Users', 'VP', 'Venue', 'Vertical', 'Vice', 'WHAT', 'WORK', 'Waitlists', 'Who', 'Zero',
 ];
 const CAUTION = {
   'Kush Mehra': 'photo caption only, never as a client',

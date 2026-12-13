@@ -32,7 +32,7 @@ proof:
     d: "On the founding team at GAPS, the Growth Accelerator Program for SMEs."
   - n: "Rs 5 crore"
     l: "in creator sales (GMV) in 18 months"
-    d: "At Exly. The take rate went from 3.1% to 20%."
+    d: "At Exly. The take rate in my vertical went from 3.1% to 20%."
   - n: "100"
     l: "manufacturers reached in my own ad test"
     d: "Each one finished a full online eligibility check. Then I called every one."

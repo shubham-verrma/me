@@ -21,7 +21,7 @@ steps:
   - t: Compound
     d: "Dashboards, feedback loops and learning systems, so growth keeps compounding after the engagement ends. The goal is momentum you own, not dependency."
 office_title: "Where I am *based*"
-office_intro: "I am based in Gurugram, Haryana. My registered office:"
+office_intro: "I am based in Gurugram, Haryana, which many people still call Gurgaon. My registered office:"
 cover_theme: black
 ---
 ## With *startups*
@@ -30,7 +30,7 @@ Three startups, in three roles: one I cofounded and two where I worked on growth
 
 ### Exly, 2024 to early 2026
 
-Strategy Associate, Growth and New Verticals. [Exly](/exly.html) (YC W19) is a platform with 100,000+ creators, coaches and trainers. I built its creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate went from 3.1% to 20%.
+Strategy Associate, Growth and New Verticals. [Exly](/exly.html) (YC W19) is a platform with 100,000+ creators, coaches and trainers. I built its creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate on the creators in the incubation vertical went from 3.1% to 20%.
 
 ### Aspora, January to May 2024
 

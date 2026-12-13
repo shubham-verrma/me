@@ -53,7 +53,7 @@ cases_title: "Case *notes*"
 cases:
   - cat: "Exly: a new revenue vertical from zero"
     title: "30+ buyer interviews first. Then a model built on their answer."
-    desc: "Creators could only ever pay a capped subscription, and better funded rivals blocked price rises. I interviewed 30+ top creators earning Rs 5 lakh+ a month: what stops you growing, and when would you share revenue? Their answer: grow my sales and take a cut. I picked 4 of about 15 applicants a quarter on ad budget, audience and fit. I took ownership of their sales: rebuilt websites, switched on WhatsApp and email follow ups they had never used, and taught webinar selling. We took a share of sales once results showed, and the take rate went from 3.1% to 20%."
+    desc: "Creators could only ever pay a capped subscription, and better funded rivals blocked price rises. I interviewed 30+ top creators earning Rs 5 lakh+ a month: what stops you growing, and when would you share revenue? Their answer: grow my sales and take a cut. I picked 4 of about 15 applicants a quarter on ad budget, audience and fit. I took ownership of their sales: rebuilt websites, switched on WhatsApp and email follow ups they had never used, and taught webinar selling. We took a share of sales once results showed, and the take rate in my vertical went from 3.1% to 20%."
     nums:
       - v: "Rs 5 crore"
         l: "Creator sales in 18 months"

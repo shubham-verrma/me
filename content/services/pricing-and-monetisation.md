@@ -24,7 +24,7 @@ rupee_figures_ok:
   - "Rs 5 lakh"
 proof:
   - n: "3.1% to 20%"
-    l: "blended take rate"
+    l: "blended take rate in my vertical"
     d: "At Exly, after it began to charge creators a share of their sales."
   - n: "30+"
     l: "top creators interviewed before the model changed"
@@ -56,7 +56,7 @@ cases:
     desc: "Exly earned only a capped subscription per creator, and better funded rivals sold for less, so raising subscription prices was not an option. I interviewed 30+ top creators earning Rs 5 lakh+ a month. They said: help me grow and take a cut. Exly charged 15 to 30% per creator once results showed. I named it the creator incubation model."
     nums:
       - v: "3.1% to 20%"
-        l: "Blended take rate"
+        l: "Blended take rate in my vertical"
     url: /exly.html
     more: "Read the Exly story"
   - cat: "Aspora (then Vance): the right fee on the right day"
@@ -72,7 +72,7 @@ faq:
   - q: "Should a startup charge a subscription or a commission?"
     a: "It depends on what caps your revenue. A subscription is simple, but it stops at the plan price, however much the customer earns through you. A commission or a revenue share grows with the customer. At [Exly](/exly.html) the subscription per creator was capped, so Exly took a share of the top creators' sales, once results showed."
   - q: "What is a take rate?"
-    a: "It is the share of the money moving through your platform that you keep as revenue. At Exly the blended take rate went from 3.1% to 20% after Exly began to charge 15 to 30% per creator, once results showed."
+    a: "It is the share of the money moving through your platform that you keep as revenue. At Exly the blended take rate on the creators in the incubation vertical went from 3.1% to 20% after Exly began to charge 15 to 30% per creator, once results showed."
   - q: "Rivals sell for less than us. Should we cut our price?"
     a: "Not as the first move. At Exly, better funded rivals sold for less, so raising the subscription price was not an option. I asked the best customers under what condition they would share revenue. Their answer: help me grow and take a cut."
   - q: "How do we test a new pricing model without losing customers?"

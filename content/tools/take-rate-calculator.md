@@ -97,7 +97,7 @@ Only the gateway fee comes from an outside source. Every other starting value is
 
 ## What to do with the *result*
 
-If your sellers are well above the break even point and you charge a flat fee, what you earn is capped. At Exly (YC W19), a creator platform, the share of creator sales it kept went from 3.1% to 20% after it began to charge creators a share of their sales.
+If your sellers are well above the break even point and you charge a flat fee, what you earn is capped. At Exly (YC W19), a creator platform, the share of creator sales it kept on the creators in the incubation vertical went from 3.1% to 20% after it began to charge them a share of their sales.
 
 Do not change how you charge for everyone at once. Ask your best customers first, then test the new way on a few. That is the order on my [pricing](/services/pricing-and-monetisation/) page.
 
