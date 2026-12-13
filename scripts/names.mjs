@@ -34,6 +34,11 @@ const SEED_THIRD_PARTY = [
   'CGTMSE', 'PMEGP', 'ZED', 'Haryana Interest Subsidy Scheme', 'Haryana Capital Investment Subsidy Scheme', 'Directorate of MSME', 'Directorate', 'Director General', 'Administrative Secretary', 'Industries and Commerce', 'Haryana Government Gazette',
   'Harvard Business Review', 'How Part-Time Senior Leaders Can Help Your Business', "Employees' Provident Funds Scheme", 'Code on Social Security', 'Code', 'Labour Codes', 'Ministry of Labour and Employment', 'Press Information Bureau',
   'TRAI', 'BIS', 'CBIC', 'CGST Act', 'Lok Sabha', 'Quality Control Order', 'Procurement and Marketing Support', 'Development Commissioner', 'Lead Response Management Study', 'InsideSales', 'InsideSales.com', 'National Sales Executives Association', 'Sales and Marketing Executives International', 'Set Reminder', 'Remind',
+  // named on the startup guides (platforms, filings, studies and regulations, each cited with a link)
+  'Etsy', 'Swiggy', 'GMS', 'GOV', 'Adjusted Revenue', 'YouTube', 'YouTube Help', 'Substack', 'Patreon', 'Apple', 'App Store', 'Apple App Store', 'Small Business Program', 'App Store Small Business Program',
+  'Google Play', 'Play Console Help', 'MeitY', 'Ministry of Electronics and Information Technology', 'Journal of Marketing', 'Kumar', 'Yashoda Bhagwat', 'Xi', 'Alan', 'Zhang',
+  'World Bank', 'Remittance Prices Worldwide', 'UN', 'United Nations', 'Sustainable Development Goal', 'Second Amendment', 'Promotional Voice Call', 'Voice Call', 'Consent Register', 'Subscribers', 'Consent',
+  'Notification 11/2017 Central Tax (Rate)', 'Rate', 'Ministry of Finance', 'Central Goods and Services Tax Act',
 ];
 const SEED_ORDINARY = [
   // places
@@ -69,6 +74,8 @@ const SEED_ORDINARY = [
   // short forms and screen labels on the guide pages
   'OTP', 'FY',
   'US', 'SC', 'ST', 'Gazette', 'Long Island', 'New York', 'Illinois',
+  // words that open a quoted line on the startup guides, and one more Hinglish opener
+  'Offers', 'Other', 'States', 'purane',
 ];
 const CAUTION = {
   'Kush Mehra': 'photo caption only, never as a client',

@@ -15,6 +15,8 @@ answer: "I help Indian startups choose how to charge: subscription, commission, 
 hub: startup-growth
 tool: /tools/take-rate-calculator/
 related_tool: /tools/startup-growth-leak-report/
+related:
+  - /blog/marketplace-take-rate/
 updated: 2026-12-11
 cta_label: "WhatsApp me your pricing and numbers"
 rupee_figures_ok:

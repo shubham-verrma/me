@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* Ignore me switch: ?me=1 sets sv_internal=1 in this browser, ?me=0 clears it. While it is set, GA4 and Clarity never load here. */(function(){var on=false,m=/[?&]me=([01])(?:&|$)/.exec(location.search);if(m)on=m[1]==='1';try{if(m){if(on)localStorage.setItem('sv_internal','1');else localStorage.removeItem('sv_internal');}else on=localStorage.getItem('sv_internal')==='1';}catch(e){}window.svInternal=on;if(on&&window.console)console.log('[Tracking off: internal visitor]');})();</script>
+<script>/* GA4: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l||window.svInternal)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
+<script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="How to build a waitlist before an app launch with zero ad budget: where 1,000 sign ups came from at Aural, in order, and what the app stores allow."/>
+  <meta name="author" content="Shubham Verma"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
+  <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
+  <title>How to build a waitlist before an app launch | Shubham Verma</title>
+  <link rel="canonical" href="https://shubhamverma.in/blog/build-waitlist-before-launch/"/>
+  <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="apple-touch-icon" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/shared.css"/>
+  <link rel="stylesheet" href="/pages.css"/>
+  <meta property="og:title" content="How to build a waitlist before an app launch | Shubham Verma"/>
+  <meta property="og:description" content="How to build a waitlist before an app launch with zero ad budget: where 1,000 sign ups came from at Aural, in order, and what the app stores allow."/>
+  <meta property="og:image" content="https://shubhamverma.in/assets/covers/blog-build-waitlist-before-launch.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="How do you build a waitlist before an app launch with zero ad budget?"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://shubhamverma.in/blog/build-waitlist-before-launch/"/>
+  <meta property="og:site_name" content="Shubham Verma"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="How to build a waitlist before an app launch | Shubham Verma"/>
+  <meta name="twitter:description" content="How to build a waitlist before an app launch with zero ad budget: where 1,000 sign ups came from at Aural, in order, and what the app stores allow."/>
+  <meta name="twitter:image" content="https://shubhamverma.in/assets/covers/blog-build-waitlist-before-launch.png"/>
+  <meta name="twitter:image:alt" content="How do you build a waitlist before an app launch with zero ad budget?"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://shubhamverma.in/blog/build-waitlist-before-launch/#main",
+      "headline": "How do you build a waitlist before an app launch with zero ad budget?",
+      "description": "How to build a waitlist before an app launch with zero ad budget: where 1,000 sign ups came from at Aural, in order, and what the app stores allow.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "image": [
+        "https://shubhamverma.in/assets/covers/blog-build-waitlist-before-launch-1x1.webp",
+        "https://shubhamverma.in/assets/covers/blog-build-waitlist-before-launch-4x3.webp",
+        "https://shubhamverma.in/assets/covers/blog-build-waitlist-before-launch-16x9.webp"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://shubhamverma.in/blog/build-waitlist-before-launch/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shubhamverma.in/blog/build-waitlist-before-launch/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shubhamverma.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://shubhamverma.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Build a waitlist before an app launch",
+          "item": "https://shubhamverma.in/blog/build-waitlist-before-launch/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div id="mob-overlay">
+  <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
+  <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
+  <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
+  <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
+  <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
+  <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
+  <span class="mob-email">shubh.ve@gmail.com</span>
+  <a class="mob-email" href="https://wa.me/919591111111" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp me</a>
+  <a class="mob-cta" href="https://wa.me/919591111111" target="_blank" rel="noopener" onclick="closeMob()">WhatsApp me</a>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="/"><img src="/website logo/logo_stacked_transparent.png" alt="Shubham Verma" decoding="async" width="700" height="320"/></a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#journey">Journey</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/go-to-market-strategy/">Go to market strategy</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/fractional-cmo/">Fractional CMO</a>
+            <a href="/services/ai-adoption-for-msme/">AI adoption for MSMEs</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="/services/startup-go-to-market/" data-who="founder">Startup go to market</a>
+            <a href="/services/pricing-and-monetisation/" data-who="founder">Pricing and monetisation</a>
+            <a href="/services/fractional-growth-lead/" data-who="founder">Fractional growth lead</a>
+            <a href="/services/pitch-deck-review/" data-who="founder">Pitch deck review</a>
+            <a href="/tools/startup-growth-leak-report/" data-who="founder">Free Startup Growth Leak Report</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/resources/">Resources</a></li>
+  </ul>
+  <a class="nav-btn" href="#cta-sec">Let's Talk</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+<!-- ── PAGE HERO (black, short) ───────────────────── -->
+<section class="pg-hero is-reading sec-black" data-nav="dark">
+  <div class="pg-hero-inner">
+    <div class="crumbs" role="navigation" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Guides</a></li>
+        <li><span aria-current="page">Build a waitlist before an app launch</span></li>
+      </ol>
+    </div>
+    <h1 class="pg-h1">How do you build a waitlist before an app launch with <em>zero ad budget</em>?</h1>
+    <p class="pg-answer">To build a waitlist before an app launch with no ad budget, go where your first users already are and ask them directly. For Aural, campus creators with 20,000+ followers made reels and the waitlist reached 1,000 people. Google Play allows pre-registration for only 90 days before you must launch.</p>
+    <div class="pg-meta">
+      <a href="/about/">By Shubham Verma</a>
+      <span><time datetime="2026-12-13">13 Dec 2026</time></span>
+      <span>Last updated <time datetime="2026-12-13">13 Dec 2026</time></span>
+    </div>
+  </div>
+</section>
+
+<!-- ── READING COLUMN (white) ─────────────────────── -->
+<section class="sec sec-white" data-nav="light">
+  <div class="sec-inner">
+    <div class="read-grid">
+      <aside class="read-rail" aria-label="On this page">
+        <div class="read-rail-label">On this page</div>
+        <ol>
+          <li><a href="#aural-before-launch-at-a-glance">Aural before launch, at a glance</a></li>
+          <li><a href="#where-do-the-first-sign-ups-come-from">Where do the first sign ups come from?</a></li>
+          <li><a href="#who-does-the-work-when-there-is-no-money">Who does the work when there is no money?</a></li>
+          <li><a href="#which-channels-filled-the-waitlist">Which channels filled the waitlist?</a></li>
+          <li><a href="#what-are-the-steps-in-order">What are the steps, in order?</a></li>
+          <li><a href="#how-long-can-a-waitlist-stay-open">How long can a waitlist stay open?</a></li>
+          <li><a href="#what-should-the-sign-up-form-say">What should the sign up form say?</a></li>
+          <li><a href="#did-the-waitlist-turn-into-users">Did the waitlist turn into users?</a></li>
+          <li><a href="#does-this-work-outside-a-campus">Does this work outside a campus?</a></li>
+          <li><a href="#bina-ad-budget-ke-waitlist-kaise-banayein">Bina ad budget ke waitlist kaise banayein?</a></li>
+          <li><a href="#when-this-does-not-apply">When this does not apply</a></li>
+          <li><a href="#questions-founders-ask">Questions founders ask</a></li>
+          <li><a href="#what-to-do-next">What to do next</a></li>
+          <li><a href="#sources-checked-on-13-december-2026">Sources, checked on 13 December 2026</a></li>
+        </ol>
+      </aside>
+      <article class="read-main">
+        <div class="prose">
+          <img class="post-cover" src="/assets/covers/blog-build-waitlist-before-launch.webp" width="1200" height="630" alt="How do you build a waitlist before an app launch with zero ad budget?" decoding="async"/>
+          <div class="md">
+            <p>I cofounded Aural, a social audio app, and was its CEO from 2022 to 2023.</p>
+            <p>We had no money for ads. Before launch we spent nothing on them. By launch day, 1,000 people were on the waitlist.</p>
+            <p>This page shows where those people came from, in order. It also covers what Google Play, Apple and LinkedIn allow, and what Indian law will ask of a sign up form.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="aural-before-launch-at-a-glance">Aural before launch, <em>at a glance</em></h2>
+            <div class="table-wrap"><table>
+            <thead>
+            <tr>
+            <th>What</th>
+            <th>Number</th>
+            </tr>
+            </thead>
+            <tbody><tr>
+            <td>Ad spend before launch</td>
+            <td>Zero</td>
+            </tr>
+            <tr>
+            <td>Waitlist</td>
+            <td>1,000 people</td>
+            </tr>
+            <tr>
+            <td>Where people signed up</td>
+            <td>A form on the Aural website</td>
+            </tr>
+            <tr>
+            <td>Biggest source of sign ups</td>
+            <td>Reels by campus creators with 20,000+ followers</td>
+            </tr>
+            <tr>
+            <td>Views on each reel</td>
+            <td>10,000 to 15,000</td>
+            </tr>
+            <tr>
+            <td>LinkedIn newsletter</td>
+            <td>1,000 subscribers</td>
+            </tr>
+            <tr>
+            <td>LinkedIn company page</td>
+            <td>4,000 to 5,000 followers</td>
+            </tr>
+            <tr>
+            <td>Team</td>
+            <td>30+ students, found through about 1,200 emails</td>
+            </tr>
+            <tr>
+            <td class="cell-nw">Launch day</td>
+            <td>100 downloads</td>
+            </tr>
+            </tbody></table></div>
+          </div>
+          <div class="md rv">
+            <h2 id="where-do-the-first-sign-ups-come-from">Where do the first sign ups <em>come from</em>?</h2>
+            <p>From people who already show the problem in public. Find them one by one, before you build anything.</p>
+            <p>I found Aural&#39;s problem on Instagram. People were posting songs over black screens in their stories. I replied to those stories, one at a time.</p>
+            <p>Those replies cost nothing. They are how I found the problem Aural set out to solve.</p>
+            <p>Everything that came next happened where our first users already were. The team, the creators and the events were all on campus.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="who-does-the-work-when-there-is-no-money">Who does the work when there is <em>no money</em>?</h2>
+            <p>People who want the purpose and the experience. Write to many, and expect few to answer.</p>
+            <p>I emailed about 1,200 students at my university. About 100 replied. That is roughly 1 reply for every 12 emails.</p>
+            <p>From those replies came a team of 30+. They worked without pay, for the purpose and for internship certificates.</p>
+            <p>Two things I take from that:</p>
+            <ul>
+            <li><strong>Write to many.</strong> If 1 in 12 replies, 100 emails gets you about 8 conversations.</li>
+            <li><strong>Say plainly what people get.</strong> Ours got a purpose they believed in and a certificate for the work.</li>
+            </ul>
+            <p>Microsoft for Startups also gave Aural USD 100,000 in Azure credits, with mentors and tools. That is help in kind. It is not an ad budget.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="which-channels-filled-the-waitlist">Which channels <em>filled the waitlist</em>?</h2>
+            <p>Campus creators did most of it. LinkedIn and college events added the rest.</p>
+            <p>People signed up through one form on the Aural website. Every channel sent people to that form.</p>
+            <ul>
+            <li><strong>Reels by campus creators.</strong> Creators with 20,000+ followers made reels for Aural. Each reel got 10,000 to 15,000 views. Most sign ups came from these reels.</li>
+            <li><strong>A LinkedIn newsletter.</strong> It reached 1,000 subscribers.</li>
+            <li><strong>The company page on LinkedIn.</strong> It reached 4,000 to 5,000 followers.</li>
+            <li><strong>Pitches at college events.</strong> Five minutes each, in person.</li>
+            </ul>
+            <p>I do not have an exact split between the four, so I will not give one.</p>
+            <p>One rule on LinkedIn helps a small team. LinkedIn&#39;s help page says: <a href="https://www.linkedin.com/help/linkedin/answer/a517925" target="_blank" rel="noopener">&quot;By default, your connections and followers will be invited by notification to subscribe to your newsletter once the first article of your newsletter has been successfully published.&quot;</a></p>
+            <p>So the first edition matters most. Publish it after you have connections and followers who are your future users, not before.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-are-the-steps-in-order">What are the steps, <em>in order</em>?</h2>
+            <p>There are six. None of them needed ad spend. This is the order I would do them in again.</p>
+            <ol>
+            <li><strong>Find people who show the problem in public.</strong> For Aural that was Instagram stories. Reply to them one by one.</li>
+            <li><strong>Build the team from people who want the purpose.</strong> Write to many. About 1 in 12 replied to me.</li>
+            <li><strong>Put up one form.</strong> Ours was on the Aural website. Every post, reel and pitch sends people there.</li>
+            <li><strong>Ask creators your users already follow.</strong> On campus, that meant creators with 20,000+ followers.</li>
+            <li><strong>Start one channel you own.</strong> Ours was a LinkedIn newsletter, with the company page next to it.</li>
+            <li><strong>Pitch in person.</strong> Five minutes at a college event.</li>
+            </ol>
+            <p>If you want this on one page for your own launch, use the <a href="/tools/gtm-plan-template/">one page GTM plan template</a>.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="how-long-can-a-waitlist-stay-open">How long can a waitlist <em>stay open</em>?</h2>
+            <p>On the app stores there is a limit. Google Play gives you 90 days in each country. Apple gives a brand new app up to 180.</p>
+            <div class="table-wrap"><table>
+            <thead>
+            <tr>
+            <th>Store</th>
+            <th>What its own page says</th>
+            <th>Where</th>
+            </tr>
+            </thead>
+            <tbody><tr>
+            <td class="cell-nw">Google Play</td>
+            <td>&quot;Pre-registration campaigns can only last 90 days, after which you need to launch your app to production.&quot;</td>
+            <td><a href="https://support.google.com/googleplay/android-developer/answer/9859047?hl=en" target="_blank" rel="noopener">Play Console Help</a></td>
+            </tr>
+            <tr>
+            <td class="cell-nw">Google Play</td>
+            <td>&quot;Pre-registration campaigns are designed to run for up to 90 days per country.&quot;</td>
+            <td>The same page</td>
+            </tr>
+            <tr>
+            <td>Apple App Store</td>
+            <td>A brand new app can have a release day that is 2 to 180 days after the pre-order is published.</td>
+            <td><a href="https://developer.apple.com/app-store/pre-orders/" target="_blank" rel="noopener">Apple&#39;s page on pre-orders</a></td>
+            </tr>
+            </tbody></table></div>
+            <p>A form on your own website has no such limit. So open your own form first, and start the store listing only when you can name a launch date inside the store&#39;s window.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-should-the-sign-up-form-say">What should the sign up form <em>say</em>?</h2>
+            <p>Say what the person is signing up for, and what you will send them. India&#39;s data protection law will ask for clear consent.</p>
+            <p>The <a href="https://egazette.gov.in/WriteReadData/2023/248045.pdf" target="_blank" rel="noopener">Digital Personal Data Protection Act, 2023</a> says consent must be &quot;free, specific, informed, unconditional and unambiguous with a clear affirmative action&quot;.</p>
+            <p>That part of the Act is not in force yet. The <a href="https://egazette.gov.in/WriteReadData/2025/267647.pdf" target="_blank" rel="noopener">commencement notification dated 13 November 2025</a> brings it into force eighteen months after the notification was published in the Gazette.</p>
+            <p>As of MeitY&#39;s last statement that I could read, a <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2761_XHV1Ez.pdf" target="_blank" rel="noopener">reply in the Lok Sabha on 5 August 2026</a>, the rules that go with it, including the ones on notices, are &quot;scheduled to come into force eighteen months after publication, in May 2027&quot;.</p>
+            <p>This is what the texts say, as I read them on 13 December 2026. It is not legal advice. For your own form, ask a lawyer.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="did-the-waitlist-turn-into-users">Did the waitlist turn into <em>users</em>?</h2>
+            <p>Partly. On day one, 100 people downloaded the app. Pitches in person brought the next 1,000+.</p>
+            <ul>
+            <li><strong>Day one.</strong> 100 downloads.</li>
+            <li><strong>After that.</strong> 1,000+ downloads, through 5 minute pitches at college events.</li>
+            <li><strong>Time in the app.</strong> 15 minutes of average screen time.</li>
+            <li><strong>Users.</strong> 50 to 60 daily users, and 200 to 250 monthly users.</li>
+            <li><strong>Website.</strong> 3,000 to 4,000 monthly visitors.</li>
+            </ul>
+            <p>Set the first number against the waitlist. 100 downloads on day one is one download for every ten people on a 1,000 person list. I cannot say all 100 came from the list, so read that as a rough ratio and nothing more.</p>
+            <p>Here is the honest end of the story. We never raised outside funding. We paused Aural in December 2023, so the team would not skip placements. More on the <a href="/aural.html">Aural page</a>.</p>
+            <p>A waitlist proves interest. It does not prove a business.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="does-this-work-outside-a-campus">Does this work <em>outside a campus</em>?</h2>
+            <p>I have used it once more, for a very different user. I cannot give numbers for that one.</p>
+            <p>At Aspora (then Vance), a money transfer app for Indians abroad, I was a Growth and PLG Intern. I built a waitlist community for the NRE and NRO accounts that were coming.</p>
+            <p>The users were not students. The idea was the same: gather the people who want the thing in one place, before it exists. For what happened after users joined, read <a href="/blog/win-back-churned-users/">how to win back churned users</a>.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="bina-ad-budget-ke-waitlist-kaise-banayein">Bina ad budget ke waitlist <em>kaise banayein</em>?</h2>
+            <p>Start with ten people, not a thousand. Before you post anything, answer three questions.</p>
+            <ol>
+            <li><strong>Where do your first users already spend time?</strong> Name the app, the group or the room.</li>
+            <li><strong>Who do they already follow there?</strong> Those are the people to ask for a post or a reel.</li>
+            <li><strong>What is the one place you send everyone?</strong> One form. Not three links.</li>
+            </ol>
+            <p>If you cannot answer the first question, do not open a waitlist yet. Go and reply to people, as I did on Instagram.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="when-this-does-not-apply">When this does <em>not apply</em></h2>
+            <ul>
+            <li><strong>You have an ad budget and a deadline.</strong> This page does not cover paid sign ups.</li>
+            <li><strong>A B2B product with a handful of buyers.</strong> You need conversations with those buyers, not a waitlist.</li>
+            <li><strong>Finance, health and other regulated products.</strong> What you may promise before launch has its own rules. Check them first.</li>
+            <li><strong>An app that is already live.</strong> Then the work is on the users you have. See <a href="/blog/win-back-churned-users/">how to win back churned users</a>.</li>
+            </ul>
+          </div>
+          <div class="md rv">
+            <h2 id="questions-founders-ask">Questions founders <em>ask</em></h2>
+            <h3 id="how-many-people-should-be-on-a-waitlist-before-launch">How many people should be on a waitlist before launch?</h3>
+            <p>There is no proven number. Ours had 1,000 people, and 100 people downloaded the app on day one. Plan for a small share of the list to turn up, and keep a second way to reach users. For us that was pitches at college events.</p>
+            <h3 id="do-i-need-a-landing-page-to-start-a-waitlist">Do I need a landing page to start a waitlist?</h3>
+            <p>You need one form. Ours was on the Aural website, and every reel, post and pitch sent people to it. One place to sign up matters more than how the page looks.</p>
+            <h3 id="how-early-should-i-open-the-waitlist">How early should I open the waitlist?</h3>
+            <p>Open your own form as early as you have something to say. The store listings have limits. Google Play says a pre-registration campaign can last only 90 days, counted for each country. Apple lets a brand new app set its release day 2 to 180 days after the pre-order is published.</p>
+            <h3 id="is-a-linkedin-newsletter-worth-it-before-launch">Is a LinkedIn newsletter worth it before launch?</h3>
+            <p>It was for us. Aural&#39;s newsletter reached 1,000 subscribers and the company page reached 4,000 to 5,000 followers. LinkedIn invites your connections and followers to subscribe when the first edition is published.</p>
+            <h3 id="have-you-done-this-for-a-funded-startup">Have you done this for a funded startup?</h3>
+            <p>No. Aural never raised outside funding. I have not been a fractional head of growth for a funded startup yet, and I have no D2C or B2B SaaS case.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-to-do-next">What to do <em>next</em></h2>
+            <p>Put your launch on one page with the <a href="/tools/gtm-plan-template/">one page GTM plan template</a>. It has a line for your first users and a line for where you will reach them.</p>
+            <p>If you want help with the launch itself, see <a href="/services/startup-go-to-market/">go to market for startups</a>. If you are also deciding how to charge, read <a href="/blog/marketplace-take-rate/">what take rate means</a>.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="sources-checked-on-13-december-2026">Sources, checked on 13 December <em>2026</em></h2>
+            <ul>
+            <li>Google: <a href="https://support.google.com/googleplay/android-developer/answer/9859047?hl=en" target="_blank" rel="noopener">Play Console Help on pre-registration</a>.</li>
+            <li>Apple: <a href="https://developer.apple.com/app-store/pre-orders/" target="_blank" rel="noopener">offering your app for pre-order</a>.</li>
+            <li>LinkedIn Help: <a href="https://www.linkedin.com/help/linkedin/answer/a517925" target="_blank" rel="noopener">newsletters on LinkedIn</a>.</li>
+            <li>Gazette of India: the <a href="https://egazette.gov.in/WriteReadData/2023/248045.pdf" target="_blank" rel="noopener">Digital Personal Data Protection Act, 2023</a>, section 6(1), and the <a href="https://egazette.gov.in/WriteReadData/2025/267647.pdf" target="_blank" rel="noopener">commencement notification G.S.R. 843(E)</a> of 13 November 2025.</li>
+            <li>Ministry of Electronics and Information Technology: <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU2761_XHV1Ez.pdf" target="_blank" rel="noopener">reply to Lok Sabha unstarred question 2761</a>, 5 August 2026.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="author-box rv">
+          <img class="author-photo" src="/journey/shubham-verma.webp" alt="Shubham Verma" width="72" height="72" loading="lazy" decoding="async"/>
+          <div>
+            <div class="author-label">Written by</div>
+            <div class="author-name">Shubham Verma</div>
+            <p class="author-bio">On the founding team at GAPS, where I lead the Digital Growth and AI panel. I build GTM, lead generation and AI systems for Indian SMEs and founders.</p>
+            <div class="author-links">
+              <a href="/about/">About Shubham</a>
+              <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-black clip-reveal" data-nav="dark">
+  <div class="sec-inner">
+    <h2 class="sec-h2 rv">Keep <em>reading</em></h2>
+    <div class="list-grid">
+      <a class="list-card rv" href="/blog/marketplace-take-rate/" data-hub="startup-growth" aria-label="What is take rate, and how did one creator vertical go from 3.1% to 20%?" data-kind="Guide">
+        <img class="list-cover" src="/assets/covers/blog-marketplace-take-rate.webp" width="1200" height="630" alt="What is take rate, and how did one creator vertical go from 3.1% to 20%?" loading="lazy" decoding="async"/>
+        <p class="list-desc">Take rate meaning: the share of each sale a platform keeps. How it went from 3.1% to 20% on one creator vertical, and what big platforms keep today.</p>
+        <div class="list-go">Read the guide</div>
+      </a>
+      <a class="list-card rv" href="/tools/gtm-plan-template/" aria-label="One page GTM plan template" data-kind="Free tool">
+        <img class="list-cover" src="/assets/covers/tools-gtm-plan-template.webp" width="1200" height="630" alt="One page GTM plan template" loading="lazy" decoding="async"/>
+        <p class="list-desc">Free one page go to market plan template: a Google Sheet and a printable PDF, with a founder version and an SME version. Seven sections, 90 days by week.</p>
+        <div class="list-go">Open the tool</div>
+      </a>
+      <a class="list-card rv" href="/services/startup-go-to-market/" aria-label="Go to market strategy for Indian startups" data-kind="Service">
+        <img class="list-cover" src="/assets/covers/services-startup-go-to-market.webp" width="1200" height="630" alt="Go to market strategy for Indian startups" loading="lazy" decoding="async"/>
+        <p class="list-desc">Go to market strategy for Indian startups, built and run with the founding team. User calls first, one narrow segment, a price on value, weekly numbers.</p>
+        <div class="list-go">See the service</div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="cta-sec" class="sec sec-orange clip-reveal" data-nav="light">
+  <div class="sec-inner">
+    <h2 class="cta-h2 rv d1">Ready to <span class="nb">stop planning</span><br/><em>and start building?</em></h2>
+    <p class="cta-sub rv d2">Taking select consulting engagements. If you are building something that actually matters and need someone who has done it before, let's talk.</p>
+    <form class="enquiry rv" onsubmit="return false;">
+      <input type="hidden" class="eq-source" value="https://shubhamverma.in/blog/build-waitlist-before-launch/"/>
+      <div class="eq-toggles">
+        <button type="button" class="eq-toggle on">I'm a founder</button>
+        <button type="button" class="eq-toggle">I'm an SME owner</button>
+      </div>
+      <div class="eq-grid">
+        <input class="eq-field eq-name" type="text" placeholder="Name"/>
+        <input class="eq-field eq-company" type="text" placeholder="Company"/>
+        <select class="eq-field eq-need" required>
+          <option value="" disabled>What do you need?</option>
+          <option selected>Startup go to market strategy</option>
+          <option>GTM strategy and launch</option>
+          <option>Revenue operations</option>
+          <option>Automations (email and WhatsApp)</option>
+          <option>Website</option>
+          <option>Agentic AI training</option>
+          <option>Something else</option>
+        </select>
+        <select class="eq-field eq-budget" required>
+          <option value="" disabled selected>Budget range</option>
+          <option>Under ₹1L</option>
+          <option>₹1L to ₹3L</option>
+          <option>₹3L to ₹10L</option>
+          <option>₹10L+</option>
+          <option>Let's discuss</option>
+        </select>
+        <textarea class="eq-field eq-area eq-msg" rows="4" placeholder="What are you building?"></textarea>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="btn btn-tc eq-wa"><span class="btn-label">Send on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button type="button" class="btn btn-wht eq-mail"><span class="btn-label">Send by email</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
+    <div class="cta-row rv d3">
+      <a class="cta-email" href="mailto:shubh.ve@gmail.com">shubh.ve@gmail.com</a>
+      <a class="cta-email" href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:#060606;font-weight:700">13k+</span></a>
+      <a class="cta-email" href="https://wa.me/919591111111" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-logo">Shubham Verma</div>
+  <div class="f-links">
+    <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:var(--orange)">13k+</span></a>
+    <a href="https://wa.me/919591111111" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    <a href="https://gapsindia.com" target="_blank" rel="noopener">GAPS</a>
+  </div>
+  <!-- build:footer-resources (made by npm run build, edits here are overwritten) -->
+  <div class="f-res">
+    <span class="f-office-label">Resources</span>
+    <a href="/blog/">Guides</a>
+    <a href="/tools/">Free tools</a>
+    <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
+  </div>
+  <!-- /build:footer-resources -->
+  <div class="f-office">
+    <span class="f-office-label">Registered office</span>
+    <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Emaar+Palm+Square+Sector+66+Gurugram" target="_blank" rel="noopener">2nd Floor, Suite No: 5 02-007, Emar The Palm Square, Sector 66, Golf Course Road, Extension, Gurugram, Haryana, 122101</a></address>
+  </div>
+  <div>© 2026 Shubham Verma · <a class="f-privacy" href="/privacy/">Privacy</a></div>
+</footer>
+
+<div id="mob-cta-bar">
+  <a class="mcb-wa" href="https://wa.me/919591111111" target="_blank" rel="noopener">WhatsApp me</a>
+  <a class="mcb-mail" href="mailto:shubh.ve@gmail.com">Email</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/portfolio.js"></script>
+</body>
+</html>

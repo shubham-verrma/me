@@ -1504,6 +1504,13 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   .list-card.is-wide > .list-go { grid-row: 3; }
 }
 @media (max-width: 900px) { .list-grid { grid-template-columns: 1fr 1fr; } }
+/* A group of exactly 4 cards on the 2 column tablet grid: a full width lead would leave the last card alone on its row.
+   There the lead is a card like the rest, so the group sits 2 and 2. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .list-card.is-wide:first-child:nth-last-child(4) { display: flex; grid-column: auto; }
+  .list-card.is-wide:first-child:nth-last-child(4) > .list-cover { align-self: auto; margin-bottom: 24px; }
+  .list-card.is-wide:first-child:nth-last-child(4) > .list-desc { font-size: .92rem; max-width: none; }
+}
 @media (max-width: 767px) {
   .list-grid { grid-template-columns: 1fr; margin-top: 40px; }
   .list-card { min-height: 0; padding: 28px; }

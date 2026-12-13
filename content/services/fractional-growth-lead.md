@@ -13,6 +13,8 @@ answer: "I offer fractional head of growth work for seed to Series A startups in
 hub: startup-growth
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
+related:
+  - /blog/win-back-churned-users/
 updated: 2026-12-12
 rupee_figures_ok:
   - "Rs 5 crore"

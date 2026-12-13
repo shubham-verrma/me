@@ -13,6 +13,8 @@ answer: "I build go to market plans for Indian startups and run them with the fo
 hub: startup-growth
 tool: /tools/gtm-plan-template/
 related_tool: /tools/startup-growth-leak-report/
+related:
+  - /blog/build-waitlist-before-launch/
 updated: 2026-12-11
 rupee_figures_ok:
   - "Rs 5 crore"
