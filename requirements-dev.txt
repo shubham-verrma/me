@@ -1,0 +1,7 @@
+# Python packages the test scripts in _qa/ use to read the PDFs the tools make (pdf-check.py, pdf-page.py).
+# Set up once:  python3 -m venv .venv-qa && .venv-qa/bin/pip install -r requirements-dev.txt
+PyMuPDF==1.26.5
+opencv-python-headless==5.1.0.95
+numpy==2.0.2
+fonttools==4.60.2
+brotli==1.2.1
