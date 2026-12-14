@@ -1327,6 +1327,8 @@ const FACTS_RULES = [
   [/years of experience/i, 'no length of experience is approved (FACTS, left open on 8 Dec 2026)'],
   [/(?<!Aspora \(then )\bVance\b/, '"Vance" only as "Aspora (then Vance)" (FACTS 6f rule 7)'],
   [/serial founder|GTM architect|revenue operator/i, 'the labels are "Growth and GTM consultant", "Cofounder, Aural" and "Ex Exly (YC W19), Aspora" (FACTS 6i rule 11)'],
+  [/world[- ]class/i, 'no "world-class": say the specific thing that was learned or done (FACTS 6i rule 15)'],
+  [/leading creator economy|India.s leading creator/i, 'Exly is "a creator platform used by 100,000+ creators" (FACTS 6i rule 16)'],
   [/before anyone else (?:did|saw)|identified this opportunity|identified the revenue ceiling|Pitched, got buy-in/i, 'it is "Exly\'s Chief Strategy Officer and I spotted the revenue ceiling", then "I built" (FACTS 6h rule 10, 6i rule 12)'],
 ];
 const FACTS_STRICT = [
