@@ -1582,7 +1582,8 @@ for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: 
 }
 
 /* ─── Nothing internal gets published ───────────────── */
-// GitHub Pages serves every file in the repository, whatever its type. So every file git tracks (or is about to: new
+// The repository is public, and scripts/publish.mjs sends only the public files to the live site: it stops on a file it
+// does not know. So every file git tracks (or is about to: new
 // files that are not git-ignored count too) has to be one of these:
 //   a page                 the hand made pages and everything this build writes
 //   what a page loads      stylesheets, scripts, pictures, fonts and their licence texts, the tool data file
@@ -1612,11 +1613,11 @@ const PUBLISHED_OK = [
   for (const f of tracked || []) {
     if (!fs.existsSync(at(f))) continue;                       // deleted, and the deletion is not committed yet
     if (PUBLISHED_OK.some(ok => ok(f))) continue;
-    fail(f, 'this file would be published: the live site serves every file in the repository. It is not a page, something a page loads, a crawler file or a build source. An internal brief or note belongs in seo/, which is git-ignored. If the site needs this file, add it to PUBLISHED_OK in scripts/build.mjs.');
+    fail(f, 'this file is not a page, something a page loads, a crawler file or a build source. The repository is public, and the publish step (scripts/publish.mjs) stops on a file it does not know. An internal brief or note belongs in seo/, which is git-ignored. If the site needs this file, add it to PUBLISHED_OK in scripts/build.mjs.');
   }
   // a content file has to be a page source: a brief saved under /content would be served as it is
   for (const f of (tracked || []).filter(f => /^content\/.+\.md$/.test(f) && fs.existsSync(at(f)))) {
-    if (!/^---\r?\n[\s\S]*?^layout:\s*\S+/m.test(read(f))) fail(f, 'a .md file under /content has to be a page source with front matter and a layout. Anything else would be published as it is. Notes belong in seo/.');
+    if (!/^---\r?\n[\s\S]*?^layout:\s*\S+/m.test(read(f))) fail(f, 'a .md file under /content has to be a page source with front matter and a layout. The repository is public. Notes belong in seo/.');
   }
 }
 

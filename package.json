@@ -8,7 +8,8 @@
     "partials": "node scripts/sync-partials.mjs",
     "names": "node scripts/names.mjs",
     "tools": "node scripts/tools.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "site": "node scripts/publish.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

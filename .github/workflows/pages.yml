@@ -1,0 +1,46 @@
+# After every push to main: publish the site.
+# Only public files go live: pages, what a page loads, and what a crawler reads. The build's sources
+# (/content, /layouts, /partials, /scripts, /data, package.json and the like) stay in the repository
+# and are not served. scripts/publish.mjs sorts the files and puts the folder together. It stops the
+# publish if a file is neither public nor a known source, or if a page loads a file that is not public.
+#
+# Needs one setting in the repository: Settings, Pages, Build and deployment, Source: "GitHub Actions".
+# The built pages are committed, so nothing is built here and no packages are installed.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write           # publish to GitHub Pages
+  id-token: write        # GitHub Pages checks where the publish comes from
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Put the public folder together
+        run: node scripts/publish.mjs _site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v5
