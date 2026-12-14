@@ -23,12 +23,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  # Job 1: sort the files, put the public folder together and upload it.
+  folder:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -41,6 +39,38 @@ jobs:
         with:
           path: _site
 
+  # Job 2: publish the uploaded folder. It is a job of its own, and it tries up to three times, because GitHub
+  # sometimes does not list an upload for a few seconds after it finishes (actions/deploy-pages issues 451 and 458).
+  # Then the publish step fails with: No artifacts named "github-pages" were found. A second try finds it.
+  # Nothing is uploaded in this job, so trying again is safe.
+  publish:
+    needs: folder
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.try3.outputs.page_url || steps.try2.outputs.page_url || steps.try1.outputs.page_url }}
+    steps:
       - name: Publish
-        id: deploy
+        id: try1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait 20 seconds before the second try
+        if: steps.try1.outcome == 'failure'
+        run: sleep 20
+
+      - name: Publish, second try
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait 60 seconds before the third try
+        if: steps.try1.outcome == 'failure' && steps.try2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Publish, third try
+        id: try3
+        if: steps.try1.outcome == 'failure' && steps.try2.outcome == 'failure'
         uses: actions/deploy-pages@v5
