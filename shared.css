@@ -1261,6 +1261,7 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
 .story-body { font-size: 1rem; color: var(--ink-60); line-height: 1.75; }
 .story-body p + p { margin-top: 18px; }
 .story-body strong { color: var(--black); font-weight: 700; }
+.story-body p a { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .story-grid .chips { margin-top: 28px; }
 @media (max-width: 767px) { .story-grid { grid-template-columns: 1fr; gap: 40px; } }
 
