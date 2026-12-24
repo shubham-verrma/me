@@ -9,28 +9,29 @@
 /* ── Page hero: short black block (the home hero and .co-hero are full screen) ── */
 .pg-hero-inner { max-width: 1320px; margin: 0 auto; padding: 150px 60px 84px; }
 .pg-eyebrow {
-  font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4;
+  font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4;
   color: var(--acc); margin-bottom: 18px;
 }
 .pg-h1 {
   font-size: clamp(2.5rem, 5.2vw, 4.8rem);
   font-weight: 700; letter-spacing: -0.04em; line-height: 1.0;
-  max-width: 19ch; margin-bottom: 28px; text-wrap: balance;
+  /* 19 characters of the real font, written without "ch" (the font narrows as it grows, hence the four steps) so the heading is as wide before the font arrives as after */
+  max-width: min(11.417em + 32.1px, 11.086em + 48.3px, 10.755em + 67.9px, 10.423em + 90.7px); margin-bottom: 28px; text-wrap: balance;
 }
 /* reading pages carry question-length titles, so the type steps down */
-.pg-hero.is-reading .pg-h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.05; max-width: 24ch; }
+.pg-hero.is-reading .pg-h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.05; max-width: min(14.757em + 27.1px, 14.422em + 40.5px, 14.087em + 56.6px, 13.836em + 70.4px); }
 .pg-answer { font-size: clamp(1.08rem, 1.45vw, 1.28rem); line-height: 1.6; color: rgba(255,255,255,.84); max-width: 62ch; }
 .pg-hero .btn-row { margin: 36px 0 0; }
 .pg-meta {
   display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 30px;
-  font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut);
+  font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut);
 }
 .pg-meta a { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .pg-meta span + span::before, .pg-meta a + span::before { content: "|"; margin-right: 14px; color: var(--mut2); }
 
 /* ── Breadcrumbs ─────────────────────────────────── */
 .crumbs { margin-bottom: 34px; }
-.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut); }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut); }
 .crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--mut2); }
 .crumbs a { color: var(--white); padding: 6px 0; }
 .crumbs a:hover { color: var(--orange); }
@@ -55,7 +56,7 @@
 .md li::marker { color: var(--orange-text); font-weight: 700; }
 .md blockquote {
   border-left: 3px solid var(--orange); padding-left: 22px;
-  font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; font-weight: 600;
+  font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.5rem; font-weight: 600;
   letter-spacing: -0.02em; line-height: 1.3; color: var(--ink);
 }
 .md blockquote p + p { margin-top: .6em; }
@@ -65,7 +66,7 @@
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .md table { width: 100%; border-collapse: collapse; font-size: .95em; line-height: 1.5; }
 .md td.cell-nw { white-space: nowrap; }   /* a short label in the first column, kept on one line */
-.md th { text-align: left; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--ink); padding: 0 18px 12px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.md th { text-align: left; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 700; color: var(--ink); padding: 0 18px 12px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
 .md td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--ink-12); vertical-align: top; }
 .md th:last-child, .md td:last-child { padding-right: 0; }
 .md td:first-child { color: var(--ink); font-weight: 600; }
@@ -75,7 +76,7 @@
 /* the column is sized in its own type: 70 characters of 18px text */
 .read-main { font-size: 18px; min-width: 0; }
 .read-rail { position: sticky; top: calc(var(--navh, 72px) + 36px); }
-.read-rail-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); margin-bottom: 14px; }
+.read-rail-label { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); margin-bottom: 14px; }
 .read-rail ol { list-style: none; border-top: 3px solid var(--black); }
 .read-rail li { border-bottom: 1px solid var(--ink-12); }
 .read-rail a { display: block; padding: 12px 0; font-size: .92rem; font-weight: 600; line-height: 1.4; color: var(--ink-60); transition: color .2s; }
@@ -90,8 +91,8 @@
 /* ── Author block ────────────────────────────────── */
 .author-box { border-top: 3px solid var(--black); padding-top: 26px; margin-top: 72px; display: flex; gap: 22px; align-items: flex-start; max-width: 70ch; }
 .author-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center; flex-shrink: 0; }
-.author-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); }
-.author-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); margin: 2px 0 8px; }
+.author-label { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink-mute); }
+.author-name { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); margin: 2px 0 8px; }
 .author-bio { font-size: 1rem; line-height: 1.7; color: var(--ink-60); max-width: 60ch; }
 .author-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .92rem; font-weight: 700; }
 .author-links a { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; padding: 6px 0; }
@@ -109,7 +110,7 @@
 .sec-inner > .pg-flush { margin-top: 0; }
 /* pains are full sentences, so each one gets a little air */
 .pg-pains .dont-line + .dont-line { margin-top: .4em; }
-.pg-label { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4; color: var(--mut); margin-bottom: 36px; }
+.pg-label { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4; color: var(--mut); margin-bottom: 36px; }
 
 /* ── Questions (plain HTML, no schema) ───────────── */
 .pg-faq-item { border-top: 1px solid var(--ink-12); padding: 26px 0 28px; }
@@ -132,7 +133,7 @@
 .tool-cta .list-desc { margin-bottom: 0; max-width: 56ch; }
 @media (min-width: 768px) { .tool-cta:hover { background: #1b1b1b; } }
 
-.list-group { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 64px; }
+.list-group { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 64px; }
 .list-group + .list-grid { margin-top: 22px; }
 /* a card list that speaks to one audience opens with a line of its own, and says so plainly while it has no page yet */
 .list-intro { margin-top: 18px; max-width: 62ch; font-size: 1.05rem; line-height: 1.65; color: var(--paper-60); }
@@ -150,16 +151,16 @@
 
 /* ── Tool panel (calculators) ────────────────────── */
 .tool-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: var(--bone); border-radius: var(--r-card-lg); padding: 36px; max-width: 980px; }
-.tool-field label { display: block; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.tool-field label { display: block; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
 .tool-field input, .tool-field select, .tool-field textarea {
   width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--ink-12);
-  background: var(--white); color: var(--ink); font-family: 'Manrope', sans-serif; font-size: 16px;
+  background: var(--white); color: var(--ink); font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 16px;
 }
 .tool-field input:focus-visible, .tool-field select:focus-visible, .tool-field textarea:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
 .tool-field textarea { display: block; line-height: 1.6; resize: vertical; }
 .tool-result { grid-column: 1 / -1; background: var(--black); color: var(--white); border-radius: var(--r-card); padding: 32px; }
-.tool-result-n { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2.6rem, 4.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--orange); }
-.tool-result-l { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--paper-60); margin-top: 10px; }
+.tool-result-n { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: clamp(2.6rem, 4.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--orange); }
+.tool-result-l { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--paper-60); margin-top: 10px; }
 .tool-result .btn-row { margin: 24px 0 0; }
 
 /* ── Calculator with two sides (IndiaMART vs website) ── */
@@ -169,15 +170,15 @@
 .calc-group { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .calc-group-h { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
 .calc-wide { grid-column: 1 / -1; }
-.calc-hint { font-family: 'Manrope', sans-serif; font-size: .82rem; font-weight: 600; line-height: 1.4; color: var(--ink-60); margin-top: 8px; }
+.calc-hint { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .82rem; font-weight: 600; line-height: 1.4; color: var(--ink-60); margin-top: 8px; }
 .calc-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.calc-head-k { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.calc-head-k { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
 .calc-heads .tool-result-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* a long figure steps down a size so it stays on one line; words in place of a figure may wrap */
 .calc-heads .tool-result-n.calc-len-m { font-size: clamp(2.2rem, 3.4vw, 3.2rem); }
 .calc-heads .tool-result-n.calc-len-l { font-size: clamp(1.9rem, 2.7vw, 2.5rem); }
 .calc-heads .tool-result-n.calc-words { font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; white-space: normal; }
-.calc-table { width: 100%; border-collapse: collapse; margin-top: 32px; font-family: 'Manrope', sans-serif; font-size: .95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.calc-table { width: 100%; border-collapse: collapse; margin-top: 32px; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .calc-table th, .calc-table td { text-align: left; padding: 13px 16px 13px 0; border-top: 1px solid var(--paper-12); vertical-align: top; }
 .calc-table thead th { border-top: 0; padding-top: 0; font-size: .85rem; font-weight: 600; color: var(--paper-60); }
 .calc-table tbody th { font-weight: 600; color: var(--paper-60); width: 40%; }
@@ -186,10 +187,10 @@
 .calc-verdict { font-size: 1.08rem; line-height: 1.65; color: var(--white); max-width: none; padding-right: max(0px, calc(100% - 64ch)); margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--paper-12); }
 
 /* the line that says the numbers are examples, and the closed "Adjust assumptions" block */
-.calc-example { font-family: 'Manrope', sans-serif; font-size: 1.02rem; font-weight: 700; line-height: 1.6; color: var(--ink); max-width: 68ch; margin-bottom: 28px; }
+.calc-example { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 1.02rem; font-weight: 700; line-height: 1.6; color: var(--ink); max-width: 68ch; margin-bottom: 28px; }
 .calc-example[hidden], .calc-uses[hidden] { display: none; }
 .calc-more { grid-column: 1 / -1; border-top: 1px solid var(--ink-12); padding-top: 18px; }
-.calc-more summary { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 700; color: var(--ink); cursor: pointer; padding: 10px 0; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; }
+.calc-more summary { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 700; color: var(--ink); cursor: pointer; padding: 10px 0; min-height: 44px; display: flex; align-items: center; gap: 10px; list-style: none; }
 .calc-more summary::-webkit-details-marker { display: none; }
 .calc-more summary::before { content: '+'; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ink); font-weight: 700; line-height: 1; }
 .calc-more[open] summary::before { content: '\2212'; }
@@ -201,19 +202,19 @@
 /* the comparison result (IndiaMART vs website) on the black card: white numbers, muted labels, green only where the website wins.
    #4ADE80 is 11.6:1 on #060606. */
 .calc-compare .tool-result-n { color: var(--white); }
-.calc-kicker { font-family: 'Manrope', sans-serif; font-size: .9rem; font-weight: 700; color: var(--paper-60); margin-bottom: 14px; }
+.calc-kicker { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .9rem; font-weight: 700; color: var(--paper-60); margin-bottom: 14px; }
 .calc-kicker[hidden], .calc-keep[hidden], .calc-headline-n[hidden] { display: none; }
-.calc-headline { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--white); max-width: 20ch; text-wrap: balance; }
+.calc-headline { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; color: var(--white); max-width: 20ch; text-wrap: balance; }
 .calc-headline-n { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .calc-keep { font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--white); max-width: 60ch; margin-top: 18px; }
 .calc-spend { font-size: 1.08rem; line-height: 1.65; color: var(--white); max-width: 64ch; margin-top: 22px; }
 .calc-assumes { font-size: .9rem; line-height: 1.6; color: var(--paper-60); max-width: 68ch; margin-top: 12px; }
 .calc-cpo { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 10px 48px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--paper-12); }
-.calc-cpo-h { grid-column: 1 / -1; font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; color: var(--paper-60); }
+.calc-cpo-h { grid-column: 1 / -1; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--paper-60); }
 .calc-cpo-i { display: flex; align-items: baseline; gap: 12px; }
-.calc-cpo-k { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 600; color: var(--paper-60); }
-.calc-cpo-n { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--white); font-variant-numeric: tabular-nums; }
-.calc-table caption { caption-side: top; text-align: left; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--white); padding-bottom: 14px; }
+.calc-cpo-k { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 600; color: var(--paper-60); }
+.calc-cpo-n { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--white); font-variant-numeric: tabular-nums; }
+.calc-table caption { caption-side: top; text-align: left; font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--white); padding-bottom: 14px; }
 .calc-periods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--paper-12); }
 .calc-periods .calc-table { margin-top: 0; font-size: .86rem; }
 .calc-periods .calc-table th, .calc-periods .calc-table td { padding-right: 8px; }
@@ -229,11 +230,11 @@
 .aat-list { list-style: none; padding: 0; margin: 0; }
 .aat-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 14px 28px; align-items: center; padding: 18px 0; border-top: 1px solid var(--ink-12); }
 .aat-q { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
-.aat-n { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.5; color: var(--orange-deep); }
+.aat-n { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.5; color: var(--orange-deep); }
 .aat-q p { font-size: 1rem; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
-.aat-copy { font-family: 'Manrope', sans-serif; font-size: .82rem; font-weight: 700; color: var(--orange-deep); background: none; border: 0; padding: 12px 6px; margin: -10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.aat-copy { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .82rem; font-weight: 700; color: var(--orange-deep); background: none; border: 0; padding: 12px 6px; margin: -10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .aat-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.aat-cell { display: grid; gap: 2px; align-content: center; justify-items: start; min-height: 56px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--ink-12); background: var(--white); color: var(--ink); font-family: 'Manrope', sans-serif; text-align: left; cursor: pointer; }
+.aat-cell { display: grid; gap: 2px; align-content: center; justify-items: start; min-height: 56px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--ink-12); background: var(--white); color: var(--ink); font-family: 'Manrope', 'Manrope Stand In', sans-serif; text-align: left; cursor: pointer; }
 .aat-cell-a { font-size: .78rem; font-weight: 600; line-height: 1.3; color: var(--ink-60); }
 .aat-cell-s { font-size: .86rem; font-weight: 700; line-height: 1.3; }
 .aat-cell[data-state="1"] { background: var(--black); border-color: var(--black); color: #4ADE80; }
@@ -248,7 +249,7 @@
 @media (max-width: 767px) { .aat-cells { grid-template-columns: 1fr 1fr; } }
 @media print {
   html.aat-printing body > *:not(.aat-sheet) { display: none !important; }
-  html.aat-printing .aat-sheet { display: block; margin: 0; white-space: pre-wrap; font-family: 'Manrope', sans-serif; font-size: 10.5pt; line-height: 1.5; color: #000; }
+  html.aat-printing .aat-sheet { display: block; margin: 0; white-space: pre-wrap; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 10.5pt; line-height: 1.5; color: #000; }
 }
 .tool-result .calc-table td.calc-top { color: var(--orange); font-weight: 800; }
 .tool-result .calc-win, .tool-result .calc-table td.calc-win, .calc-gains strong { color: #4ADE80; font-weight: 800; }
@@ -261,15 +262,15 @@
 
 /* tick lists (the scorecard) and a tick box beside a label */
 .calc-checks { display: grid; gap: 4px; align-content: start; min-width: 0; }
-.calc-check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; padding: 10px 0; min-height: 44px; font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 500; line-height: 1.5; color: var(--ink); cursor: pointer; }
+.calc-check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; padding: 10px 0; min-height: 44px; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 500; line-height: 1.5; color: var(--ink); cursor: pointer; }
 .tool-field label.calc-check { display: grid; font-size: .95rem; font-weight: 500; margin-bottom: 0; }
 .calc-check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--orange-text); cursor: pointer; }
 .calc-check input:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
 .calc-score { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .calc-score .tool-result-l { margin-top: 0; font-size: 1rem; }
-.calc-band { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--white); margin-top: 14px; }
+.calc-band { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--white); margin-top: 14px; }
 .calc-uses { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16); }
-.calc-uses-h { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--paper-60); margin-bottom: 12px; }
+.calc-uses-h { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 700; color: var(--paper-60); margin-bottom: 12px; }
 .calc-uses ol { padding-left: 1.3em; display: grid; gap: 10px; font-size: 1rem; line-height: 1.6; color: var(--white); }
 .calc-cap { font-size: 1.02rem; font-weight: 700; line-height: 1.55; color: var(--white); max-width: 52ch; margin-top: 12px; }
 .calc-cap[hidden] { display: none; }
@@ -277,15 +278,15 @@
 .calc-next a { color: var(--orange); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 /* Take rate calculator: one orange line that names the winner, then a plain card for each way of charging */
 .trc-intro { margin-bottom: 20px; }
-.trc-winner { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.3; color: var(--orange); max-width: 34ch; margin-bottom: 26px; text-wrap: balance; }
+.trc-winner { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.3; color: var(--orange); max-width: 34ch; margin-bottom: 26px; text-wrap: balance; }
 .trc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .trc-cards.trc-three { grid-template-columns: 1fr 1fr 1fr; }
 .trc-card { min-width: 0; border: 1px solid var(--paper-12); border-radius: 14px; padding: 20px 22px; }
 .trc-card[hidden], .trc-card-r[hidden] { display: none; }
-.trc-card-k { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
-.trc-card-l { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 600; line-height: 1.4; color: var(--paper-60); }
-.trc-card-n { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.7rem, 2.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--white); font-variant-numeric: tabular-nums; margin: 4px 0 6px; overflow-wrap: anywhere; }
-.trc-card-r { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4; color: var(--paper-60); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--paper-12); }
+.trc-card-k { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.trc-card-l { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 600; line-height: 1.4; color: var(--paper-60); }
+.trc-card-n { display: block; font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: clamp(1.7rem, 2.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--white); font-variant-numeric: tabular-nums; margin: 4px 0 6px; overflow-wrap: anywhere; }
+.trc-card-r { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; line-height: 1.4; color: var(--paper-60); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--paper-12); }
 .trc-be { font-size: 1.08rem; line-height: 1.6; color: var(--white); max-width: 72ch; margin-top: 24px; text-wrap: balance; }
 #trc-fine { border-top: 0; padding-top: 0; margin-top: -14px; }
 @media (max-width: 767px) {
@@ -371,46 +372,46 @@
 .glr-card { background: var(--bone); border-radius: var(--r-card-lg); padding: 40px; max-width: 760px; }
 .glr-top { margin-bottom: 30px; }
 .glr-top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-.glr-back, .glr-link { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 700; color: var(--orange-deep); background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.glr-back, .glr-link { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 700; color: var(--orange-deep); background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .glr-back { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .glr-back::before { content: ''; width: 9px; height: 9px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
-.glr-count { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--bone-mute); }
+.glr-count { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 700; color: var(--bone-mute); }
 .glr-bar { height: 6px; border-radius: 3px; background: var(--ink-12); overflow: hidden; }
 .glr-bar span { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--orange-text); }
 .glr-start .calc-note { margin-bottom: 26px; }
-.glr-mins { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 14px; }
-.glr-free { font-family: 'Manrope', sans-serif; font-size: .95rem; font-weight: 600; line-height: 1.5; color: var(--bone-mute); margin-top: 14px; }
+.glr-mins { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 14px; }
+.glr-free { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .95rem; font-weight: 600; line-height: 1.5; color: var(--bone-mute); margin-top: 14px; }
 .glr:not(.glr-on) #glr-go { display: none; }
-.glr-area { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--orange-deep); margin-bottom: 10px; }
+.glr-area { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 700; color: var(--orange-deep); margin-bottom: 10px; }
 .glr-q { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; color: var(--ink); margin-bottom: 24px; text-wrap: balance; }
 .glr-q:focus, .glr-done-h:focus, #glr-score-n:focus { outline: none; }
 /* an example under a tap question: close to the question it belongs to, clear of the answers */
 .glr-tap-hint { margin: -12px 0 20px; font-size: .9rem; }
 .glr-opts { display: grid; gap: 12px; }
-.glr-opt { width: 100%; min-height: 62px; padding: 16px 20px; text-align: left; border-radius: 14px; border: 1px solid var(--ink-12); background: var(--white); color: var(--ink); font-family: 'Manrope', sans-serif; font-size: 1.02rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.glr-opt { width: 100%; min-height: 62px; padding: 16px 20px; text-align: left; border-radius: 14px; border: 1px solid var(--ink-12); background: var(--white); color: var(--ink); font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 1.02rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .glr-opt.on { background: var(--black); border-color: var(--black); color: var(--white); }
 @media (min-width: 768px) { .glr-opt:hover { border-color: var(--ink); } }
 .glr-opt:focus-visible, .glr-unit:focus-visible, .glr-back:focus-visible, .glr-link:focus-visible, .glr .btn:focus-visible, .glr-num input:focus-visible { outline: 2px solid var(--orange-text); outline-offset: 2px; }
 .glr-num { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.glr-num input { flex: 1 1 140px; min-width: 0; max-width: 260px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--ink-12); background: var(--white); color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
+.glr-num input { flex: 1 1 140px; min-width: 0; max-width: 260px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--ink-12); background: var(--white); color: var(--ink); font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
 .glr-num input[aria-invalid="true"], .glr-gate input[aria-invalid="true"] { border-color: var(--orange-deep); }
-.glr-pre, .glr-post { font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 700; color: var(--bone-mute); }
+.glr-pre, .glr-post { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 1rem; font-weight: 700; color: var(--bone-mute); }
 .glr-units { display: inline-flex; border: 1px solid var(--ink-12); border-radius: var(--r-pill); background: var(--white); padding: 4px; }
-.glr-unit { min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink); font-family: 'Manrope', sans-serif; font-size: .98rem; font-weight: 700; cursor: pointer; }
+.glr-unit { min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink); font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .98rem; font-weight: 700; cursor: pointer; }
 .glr-unit.on { background: var(--black); color: var(--white); }
-.glr-echo { min-height: 1.5em; font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 10px; }
-.glr-err { font-family: 'Manrope', sans-serif; font-size: .92rem; font-weight: 700; line-height: 1.45; color: var(--orange-deep); margin-top: 8px; }
+.glr-echo { min-height: 1.5em; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 10px; }
+.glr-err { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .92rem; font-weight: 700; line-height: 1.45; color: var(--orange-deep); margin-top: 8px; }
 .glr-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 24px; }
 .glr-start .glr-go { margin-top: 0; }
 .glr .btn.is-busy { opacity: .6; pointer-events: none; }
 .glr-res { background: var(--black); color: var(--white); border-radius: var(--r-card); padding: 34px; }
-.glr-headline { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: var(--white); max-width: 34ch; margin-top: 16px; }
+.glr-headline { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; color: var(--white); max-width: 34ch; margin-top: 16px; }
 /* the same line as the PDF cover: Your biggest leak: <leak 1 title>. */
-.glr-biggest { font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.5; color: var(--orange); margin-top: 10px; }
+.glr-biggest { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.5; color: var(--orange); margin-top: 10px; }
 .glr-leak { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); }
-.glr-leak-k { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--paper-60); margin-bottom: 8px; }
+.glr-leak-k { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 700; color: var(--paper-60); margin-bottom: 8px; }
 .glr-leak-t { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--white); margin-bottom: 18px; }
-.glr-dl dt { font-family: 'Manrope', sans-serif; font-size: .85rem; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+.glr-dl dt { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
 .glr-dl dd { font-size: 1.02rem; line-height: 1.6; color: var(--white); margin-bottom: 16px; }
 .glr-dl dd:last-child { margin-bottom: 0; }
 .glr-assume { display: block; font-size: .88rem; line-height: 1.55; color: var(--paper-60); margin-top: 6px; }
@@ -418,9 +419,9 @@
 .glr-locked { position: relative; margin-top: 28px; }
 .glr-locks { display: grid; gap: 12px; filter: blur(7px); opacity: .7; user-select: none; -webkit-user-select: none; pointer-events: none; }
 .glr-lock { border: 1px solid var(--paper-12); border-radius: 16px; padding: 20px 22px; }
-.glr-lock-t { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--white); margin-bottom: 8px; }
+.glr-lock-t { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.25; color: var(--white); margin-bottom: 8px; }
 .glr-lock-d { font-size: .95rem; line-height: 1.55; color: var(--paper-60); }
-.glr-teaser { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; border-radius: 16px; background: rgba(6,6,6,.58); font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.34; color: var(--white); text-wrap: balance; }
+.glr-teaser { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; border-radius: 16px; background: rgba(6,6,6,.58); font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.34; color: var(--white); text-wrap: balance; }
 .glr-gate { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; position: relative; }
 .glr-wide { grid-column: 1 / -1; }
 /* "How did you find me?": a full row, half a row once the AI question sits next to it */
@@ -461,9 +462,9 @@
 .strip { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px 80px; align-items: center; }
 .strip-h { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); text-wrap: balance; }
 .strip-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 36px; }
-.strip-links a { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange-text); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: color .2s; }
+.strip-links a { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange-text); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: color .2s; }
 .strip-links a:hover { color: var(--orange-text); }
-.strip-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-family: 'Manrope', sans-serif; font-size: .92rem; font-weight: 700; color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.strip-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .92rem; font-weight: 700; color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
 .strip-more:hover { color: var(--orange-deep); }
 @media (max-width: 900px) {
   .sec-strip > .sec-inner { padding-top: 64px; padding-bottom: 64px; }
