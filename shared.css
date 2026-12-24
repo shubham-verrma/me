@@ -72,6 +72,7 @@ body {
 a { text-decoration: none; color: inherit; }
 img { max-width: 100%; }
 p { max-width: 68ch; }
+p, li { text-wrap: pretty; }      /* no single word left alone on the last line */
 em { font-style: normal; }
 h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; }
 h1 em, h2 em, h3 em, h4 em { font-style: normal; color: var(--orange); }
@@ -968,8 +969,10 @@ html.pin-mode .num-wrap { overflow: hidden; }
   font-size: 4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
   color: var(--orange); margin-bottom: 14px;
 }
+.pstep h3, .case-row h3, .pg-faq-item h3 { text-wrap: balance; }
 .pstep h3, .pstep h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
 .pstep p { font-size: .92rem; color: var(--ink-60); line-height: 1.7; }
+.sec-bone .pstep-n { color: var(--acc); }      /* the plain orange is 2.6:1 on bone; this is the shade its headings use there */
 @media (max-width: 900px) { .proc-steps { grid-template-columns: 1fr 1fr; gap: 40px 28px; } }
 @media (max-width: 560px) { .proc-steps { grid-template-columns: 1fr; } }
 
