@@ -6,7 +6,7 @@ title: "Check if ChatGPT recommends your business | Shubham Verma"
 description: "Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up."
 primary_query: how to check if chatgpt recommends my business
 h1: "Is your business being *recommended by AI*?"
-card_title: "AI answer tracker"
+card_title: "Is your business recommended by AI?"
 cover_title: "Is your business *recommended by AI*?"
 crumb: AI answer tracker
 page_name: "the AI answer tracker"
