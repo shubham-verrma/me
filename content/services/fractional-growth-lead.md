@@ -149,4 +149,6 @@ I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspo
 
 I work part time, as the one lead for growth.
 
+The difference in one line: this service owns the number, and [building your marketing team](/services/build-marketing-team/) leaves a team behind.
+
 [[faq]]
