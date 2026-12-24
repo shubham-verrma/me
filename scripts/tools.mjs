@@ -204,6 +204,70 @@ ${names.map(([k, t]) => `              <tr><th scope="row">${t}</th><td id="clp-
 `);
 }
 
+/* ── LT1 student acquisition cost ── */
+{
+  const slug = 'student-acquisition-cost-calculator', T = require(at('js', slug + '.js')), d = T.DEFAULTS, r = T.calc(d), s = T.show(r);
+  const top = k => s.drop === k ? ' class="calc-top"' : '', big = Math.max(s.perStudent.length, s.profit.length) >= 9 ? ' calc-len-m' : '';
+  out(slug, `    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-example" id="sac-example">${EXAMPLE}</p>
+      <form class="tool-panel calc-panel" id="sac-form" novalidate>
+        <div class="calc-wide">
+          <div class="tool-field">
+            <label for="sac-currency">Currency</label>
+            <select id="sac-currency" name="sac-currency" aria-describedby="sac-currency-hint">${Object.entries(T.CUR).map(([k, v]) => `<option value="${k}">${v[1]}</option>`).join('')}</select>
+            <p class="calc-hint" id="sac-currency-hint">Changes the symbol only. Amounts are not converted</p>
+          </div>
+        </div>
+        <div class="calc-group" role="group" aria-labelledby="sac-g1">
+          <h3 class="calc-group-h" id="sac-g1">This term</h3>
+${pad(field('sac-spend', 'Spent on marketing', d.spend, 'step="1"', 'Ads, agency, content and paid staff time'), 10)}
+${pad(field('sac-enq', 'Enquiries', d.enquiries, 'step="1"'), 10)}
+${pad(field('sac-trials', 'Trials or demo classes taken', d.trials, 'step="1"'), 10)}
+${pad(field('sac-marketing', 'New students from marketing', d.marketing, 'step="1"'), 10)}
+${pad(field('sac-referrals', 'New students from referrals', d.referrals, 'step="1"', 'Sent by a student, a parent or a teacher'), 10)}
+        </div>
+        <div class="calc-group" role="group" aria-labelledby="sac-g2">
+          <h3 class="calc-group-h" id="sac-g2">One student</h3>
+${pad(field('sac-fee', 'Fee per term', d.fee, 'step="1"'), 10)}
+${pad(field('sac-terms', 'Terms a student stays', d.terms, 'step="0.5"', 'An average. A guess is fine to start'), 10)}
+${pad(field('sac-keep', 'Share of the fee left after teaching costs (%)', d.keepPct, 'max="100" step="1"', 'After paying teachers and for material'), 10)}
+        </div>
+        <div class="tool-result" id="sac-result" role="region" aria-label="Result">
+          <div class="calc-heads">
+            <div>
+              <p class="calc-head-k">Cost per student from marketing</p>
+              <p class="tool-result-n${big}" id="sac-out-student" data-count>${s.perStudent}</p>
+              <p class="tool-result-l">what you spend to win one</p>
+            </div>
+            <div>
+              <p class="calc-head-k">Left from one student</p>
+              <p class="tool-result-n${big}" id="sac-out-profit" data-count>${s.profit}</p>
+              <p class="tool-result-l">over their stay, before marketing</p>
+            </div>
+          </div>
+          <p class="calc-verdict" id="sac-verdict" aria-live="polite">${esc(T.verdict(r, true))}</p>
+          <table class="calc-table sac-table">
+            <caption>The rest of the picture</caption>
+            <thead><tr><th scope="col">What</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cost per enquiry</th><td id="sac-out-enquiry">${s.perEnquiry}</td></tr>
+              <tr><th scope="row">Cost across all new students, referrals too</th><td id="sac-out-all">${s.perAll}</td></tr>
+              <tr><th scope="row">Time to earn the cost back</th><td id="sac-out-payback">${s.payback}</td></tr>
+              <tr><th scope="row">Enquiries that took a trial</th><td id="sac-out-trial"${top('trial')}>${s.trial}</td></tr>
+              <tr><th scope="row">Trials that joined</th><td id="sac-out-join"${top('join')}>${s.join}</td></tr>
+            </tbody>
+          </table>
+          <p class="calc-assumes">The biggest drop is in orange. Nothing you type leaves this page unless you send it.</p>
+          <div class="btn-row">
+            ${shareBtn('sac-share', T.message(r, `${SITE}/tools/${slug}/`))}
+          </div>
+        </div>
+      </form>
+    </div>
+`);
+}
+
 /* ── LT3 AI answer tracker ── */
 {
   const slug = 'ai-answer-tracker', T = require(at('js', slug + '.js')), none = [], r = T.tally(none), q = T.questions({});
