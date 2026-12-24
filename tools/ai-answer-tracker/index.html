@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* Ignore me switch: ?me=1 sets sv_internal=1 in this browser, ?me=0 clears it. While it is set, GA4 and Clarity never load here. */(function(){var on=false,m=/[?&]me=([01])(?:&|$)/.exec(location.search);if(m)on=m[1]==='1';try{if(m){if(on)localStorage.setItem('sv_internal','1');else localStorage.removeItem('sv_internal');}else on=localStorage.getItem('sv_internal')==='1';}catch(e){}window.svInternal=on;if(on&&window.console)console.log('[Tracking off: internal visitor]');})();</script>
+<script>/* GA4: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l||window.svInternal)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
+<script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up."/>
+  <meta name="author" content="Shubham Verma"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
+  <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
+  <title>Check if ChatGPT recommends your business | Shubham Verma</title>
+  <link rel="canonical" href="https://shubhamverma.in/tools/ai-answer-tracker/"/>
+  <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="apple-touch-icon" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/shared.css"/>
+  <link rel="stylesheet" href="/pages.css"/>
+  <meta property="og:title" content="Check if ChatGPT recommends your business | Shubham Verma"/>
+  <meta property="og:description" content="Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up."/>
+  <meta property="og:image" content="https://shubhamverma.in/assets/covers/tools-ai-answer-tracker.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Is your business recommended by AI?"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://shubhamverma.in/tools/ai-answer-tracker/"/>
+  <meta property="og:site_name" content="Shubham Verma"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Check if ChatGPT recommends your business | Shubham Verma"/>
+  <meta name="twitter:description" content="Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up."/>
+  <meta name="twitter:image" content="https://shubhamverma.in/assets/covers/tools-ai-answer-tracker.png"/>
+  <meta name="twitter:image:alt" content="Is your business recommended by AI?"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://shubhamverma.in/tools/ai-answer-tracker/#app",
+      "name": "Is your business being recommended by AI?",
+      "url": "https://shubhamverma.in/tools/ai-answer-tracker/",
+      "description": "Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-IN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://shubhamverma.in/tools/ai-answer-tracker/#main",
+      "url": "https://shubhamverma.in/tools/ai-answer-tracker/",
+      "name": "Is your business being recommended by AI?",
+      "description": "Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up.",
+      "isPartOf": {
+        "@id": "https://shubhamverma.in/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shubhamverma.in/tools/ai-answer-tracker/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shubhamverma.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free tools",
+          "item": "https://shubhamverma.in/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI answer tracker",
+          "item": "https://shubhamverma.in/tools/ai-answer-tracker/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-tool="ai-answer-tracker" data-page-name="the AI answer tracker" data-lane="both">
+
+<div id="mob-overlay">
+  <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
+  <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
+  <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
+  <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
+  <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
+  <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
+  <span class="mob-email">shubh.ve@gmail.com</span>
+  <a class="mob-email" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20the%20AI%20answer%20tracker.%20My%20business%20is%20" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp me</a>
+  <a class="mob-cta" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20the%20AI%20answer%20tracker.%20My%20business%20is%20" target="_blank" rel="noopener" onclick="closeMob()">WhatsApp me</a>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="/"><img src="/website logo/logo_stacked_transparent.png" alt="Shubham Verma" decoding="async" width="700" height="320"/></a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#journey">Journey</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/seo-and-ai-search/">SEO and AI search</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="/services/startup-go-to-market/" data-who="founder">Startup go to market</a>
+            <a href="/services/fractional-growth-lead/" data-who="founder">Fractional growth lead</a>
+            <a href="/services/education-growth-consultant/" data-who="founder">Education growth</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/resources/">Resources</a></li>
+  </ul>
+  <a class="nav-btn" href="#cta-sec">Let's Talk</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+<!-- ── PAGE HERO (black, short) ───────────────────── -->
+<section class="pg-hero sec-black" data-nav="dark">
+  <div class="pg-hero-inner">
+    <div class="crumbs" role="navigation" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/tools/">Free tools</a></li>
+        <li><span aria-current="page">AI answer tracker</span></li>
+      </ol>
+    </div>
+    <p class="pg-eyebrow">Free tool</p>
+    <h1 class="pg-h1">Is your business being <em>recommended by AI</em>?</h1>
+    <p class="pg-answer">To check if ChatGPT recommends your business, ask it what a buyer would ask, in a fresh chat, without your name in the question. This free tool writes 12 such questions, gives you a box to mark for each of four assistants, and shows the share of answers that named you. No sign up.</p>
+  </div>
+</section>
+
+<section class="sec sec-white" data-nav="light">
+  <div class="sec-inner">
+    <div class="calc rv" data-clarity-mask="true">
+          <h2 class="pg-h2 calc-title" id="tracker">Get your <em>12 questions</em></h2>
+          <p class="calc-note">This page does not ask the assistants for you. It writes the questions, you ask them, and it keeps the count.</p>
+          <form class="tool-panel calc-panel" id="aat-form" novalidate>
+            <div class="tool-field">
+              <label for="aat-name">Your business name</label>
+              <input id="aat-name" name="aat-name" type="text" maxlength="60" autocomplete="off" placeholder="Your company" aria-describedby="aat-name-hint"/>
+              <p class="calc-hint" id="aat-name-hint">Left out of every question, so the answer is a fair test</p>
+            </div>
+            <div class="tool-field">
+              <label for="aat-type">Type of business</label>
+              <select id="aat-type" name="aat-type"><option value="manufacturers">Manufacturer</option><option value="suppliers">Supplier or trader</option><option value="companies">Service company</option><option value="agencies">Agency</option><option value="consultants">Consultant</option><option value="shops">Shop</option><option value="clinics">Clinic</option><option value="institutes">School or coaching institute</option><option value="apps">App or software</option></select>
+            </div>
+            <div class="tool-field">
+              <label for="aat-sell">What you sell</label>
+              <input id="aat-sell" name="aat-sell" type="text" maxlength="60" autocomplete="off" placeholder="ready mix concrete" aria-describedby="aat-sell-hint"/>
+              <p class="calc-hint" id="aat-sell-hint">Say it the way a buyer would</p>
+            </div>
+            <div class="tool-field">
+              <label for="aat-city">City</label>
+              <input id="aat-city" name="aat-city" type="text" maxlength="60" autocomplete="off" placeholder="Gurugram" aria-describedby="aat-city-hint"/>
+              <p class="calc-hint" id="aat-city-hint">Or the country, if you sell everywhere</p>
+            </div>
+            <div class="calc-wide">
+              <div class="tool-field">
+                <label for="aat-buyers">Who buys it</label>
+                <input id="aat-buyers" name="aat-buyers" type="text" maxlength="60" autocomplete="off" placeholder="builders" aria-describedby="aat-buyers-hint"/>
+                <p class="calc-hint" id="aat-buyers-hint">More than one of them: builders, dentists, parents</p>
+              </div>
+            </div>
+            <div class="calc-wide aat-how">
+              <h3 class="calc-group-h">Ask, then mark</h3>
+              <p class="calc-example" id="aat-example">Example questions. Fill in the boxes and they change to yours.</p>
+              <ol class="aat-rules">
+                <li>Open a fresh chat for each question, with memory off if you can.</li>
+                <li id="aat-look">Look for your business name in each answer.</li>
+                <li>Tap the box once if you were named, twice if you were not.</li>
+              </ol>
+              <div class="btn-row"><button type="button" class="btn btn-out" id="aat-copy-q"><span class="btn-label">Copy all 12 questions</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+            </div>
+            <ol class="calc-wide aat-list">
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">1</span><p id="aat-q-1">Which are the best ready mix concrete manufacturers in Gurugram?</p><button type="button" class="aat-copy" data-aat-copy="1" aria-label="Copy question 1">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 1: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">2</span><p id="aat-q-2">Can you suggest three reliable ready mix concrete manufacturers near Gurugram?</p><button type="button" class="aat-copy" data-aat-copy="2" aria-label="Copy question 2">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 2: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">3</span><p id="aat-q-3">Who should builders in Gurugram contact for ready mix concrete?</p><button type="button" class="aat-copy" data-aat-copy="3" aria-label="Copy question 3">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 3: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">4</span><p id="aat-q-4">I need ready mix concrete in Gurugram. Who should I call first?</p><button type="button" class="aat-copy" data-aat-copy="4" aria-label="Copy question 4">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 4: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">5</span><p id="aat-q-5">Which ready mix concrete manufacturers in Gurugram have good reviews?</p><button type="button" class="aat-copy" data-aat-copy="5" aria-label="Copy question 5">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 5: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">6</span><p id="aat-q-6">Which ready mix concrete manufacturers work mainly with builders?</p><button type="button" class="aat-copy" data-aat-copy="6" aria-label="Copy question 6">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 6: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">7</span><p id="aat-q-7">Compare the top ready mix concrete manufacturers in Gurugram for builders.</p><button type="button" class="aat-copy" data-aat-copy="7" aria-label="Copy question 7">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 7: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">8</span><p id="aat-q-8">Which ready mix concrete manufacturers in Gurugram are good for someone buying for the first time?</p><button type="button" class="aat-copy" data-aat-copy="8" aria-label="Copy question 8">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 8: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">9</span><p id="aat-q-9">Which ready mix concrete manufacturers in Gurugram reply fast to a new enquiry?</p><button type="button" class="aat-copy" data-aat-copy="9" aria-label="Copy question 9">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 9: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">10</span><p id="aat-q-10">Which lesser known ready mix concrete manufacturers in Gurugram are worth a look?</p><button type="button" class="aat-copy" data-aat-copy="10" aria-label="Copy question 10">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 10: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">11</span><p id="aat-q-11">I am not happy with where I get ready mix concrete in Gurugram. Who else should I try?</p><button type="button" class="aat-copy" data-aat-copy="11" aria-label="Copy question 11">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 11: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+              <li class="aat-row">
+                <div class="aat-q"><span class="aat-n" aria-hidden="true">12</span><p id="aat-q-12">Make a short list of ready mix concrete manufacturers in Gurugram, with a reason for each.</p><button type="button" class="aat-copy" data-aat-copy="12" aria-label="Copy question 12">Copy</button></div>
+                <div class="aat-cells" role="group" aria-label="Question 12: who named you">
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+                  <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+                </div>
+              </li>
+            </ol>
+            <div class="calc-wide tool-field">
+              <label for="aat-others">Who was named instead of you?</label>
+              <textarea id="aat-others" name="aat-others" rows="4" maxlength="1000" aria-describedby="aat-others-hint"></textarea>
+              <p class="calc-hint" id="aat-others-hint">One name on each line</p>
+            </div>
+            <div class="tool-result" id="aat-result" role="region" aria-label="Result">
+              <p class="calc-head-k">Answers that named you</p>
+              <p class="tool-result-n calc-words" id="aat-out-share">Test at least one</p>
+              <p class="calc-verdict" id="aat-verdict" aria-live="polite">Ask one of the questions in a fresh chat, then tap the box under it to say if you were named.</p>
+              <p class="calc-keep" id="aat-gaps" hidden></p>
+              <table class="calc-table aat-table">
+                <caption>By assistant</caption>
+                <thead><tr><th scope="col">Assistant</th><th scope="col">Named</th><th scope="col">Tested</th><th scope="col">Share</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">ChatGPT</th><td id="aat-r-0-n">0</td><td id="aat-r-0-t">0</td><td id="aat-r-0-s">Not tested</td></tr>
+                  <tr><th scope="row">Perplexity</th><td id="aat-r-1-n">0</td><td id="aat-r-1-t">0</td><td id="aat-r-1-s">Not tested</td></tr>
+                  <tr><th scope="row">Gemini</th><td id="aat-r-2-n">0</td><td id="aat-r-2-t">0</td><td id="aat-r-2-s">Not tested</td></tr>
+                  <tr><th scope="row">Google AI</th><td id="aat-r-3-n">0</td><td id="aat-r-3-t">0</td><td id="aat-r-3-s">Not tested</td></tr>
+                </tbody>
+              </table>
+              <div class="btn-row">
+                <a class="btn btn-dk" id="aat-share" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20is%20my%20result%20from%20the%20AI%20answer%20tracker.%0A%0AAI%20answer%20check.%0A%0AOverall%3A%20nothing%20tested%20yet.%0AChatGPT%3A%20not%20tested.%0APerplexity%3A%20not%20tested.%0AGemini%3A%20not%20tested.%0AGoogle%20AI%3A%20not%20tested.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Fai-answer-tracker%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+              </div>
+            </div>
+            <div class="calc-wide">
+              <div class="calc-actions">
+                <button type="button" class="btn btn-out" id="aat-copy-r"><span class="btn-label">Copy the result</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+                <button type="button" class="btn btn-out" id="aat-print"><span class="btn-label">Print it</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+                <button type="button" class="btn btn-out" id="aat-clear"><span class="btn-label">Clear everything</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+              </div>
+              <p class="calc-actions-note">Your answers stay in this browser, on this device. I cannot see them. Clear everything removes them.</p>
+              <p class="calc-actions-note" id="aat-note" role="status"></p>
+            </div>
+          </form>
+        </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="how-the-count-works">How the <em>count</em> works</h2>
+      </div>
+      <div class="story-body md rv">
+        <ul>
+        <li><strong>Named.</strong> Your business is in the answer, anywhere. Being third on the list still counts.</li>
+        <li><strong>Not named.</strong> You read the full answer and you are not in it.</li>
+        <li><strong>Not tested.</strong> You have not asked yet. These boxes are left out of the sum.</li>
+        </ul>
+        <p>Your share is the number of answers that named you, divided by the answers you tested. If you test 24 boxes and 6 name you, that is 25%.</p>
+        <p>An empty box is never counted as a no. A score of 0% means you asked and were not there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="what-to-do-with-the-result">What to do with the <em>result</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <div class="table-wrap"><table>
+        <thead>
+        <tr>
+        <th>What you see</th>
+        <th>What it often means</th>
+        <th>First thing to do</th>
+        </tr>
+        </thead>
+        <tbody><tr>
+        <td>Nobody names you</td>
+        <td>The assistants cannot read your site, or nobody else mentions you</td>
+        <td>Check that your site allows their search crawlers, then your listings</td>
+        </tr>
+        <tr>
+        <td>One assistant names you, others do not</td>
+        <td>They read different sources</td>
+        <td>Open the pages linked in the answers that left you out</td>
+        </tr>
+        <tr>
+        <td>Named for some questions only</td>
+        <td>You have no page that answers the others</td>
+        <td>Write one page for the question that matters most</td>
+        </tr>
+        <tr>
+        <td>Named with wrong facts</td>
+        <td>Old or clashing details about you online</td>
+        <td>Fix the details at the source, starting with your own site</td>
+        </tr>
+        </tbody></table></div>
+        <p>&quot;Often&quot; is the honest word here. The assistants do not explain why they pick a name.</p>
+        <p>OpenAI does say what it takes to be in the running. To be eligible for ChatGPT search, <a href="https://help.openai.com/en/articles/9237897-chatgpt-search" target="_blank" rel="noopener">a site should allow its crawler, OAI-SearchBot</a>, and even then placement is not guaranteed. Perplexity recommends <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">allowing PerplexityBot</a>. I read both pages on 25 December 2026. Ask whoever runs your website to check the file called robots.txt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="what-it-cannot-tell-you">What it <em>cannot tell you</em></h2>
+      </div>
+      <div class="story-body md rv">
+        <ul>
+        <li><strong>Why you were left out.</strong> You can only compare yourself with who was named.</li>
+        <li><strong>How many buyers ask.</strong> No assistant tells you how often a question comes up.</li>
+        <li><strong>What a buyer in another city sees.</strong> Answers can change with place, account and day.</li>
+        </ul>
+        <p>So read it as a check on where you stand, not as a rank.</p>
+        <p>If you want help with what comes after the check, see <a href="/services/seo-and-ai-search/">SEO and AI search</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+    <div class="story-grid pg-split">
+      <div>
+        <h2 class="pg-h2 rv" id="faq">Questions owners <em>ask</em></h2>
+      </div>
+      <div class="pg-faq">
+        <div class="pg-faq-item rv">
+          <h3>Does this tool ask ChatGPT for me?</h3>
+          <div class="md"><p>No. It writes the questions and keeps the count. You ask them yourself, so you see the full answer: what was said about you, which pages were linked, and who else was named. That is worth more than a score.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>Why is my business name left out of the questions?</h3>
+          <div class="md"><p>Because a buyer who does not know you will not type your name. If you ask &quot;is my company good?&quot;, the assistant will talk about your company. That tells you nothing about whether a stranger would hear of you.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>Why do I need a fresh chat every time?</h3>
+          <div class="md"><p>The assistant can use what you said earlier in the same chat, and some remember past chats. If you have talked about your business before, the answer may lean towards you. A fresh chat, with memory off, is closer to what a stranger sees.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>How often should I check?</h3>
+          <div class="md"><p>Once a month, with the same questions. Answers change from day to day, even for the same words, so one check is only a snapshot. Look at the direction over three or four months.</p></div>
+        </div>
+        <div class="pg-faq-item rv">
+          <h3>What if no assistant names me?</h3>
+          <div class="md"><p>That is common, and it is a starting point. Read who was named and open the pages that were linked. Then check three things on your side: can your site be read, does it answer the question, and does anyone else on the web mention you.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec sec-white sec-join" data-nav="light">
+  <div class="sec-inner">
+        <div class="author-box rv">
+          <img class="author-photo" src="/journey/shubham-verma.webp" alt="Shubham Verma" width="72" height="72" loading="lazy" decoding="async"/>
+          <div>
+            <div class="author-label">Written by</div>
+            <div class="author-name">Shubham Verma</div>
+            <p class="author-bio">On the founding team at GAPS, where I lead the Digital Growth and AI panel. I build GTM, lead generation and AI systems for Indian SMEs and founders.</p>
+            <div class="author-links">
+              <a href="/about/">About Shubham</a>
+              <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p class="author-updated">Last updated <time datetime="2026-12-25">25 Dec 2026</time></p>
+          </div>
+        </div>
+  </div>
+</section>
+
+
+<section class="sec sec-black clip-reveal" data-nav="dark">
+  <div class="sec-inner">
+    <h2 class="sec-h2 rv">Try another free <em>tool</em></h2>
+    <div class="list-grid">
+      <a class="list-card rv" href="/tools/startup-growth-leak-report/" aria-label="Startup Growth Leak Report" data-kind="Free tool">
+        <img class="list-cover" src="/assets/covers/tools-startup-growth-leak-report.webp" width="1200" height="630" alt="Startup Growth Leak Report" loading="lazy" decoding="async"/>
+        <p class="list-desc">Answer 15 quick questions and see where your startup leaks growth. A free score out of 100, your biggest leak, and a PDF report with a 30 day plan.</p>
+        <div class="list-go">Open the tool</div>
+      </a>
+      <a class="list-card rv" href="/tools/growth-leak-report/" aria-label="Free Growth Leak Report" data-kind="Free tool">
+        <img class="list-cover" src="/assets/covers/tools-growth-leak-report.webp" width="1200" height="630" alt="Free Growth Leak Report" loading="lazy" decoding="async"/>
+        <p class="list-desc">Answer 14 quick questions and see where your business leaks growth. A free score out of 100, your biggest leak, and a PDF report with a 30 day plan.</p>
+        <div class="list-go">Open the tool</div>
+      </a>
+      <a class="list-card rv" href="/services/seo-and-ai-search/" aria-label="SEO and AI search: get found on Google, ChatGPT and Perplexity" data-kind="Service">
+        <img class="list-cover" src="/assets/covers/services-seo-and-ai-search.webp" width="1200" height="630" alt="SEO and AI search: get found on Google, ChatGPT and Perplexity" loading="lazy" decoding="async"/>
+        <p class="list-desc">SEO and AEO consultant in India. I help SMEs and startups get found on Google, ChatGPT and Perplexity with real buyer questions, and count enquiries.</p>
+        <div class="list-go">See the service</div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="cta-sec" class="sec sec-orange clip-reveal" data-nav="light">
+  <div class="sec-inner">
+    <h2 class="cta-h2 rv d1">Ready to <span class="nb">stop planning</span><br/><em>and start building?</em></h2>
+    <p class="cta-sub rv d2">Taking select consulting engagements. If you are building something that actually matters and need someone who has done it before, let's talk.</p>
+    <form class="enquiry rv" onsubmit="return false;">
+      <input type="hidden" class="eq-source" value="https://shubhamverma.in/tools/ai-answer-tracker/"/>
+      <div class="eq-toggles">
+        <button type="button" class="eq-toggle on">I'm a founder</button>
+        <button type="button" class="eq-toggle">I'm an SME owner</button>
+      </div>
+      <div class="eq-grid">
+        <input class="eq-field eq-name" type="text" aria-label="Name" autocomplete="name" placeholder="Name"/>
+        <input class="eq-field eq-company" type="text" aria-label="Company" autocomplete="organization" placeholder="Company"/>
+        <select class="eq-field eq-need" aria-label="What do you need?" required>
+          <option value="" disabled>What do you need?</option>
+          <!-- build:need-options (made by npm run build, edits here are overwritten) -->
+          <optgroup label="For SMEs">
+            <option>B2B lead generation for manufacturers</option>
+            <option>Go to market strategy</option>
+            <option>Sales system setup</option>
+            <option>Fractional CMO</option>
+            <option>AI adoption</option>
+            <option selected>SEO and AI search</option>
+          </optgroup>
+          <optgroup label="For startups">
+            <option>Startup go to market strategy</option>
+            <option>Pricing and monetisation</option>
+            <option>Fractional head of growth</option>
+            <option>Pitch deck and investor story review</option>
+            <option>Consumer app launch</option>
+            <option>Education growth</option>
+          </optgroup>
+          <option>Something else</option>
+          <!-- /build:need-options -->
+        </select>
+        <select class="eq-field eq-budget" aria-label="Budget range" required>
+          <option value="" disabled selected>Budget range</option>
+          <option>Under ₹1L</option>
+          <option>₹1L to ₹3L</option>
+          <option>₹3L to ₹10L</option>
+          <option>₹10L+</option>
+          <option>Let's discuss</option>
+        </select>
+        <select class="eq-field eq-found" aria-label="How did you find me? (optional)">
+          <option value="" selected>How did you find me? (optional)</option>
+          <option>Google</option>
+          <option value="AI assistant">ChatGPT or another AI assistant</option>
+          <option>LinkedIn</option>
+          <option>Instagram</option>
+          <option>Someone referred me</option>
+          <option>Other</option>
+        </select>
+        <input class="eq-field eq-asked" type="text" maxlength="200" aria-label="What did you ask it? (optional)" placeholder="What did you ask it? (optional)" hidden/>
+        <textarea class="eq-field eq-area eq-msg" rows="4" aria-label="What are you building?" placeholder="What are you building?"></textarea>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="btn btn-tc eq-wa"><span class="btn-label">Send on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button type="button" class="btn btn-wht eq-mail"><span class="btn-label">Send by email</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
+    <div class="cta-row rv d3">
+      <a class="cta-email" href="mailto:shubh.ve@gmail.com?subject=Enquiry%3A%20AI%20answer%20tracker">shubh.ve@gmail.com</a>
+      <a class="cta-email" href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:#060606;font-weight:700">13k+</span></a>
+      <a class="cta-email" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20the%20AI%20answer%20tracker.%20My%20business%20is%20" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-logo">Shubham Verma</div>
+  <div class="f-links">
+    <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:var(--orange)">13k+</span></a>
+    <a href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20the%20AI%20answer%20tracker.%20My%20business%20is%20" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    <a href="https://gapsindia.com" target="_blank" rel="noopener">GAPS</a>
+  </div>
+  <!-- build:footer-resources (made by npm run build, edits here are overwritten) -->
+  <div class="f-res">
+    <span class="f-office-label">Resources</span>
+    <a href="/blog/">Guides</a>
+    <a href="/tools/">Free tools</a>
+    <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
+  </div>
+  <!-- /build:footer-resources -->
+  <div class="f-office">
+    <span class="f-office-label">Registered office</span>
+    <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Emaar+Palm+Square+Sector+66+Gurugram" target="_blank" rel="noopener">2nd Floor, Suite No: 5 02-007, Emar The Palm Square, Sector 66, Golf Course Road, Extension, Gurugram, Haryana, 122101</a></address>
+  </div>
+  <div>© 2026 Shubham Verma · <a class="f-privacy" href="/privacy/">Privacy</a></div>
+</footer>
+
+<div id="mob-cta-bar">
+  <a class="mcb-wa" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20the%20AI%20answer%20tracker.%20My%20business%20is%20" target="_blank" rel="noopener">WhatsApp me</a>
+  <a class="mcb-mail" href="mailto:shubh.ve@gmail.com?subject=Enquiry%3A%20AI%20answer%20tracker">Email</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/portfolio.js"></script>
+<script src="/js/ai-answer-tracker.js"></script>
+</body>
+</html>

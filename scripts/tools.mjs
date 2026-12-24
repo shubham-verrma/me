@@ -204,6 +204,82 @@ ${names.map(([k, t]) => `              <tr><th scope="row">${t}</th><td id="clp-
 `);
 }
 
+/* ── LT3 AI answer tracker ── */
+{
+  const slug = 'ai-answer-tracker', T = require(at('js', slug + '.js')), none = [], r = T.tally(none), q = T.questions({});
+  const text = (id, label, hint, ph) => `<div class="tool-field">
+  <label for="${id}">${label}</label>
+  <input id="${id}" name="${id}" type="text" maxlength="60" autocomplete="off" placeholder="${ph}" aria-describedby="${id}-hint"/>
+  <p class="calc-hint" id="${id}-hint">${hint}</p>
+</div>`;
+  const plain = (id, label, cls = 'btn-out') => `<button type="button" class="btn ${cls}" id="${id}"><span class="btn-label">${label}</span>${ARROW}</button>`;
+  out(slug, `    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="tracker">Get your <em>12 questions</em></h2>
+      <p class="calc-note">This page does not ask the assistants for you. It writes the questions, you ask them, and it keeps the count.</p>
+      <form class="tool-panel calc-panel" id="aat-form" novalidate>
+${pad(text('aat-name', 'Your business name', 'Left out of every question, so the answer is a fair test', 'Your company'), 8)}
+        <div class="tool-field">
+          <label for="aat-type">Type of business</label>
+          <select id="aat-type" name="aat-type">${T.TYPES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+        </div>
+${pad(text('aat-sell', 'What you sell', 'Say it the way a buyer would', 'ready mix concrete'), 8)}
+${pad(text('aat-city', 'City', 'Or the country, if you sell everywhere', 'Gurugram'), 8)}
+        <div class="calc-wide">
+${pad(text('aat-buyers', 'Who buys it', 'More than one of them: builders, dentists, parents', 'builders'), 10)}
+        </div>
+        <div class="calc-wide aat-how">
+          <h3 class="calc-group-h">Ask, then mark</h3>
+          <p class="calc-example" id="aat-example">Example questions. Fill in the boxes and they change to yours.</p>
+          <ol class="aat-rules">
+            <li>Open a fresh chat for each question, with memory off if you can.</li>
+            <li id="aat-look">Look for your business name in each answer.</li>
+            <li>Tap the box once if you were named, twice if you were not.</li>
+          </ol>
+          <div class="btn-row">${plain('aat-copy-q', 'Copy all 12 questions')}</div>
+        </div>
+        <ol class="calc-wide aat-list">
+${q.map((t, n) => `          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">${n + 1}</span><p id="aat-q-${n + 1}">${esc(t)}</p><button type="button" class="aat-copy" data-aat-copy="${n + 1}" aria-label="Copy question ${n + 1}">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question ${n + 1}: who named you">
+${T.ASSISTANTS.map(a => `              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">${a}</span> <span class="aat-cell-s">${T.STATES[0]}</span></button>`).join('\n')}
+            </div>
+          </li>`).join('\n')}
+        </ol>
+        <div class="calc-wide tool-field">
+          <label for="aat-others">Who was named instead of you?</label>
+          <textarea id="aat-others" name="aat-others" rows="4" maxlength="1000" aria-describedby="aat-others-hint"></textarea>
+          <p class="calc-hint" id="aat-others-hint">One name on each line</p>
+        </div>
+        <div class="tool-result" id="aat-result" role="region" aria-label="Result">
+          <p class="calc-head-k">Answers that named you</p>
+          <p class="tool-result-n calc-words" id="aat-out-share">${r.share}</p>
+          <p class="calc-verdict" id="aat-verdict" aria-live="polite">${T.verdict(r)}</p>
+          <p class="calc-keep" id="aat-gaps" hidden></p>
+          <table class="calc-table aat-table">
+            <caption>By assistant</caption>
+            <thead><tr><th scope="col">Assistant</th><th scope="col">Named</th><th scope="col">Tested</th><th scope="col">Share</th></tr></thead>
+            <tbody>
+${r.by.map((x, n) => `              <tr><th scope="row">${x.name}</th><td id="aat-r-${n}-n">${x.named}</td><td id="aat-r-${n}-t">${x.tested}</td><td id="aat-r-${n}-s">${x.share}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+          <div class="btn-row">
+            ${shareBtn('aat-share', T.message({}, none, '', `${SITE}/tools/${slug}/`))}
+          </div>
+        </div>
+        <div class="calc-wide">
+          <div class="calc-actions">
+            ${plain('aat-copy-r', 'Copy the result')}
+            ${plain('aat-print', 'Print it')}
+            ${plain('aat-clear', 'Clear everything')}
+          </div>
+          <p class="calc-actions-note">Your answers stay in this browser, on this device. I cannot see them. Clear everything removes them.</p>
+          <p class="calc-actions-note" id="aat-note" role="status"></p>
+        </div>
+      </form>
+    </div>
+`);
+}
+
 /* ── T03 AI readiness scorecard ── */
 {
   const slug = 'ai-readiness-scorecard', T = require(at('js', slug + '.js'));

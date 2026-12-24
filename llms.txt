@@ -50,6 +50,7 @@ Shubham Verma is a GTM and growth consultant. He cofounded Aural and worked on g
 - [Startup growth](https://shubhamverma.in/topics/startup-growth/): Guides on startup growth for Indian founders: winning back users, pricing and new revenue and first users with no ad budget. By Shubham Verma.
 
 ## Free tools
+- [AI answer tracker](https://shubhamverma.in/tools/ai-answer-tracker/): Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up.
 - [AI readiness scorecard for SME owners](https://shubhamverma.in/tools/ai-readiness-scorecard/): A free AI readiness checklist for SME owners in India. Tick 15 lines, get a score out of 100, your band and the first three uses to try. No sign up.
 - [One city launch planner](https://shubhamverma.in/tools/city-launch-planner/): Free city launch planner for two sided apps. See how many drivers, tutors or partners you need online, and signed up, before you launch in one area.
 - [How much revenue slow follow up is costing you](https://shubhamverma.in/tools/follow-up-leak-calculator/): Free lead follow up calculator. See the orders and revenue you lose each month and each year when enquiries wait more than an hour for a reply. In INR.

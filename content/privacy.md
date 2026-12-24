@@ -31,6 +31,8 @@ The contact form stores nothing. It has no database behind it. It writes a Whats
 
 The free tools store nothing either, with one exception: the Growth Leak Report for SME owners and the Startup Growth Leak Report for founders.
 
+The [AI answer tracker](/tools/ai-answer-tracker/) keeps what you typed and marked in your own browser, so you can come back to it. It is not sent to me or to anyone. "Clear everything" on that page removes it.
+
 ## What the Growth Leak Report *saves*
 
 Both reports work the same way. The report shows your score without asking who you are. Nothing is saved at that point. Your answers sit in your own browser and are gone when you close the tab.

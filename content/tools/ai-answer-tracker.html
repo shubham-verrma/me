@@ -1,0 +1,185 @@
+    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="tracker">Get your <em>12 questions</em></h2>
+      <p class="calc-note">This page does not ask the assistants for you. It writes the questions, you ask them, and it keeps the count.</p>
+      <form class="tool-panel calc-panel" id="aat-form" novalidate>
+        <div class="tool-field">
+          <label for="aat-name">Your business name</label>
+          <input id="aat-name" name="aat-name" type="text" maxlength="60" autocomplete="off" placeholder="Your company" aria-describedby="aat-name-hint"/>
+          <p class="calc-hint" id="aat-name-hint">Left out of every question, so the answer is a fair test</p>
+        </div>
+        <div class="tool-field">
+          <label for="aat-type">Type of business</label>
+          <select id="aat-type" name="aat-type"><option value="manufacturers">Manufacturer</option><option value="suppliers">Supplier or trader</option><option value="companies">Service company</option><option value="agencies">Agency</option><option value="consultants">Consultant</option><option value="shops">Shop</option><option value="clinics">Clinic</option><option value="institutes">School or coaching institute</option><option value="apps">App or software</option></select>
+        </div>
+        <div class="tool-field">
+          <label for="aat-sell">What you sell</label>
+          <input id="aat-sell" name="aat-sell" type="text" maxlength="60" autocomplete="off" placeholder="ready mix concrete" aria-describedby="aat-sell-hint"/>
+          <p class="calc-hint" id="aat-sell-hint">Say it the way a buyer would</p>
+        </div>
+        <div class="tool-field">
+          <label for="aat-city">City</label>
+          <input id="aat-city" name="aat-city" type="text" maxlength="60" autocomplete="off" placeholder="Gurugram" aria-describedby="aat-city-hint"/>
+          <p class="calc-hint" id="aat-city-hint">Or the country, if you sell everywhere</p>
+        </div>
+        <div class="calc-wide">
+          <div class="tool-field">
+            <label for="aat-buyers">Who buys it</label>
+            <input id="aat-buyers" name="aat-buyers" type="text" maxlength="60" autocomplete="off" placeholder="builders" aria-describedby="aat-buyers-hint"/>
+            <p class="calc-hint" id="aat-buyers-hint">More than one of them: builders, dentists, parents</p>
+          </div>
+        </div>
+        <div class="calc-wide aat-how">
+          <h3 class="calc-group-h">Ask, then mark</h3>
+          <p class="calc-example" id="aat-example">Example questions. Fill in the boxes and they change to yours.</p>
+          <ol class="aat-rules">
+            <li>Open a fresh chat for each question, with memory off if you can.</li>
+            <li id="aat-look">Look for your business name in each answer.</li>
+            <li>Tap the box once if you were named, twice if you were not.</li>
+          </ol>
+          <div class="btn-row"><button type="button" class="btn btn-out" id="aat-copy-q"><span class="btn-label">Copy all 12 questions</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+        </div>
+        <ol class="calc-wide aat-list">
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">1</span><p id="aat-q-1">Which are the best ready mix concrete manufacturers in Gurugram?</p><button type="button" class="aat-copy" data-aat-copy="1" aria-label="Copy question 1">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 1: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">2</span><p id="aat-q-2">Can you suggest three reliable ready mix concrete manufacturers near Gurugram?</p><button type="button" class="aat-copy" data-aat-copy="2" aria-label="Copy question 2">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 2: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">3</span><p id="aat-q-3">Who should builders in Gurugram contact for ready mix concrete?</p><button type="button" class="aat-copy" data-aat-copy="3" aria-label="Copy question 3">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 3: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">4</span><p id="aat-q-4">I need ready mix concrete in Gurugram. Who should I call first?</p><button type="button" class="aat-copy" data-aat-copy="4" aria-label="Copy question 4">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 4: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">5</span><p id="aat-q-5">Which ready mix concrete manufacturers in Gurugram have good reviews?</p><button type="button" class="aat-copy" data-aat-copy="5" aria-label="Copy question 5">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 5: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">6</span><p id="aat-q-6">Which ready mix concrete manufacturers work mainly with builders?</p><button type="button" class="aat-copy" data-aat-copy="6" aria-label="Copy question 6">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 6: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">7</span><p id="aat-q-7">Compare the top ready mix concrete manufacturers in Gurugram for builders.</p><button type="button" class="aat-copy" data-aat-copy="7" aria-label="Copy question 7">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 7: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">8</span><p id="aat-q-8">Which ready mix concrete manufacturers in Gurugram are good for someone buying for the first time?</p><button type="button" class="aat-copy" data-aat-copy="8" aria-label="Copy question 8">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 8: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">9</span><p id="aat-q-9">Which ready mix concrete manufacturers in Gurugram reply fast to a new enquiry?</p><button type="button" class="aat-copy" data-aat-copy="9" aria-label="Copy question 9">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 9: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">10</span><p id="aat-q-10">Which lesser known ready mix concrete manufacturers in Gurugram are worth a look?</p><button type="button" class="aat-copy" data-aat-copy="10" aria-label="Copy question 10">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 10: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">11</span><p id="aat-q-11">I am not happy with where I get ready mix concrete in Gurugram. Who else should I try?</p><button type="button" class="aat-copy" data-aat-copy="11" aria-label="Copy question 11">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 11: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+          <li class="aat-row">
+            <div class="aat-q"><span class="aat-n" aria-hidden="true">12</span><p id="aat-q-12">Make a short list of ready mix concrete manufacturers in Gurugram, with a reason for each.</p><button type="button" class="aat-copy" data-aat-copy="12" aria-label="Copy question 12">Copy</button></div>
+            <div class="aat-cells" role="group" aria-label="Question 12: who named you">
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">ChatGPT</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Perplexity</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Gemini</span> <span class="aat-cell-s">Not tested</span></button>
+              <button type="button" class="aat-cell" data-state="0"><span class="aat-cell-a">Google AI</span> <span class="aat-cell-s">Not tested</span></button>
+            </div>
+          </li>
+        </ol>
+        <div class="calc-wide tool-field">
+          <label for="aat-others">Who was named instead of you?</label>
+          <textarea id="aat-others" name="aat-others" rows="4" maxlength="1000" aria-describedby="aat-others-hint"></textarea>
+          <p class="calc-hint" id="aat-others-hint">One name on each line</p>
+        </div>
+        <div class="tool-result" id="aat-result" role="region" aria-label="Result">
+          <p class="calc-head-k">Answers that named you</p>
+          <p class="tool-result-n calc-words" id="aat-out-share">Test at least one</p>
+          <p class="calc-verdict" id="aat-verdict" aria-live="polite">Ask one of the questions in a fresh chat, then tap the box under it to say if you were named.</p>
+          <p class="calc-keep" id="aat-gaps" hidden></p>
+          <table class="calc-table aat-table">
+            <caption>By assistant</caption>
+            <thead><tr><th scope="col">Assistant</th><th scope="col">Named</th><th scope="col">Tested</th><th scope="col">Share</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ChatGPT</th><td id="aat-r-0-n">0</td><td id="aat-r-0-t">0</td><td id="aat-r-0-s">Not tested</td></tr>
+              <tr><th scope="row">Perplexity</th><td id="aat-r-1-n">0</td><td id="aat-r-1-t">0</td><td id="aat-r-1-s">Not tested</td></tr>
+              <tr><th scope="row">Gemini</th><td id="aat-r-2-n">0</td><td id="aat-r-2-t">0</td><td id="aat-r-2-s">Not tested</td></tr>
+              <tr><th scope="row">Google AI</th><td id="aat-r-3-n">0</td><td id="aat-r-3-t">0</td><td id="aat-r-3-s">Not tested</td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <a class="btn btn-dk" id="aat-share" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20is%20my%20result%20from%20the%20AI%20answer%20tracker.%0A%0AAI%20answer%20check.%0A%0AOverall%3A%20nothing%20tested%20yet.%0AChatGPT%3A%20not%20tested.%0APerplexity%3A%20not%20tested.%0AGemini%3A%20not%20tested.%0AGoogle%20AI%3A%20not%20tested.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Fai-answer-tracker%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+        <div class="calc-wide">
+          <div class="calc-actions">
+            <button type="button" class="btn btn-out" id="aat-copy-r"><span class="btn-label">Copy the result</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button type="button" class="btn btn-out" id="aat-print"><span class="btn-label">Print it</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button type="button" class="btn btn-out" id="aat-clear"><span class="btn-label">Clear everything</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+          <p class="calc-actions-note">Your answers stay in this browser, on this device. I cannot see them. Clear everything removes them.</p>
+          <p class="calc-actions-note" id="aat-note" role="status"></p>
+        </div>
+      </form>
+    </div>
