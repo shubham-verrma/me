@@ -31,11 +31,13 @@ The numbers are from Google Search Console, read on 24 December 2026. It is one 
 
 ## My numbers, *in one table*
 
-| 25 November to 22 December 2026 | Shown | Clicks | Average rank |
-|---|---|---|---|
-| The whole site | 893 | 10 | 10.4 |
-| One guide, on applying to Shark Tank India | 300 | 2 | 12.0 |
-| Everything else | 593 | 8 | Not worked out |
+| 25 November to 22 December 2026 | Shown | Clicks |
+|---|---|---|
+| The whole site | 893 | 10 |
+| One guide, on applying to Shark Tank India | 300 | 2 |
+| Everything else | 593 | 8 |
+
+The average rank was 10.4 for the whole site and 12.0 for that one guide.
 
 One guide took a third of all the views. It is a useful page, and I stand by it. But someone who wants to go on Shark Tank is rarely looking for a growth consultant that day.
 
@@ -139,4 +141,4 @@ If you want the pages people see to be about what you sell, that is the work I d
 ## Sources, checked on 25 December *2026*
 
 - Google Search Console for shubhamverma.in, read on 24 December 2026.
-- Google: [what impressions, position and clicks mean](https://support.google.com/webmasters/answer/7042828) [how titles in results are chosen](https://developers.google.com/search/docs/appearance/title-link), and [why some searches are left out of the report](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive).
+- Google: [what impressions, position and clicks mean](https://support.google.com/webmasters/answer/7042828), [how titles in results are chosen](https://developers.google.com/search/docs/appearance/title-link), and [why some searches are left out of the report](https://developers.google.com/search/blog/2022/10/performance-data-deep-dive).
