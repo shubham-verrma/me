@@ -28,7 +28,7 @@ proof:
     d: "Aural had 100 downloads on day one. The pitches did the rest."
   - n: "USD 10M"
     l: "more money sent in 4 months"
-    d: "Helped grow at Aspora, a money transfer app, as Growth and PLG Intern."
+    d: "Helped grow at Aspora, a money transfer app."
 pains_label: "Is this you?"
 pains:
   - The app works. We have a launch date and no launch plan.
