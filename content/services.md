@@ -40,7 +40,7 @@ proof:
 faq_title: "Questions owners *ask*"
 faq:
   - q: "What does a sales and marketing consultant do for an SME?"
-    a: "I work on five things with your own team: [B2B lead generation](/services/b2b-lead-generation-for-manufacturers/), [go to market](/services/go-to-market-strategy/) for a new product line or a new state, [sales system setup](/services/sales-system-setup/), [fractional CMO](/services/fractional-cmo/) work and [AI adoption](/services/ai-adoption-for-msme/). I embed and build. I do not advise from the sidelines."
+    a: "I work on six things with your own team: [B2B lead generation](/services/b2b-lead-generation-for-manufacturers/), [SEO and AI search](/services/seo-and-ai-search/), [go to market](/services/go-to-market-strategy/) for a new product line or a new state, [sales system setup](/services/sales-system-setup/), [fractional CMO](/services/fractional-cmo/) work and [AI adoption](/services/ai-adoption-for-msme/). I embed and build. I do not advise from the sidelines."
   - q: "Do you work on a retainer or a fixed project?"
     a: "Both. There are three ways to work with me: a monthly retainer with targets agreed at the start and a weekly review, a fixed sprint on one problem with a fixed end date, or a one off working session with your team on one topic, using your own data."
   - q: "Do you run the ads or make the calls?"
@@ -56,6 +56,13 @@ cover_theme: black
 [[list:services | For *SMEs* | lane:sme]]
 
 [[list:services | For *startups* | lane:startup]]
+
+## Not sure which one you *need*?
+
+Start with a free report. It scores each step of your growth and names the biggest leak. No sign up to see the score.
+
+- **You run an SME.** Take the [Growth Leak Report](/tools/growth-leak-report/). 14 questions.
+- **You are a founder.** Take the [Startup Growth Leak Report](/tools/startup-growth-leak-report/). 15 questions.
 
 ## Three ways to *work together*
 
