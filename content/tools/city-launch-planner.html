@@ -1,0 +1,63 @@
+    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-example" id="clp-example">Example values. Put in your own numbers for a real answer.</p>
+      <form class="tool-panel calc-panel" id="clp-form" novalidate>
+        <div class="tool-field">
+          <label for="clp-requests">Requests a day in the launch area</label>
+          <input id="clp-requests" name="clp-requests" type="number" inputmode="decimal" min="0" step="1" value="200" aria-describedby="clp-requests-hint"/>
+          <p class="calc-hint" id="clp-requests-hint">Rides, bookings, orders or sessions people ask for</p>
+        </div>
+        <div class="tool-field">
+          <label for="clp-busy">Share of them in the busiest hour (%)</label>
+          <input id="clp-busy" name="clp-busy" type="number" inputmode="decimal" min="0" max="100" step="1" value="15" aria-describedby="clp-busy-hint"/>
+          <p class="calc-hint" id="clp-busy-hint">If you have no data, start with the hour you expect to be fullest</p>
+        </div>
+        <div class="tool-field">
+          <label for="clp-jobs">Jobs one provider can finish in an hour</label>
+          <input id="clp-jobs" name="clp-jobs" type="number" inputmode="decimal" min="0" step="0.25" value="2" aria-describedby="clp-jobs-hint"/>
+          <p class="calc-hint" id="clp-jobs-hint">Count travel and waiting time too</p>
+        </div>
+        <div class="tool-field">
+          <label for="clp-accept">Share of offered jobs they accept (%)</label>
+          <input id="clp-accept" name="clp-accept" type="number" inputmode="decimal" min="0" max="100" step="1" value="75" aria-describedby="clp-accept-hint"/>
+          <p class="calc-hint" id="clp-accept-hint">Not every job you offer is taken</p>
+        </div>
+        <div class="calc-wide">
+          <div class="tool-field">
+            <label for="clp-online">Share of signed up providers online in that hour (%)</label>
+            <input id="clp-online" name="clp-online" type="number" inputmode="decimal" min="0" max="100" step="1" value="25" aria-describedby="clp-online-hint"/>
+            <p class="calc-hint" id="clp-online-hint">Most people who sign up are not online at the same time</p>
+          </div>
+        </div>
+        <div class="tool-result" id="clp-result" role="region" aria-label="Result">
+          <div class="calc-heads">
+            <div>
+              <p class="calc-head-k">Online in the busiest hour</p>
+              <p class="tool-result-n" id="clp-out-online" data-count>20</p>
+              <p class="tool-result-l">providers, ready to take a job</p>
+            </div>
+            <div>
+              <p class="calc-head-k">Signed up in this area</p>
+              <p class="tool-result-n" id="clp-out-signed" data-count>80</p>
+              <p class="tool-result-l">providers, before you invite users</p>
+            </div>
+          </div>
+          <table class="calc-table">
+            <caption>If one guess turns out worse</caption>
+            <thead><tr><th scope="col">Your guess</th><th scope="col">What changes</th><th scope="col">Sign up instead</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Requests a day</th><td id="clp-w-requests-c">200 becomes 220</td><td id="clp-w-requests">88</td></tr>
+              <tr><th scope="row">Share in the busiest hour</th><td id="clp-w-busyPct-c">15% becomes 25%</td><td id="clp-w-busyPct" class="calc-top">136</td></tr>
+              <tr><th scope="row">Jobs finished in an hour</th><td id="clp-w-jobs-c">2 becomes 1.5</td><td id="clp-w-jobs">108</td></tr>
+              <tr><th scope="row">Offered jobs accepted</th><td id="clp-w-acceptPct-c">75% becomes 65%</td><td id="clp-w-acceptPct">96</td></tr>
+              <tr><th scope="row">Signed up providers online</th><td id="clp-w-onlinePct-c">25% becomes 15%</td><td id="clp-w-onlinePct">134</td></tr>
+            </tbody>
+          </table>
+          <p class="calc-verdict" id="clp-verdict" aria-live="polite">With these example numbers, plan for 80 signed up in this area, so that 20 are online in the busiest hour. The guess to check first is &quot;share of requests in the busiest hour&quot;: if 15% turns out to be 25%, you need 136.</p>
+          <p class="calc-assumes">A planning estimate, not a forecast. The busiest hour has <span id="clp-out-busy">30</span> requests, and one provider online serves <span id="clp-out-each">1.5</span> of them.</p>
+          <div class="btn-row">
+            <a class="btn btn-dk" id="clp-share" data-tool-share href="https://wa.me/919591111111?text=Hi%20Shubham.%20Here%20are%20my%20numbers%20from%20the%20city%20launch%20planner.%0A%0ARequests%20a%20day%20in%20the%20area%3A%20200.%0AShare%20in%20the%20busiest%20hour%3A%2015%25.%0AJobs%20one%20provider%20finishes%20in%20an%20hour%3A%202.%0AOffered%20jobs%20accepted%3A%2075%25.%0ASigned%20up%20providers%20online%20then%3A%2025%25.%0A%0AResult%20(a%20planning%20estimate)%0ARequests%20in%20the%20busiest%20hour%3A%2030.%0AProviders%20online%3A%2020.%20Providers%20signed%20up%3A%2080.%0A%0ASource%3A%20https%3A%2F%2Fshubhamverma.in%2Ftools%2Fcity-launch-planner%2F" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+      </form>
+    </div>

@@ -157,6 +157,53 @@ ${row('Orders lost each year', 'ful-out-lost-y', s.lostOrdersYear)}
 `);
 }
 
+/* ── LT2 one city launch planner ── */
+{
+  const slug = 'city-launch-planner', T = require(at('js', slug + '.js')), d = T.DEFAULTS;
+  const r = T.calc(d), s = T.show(r);
+  const names = [['requests', 'Requests a day'], ['busyPct', 'Share in the busiest hour'], ['jobs', 'Jobs finished in an hour'], ['acceptPct', 'Offered jobs accepted'], ['onlinePct', 'Signed up providers online']];
+  out(slug, `    <div class="calc rv" data-clarity-mask="true">
+      <h2 class="pg-h2 calc-title" id="calculator">Put in your <em>numbers</em></h2>
+      <p class="calc-example" id="clp-example">${EXAMPLE}</p>
+      <form class="tool-panel calc-panel" id="clp-form" novalidate>
+${pad(field('clp-requests', 'Requests a day in the launch area', d.requests, 'step="1"', 'Rides, bookings, orders or sessions people ask for'), 8)}
+${pad(field('clp-busy', 'Share of them in the busiest hour (%)', d.busyPct, 'max="100" step="1"', 'If you have no data, start with the hour you expect to be fullest'), 8)}
+${pad(field('clp-jobs', 'Jobs one provider can finish in an hour', d.jobs, 'step="0.25"', 'Count travel and waiting time too'), 8)}
+${pad(field('clp-accept', 'Share of offered jobs they accept (%)', d.acceptPct, 'max="100" step="1"', 'Not every job you offer is taken'), 8)}
+        <div class="calc-wide">
+${pad(field('clp-online', 'Share of signed up providers online in that hour (%)', d.onlinePct, 'max="100" step="1"', 'Most people who sign up are not online at the same time'), 10)}
+        </div>
+        <div class="tool-result" id="clp-result" role="region" aria-label="Result">
+          <div class="calc-heads">
+            <div>
+              <p class="calc-head-k">Online in the busiest hour</p>
+              <p class="tool-result-n" id="clp-out-online" data-count>${s.online}</p>
+              <p class="tool-result-l">providers, ready to take a job</p>
+            </div>
+            <div>
+              <p class="calc-head-k">Signed up in this area</p>
+              <p class="tool-result-n" id="clp-out-signed" data-count>${s.signed}</p>
+              <p class="tool-result-l">providers, before you invite users</p>
+            </div>
+          </div>
+          <table class="calc-table">
+            <caption>If one guess turns out worse</caption>
+            <thead><tr><th scope="col">Your guess</th><th scope="col">What changes</th><th scope="col">Sign up instead</th></tr></thead>
+            <tbody>
+${names.map(([k, t]) => `              <tr><th scope="row">${t}</th><td id="clp-w-${k}-c">${s.worse[k].change}</td><td id="clp-w-${k}"${r.top.key === k ? ' class="calc-top"' : ''}>${s.worse[k].signed}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+          <p class="calc-verdict" id="clp-verdict" aria-live="polite">${esc(T.verdict(r, true))}</p>
+          <p class="calc-assumes">A planning estimate, not a forecast. The busiest hour has <span id="clp-out-busy">${s.busy}</span> requests, and one provider online serves <span id="clp-out-each">${s.each}</span> of them.</p>
+          <div class="btn-row">
+            ${shareBtn('clp-share', T.message(r, `${SITE}/tools/${slug}/`))}
+          </div>
+        </div>
+      </form>
+    </div>
+`);
+}
+
 /* ── T03 AI readiness scorecard ── */
 {
   const slug = 'ai-readiness-scorecard', T = require(at('js', slug + '.js'));

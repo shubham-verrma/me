@@ -220,6 +220,7 @@
 .calc-periods .calc-table td { width: 32%; }
 .calc-run { font-size: 1.08rem; font-weight: 700; line-height: 1.55; color: var(--white); max-width: none; padding-right: max(0px, calc(100% - 64ch)); margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--paper-12); }
 .calc-run-note { font-size: .9rem; line-height: 1.6; color: var(--paper-60); max-width: 68ch; margin-top: 8px; }
+.tool-result .calc-table td.calc-top { color: var(--orange); font-weight: 800; }
 .tool-result .calc-win, .tool-result .calc-table td.calc-win, .calc-gains strong { color: #4ADE80; font-weight: 800; }
 .calc-gains { margin-top: 32px; border: 1px solid var(--paper-12); border-radius: var(--r-card); padding: 26px 28px; }
 .calc-gains-h { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); margin-bottom: 16px; }
