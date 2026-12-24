@@ -1591,7 +1591,7 @@ outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmln
 /* feed.xml: posts and comparisons, newest first */
 if (hasFeed) {
   const rfc = iso => new Date(`${iso}T00:00:00+05:30`).toUTCString();
-  const items = posts.filter(isReal).slice(0, 30).map(p => `    <item>\n      <title>${esc(p.h1Plain)}</title>\n      <link>${p.canonical}</link>\n      <guid isPermaLink="true">${p.canonical}</guid>\n      <pubDate>${rfc(p.date || today())}</pubDate>\n      <description>${esc(p.description)}</description>\n    </item>`).join('\n');
+  const items = posts.filter(isReal).slice(0, 100).map(p => `    <item>\n      <title>${esc(p.h1Plain)}</title>\n      <link>${p.canonical}</link>\n      <guid isPermaLink="true">${p.canonical}</guid>\n      <pubDate>${rfc(p.date || today())}</pubDate>\n      <description>${esc(p.description)}</description>\n    </item>`).join('\n');
   outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Shubham Verma: guides</title>\n    <link>${SITE}/blog/</link>\n    <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n    <description>Guides on growth and go to market for Indian SMEs and startups.</description>\n    <language>en-IN</language>\n${items}\n  </channel>\n</rss>\n`);
 }
 

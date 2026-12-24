@@ -77,7 +77,7 @@ What I can say is smaller. I did no separate AI search work, and the AI number m
 Three things, and they matter more than the good news.
 
 - **Clicks.** 128 times shown and 2 clicks. If a client sent me that, I would not call it a win yet.
-- **The spread.** Over 28 days, about a third of all the times I was shown in Google Search came from one guide, on applying to Shark Tank India. It brought 2 clicks.
+- **The spread.** Over 28 days, about a third of all the times I was shown in Google Search came from one guide, on applying to Shark Tank India. It brought 2 clicks. That needs its own page, so I wrote [shown on Google but nobody clicks](/blog/shown-on-google-no-clicks/).
 - **Everything outside Google.** This report covers Google only. It tells me nothing about ChatGPT, Perplexity or Claude. Those have to be checked by hand, by asking the questions a buyer would ask.
 
 And the largest unknown: whether any of this brings customers. Being shown is step one of about five.
