@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* Ignore me switch: ?me=1 sets sv_internal=1 in this browser, ?me=0 clears it. While it is set, GA4 and Clarity never load here. */(function(){var on=false,m=/[?&]me=([01])(?:&|$)/.exec(location.search);if(m)on=m[1]==='1';try{if(m){if(on)localStorage.setItem('sv_internal','1');else localStorage.removeItem('sv_internal');}else on=localStorage.getItem('sv_internal')==='1';}catch(e){}window.svInternal=on;if(on&&window.console)console.log('[Tracking off: internal visitor]');})();</script>
+<script>/* GA4: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing is sent and events print in the console. */(function(){var l=/^(www\.)?shubhamverma\.in$/.test(location.hostname);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);if(!l&&arguments[0]==='event'&&window.console)console.log('[GA4 test]',arguments[1],JSON.stringify(arguments[2]||{}));};if(!l||window.svInternal)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CDJB3RHWWR';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-CDJB3RHWWR');})();</script>
+<script>/* Microsoft Clarity: loads only on shubhamverma.in, and never for an internal visitor. Anywhere else nothing loads and nothing is sent. */if(/^(www\.)?shubhamverma\.in$/.test(location.hostname)&&!window.svInternal){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zq0ptjt9yo");}</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="An AI search optimization case study on my own site: what I changed in December 2026, how often Google's AI features showed it, and what has not worked."/>
+  <meta name="author" content="Shubham Verma"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt"/>
+  <link rel="alternate" type="application/rss+xml" title="Shubham Verma: guides" href="/feed.xml"/>
+  <title>I rebuilt my site for AI search: results | Shubham Verma</title>
+  <link rel="canonical" href="https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/"/>
+  <link rel="icon" type="image/png" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="apple-touch-icon" href="/website logo/logo_monogram_dark.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/shared.css"/>
+  <link rel="stylesheet" href="/pages.css"/>
+  <meta property="og:title" content="I rebuilt my site for AI search: results | Shubham Verma"/>
+  <meta property="og:description" content="An AI search optimization case study on my own site: what I changed in December 2026, how often Google's AI features showed it, and what has not worked."/>
+  <meta property="og:image" content="https://shubhamverma.in/assets/covers/blog-rebuilt-my-site-for-ai-search.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="I rebuilt my own site for AI search. Here is what happened"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/"/>
+  <meta property="og:site_name" content="Shubham Verma"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="I rebuilt my site for AI search: results | Shubham Verma"/>
+  <meta name="twitter:description" content="An AI search optimization case study on my own site: what I changed in December 2026, how often Google's AI features showed it, and what has not worked."/>
+  <meta name="twitter:image" content="https://shubhamverma.in/assets/covers/blog-rebuilt-my-site-for-ai-search.png"/>
+  <meta name="twitter:image:alt" content="I rebuilt my own site for AI search. Here is what happened"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/#main",
+      "headline": "I rebuilt my own site for AI search. Here is what happened",
+      "description": "An AI search optimization case study on my own site: what I changed in December 2026, how often Google's AI features showed it, and what has not worked.",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "image": [
+        "https://shubhamverma.in/assets/covers/blog-rebuilt-my-site-for-ai-search-1x1.webp",
+        "https://shubhamverma.in/assets/covers/blog-rebuilt-my-site-for-ai-search-4x3.webp",
+        "https://shubhamverma.in/assets/covers/blog-rebuilt-my-site-for-ai-search-16x9.webp"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://shubhamverma.in/#person",
+        "name": "Shubham Verma",
+        "url": "https://shubhamverma.in/about/",
+        "image": "https://shubhamverma.in/journey/shubham-verma.jpg"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shubhamverma.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://shubhamverma.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Startup growth",
+          "item": "https://shubhamverma.in/topics/startup-growth/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "I rebuilt my site for AI search",
+          "item": "https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page-name="rebuilding a site for AI search" data-lane="startup">
+
+<div id="mob-overlay">
+  <button class="mob-close" onclick="closeMob()" aria-label="Close menu">&#x2715;</button>
+  <a class="mob-link" href="/#about"         onclick="closeMob()">About</a>
+  <a class="mob-link" href="/#journey"       onclick="closeMob()">Journey</a>
+  <a class="mob-link mob-has-sub" href="/services/"     onclick="closeMob()">Services</a>
+  <div class="mob-sub">
+    <a href="/services/#for-smes" data-who="sme" onclick="closeMob()">For SMEs</a>
+    <a href="/services/#for-startups" data-who="founder" onclick="closeMob()">For startups</a>
+  </div>
+  <a class="mob-link" href="/#work"          onclick="closeMob()">Work</a>
+  <a class="mob-link" href="/resources/"    onclick="closeMob()">Resources</a>
+  <a class="mob-link" href="#cta-sec"       onclick="closeMob()">Let's Talk</a>
+  <span class="mob-email">shubh.ve@gmail.com</span>
+  <a class="mob-email" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20rebuilding%20a%20site%20for%20AI%20search.%20I%20am%20building%20" target="_blank" rel="noopener" style="margin-top:8px;text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp me</a>
+  <a class="mob-cta" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20rebuilding%20a%20site%20for%20AI%20search.%20I%20am%20building%20" target="_blank" rel="noopener" onclick="closeMob()">WhatsApp me</a>
+</div>
+
+<nav id="nav">
+  <a class="nav-logo" href="/"><img src="/website logo/logo_stacked_transparent.png" alt="Shubham Verma" decoding="async" width="700" height="320"/></a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#journey">Journey</a></li>
+    <li class="nav-has-menu">
+      <a href="/services/">Services</a><button type="button" class="nav-caret" aria-expanded="false" aria-controls="nav-menu" aria-label="Show the list of services"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-panel">
+          <!-- build:nav-services (made by npm run build, edits here are overwritten) -->
+          <div class="nav-col">
+            <span class="nav-col-h">For SMEs</span>
+            <a href="/services/b2b-lead-generation-for-manufacturers/">B2B lead generation</a>
+            <a href="/services/sales-system-setup/">Sales system setup</a>
+            <a href="/services/seo-and-ai-search/">SEO and AI search</a>
+            <a class="nav-all" href="/services/#for-smes" data-who="sme">All SME services</a>
+          </div>
+          <div class="nav-col">
+            <span class="nav-col-h">For startups</span>
+            <a href="/services/startup-go-to-market/" data-who="founder">Startup go to market</a>
+            <a href="/services/fractional-growth-lead/" data-who="founder">Fractional growth lead</a>
+            <a href="/services/education-growth-consultant/" data-who="founder">Education growth</a>
+            <a class="nav-all" href="/services/#for-startups" data-who="founder">All startup services</a>
+          </div>
+          <!-- /build:nav-services -->
+        </div>
+      </div>
+    </li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/resources/">Resources</a></li>
+  </ul>
+  <a class="nav-btn" href="#cta-sec">Let's Talk</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+<!-- ── PAGE HERO (black, short) ───────────────────── -->
+<section class="pg-hero is-reading sec-black" data-nav="dark">
+  <div class="pg-hero-inner">
+    <div class="crumbs" role="navigation" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Guides</a></li>
+        <li><a href="/topics/startup-growth/">Startup growth</a></li>
+        <li><span aria-current="page">I rebuilt my site for AI search</span></li>
+      </ol>
+    </div>
+    <p class="pg-eyebrow">Startup growth</p>
+    <h1 class="pg-h1">I rebuilt my own site for AI search. <em>Here is what happened</em></h1>
+    <p class="pg-answer">I rebuilt this site from 8 December 2026. In the 81 days before 13 December, Google&#39;s AI features showed it 26 times and brought 1 click. In the 10 days after, they showed it 128 times and brought 2 clicks. So being shown went up fast. Clicks did not. It is an early read on one small site.</p>
+    <div class="pg-meta">
+      <a href="/about/">By Shubham Verma</a>
+      <span><time datetime="2026-12-25">25 Dec 2026</time></span>
+      <span>Last updated <time datetime="2026-12-25">25 Dec 2026</time></span>
+    </div>
+  </div>
+</section>
+
+<!-- ── READING COLUMN (white) ─────────────────────── -->
+<section class="sec sec-white" data-nav="light">
+  <div class="sec-inner">
+    <div class="read-grid">
+      <aside class="read-rail" aria-label="On this page">
+        <div class="read-rail-label">On this page</div>
+        <ol>
+          <li><a href="#the-numbers-before-and-after">The numbers, before and after</a></li>
+          <li><a href="#what-did-the-site-look-like-before">What did the site look like before?</a></li>
+          <li><a href="#what-did-i-actually-change">What did I actually change?</a></li>
+          <li><a href="#did-it-work-because-of-the-ai-steps">Did it work because of the AI steps?</a></li>
+          <li><a href="#what-has-not-worked-yet">What has not worked yet?</a></li>
+          <li><a href="#what-do-these-numbers-tell-me-to-do-next">What do these numbers tell me to do next?</a></li>
+          <li><a href="#apni-site-par-yeh-kaise-karein">Apni site par yeh kaise karein?</a></li>
+          <li><a href="#when-this-does-not-apply">When this does not apply</a></li>
+          <li><a href="#what-i-will-check-next">What I will check next</a></li>
+          <li><a href="#questions-founders-ask">Questions founders ask</a></li>
+          <li><a href="#sources-checked-on-25-december-2026">Sources, checked on 25 December 2026</a></li>
+        </ol>
+      </aside>
+      <article class="read-main">
+        <div class="prose">
+          <img class="post-cover" src="/assets/covers/blog-rebuilt-my-site-for-ai-search.webp" width="1200" height="630" alt="I rebuilt my own site for AI search. Here is what happened" decoding="async"/>
+          <div class="md">
+            <p>Most case studies on AI search are written by people who sell it. This one is too, so I will show you the parts that did not work as well.</p>
+            <p>The site is the one you are on. I can open its numbers in public because it is mine. I have no client result to show for this kind of work yet.</p>
+            <p>All numbers are from Google Search Console, read on 24 December 2026.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="the-numbers-before-and-after">The numbers, <em>before and after</em></h2>
+            <div class="table-wrap"><table>
+            <thead>
+            <tr>
+            <th>What Google counted</th>
+            <th>Before</th>
+            <th>After</th>
+            </tr>
+            </thead>
+            <tbody><tr>
+            <td>Shown in Google&#39;s AI features</td>
+            <td>26 times in 81 days (23 September to 12 December)</td>
+            <td>128 times in 10 days (13 to 22 December)</td>
+            </tr>
+            <tr>
+            <td>Clicks from those</td>
+            <td>1</td>
+            <td>2</td>
+            </tr>
+            <tr>
+            <td>Shown in Google Search</td>
+            <td>152 times (9 to 15 December)</td>
+            <td>559 times (16 to 22 December)</td>
+            </tr>
+            <tr>
+            <td>Clicks from those</td>
+            <td>2</td>
+            <td>7</td>
+            </tr>
+            </tbody></table></div>
+            <p>In plain words: Google&#39;s AI features went from showing the site about once every three days to about 13 times a day. And two people clicked.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-did-the-site-look-like-before">What did the site <em>look like before</em>?</h2>
+            <p>Seven pages. A home page, and one page for each company I had worked with or built.</p>
+            <p>It was a portfolio. It told people what I had done. It did not answer a single question that a founder or a factory owner would type into Google.</p>
+            <p>So there was very little for Google, or any assistant, to quote.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-did-i-actually-change">What did I <em>actually change</em>?</h2>
+            <p>I did not do anything special for AI. I did the ordinary work, in this order.</p>
+            <ol>
+            <li><strong>Listed real questions.</strong> What founders and owners type, in their own words. Each question got one page, not five.</li>
+            <li><strong>Built the service pages first.</strong> Then free tools and guides that lead to them.</li>
+            <li><strong>Put the answer first.</strong> Every page opens with a direct answer of 60 words or less. You read one at the top of this page.</li>
+            <li><strong>Added what only I can say.</strong> Numbers from my own work, and a plain line on what is not proven.</li>
+            <li><strong>Dated every outside source.</strong> With a link, and the day I opened it.</li>
+            <li><strong>Joined the pages up.</strong> Topic pages, links in the text, a sitemap, and structured data, which is a small label in the code that tells a machine what a page is.</li>
+            <li><strong>Asked Google to add the new pages.</strong> Then checked that it did.</li>
+            </ol>
+            <p>By 14 December the sitemap had 57 pages. Google&#39;s report dated 18 December had 54 pages on Google.</p>
+            <p>After 14 December I published nothing new until 25 December. So the second column of the table above is mostly Google finding what was already there.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="did-it-work-because-of-the-ai-steps">Did it work <em>because of the AI steps</em>?</h2>
+            <p>I cannot tell you that, and nobody else can from these numbers either.</p>
+            <p>Two things changed at once. The pages got clearer, and there were eight times as many of them. A site with 57 pages can be shown for far more questions than a site with 7. I did not test one change at a time.</p>
+            <p>What I can say is smaller. I did no separate AI search work, and the AI number moved along with the normal search number. That fits what Google says: its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">guide to AI features</a> describes this work as &quot;still SEO&quot;.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-has-not-worked-yet">What has <em>not worked</em> yet?</h2>
+            <p>Three things, and they matter more than the good news.</p>
+            <ul>
+            <li><strong>Clicks.</strong> 128 times shown and 2 clicks. If a client sent me that, I would not call it a win yet.</li>
+            <li><strong>The spread.</strong> Over 28 days, about a third of all the times I was shown in Google Search came from one guide, on applying to Shark Tank India. It brought 2 clicks.</li>
+            <li><strong>Everything outside Google.</strong> This report covers Google only. It tells me nothing about ChatGPT, Perplexity or Claude. Those have to be checked by hand, by asking the questions a buyer would ask.</li>
+            </ul>
+            <p>And the largest unknown: whether any of this brings customers. Being shown is step one of about five.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="what-do-these-numbers-tell-me-to-do-next">What do these numbers tell me <em>to do next</em>?</h2>
+            <div class="table-wrap"><table>
+            <thead>
+            <tr>
+            <th>What the numbers show</th>
+            <th>What I do about it</th>
+            </tr>
+            </thead>
+            <tbody><tr>
+            <td>Pages are on Google</td>
+            <td>Keep one page for each question, and join the topics up</td>
+            </tr>
+            <tr>
+            <td>Shown often, clicked rarely</td>
+            <td>Rewrite titles and first lines on the pages that are shown and not clicked</td>
+            </tr>
+            <tr>
+            <td>One guide takes a third of the views</td>
+            <td>Put more weight on the pages about what I sell</td>
+            </tr>
+            <tr>
+            <td>Nothing known outside Google</td>
+            <td>Get listed on real profiles, directories and partner sites, then test the assistants</td>
+            </tr>
+            </tbody></table></div>
+            <p>The second row is the hard one. If an AI answer gives people your whole answer, they have no reason to visit. A table, a calculator or a story they can only get on the page is a reason.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="apni-site-par-yeh-kaise-karein">Apni site par yeh <em>kaise karein</em>?</h2>
+            <p>Start small. One week is enough to begin.</p>
+            <ul>
+            <li><strong>Day 1.</strong> Search <code>site:yourdomain.com</code> on Google. Count the pages. That is what Google has.</li>
+            <li><strong>Day 2.</strong> Write down ten questions customers asked you on calls this month.</li>
+            <li><strong>Day 3 and 4.</strong> Pick the two closest to a sale. Write one page for each, with the answer at the top.</li>
+            <li><strong>Day 5.</strong> Ask Google to add them, in Search Console.</li>
+            <li><strong>Day 6.</strong> Ask the same ten questions to ChatGPT, Gemini and Perplexity. Note who gets named. The free <a href="/tools/ai-answer-tracker/">AI answer tracker</a> writes the questions and keeps the count.</li>
+            <li><strong>Day 7.</strong> Write the numbers down, with the date. Without a &quot;before&quot;, you cannot show an &quot;after&quot;.</li>
+            </ul>
+          </div>
+          <div class="md rv">
+            <h2 id="when-this-does-not-apply">When this does <em>not apply</em></h2>
+            <ul>
+            <li><strong>You need customers this month.</strong> This is slow. Call people, or run ads.</li>
+            <li><strong>Nobody searches for your product yet.</strong> Then talk to users first. A <a href="/blog/build-waitlist-before-launch/">waitlist</a> will teach you more than a blog.</li>
+            <li><strong>Your site already has hundreds of pages.</strong> Then the job is to cut and join, not to add.</li>
+            <li><strong>You want proof about ChatGPT.</strong> I do not have it. Anyone who shows you a Google report as proof of ChatGPT is mixing two things up.</li>
+            </ul>
+          </div>
+          <div class="md rv">
+            <h2 id="what-i-will-check-next">What I will <em>check next</em></h2>
+            <p>This is a running record, not a finished story. I will add two dated updates here.</p>
+            <ol>
+            <li><strong>End of January 2027.</strong> The same four rows, for January. Did clicks move, or only times shown?</li>
+            <li><strong>End of February 2027.</strong> The same again, plus how people who wrote to me say they found me.</li>
+            </ol>
+            <p>If the numbers fall, they will be here too.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="questions-founders-ask">Questions founders <em>ask</em></h2>
+            <h3 id="is-128-times-a-big-number">Is 128 times a big number?</h3>
+            <p>No. A large site would not notice it. It is useful only next to the 26 that came before it, and only as an early sign.</p>
+            <h3 id="do-i-need-an-llms-txt-file">Do I need an llms.txt file?</h3>
+            <p>Not for Google, which says it ignores the file. This site has one because other services may read it. I do not count it as a reason for anything on this page.</p>
+            <h3 id="should-i-build-50-pages-too">Should I build 50 pages too?</h3>
+            <p>No. Start with two, close to what you sell. Google&#39;s <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">spam policy</a> covers pages made in bulk mainly to move rankings. If a page has nothing only you can say, leave it out.</p>
+            <h3 id="how-long-before-i-see-a-change-on-my-site">How long before I see a change on my site?</h3>
+            <p>I saw Google show the pages more within two weeks. I have not seen enough clicks to call it a result. Plan for months, and look every week.</p>
+            <h3 id="would-you-do-this-work-for-a-startup">Would you do this work for a startup?</h3>
+            <p>Yes, if people already search for what you sell. The method and the limits are on <a href="/services/seo-and-ai-search/">SEO and AI search</a>. To decide what to pay for first, read <a href="/blog/seo-or-aeo/">SEO or AEO</a>.</p>
+          </div>
+          <div class="md rv">
+            <h2 id="sources-checked-on-25-december-2026">Sources, checked on 25 December <em>2026</em></h2>
+            <ul>
+            <li>Google Search Console for shubhamverma.in, read on 24 December 2026. This report is private to the site&#39;s owner, so you have only my word and the dates.</li>
+            <li>Google: <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">guide to AI features</a> and <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">spam policies</a>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="author-box rv">
+          <img class="author-photo" src="/journey/shubham-verma.webp" alt="Shubham Verma" width="72" height="72" loading="lazy" decoding="async"/>
+          <div>
+            <div class="author-label">Written by</div>
+            <div class="author-name">Shubham Verma</div>
+            <p class="author-bio">On the founding team at GAPS, where I lead the Digital Growth and AI panel. I build GTM, lead generation and AI systems for Indian SMEs and founders.</p>
+            <div class="author-links">
+              <a href="/about/">About Shubham</a>
+              <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-black clip-reveal" data-nav="dark">
+  <div class="sec-inner">
+    <h2 class="sec-h2 rv">Keep <em>reading</em></h2>
+    <div class="list-grid">
+      <a class="list-card rv" href="/blog/seo-or-aeo/" data-hub="gtm-strategy" aria-label="SEO or AEO: what a small business should pay for first" data-kind="Guide">
+        <img class="list-cover" src="/assets/covers/blog-seo-or-aeo.webp" width="1200" height="630" alt="SEO or AEO: what a small business should pay for first" loading="lazy" decoding="async"/>
+        <p class="list-desc">SEO or AEO for a small business? They are mostly the same work. What to do free, what to pay for first, what to refuse, and what I saw on my own site.</p>
+        <div class="list-go">Read the guide</div>
+      </a>
+      <a class="list-card rv" href="/tools/ai-answer-tracker/" aria-label="Is your business recommended by AI?" data-kind="Free tool">
+        <img class="list-cover" src="/assets/covers/tools-ai-answer-tracker.webp" width="1200" height="630" alt="Is your business recommended by AI?" loading="lazy" decoding="async"/>
+        <p class="list-desc">Free AI answer tracker. Get 12 buyer questions to ask ChatGPT, Perplexity, Gemini and Google AI, mark who named you, and see your share. No sign up.</p>
+        <div class="list-go">Open the tool</div>
+      </a>
+      <a class="list-card rv" href="/services/seo-and-ai-search/" aria-label="SEO and AI search: get found on Google, ChatGPT and Perplexity" data-kind="Service">
+        <img class="list-cover" src="/assets/covers/services-seo-and-ai-search.webp" width="1200" height="630" alt="SEO and AI search: get found on Google, ChatGPT and Perplexity" loading="lazy" decoding="async"/>
+        <p class="list-desc">SEO and AEO consultant in India. I help SMEs and startups get found on Google, ChatGPT and Perplexity with real buyer questions, and count enquiries.</p>
+        <div class="list-go">See the service</div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="cta-sec" class="sec sec-orange clip-reveal" data-nav="light">
+  <div class="sec-inner">
+    <h2 class="cta-h2 rv d1">Ready to <span class="nb">stop planning</span><br/><em>and start building?</em></h2>
+    <p class="cta-sub rv d2">Taking select consulting engagements. If you are building something that actually matters and need someone who has done it before, let's talk.</p>
+    <form class="enquiry rv" onsubmit="return false;">
+      <input type="hidden" class="eq-source" value="https://shubhamverma.in/blog/rebuilt-my-site-for-ai-search/"/>
+      <div class="eq-toggles">
+        <button type="button" class="eq-toggle on">I'm a founder</button>
+        <button type="button" class="eq-toggle">I'm an SME owner</button>
+      </div>
+      <div class="eq-grid">
+        <input class="eq-field eq-name" type="text" aria-label="Name" autocomplete="name" placeholder="Name"/>
+        <input class="eq-field eq-company" type="text" aria-label="Company" autocomplete="organization" placeholder="Company"/>
+        <select class="eq-field eq-need" aria-label="What do you need?" required>
+          <option value="">What do you need?</option>
+          <!-- build:need-options (made by npm run build, edits here are overwritten) -->
+          <optgroup label="For SMEs">
+            <option>B2B lead generation for manufacturers</option>
+            <option>Go to market strategy</option>
+            <option>Sales system setup</option>
+            <option>Fractional CMO</option>
+            <option>AI adoption</option>
+            <option selected>SEO and AI search</option>
+          </optgroup>
+          <optgroup label="For startups">
+            <option>Startup go to market strategy</option>
+            <option>Pricing and monetisation</option>
+            <option>Fractional head of growth</option>
+            <option>Pitch deck and investor story review</option>
+            <option>Consumer app launch</option>
+            <option>Build your marketing team</option>
+            <option>Retention and win back</option>
+            <option>Education growth</option>
+          </optgroup>
+          <option>Something else</option>
+          <!-- /build:need-options -->
+        </select>
+        <select class="eq-field eq-budget" aria-label="Budget range" required>
+          <option value="" disabled selected>Budget range</option>
+          <option>Under ₹1L</option>
+          <option>₹1L to ₹3L</option>
+          <option>₹3L to ₹10L</option>
+          <option>₹10L+</option>
+          <option>Let's discuss</option>
+        </select>
+        <select class="eq-field eq-found" aria-label="How did you find me? (optional)">
+          <option value="" selected>How did you find me? (optional)</option>
+          <option>Google</option>
+          <option value="AI assistant">ChatGPT or another AI assistant</option>
+          <option>LinkedIn</option>
+          <option>Instagram</option>
+          <option>Someone referred me</option>
+          <option>Other</option>
+        </select>
+        <input class="eq-field eq-asked" type="text" maxlength="200" aria-label="What did you ask it? (optional)" placeholder="What did you ask it? (optional)" hidden/>
+        <textarea class="eq-field eq-area eq-msg" rows="4" aria-label="What are you building?" placeholder="What are you building?"></textarea>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="btn btn-tc eq-wa"><span class="btn-label">Send on WhatsApp</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button type="button" class="btn btn-wht eq-mail"><span class="btn-label">Send by email</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
+    <div class="cta-row rv d3">
+      <a class="cta-email" href="mailto:shubh.ve@gmail.com?subject=Enquiry%3A%20rebuilding%20a%20site%20for%20AI%20search">shubh.ve@gmail.com</a>
+      <a class="cta-email" href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:#060606;font-weight:700">13k+</span></a>
+      <a class="cta-email" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20rebuilding%20a%20site%20for%20AI%20search.%20I%20am%20building%20" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-logo">Shubham Verma</div>
+  <div class="f-links">
+    <a href="https://www.linkedin.com/in/shubhamverma1410/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn | <span style="color:var(--orange)">13k+</span></a>
+    <a href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20rebuilding%20a%20site%20for%20AI%20search.%20I%20am%20building%20" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+    <a href="https://gapsindia.com" target="_blank" rel="noopener">GAPS</a>
+  </div>
+  <!-- build:footer-resources (made by npm run build, edits here are overwritten) -->
+  <div class="f-res">
+    <span class="f-office-label">Resources</span>
+    <a href="/blog/">Guides</a>
+    <a href="/tools/">Free tools</a>
+    <a href="/tools/growth-leak-report/">Free Growth Leak Report</a>
+  </div>
+  <!-- /build:footer-resources -->
+  <div class="f-office">
+    <span class="f-office-label">Registered office</span>
+    <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Emaar+Palm+Square+Sector+66+Gurugram" target="_blank" rel="noopener">2nd Floor, Suite No: 5 02-007, Emar The Palm Square, Sector 66, Golf Course Road, Extension, Gurugram, Haryana, 122101</a></address>
+  </div>
+  <div>© 2026 Shubham Verma · <a class="f-privacy" href="/privacy/">Privacy</a></div>
+</footer>
+
+<div id="mob-cta-bar">
+  <a class="mcb-wa" href="https://wa.me/919591111111?text=Hi%20Shubham%2C%20I%20was%20on%20your%20page%20about%20rebuilding%20a%20site%20for%20AI%20search.%20I%20am%20building%20" target="_blank" rel="noopener">WhatsApp me</a>
+  <a class="mcb-mail" href="mailto:shubh.ve@gmail.com?subject=Enquiry%3A%20rebuilding%20a%20site%20for%20AI%20search">Email</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/portfolio.js"></script>
+</body>
+</html>
