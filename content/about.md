@@ -53,7 +53,7 @@ With him I built the go to market for a multi crore SME program: performance mar
 
 ### The Shakti Collective
 
-Growth Consultant. [The Shakti Collective](/shakti.html) is a music education platform. I built its launch go to market: positioning, channel strategy, launch sequence, a waitlist before launch and first cohort acquisition.
+Growth Consultant. [The Shakti Collective](/shakti.html) is a music education platform. I studied the audience, designed the masterclass curriculum, hosted online sessions, hired agencies for Meta ads and design, headed the sales team and built the lead trackers. 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given.
 
 ### GrantSetu, 2025 to 2026, paused
 
