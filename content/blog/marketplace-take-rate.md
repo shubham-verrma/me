@@ -7,6 +7,7 @@ description: "Take rate meaning: the share of each sale a platform keeps. How it
 primary_query: take rate meaning
 h1: "What is take rate, and how did one creator vertical go from *3.1% to 20%*?"
 crumb: What is take rate
+page_name: "take rate"
 answer: "Take rate is the share of each sale a platform keeps. At Exly, the blended take rate on the creators in my vertical went from 3.1% to 20% when we moved from a capped subscription to 15 to 30% of a creator's sales once results showed. Etsy's annual report defines it as revenue divided by the value of goods sold."
 hub: startup-growth
 subtopic: "What will your customers pay for?"

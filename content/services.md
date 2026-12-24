@@ -7,6 +7,7 @@ primary_query: sales and marketing consultant for smes india
 h1: "Sales and marketing consultant for SMEs and *startups*"
 cover_title: "Growth services for Indian SMEs and *startups*"
 crumb: Services
+page_name: "your services"
 answer: "I am a sales and marketing consultant for SMEs and startups in India. With SME owners, mostly manufacturers, I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time. With founders I work on go to market, pricing and growth. First step: WhatsApp me your current numbers."
 updated: 2026-12-11
 lane_intro:

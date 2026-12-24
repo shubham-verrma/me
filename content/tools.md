@@ -8,6 +8,7 @@ primary_query: free business tools for manufacturers india
 h1: "Free tools for *{audience}*"
 answer: "Free business tools for {audience} in India. Each one answers a single question with your own numbers, in rupees, on the page. There is no sign up and no form before the result. Nothing you type is stored. The Growth Leak Report and the Startup Growth Leak Report are the exception. They save your details only when you ask for the PDF."
 crumb: Free tools
+page_name: "your free tools"
 author: true
 empty_note: "No tools are published yet. If you have a question now, send it using the form below."
 cover_theme: black

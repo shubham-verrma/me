@@ -365,6 +365,7 @@ if (!liveUrl('/blog/')) {
       cover_title: 'Guides for Indian *{audience}*',
       cover_theme: 'black',
       crumb: 'Guides',
+      page_name: 'your guides',
       empty_note: 'No guides are published yet. If you have a question now, send it using the form below.',
     },
   }));
@@ -611,15 +612,17 @@ const footerResources = () => footerLinks.length ? render('components/footer-res
   else partial.footer = filled;
 }
 
-// The Services menu in the nav: one group for SMEs and one for startups, each listing its live service pages in the
-// order of the plan. Until a startup service page exists that group holds one line that opens the contact form.
+// The Services menu in the nav shows these six services and no others, in this order, then one link per group to the
+// rest on /services/. One that is not built yet is left out, and joins by itself on the build that first has its page.
+// A service that is not in the menu loses nothing else: /services/ still lists every one of them.
+const NAV_MENU = {
+  sme: ['/services/b2b-lead-generation-for-manufacturers/', '/services/sales-system-setup/', '/services/seo-and-ai-search/'],
+  startup: ['/services/startup-go-to-market/', '/services/fractional-growth-lead/', '/services/education-growth-consultant/'],
+};
 const navLabel = p => String(p.fm.nav_label || p.cardTitle);
 const navServices = (() => {
-  const rank = p => planRank.has(p.url) ? planRank.get(p.url) : 9999;
-  const of = lane => live.filter(p => p.layout === 'service' && p.lanes.includes(lane)).sort((a, b) => rank(a) - rank(b) || a.url.localeCompare(b.url)).map(p => ({ url: p.url, label: navLabel(p) }));
+  const of = lane => NAV_MENU[lane].map(url => live.find(p => p.url === url)).filter(Boolean).map(p => ({ url: p.url, label: navLabel(p) }));
   const startup = of('startup');
-  const report = live.find(p => p.url === STARTUP_REPORT_URL);
-  if (report) startup.push({ url: report.url, label: `Free ${navLabel(report)}` });
   return render('components/nav-services', { sme: of('sme'), startup, has_startup: startup.length > 0 });
 })();
 // on a page that has no contact section of its own, the line that opens the form points at the home page's
@@ -629,6 +632,65 @@ const navServicesFor = (html, ownContact) => fillRegion(html, 'nav-services', ow
   if (filled === null) fail('partials/nav.html', 'the <!-- build:nav-services --> markers are missing. Add them to the Services menu in index.html, then run `npm run partials`.');
   else partial.nav = filled;
 }
+
+/* ─── "What do you need?" in the enquiry form ───────── */
+// The list is the services that exist, by audience, in the order of the plan. NEED_EXTRA holds a service that is offered
+// but has no page yet: its line gives way to the page's own name on the build that first has the page.
+const NEED_EXTRA = [{ lane: 'sme', url: '/services/seo-and-ai-search/', label: 'SEO and AI search' }];
+const needOptions = (() => {
+  const rank = p => (planRank.has(p.url) ? planRank.get(p.url) : 9999);
+  const group = (lane, label) => {
+    const names = live.filter(p => p.layout === 'service' && p.lanes.includes(lane)).sort((a, b) => rank(a) - rank(b) || a.url.localeCompare(b.url)).map(p => p.serviceName);
+    for (const x of NEED_EXTRA) if (x.lane === lane && !liveUrl(x.url)) names.push(x.label);
+    return `          <optgroup label="${label}">\n${names.map(n => `            <option>${esc(n)}</option>`).join('\n')}\n          </optgroup>`;
+  };
+  return `${group('sme', 'For SMEs')}\n${group('startup', 'For startups')}\n          <option>Something else</option>`;
+})();
+{
+  const filled = fillRegion(partial.contact, 'need-options', needOptions);
+  if (filled === null) fail('partials/contact.html', 'the <!-- build:need-options --> markers are missing from the "What do you need?" list. Add them to the form in index.html, then run `npm run partials`.');
+  else partial.contact = filled;
+}
+
+/* ─── What a WhatsApp or email link opens with ──────── */
+// One helper writes every plain WhatsApp and email link on the site: nav, footer, mobile bar, contact section, hero. The
+// message names the page in ordinary words and stops where the visitor carries on typing, so an enquiry says by itself
+// which page it came from. A tool's share button (data-tool-share) keeps its own message with the visitor's numbers, and
+// so does a link marked data-own-message. "page_name" in the front matter sets the words when the crumb does not read
+// well after "your page about". The hand made pages are in STATIC_NAMES.
+const STATIC_NAMES = {
+  'index.html': { name: 'home page', lane: 'both', home: true },
+  'aspora.html': { name: 'your work at Aspora', lane: 'startup' },
+  'aural.html': { name: 'Aural', lane: 'startup' },
+  'exly.html': { name: 'your work at Exly', lane: 'startup' },
+  'gaps.html': { name: 'your work at GAPS', lane: 'sme' },
+  'grantsetu.html': { name: 'GrantSetu', lane: 'sme' },
+  'shakti.html': { name: 'The Shakti Collective', lane: 'startup' },
+};
+// "Sales system setup" reads as "sales system setup" in the middle of a sentence; a name such as WhatsApp or GTM stays as it is
+const KEEP_CAPITAL = new Set(['Growth Leak Report']);
+const pageNameOf = p => {
+  if (p.fm.page_name) return String(p.fm.page_name).trim();
+  const crumb = plain(inline(p.fm.crumb || p.h1));
+  const words = /^[A-Z][a-z]+(\s|$)/.test(crumb) && !KEEP_CAPITAL.has(crumb) ? crumb[0].toLowerCase() + crumb.slice(1) : crumb;
+  return p.layout === 'tool' ? `the ${words}` : words;
+};
+const laneOf = p => (p.lanes.length > 1 ? 'both' : p.lanes[0]);
+const openingLine = who => (who.home ? 'Hi Shubham, I found your website. I am looking for help with '
+  : `Hi Shubham, I was on your page about ${who.name}. ${who.lane === 'startup' ? 'I am building' : 'My business is'} `);
+const waLink = who => `https://wa.me/${WA}?text=${encodeURIComponent(openingLine(who))}`;
+const mailLink = who => `mailto:${MAIL}?subject=${encodeURIComponent(`Enquiry: ${who.name.replace(/^(the|your) /, '')}`)}`;
+function contactLinks(html, who) {
+  return outsideScripts(html, part => part.replace(/<a\b[^>]*>/g, tag => {
+    if (/\sdata-(tool-share|own-message)\b/.test(tag)) return tag;
+    const href = unesc(hrefOf(tag));
+    const next = href.startsWith(`https://wa.me/${WA}`) ? waLink(who) : href.startsWith(`mailto:${MAIL}`) ? mailLink(who) : '';
+    return next ? tag.replace(/\shref\s*=\s*(?:"[^"]*"|'[^']*')/, () => ` href="${esc(next)}"`) : tag;
+  }));
+}
+// portfolio.js reads the page's short name and its audience from <body>, for the enquiry form and the lead events
+const bodyMarks = who => ` data-page-name="${esc(who.name)}" data-lane="${who.lane}"`;
+const markBody = (html, who) => html.replace(/<body\b([^>]*)>/, (m, attrs) => `<body${attrs.replace(/\sdata-(?:page-name|lane)="[^"]*"/g, '')}${bodyMarks(who)}>`);
 
 /* ─── Pages that are planned but not built yet ──────── */
 // seo/seo_page_map.csv is the plan. A related link or tool card that points at a planned page is left
@@ -979,7 +1041,8 @@ function fitPartials(p, mainHtml, serviceName) {
     else {
       const opt = `<option>${esc(serviceName)}</option>`, sel = `<option selected>${esc(serviceName)}</option>`;
       contact = contact.replace(ph, '<option value="" disabled>What do you need?</option>');
-      contact = contact.includes(opt) ? contact.replace(opt, sel) : contact.replace('<option value="" disabled>What do you need?</option>', m => `${m}\n          ${sel}`);
+      if (contact.includes(opt)) contact = contact.replace(opt, sel);
+      else fail(p.rel, `"${serviceName}" is not in the "What do you need?" list, so the form could not start on it.`);
     }
   }
   // 3. the home page's own anchors (#about, #work) point back at the home page
@@ -1066,12 +1129,8 @@ function renderPage(p) {
     show_author: showAuthor,
   };
   if (p.layout === 'service' || p.layout === 'location' || fm.hero_cta === true) {
-    const about = serviceName ? ` I need help with: ${serviceName}.` : '';
-    const text = `Hi Shubham.${about}\n\nSource: ${p.canonical}`;
-    data.cta = {
-      wa: `https://wa.me/${WA}?text=${encodeURIComponent(text)}`, wa_label: fm.cta_label || 'WhatsApp me your current numbers',
-      mail: `mailto:${MAIL}?subject=${encodeURIComponent('Enquiry via shubhamverma.in')}&body=${encodeURIComponent(text)}`, mail_label: 'Email me instead',
-    };
+    const who = { name: pageNameOf(p), lane: laneOf(p) };
+    data.cta = { wa: waLink(who), wa_label: fm.cta_label || 'WhatsApp me your current numbers', mail: mailLink(who), mail_label: 'Email me instead' };
   }
 
   let linkRegion = '';
@@ -1154,7 +1213,8 @@ function renderPage(p) {
   // the two facts the "closed section" rule was worked out from before rendering have to match what rendering found
   if ((p.needs.length > 0) !== openNeed(p)) fail(p.rel, 'a [NEED: ...] note was found in the built page but not in the content file (or the other way round). Notes have to sit in the content file or a file it includes, so empty sections can be worked out before pages are built.');
   if (p.isIndex && closed.has(p.url) !== (p.listedPages.length === 0)) fail(p.rel, 'build error: this list page was judged empty before rendering and not empty after (or the other way round). See "Sections that are still empty" in scripts/build.mjs.');
-  const html = openOutside(render('base', {
+  const who = { name: pageNameOf(p), lane: laneOf(p) };
+  const html = contactLinks(openOutside(render('base', {
     title: p.title, description: p.description, canonical: p.canonical,
     robots: p.noindex ? 'noindex, follow' : 'index, follow',
     og_type: reading ? 'article' : 'website', og_image: image,
@@ -1162,8 +1222,9 @@ function renderPage(p) {
     has_feed: hasFeed, jsonld: jsonld(p, crumbs, schemaImage), page_script: script,
     tool_name: p.layout === 'tool' ? p.url.split('/').filter(Boolean).pop() : '',   // read by the analytics code in portfolio.js
     clarity_on: !clarityOff(p),   // "clarity: off" in the front matter leaves Microsoft Clarity out of that one page
+    page_marks: bodyMarks(who),
     main, ...fitted,
-  }));
+  })), who);
   // On a list page the first card's cover is the largest thing on a phone's first screen (it was the slow element in
   // Lighthouse on /resources/), so that one image does not wait for the lazy loader. Every other cover stays lazy.
   const firstCoverNow = s => (p.isIndex ? s.replace(/(<img class="list-cover"[^>]*?) loading="lazy"/, '$1 loading="eager" fetchpriority="high"') : s);
@@ -1477,6 +1538,11 @@ for (const f of staticPages) {
   const withMenu = navServicesFor(text, f === 'index.html');
   if (withMenu === null) fail(f, 'the <!-- build:nav-services --> markers are missing from the Services menu in the nav. Copy the Services <li> from index.html.');
   else text = withMenu;
+  const withNeeds = fillRegion(text, 'need-options', needOptions);
+  if (withNeeds === null) fail(f, 'the <!-- build:need-options --> markers are missing from the "What do you need?" list. Copy the enquiry form from index.html.');
+  else text = withNeeds;
+  if (!STATIC_NAMES[f]) fail(f, 'no short name for this hand made page. Add a line for it to STATIC_NAMES in scripts/build.mjs, so its WhatsApp and email links can name it.');
+  else text = markBody(contactLinks(text, STATIC_NAMES[f]), STATIC_NAMES[f]);
   if (f === 'index.html') {
     const withStrip = fillRegion(text, 'guides', guidesStrip);
     if (withStrip === null) fail(f, 'the <!-- build:guides --> markers are missing. They go right above the contact section.');
@@ -1496,6 +1562,7 @@ for (const f of staticPages) {
 }
 outputs.set('partials/footer.html', partial.footer);
 outputs.set('partials/nav.html', partial.nav);
+outputs.set('partials/contact.html', partial.contact);
 // IndexNow: search engines only accept what the workflow sends while the key file sits at the site root and holds the key
 if (!fs.existsSync(at(INDEXNOW_FILE)) || read(INDEXNOW_FILE).trim() !== INDEXNOW_KEY) fail(INDEXNOW_FILE, 'the IndexNow key file is missing or does not hold the key. It has to contain exactly the KEY from scripts/indexnow.mjs.');
 // links that scripts write into a page follow the same rule
@@ -1633,7 +1700,7 @@ if (errors.length) {
   process.exit(1);
 }
 // never listed in the manifest, so never removed: the files the build edits but does not own
-const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', 'partials/nav.html', ...staticPages]);
+const ALWAYS = new Set(['sitemap.xml', 'llms.txt', 'partials/footer.html', 'partials/nav.html', 'partials/contact.html', ...staticPages]);
 const made = [...outputs.keys()].filter(f => !ALWAYS.has(f)).sort();
 const stale = oldManifest.filter(f => !outputs.has(f));
 const staleCovers = Object.keys(oldCovers).filter(f => !coverHashes[f] && f.startsWith(COVER_DIR + '/'));

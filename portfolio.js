@@ -14,6 +14,9 @@ const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigg
    Clarity gets the event name, plus "location" and "visitor_type" as tags when an event has them.
    Every event carries page_path and "location": where on the page it happened
    (contact_form, nav, footer, mobile_bar, tool, service_cta, or body for anything else).
+   generate_lead goes out by itself after form_send and report_completed, with the page's lane (sme, startup or
+   both) and the method (whatsapp, email or report). ai_source goes with whatsapp_click, email_click and
+   generate_lead when the visit started from an AI assistant: the assistant's name and nothing else.
    Tool pages: <body data-tool="slug"> names the tool, and the share button carries
    data-tool-share. Tool scripts can call window.svTrack and window.svLeadLine. */
 const LIVE_HOST = /^(www\.)?shubhamverma\.in$/.test(window.location.hostname);
@@ -27,14 +30,20 @@ const clarity = (...args) => {
     else if (!LIVE_HOST && window.console) console.log('[Clarity test]', args.join(' '));
   } catch (e) { /* Clarity blocked, missing or broken: the page carries on */ }
 };
+const LEAD_EVENTS = ['form_send', 'report_completed'];
+const AI_EVENTS = ['whatsapp_click', 'email_click', 'generate_lead'];
+const PAGE_NAME = (document.body && document.body.getAttribute('data-page-name')) || '';
+const LANE = (document.body && document.body.getAttribute('data-lane')) || 'sme';
 const track = (name, params) => {
-  const p = params || {};
+  let p = params || {};
+  if (AI_EVENTS.indexOf(name) !== -1) { const ai = aiSource(); if (ai) p = Object.assign({}, p, { ai_source: ai }); }
   try {
     if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({ page_path: window.location.pathname }, p));
   } catch (e) { /* analytics must never break the page */ }
   if (p.location) clarity('set', 'location', String(p.location));
   if (p.visitor_type) clarity('set', 'visitor_type', String(p.visitor_type));
   if (CLARITY_EVENTS.indexOf(name) !== -1) clarity('event', name);
+  if (LEAD_EVENTS.indexOf(name) !== -1) track('generate_lead', { lane: LANE, method: p.method || 'report' });
 };
 const TOOL_NAME = (document.body && document.body.getAttribute('data-tool')) || '';
 const placeOf = el => {
@@ -51,7 +60,7 @@ const placeOf = el => {
 /* ─── Lead source ─────────────────────────────────────
    On the first page of a visit, remember where the visitor landed and where they
    came from. It lives in sessionStorage, so it is gone when the tab closes. One line
-   of it goes into every WhatsApp and email message, after the Source line. */
+   of it goes into emails, the enquiry form's message and a tool's share message. */
 const lead = (() => {
   const KEY = 'sv_lead';
   const tidy = s => String(s || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 80);
@@ -74,6 +83,13 @@ const lead = (() => {
   }
   return { data: d, line: () => 'Came via: ' + (tidy(d.utm_source) || tidy(d.referrer) || 'direct') + ', landed on ' + tidy(d.landing) };
 })();
+/* The assistant a visit started from, or '' for any other visit. Read from the same note as the line above, so it is
+   gone when the tab closes. ChatGPT also marks its links with utm_source=chatgpt.com. */
+const AI_HOSTS = { 'chatgpt.com': 'chatgpt', 'chat.openai.com': 'chatgpt', 'perplexity.ai': 'perplexity', 'gemini.google.com': 'gemini', 'copilot.microsoft.com': 'copilot', 'claude.ai': 'claude' };
+function aiSource() {
+  const from = h => AI_HOSTS[String(h || '').toLowerCase().replace(/^www\./, '')] || '';
+  return from(lead.data.referrer) || from(lead.data.utm_source);
+}
 window.svTrack = track;
 window.svLeadLine = lead.line;
 
@@ -426,11 +442,14 @@ if (statEls.length && !REDUCE) {
 })();
 
 /* ─── WhatsApp and email links ────────────────────────
-   A bare wa.me link (nav, footer, mobile bar) opens the chat with the page it came
-   from. Every WhatsApp and email link, bare or prefilled, then ends with the
-   "Came via" line. Done on load and again on click, so a link that a script builds
-   later gets the line too. */
-const leadHref = href => {
+   The build writes the opening message of every plain WhatsApp link and the subject of every plain email link: they
+   name the page in ordinary words. A WhatsApp message ends where the visitor carries on typing, so nothing is added
+   after it. An email, and a tool's share message, still end with the "Came via" line. Done on load and again on
+   click, so a link that a script builds later gets the same. A bare link gets this page's opening message. */
+const openingLine = () => (PAGE_NAME && PAGE_NAME !== 'home page'
+  ? 'Hi Shubham, I was on your page about ' + PAGE_NAME + '. ' + (LANE === 'startup' ? 'I am building ' : 'My business is ')
+  : 'Hi Shubham, I found your website. I am looking for help with ');
+const leadHref = (href, share) => {
   href = href || '';
   const isWa = /^https:\/\/wa\.me\//i.test(href), isMail = /^mailto:/i.test(href);
   if (!isWa && !isMail) return href;
@@ -441,13 +460,14 @@ const leadHref = href => {
   const key = isWa ? 'text' : 'body';
   let text = params.get(key) || '';
   if (text.indexOf('Came via: ') !== -1) return href;
-  if (isWa && !text) {
-    const canon = document.querySelector('link[rel="canonical"]');
-    text = 'Hi Shubham, I found you on ' + ((canon && canon.href) || window.location.href);
+  if (isWa && !share) {
+    if (text) return href;
+    params.set(key, openingLine());
+  } else {
+    /* an empty email keeps two blank lines on top for the visitor to write in */
+    text += (text ? '\n' : '\n\n') + lead.line();
+    params.set(key, text);
   }
-  /* an empty email keeps two blank lines on top for the visitor to write in */
-  text += (text ? '\n' : '\n\n') + lead.line();
-  params.set(key, text);
   const out = [];
   params.forEach((v, k) => out.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)));
   return base + '?' + out.join('&');
@@ -483,7 +503,7 @@ document.addEventListener('click', e => {
     track('whatsapp_click', { location: placeOf(share) });
     if (share.svHref) {
       e.preventDefault();
-      share.svSent = leadHref(share.svHref);
+      share.svSent = leadHref(share.svHref, true);
       window.open(share.svSent, '_blank', 'noopener');
     }
     return;
@@ -600,6 +620,13 @@ document.querySelectorAll('.enquiry').forEach(form => {
     const el = form.querySelector(sel);
     return el ? el.value.trim() : '';
   };
+  /* "How did you find me?" is optional. The second question shows only for an AI assistant. */
+  const found = form.querySelector('.eq-found'), asked = form.querySelector('.eq-asked'), ASSISTANT = 'AI assistant';
+  if (found && asked) {
+    const showAsked = () => { asked.hidden = found.value !== ASSISTANT; };
+    found.addEventListener('change', showAsked);
+    showAsked();
+  }
   const buildMessage = () => {
     const role = (form.querySelector('.eq-toggle.on') || toggles[0]).textContent.trim();
     const name = val('.eq-name'), company = val('.eq-company');
@@ -610,6 +637,8 @@ document.querySelectorAll('.enquiry').forEach(form => {
     if (need) text += ' I need help with: ' + need + '.';
     if (budget) text += ' Budget range: ' + budget + '.';
     if (msg) text += ' ' + msg;
+    if (found && found.value) text += ' I found you through: ' + found.options[found.selectedIndex].textContent.trim() + '.';
+    if (found && found.value === ASSISTANT && val('.eq-asked')) text += ' I asked it: ' + val('.eq-asked');
     /* which page the enquiry came from: the form's hidden value, else the canonical URL */
     const canon = document.querySelector('link[rel="canonical"]');
     const source = val('.eq-source') || (canon && canon.href) || window.location.href;
@@ -633,7 +662,7 @@ document.querySelectorAll('.enquiry').forEach(form => {
     track('email_click', { location: 'contact_form' });
     track('form_send', { location: 'contact_form', visitor_type: visitorType(), method: 'email' });
     const name = val('.eq-name');
-    const subject = 'Enquiry' + (name ? ' from ' + name : '') + ' via shubhamverma.in';
+    const subject = 'Enquiry: ' + (PAGE_NAME || 'home page').replace(/^(the|your) /, '') + (name ? ', from ' + name : '');
     window.location.href = 'mailto:shubh.ve@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMessage());
   });
 });

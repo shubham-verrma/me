@@ -7,6 +7,7 @@ description: "How to start a new revenue vertical inside a startup: find the cap
 primary_query: how to start a new business vertical
 h1: "How do you start a new revenue vertical *inside a startup*?"
 crumb: Start a new revenue vertical
+page_name: "starting a new revenue vertical"
 answer: "To start a new revenue vertical, find the cap, ask your best customers, pick a few, own their result, see every sale, then price. At Exly this built Rs 5 crore in creator sales (GMV) in 18 months, and the blended take rate on the creators in the incubation vertical went from 3.1% to 20%. Price last, once results show."
 hub: startup-growth
 subtopic: "What will your customers pay for?"

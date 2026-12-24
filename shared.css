@@ -1003,6 +1003,11 @@ html.pin-mode .num-wrap { overflow: hidden; }
 .eq-field:focus { outline: 2px solid var(--black); }
 .eq-field::placeholder { color: var(--ink-mute); }
 select.eq-field:invalid { color: var(--ink-mute); }
+/* "How did you find me?" is optional: a full row by itself, half a row once the AI question sits next to it */
+.eq-found { grid-column: 1 / -1; }
+.eq-found:has(+ .eq-asked:not([hidden])) { grid-column: auto; }
+.eq-found:has(option[value=""]:checked) { color: var(--ink-mute); }
+.eq-asked[hidden] { display: none; }
 .eq-area { grid-column: 1 / -1; resize: vertical; min-height: 110px; }
 .eq-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
 .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
@@ -1013,7 +1018,7 @@ select.eq-field:invalid { color: var(--ink-mute); }
 }
 .cta-email:hover { opacity: .65; }
 .cta-sep { width: 1px; height: 18px; background: rgba(6,6,6,.25); }
-@media (max-width: 767px) { .eq-grid { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .eq-grid { grid-template-columns: 1fr; } .eq-found:has(+ .eq-asked:not([hidden])) { grid-column: 1 / -1; } }
 
 /* ── Footer (black) ──────────────────────────────── */
 footer {

@@ -1,4 +1,5 @@
-// Copies the nav, contact section and footer out of index.html into /partials/, byte for byte.
+// Copies the nav, contact section and footer out of index.html into /partials/. Only the message in the WhatsApp and
+// email links is left out: the build writes that per page.
 // index.html is the single source: edit it there, then run `npm run partials`.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +13,8 @@ function slice(startMark, endMark, label) {
   if (a < 0) throw new Error(`sync-partials: start of ${label} not found`);
   const b = html.indexOf(endMark, a);
   if (b < 0) throw new Error(`sync-partials: end of ${label} not found`);
-  return html.slice(a, b + endMark.length) + '\n';
+  // the build writes each page's own opening message into its WhatsApp and email links, so the partials keep the bare links
+  return html.slice(a, b + endMark.length).replace(/href="(https:\/\/wa\.me\/\d+|mailto:[^"?]+)\?[^"]*"/g, 'href="$1"') + '\n';
 }
 
 const parts = {

@@ -8,6 +8,7 @@ h1: "About *Shubham Verma*"
 cover_title: "Shubham Verma.\nGrowth consultant, *Gurugram*."
 answer: "I am Shubham Verma, a growth and go to market consultant for Indian SMEs and startups, based in Gurugram. I am on the founding team at GAPS, the Growth Accelerator Program for SMEs, where I lead the Digital Growth and AI panel. Before GAPS I cofounded a startup, Aural, at 19, and worked on growth at Exly and Aspora."
 crumb: About
+page_name: "your background"
 schema: ProfilePage
 steps_title: "How I *work*"
 steps_intro: "I embed and build. I do not advise from the sidelines."

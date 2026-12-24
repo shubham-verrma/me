@@ -438,6 +438,22 @@ ${gate('name', 'Your name', 'type="text" autocomplete="name" maxlength="60"')}
 ${gate('company', o.company, 'type="text" autocomplete="organization" maxlength="80"')}
 ${gate('whatsapp', 'WhatsApp number', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="24"')}
 ${gate('email', 'Email (optional, to get a copy in your inbox)', 'type="email" inputmode="email" autocomplete="email" maxlength="120"')}
+          <div class="tool-field glr-found">
+            <label for="glr-found">How did you find me? (optional)</label>
+            <select id="glr-found" name="found">
+              <option value="" selected>Pick one</option>
+              <option>Google</option>
+              <option value="AI assistant">ChatGPT or another AI assistant</option>
+              <option>LinkedIn</option>
+              <option>Instagram</option>
+              <option>Someone referred me</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="tool-field" id="glr-asked-box" hidden>
+            <label for="glr-asked">What did you ask it? (optional)</label>
+            <input id="glr-asked" name="asked" type="text" autocomplete="off" maxlength="200"/>
+          </div>
           <div class="glr-hp" aria-hidden="true"><label for="glr-website">Leave this empty</label><input id="glr-website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
           <div class="glr-wide">
             <label class="calc-check" for="glr-consent"><input type="checkbox" id="glr-consent" name="consent" aria-describedby="glr-consent-err"/><span>Shubham Verma can save these details and contact me on WhatsApp or email about this report. <a href="/privacy/">How my details are used</a></span></label>

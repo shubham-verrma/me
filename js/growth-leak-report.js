@@ -16,7 +16,7 @@
 
   /* Each service: the step names and one proof line with a result in it, word for word from a live service page (proofFrom, or the service's own page).
      scripts/tools.mjs checks them against /content. A service with no result line of its own uses the Exly line. Never an effort only line. */
-  var EXLY = ['Rs 5 crore', 'in creator sales (GMV) in 18 months', 'At Exly. The take rate went from 3.1% to 20%.'], EXLY_FROM = '/services/fractional-cmo/';
+  var EXLY = ['Rs 5 crore', 'in creator sales (GMV) in 18 months', 'At Exly. The take rate in my vertical went from 3.1% to 20%.'], EXLY_FROM = '/services/fractional-cmo/';
   var SERVICES = {
     sales: { name: 'Sales system setup', url: '/services/sales-system-setup/', how: ['One lead register first', 'A response time rule', 'A follow up cadence', 'Tools and incentives, last'], proof: ['10 to 15%', 'of lapsed users won back every month', 'At Aspora, where I was a growth and PLG intern.'] },
     leads: { name: 'B2B lead generation for manufacturers', url: '/services/b2b-lead-generation-for-manufacturers/', how: ['Audit', 'Fix capture first', 'Add channels', 'Follow up discipline'], proof: ['1,000+', 'applications for one closed room conclave', 'Filled through my own Meta promotions.'] },
@@ -398,7 +398,9 @@
       score: rep.score, band: rep.band.name, leak_1: rep.top[0] ? rep.top[0].title : '', leak_2: rep.top[1] ? rep.top[1].title : '', leak_3: rep.top[2] ? rep.top[2].title : '',
       leak_1_short: rep.top[0] ? rep.top[0].short : '',
       score_enquiries: rep.areas[0].pts, score_follow_up: rep.areas[1].pts, score_website: rep.areas[2].pts, score_system: rep.areas[3].pts, score_ai: rep.areas[4].pts,
-      landing_page: clean(where && where.landing, 120) || '/tools/growth-leak-report/', source: clean(where && where.source, 160) || 'direct', consent: 'yes', page: PAGE, website: '' };
+      landing_page: clean(where && where.landing, 120) || '/tools/growth-leak-report/', source: clean(where && where.source, 160) || 'direct', consent: 'yes', page: PAGE, website: '',
+      /* "How did you find me?" is optional. The script on the Sheet puts both answers in the Notes column. */
+      found_via: clean(where && where.found, 60), found_asked: clean(where && where.asked, 200) };
     QUESTIONS.forEach(function (q) { row[q.id] = answerText(a, q); });
     return row;
   }
@@ -570,6 +572,11 @@
   }
   FIELDS.forEach(function (k) { $('glr-' + k).addEventListener('input', function () { fieldError('glr-' + k, ''); }); });
   $('glr-consent').addEventListener('change', function () { fieldError('glr-consent', ''); });
+  /* the optional question: the second field shows only for an AI assistant */
+  var found = $('glr-found'), ASSISTANT = 'AI assistant';
+  function showAsked() { $('glr-asked-box').hidden = found.value !== ASSISTANT; }
+  found.addEventListener('change', showAsked); showAsked();
+  function foundWords() { return { via: found.value, asked: found.value === ASSISTANT ? $('glr-asked').value : '' }; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;                                   /* a second tap does nothing */
@@ -599,7 +606,8 @@
   /* where the visit came from: portfolio.js keeps it in sessionStorage for the whole visit */
   function visit() {
     var d = store.get('sessionStorage', 'sv_lead') || {}, utm = [d.utm_source, d.utm_medium, d.utm_campaign].filter(Boolean).join(' / ');
-    return { landing: d.landing || location.pathname, source: utm ? 'utm: ' + utm : (d.referrer || 'direct') };
+    var how = foundWords();
+    return { landing: d.landing || location.pathname, source: utm ? 'utm: ' + utm : (d.referrer || 'direct'), found: how.via, asked: how.asked };
   }
 
   /* ── saving the lead ── */

@@ -394,7 +394,9 @@
       score: rep.score, band: rep.band.name, leak_1: rep.top[0] ? rep.top[0].title : '', leak_2: rep.top[1] ? rep.top[1].title : '', leak_3: rep.top[2] ? rep.top[2].title : '',
       leak_1_short: rep.top[0] ? rep.top[0].short : '',
       score_positioning: rep.areas[0].pts, score_acquisition: rep.areas[1].pts, score_activation: rep.areas[2].pts, score_retention: rep.areas[3].pts, score_pricing: rep.areas[4].pts,
-      landing_page: clean(where && where.landing, 120) || '/tools/startup-growth-leak-report/', source: clean(where && where.source, 160) || 'direct', consent: 'yes', page: PAGE, website: '' };
+      landing_page: clean(where && where.landing, 120) || '/tools/startup-growth-leak-report/', source: clean(where && where.source, 160) || 'direct', consent: 'yes', page: PAGE, website: '',
+      /* "How did you find me?" is optional. The script on the Sheet puts both answers in the Notes column. */
+      found_via: clean(where && where.found, 60), found_asked: clean(where && where.asked, 200) };
     SCORED.forEach(function (q) { row[q.id] = answerText(a, q); });
     return row;
   }
@@ -558,6 +560,11 @@
   }
   FIELDS.forEach(function (k) { $('glr-' + k).addEventListener('input', function () { fieldError('glr-' + k, ''); }); });
   $('glr-consent').addEventListener('change', function () { fieldError('glr-consent', ''); });
+  /* the optional question: the second field shows only for an AI assistant */
+  var found = $('glr-found'), ASSISTANT = 'AI assistant';
+  function showAsked() { $('glr-asked-box').hidden = found.value !== ASSISTANT; }
+  found.addEventListener('change', showAsked); showAsked();
+  function foundWords() { return { via: found.value, asked: found.value === ASSISTANT ? $('glr-asked').value : '' }; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;                                   /* a second tap does nothing */
@@ -587,7 +594,8 @@
   /* where the visit came from: portfolio.js keeps it in sessionStorage for the whole visit */
   function visit() {
     var d = store.get('sessionStorage', 'sv_lead') || {}, utm = [d.utm_source, d.utm_medium, d.utm_campaign].filter(Boolean).join(' / ');
-    return { landing: d.landing || location.pathname, source: utm ? 'utm: ' + utm : (d.referrer || 'direct') };
+    var how = foundWords();
+    return { landing: d.landing || location.pathname, source: utm ? 'utm: ' + utm : (d.referrer || 'direct'), found: how.via, asked: how.asked };
   }
 
   /* ── saving the lead ── */

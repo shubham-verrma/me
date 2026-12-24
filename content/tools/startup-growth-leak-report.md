@@ -8,6 +8,7 @@ primary_query: startup growth leak report
 h1: "Startup Growth Leak *Report*"
 nav_label: Startup Growth Leak Report
 crumb: Startup Growth Leak Report
+page_name: "the Startup Growth Leak Report"
 answer: "The Startup Growth Leak Report asks a founder 15 quick questions about positioning, acquisition, activation, retention and pricing. In about two minutes you see a score out of 100 and your biggest leak. Add your name and WhatsApp number to get a five page PDF with your top three leaks and a 30 day plan."
 hub: startup-growth
 service: fractional-growth-lead

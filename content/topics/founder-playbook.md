@@ -7,6 +7,7 @@ description: "Guides for Indian founders on {topics}. By Shubham Verma."
 primary_query: founder playbook
 h1: "Founder *playbook*"
 crumb: Founder playbook
+page_name: "the founder playbook"
 service: pitch-deck-review
 subtopics:
   - q: "Should you raise, and what stops investors?"

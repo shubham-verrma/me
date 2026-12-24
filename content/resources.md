@@ -8,6 +8,7 @@ primary_query: sme growth resources india
 h1: "Resources: {sections} for *{audience}*"
 answer: "{Sections} for Indian {audience}, in one place. {Actions}."
 crumb: Resources
+page_name: "your guides and free tools"
 empty_note: "Nothing is published here yet. If you have a question now, send it using the form below."
 strip:
   title: "Want this done for you *instead*?"
