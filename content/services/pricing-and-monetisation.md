@@ -17,7 +17,8 @@ tool: /tools/take-rate-calculator/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/marketplace-take-rate/
-updated: 2026-12-11
+  - /blog/subscription-vs-commission/
+updated: 2026-12-25
 cta_label: "WhatsApp me your pricing and numbers"
 rupee_figures_ok:
   - "Rs 5 crore"
@@ -70,7 +71,7 @@ cases:
 faq_title: "Questions founders *ask*"
 faq:
   - q: "Should a startup charge a subscription or a commission?"
-    a: "It depends on what caps your revenue. A subscription is simple, but it stops at the plan price, however much the customer earns through you. A commission or a revenue share grows with the customer. At [Exly](/exly.html) the subscription per creator was capped, so Exly took a share of the top creators' sales, once results showed."
+    a: "It depends on what caps your revenue. A subscription is simple, but it stops at the plan price, however much the customer earns through you. A commission or a revenue share grows with the customer. At [Exly](/exly.html) the subscription per creator was capped, so Exly took a share of the top creators' sales, once results showed. The five checks are in [subscription or commission](/blog/subscription-vs-commission/)."
   - q: "What is a take rate?"
     a: "It is the share of the money moving through your platform that you keep as revenue. At Exly the blended take rate on the creators in the incubation vertical went from 3.1% to 20% after Exly began to charge 15 to 30% per creator, once results showed."
   - q: "Rivals sell for less than us. Should we cut our price?"

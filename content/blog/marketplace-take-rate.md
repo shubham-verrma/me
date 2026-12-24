@@ -14,7 +14,7 @@ subtopic: "What will your customers pay for?"
 service: pricing-and-monetisation
 tool: /tools/take-rate-calculator/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-25
 related:
   - /blog/build-waitlist-before-launch/
   - /blog/win-back-churned-users/
@@ -182,6 +182,8 @@ Not yet. I have no D2C or B2B SaaS case. This story is from one vertical on a cr
 Put your own numbers into the [take rate calculator](/tools/take-rate-calculator/). It compares a monthly fee with a cut of sales, and shows the break even point.
 
 If you want help choosing how to charge, see [pricing and monetisation](/services/pricing-and-monetisation/).
+
+Not sure a share of sales is right for you at all? Read [subscription or commission: which model to pick](/blog/subscription-vs-commission/).
 
 Two more stories from the same years: [how to build a waitlist before launch](/blog/build-waitlist-before-launch/) and [how to win back churned users](/blog/win-back-churned-users/).
 
