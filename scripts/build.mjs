@@ -1040,7 +1040,9 @@ function fitPartials(p, mainHtml, serviceName) {
     if (!contact.includes(ph)) fail('partials/contact.html', 'the "What do you need?" option is missing, so the service could not be preselected');
     else {
       const opt = `<option>${esc(serviceName)}</option>`, sel = `<option selected>${esc(serviceName)}</option>`;
-      contact = contact.replace(ph, '<option value="" disabled>What do you need?</option>');
+      // Not "disabled" here: with a disabled first option, Safari drops the preselected
+      // service and starts the list on "Something else".
+      contact = contact.replace(ph, '<option value="">What do you need?</option>');
       if (contact.includes(opt)) contact = contact.replace(opt, sel);
       else fail(p.rel, `"${serviceName}" is not in the "What do you need?" list, so the form could not start on it.`);
     }
