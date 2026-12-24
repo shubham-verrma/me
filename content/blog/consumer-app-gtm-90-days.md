@@ -42,7 +42,7 @@ Look at what Swiggy had on the first day: restaurants and riders. It had somethi
 
 Two famous names do not prove a rule. Many apps started small and still closed. But starting small is cheap to test, and it shows you what is broken while only a few people can see it.
 
-## What should I do *each week*?
+## App launch ke pehle 90 din mein *kya karein*?
 
 Three blocks: get ready, bring people in, then fix what makes them leave.
 

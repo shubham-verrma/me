@@ -86,7 +86,7 @@ At GAPS I hired performance marketing and SEO agencies. The ad platform was chas
 
 So keep one thing in house whatever you do: talking to customers. An agency can run your ads. It will not tell you that you are aiming at the wrong person unless someone asks.
 
-## How do I test someone *before I hire*?
+## Hire karne se pehle test *kaise karein*?
 
 Give a small paid task on your real business. An interview tells you how someone talks.
 
