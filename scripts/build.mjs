@@ -754,7 +754,7 @@ function relatedFor(p) {
   add(findHub(p.hub));
   if (p.layout === 'service') live.filter(q => q.layout === 'case' && findService(q.fm.service) === p).slice(0, 2).forEach(add);
   else add(findService(p.fm.service));
-  if (p.layout === 'location') live.filter(q => q.layout === 'service').slice(0, 3).forEach(add);
+  if (p.layout === 'location') live.filter(q => q.layout === 'service' && q.lanes.includes('sme')).slice(0, 3).forEach(add);      // a location page is for SME owners
   if (READING.has(p.layout) && p.fm.tool) add(liveUrl(String(p.fm.tool)));
   return out;
 }
