@@ -7,13 +7,13 @@ description: "IndiaMART vs TradeIndia vs JustDial for manufacturers: who searche
 primary_query: indiamart vs tradeindia
 h1: "IndiaMART vs TradeIndia vs JustDial: which brings real B2B *leads*?"
 crumb: IndiaMART vs TradeIndia vs JustDial
-answer: "IndiaMART vs TradeIndia vs JustDial: for most manufacturers selling to other businesses across India, IndiaMART is the first portal to test, because it is the largest by its own published numbers. TradeIndia is a second listing when exports matter. JustDial suits buyers in your own city. None of them fixes slow follow up."
+answer: "IndiaMART vs TradeIndia vs JustDial: test IndiaMART first if you sell to other businesses across India. It reports 2.17 lakh paying suppliers and 2.7 crore enquiries a quarter. Add TradeIndia when export enquiries matter. Pick JustDial when your buyers are in your own city. On all three, slow follow up loses the order."
 hub: b2b-leads
 subtopic: "Is IndiaMART working for you?"
 service: b2b-lead-generation-for-manufacturers
 tool: /tools/indiamart-vs-website-calculator/
 date: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-25
 related:
   - /blog/crm-vs-spreadsheet-for-indiamart-leads/
 cover_theme: black
@@ -23,7 +23,7 @@ A portal listing is one of the first things an owner asks me about. Which one, a
 
 This page compares the three on what you actually decide on: who is searching there, what a listing costs, and what happens to an enquiry after a buyer sends it.
 
-Every number below comes from the portal's own pages or its own results. I checked each one on 9 December 2026.
+Every number below comes from the portal's own pages or its own results. I checked each one again on 25 December 2026.
 
 ## The three portals at a *glance*
 
@@ -65,7 +65,7 @@ TradeIndia [describes itself](https://www.tradeindia.com/about-us/) as one of In
 
 That figure is registered users. On its site I did not find a count of paying suppliers, so I cannot compare its paid base with IndiaMART's.
 
-TradeIndia does [list package prices](https://www.tradeindia.com/special-offers.html). Its four SME packages, as listed on 9 December 2026:
+TradeIndia does [list package prices](https://www.tradeindia.com/special-offers.html). Its four SME packages, as listed on 25 December 2026:
 
 - SME Biz Connect: Rs 48,999
 - SME Biz Plus: Rs 91,999
@@ -139,7 +139,7 @@ Run your own numbers through the [IndiaMART vs website calculator](/tools/indiam
 
 If you want this set up for you, see [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/).
 
-## Sources, checked on 9 December *2026*
+## Sources, checked on 25 December *2026*
 
 - IndiaMART: [results for July to September 2026](https://corporate.indiamart.com/2026/10/27/indiamart-intermesh-limited-releases-q2fy27-results-reports-consolidated-revenue-rs-429-crore-representing-a-growth-of-10/), [Mini Dynamic Catalogue prices](https://corporate.indiamart.com/indiamart-paid-service-mdc/), [what a BuyLead is](https://help.indiamart.com/knowledge-base/buy-lead), [when a BuyLead expires](https://help.indiamart.com/knowledge-base/buy-lead-expiry-on-seller-portal/), [irrelevant BuyLeads](https://help.indiamart.com/knowledge-base/irrelevant-buy-leads/), and [how it describes itself](https://investor.indiamart.com/).
 - TradeIndia: [about page](https://www.tradeindia.com/about-us/), [package prices](https://www.tradeindia.com/special-offers.html), [buyer enquiry form](https://www.tradeindia.com/ti_forms/multiple_inquiry_form.html) and [help on enquiries](https://www.tradeindia.com/about-us/help/my-tradeindia/my-inquiries/).

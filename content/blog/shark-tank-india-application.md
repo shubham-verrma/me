@@ -7,13 +7,13 @@ description: "How to apply for Shark Tank India: who can apply, the 4 phases and
 primary_query: how to apply for shark tank india
 h1: "How do you apply for Shark Tank India? What each of the *4 phases* asks"
 crumb: How to apply for Shark Tank India
-answer: "You apply for Shark Tank India on the SonyLIV app or sonyliv.com. Sony's Season 6 FAQ lists 4 phases: basic details, a 90 second pitch video, an in person interview, then an executive pitching round. I reached the in person final in Season 2. The same FAQ says the whole application is free."
+answer: "You apply for Shark Tank India on the SonyLIV app or sonyliv.com. By Sony's own dates, all three Season 6 windows have closed, the last on 1 December 2026. The FAQ lists 4 phases: basic details, a 90 second pitch video, an in person interview, then an executive pitching round. I reached the in person final in Season 2."
 hub: founder-playbook
 subtopic: "Should you go on Shark Tank India?"
 service: pitch-deck-review
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-25
 related:
   - /blog/pitched-100-investors-never-raised/
   - /blog/build-waitlist-before-launch/
@@ -27,7 +27,27 @@ I applied in Season 2 with Aural, which I cofounded. Aural was selected from abo
 
 This page keeps two things apart: what Sony's FAQ for Season 6 says, and what my own Season 2 rounds asked for.
 
-One thing first. The FAQ gives 15 August 2026 as the last day to register for Season 6. So that window should be shut as you read this. Use this page to get ready for the next one.
+## Are Season 6 registrations *still open*?
+
+No, going by the dates in Sony's own FAQs. Season 6 had three windows, and the last one closed on 1 December 2026.
+
+| Season 6 window | Open from and to | For |
+|---|---|---|
+| First window | 1 to 11 July 2026. Closed. | Women only |
+| Second window | 13 July to 15 August 2026. Closed. | Everyone |
+| [Creators Special](https://prd-emss3.sonyliv.com/Creatives/ST/Shark_Tank_6_Creators%20Special_FAQs_20.11.2026_cln.pdf) | 20 November to 1 December 2026. Closed. | Content creators |
+
+For the Creators Special, the FAQ says the business you pitch should be centred on content creation.
+
+Sony's [registration page](https://sharktank.sonyliv.com/) was still up when I opened it on 25 December 2026, and still asked for a mobile number. The FAQ says the company can change its dates. I cannot tell if a form sent now would count, so ask SonyLIV support before you spend a week on it.
+
+**What to do until the next window**
+
+- **Look for a special window.** Season 5 had one too, from 19 to 26 December 2025. They are short: 8 and 12 days in the last two seasons.
+- **Expect the main window around the end of June.** That is when it opened in the last two seasons. I found no date for Season 7 on 25 December 2026.
+- **Film the product working.** That is what my round 2 asked for in Season 2.
+- **Cut your pitch to 90 seconds.** That is the most the FAQ allows.
+- **Keep selling.** Real users and orders help you with or without the show.
 
 ## Shark Tank India application, *at a glance*
 
@@ -39,7 +59,7 @@ One thing first. The FAQ gives 15 August 2026 as the last day to register for Se
 | How many phases | 4 |
 | Pitch video | 90 seconds at most |
 | Language of the form | English or Hindi |
-| Windows in 2026 | 1 to 11 July for women only, then 13 July to 15 August for everyone |
+| Windows in 2026 | Three, all closed by Sony's dates. See the table above. |
 
 Everything in this table is from [Sony's Season 6 application FAQ](https://prd-emss3.sonyliv.com/Creatives/ST/FAQ_final_Shark_Tank_India_Season_01_08_26.pdf). I read the version whose file name carries the date 1 August 2026.
 
@@ -49,7 +69,7 @@ Any Indian citizen aged 18 or above, living in India. An idea is enough. You do 
 
 The Season 6 FAQ adds these points.
 
-- **Two windows.** The first was for women only. The second was open to everyone. The FAQ says: "You cannot apply in CFR 2 if you have already applied in CFR 1." CFR is its short form for call for registration.
+- **One application only.** The July windows were one for women, then one for everyone. The FAQ says: "You cannot apply in CFR 2 if you have already applied in CFR 1." CFR is its short form for call for registration.
 - **Apply for yourself.** The FAQ says no one else can apply on your behalf.
 - **Under 18.** A parent or legal guardian can submit the entry.
 - **Stage.** An idea or a pre revenue business can apply. No registered company is needed.
@@ -58,17 +78,18 @@ The Season 6 FAQ adds these points.
 
 ## When do *registrations open*?
 
-Around the middle of the year, going by the last two seasons. The FAQ for each season gives the dates.
+Around the middle of the year, going by the last two seasons, with a short special window later in the year. The FAQ for each season gives the dates.
 
 | Season | Registration window | Where I read it |
 |---|---|---|
-| Season 6 | 1 to 11 July 2026 for women only, then 13 July to 15 August 2026 for everyone | Season 6 FAQ, 1 August 2026 version |
-| Season 5 | 25 June to 27 July 2025 | Season 5 FAQ, June 2025 version |
+| Season 6, main | 1 to 11 July 2026 for women only, then 13 July to 15 August 2026 for everyone | Season 6 FAQ, 1 August 2026 version |
+| Season 6, Creators Special | 20 November to 1 December 2026 | Creators Special FAQ, 20 November 2026 version |
+| Season 5, main | 25 June to 27 July 2025 | Season 5 FAQ, June 2025 version |
+| Season 5, special window | 19 to 26 December 2025 | Season 5 FAQ, 18 December 2025 version |
 
-Two cautions.
+One caution.
 
 - **Dates move.** The FAQ says: "the Company has the right to change the timelines as per its convenience. It is always advisable to apply at the earliest." An earlier version of the same Season 6 FAQ gave 31 July 2026 as the last day. The later one says 15 August.
-- **There can be more than one window.** A later version of the Season 5 FAQ, dated 18 December 2025, gives a window from 19 to 26 December 2025.
 
 ## What does each phase *ask for*?
 
@@ -138,7 +159,7 @@ Four steps, once a window is open.
 ## When this does *not apply*
 
 - **A later season.** This page is from the Season 6 FAQ. Read the current season's FAQ before you apply.
-- **Special windows.** Sony has run special registrations with their own terms, such as the Campus Special in Season 5. Their rules can differ.
+- **Special windows.** Their rules differ. In the Season 6 Creators Special the auditions are held online on a video call, and the FAQ says selection runs until 9 January 2027.
 - **The terms and conditions.** The FAQ tells you to read the full terms and three annexures: an audition release form, a contestant release form and a no objection certificate. I could not find the Season 6 terms, so nothing on this page is from them. This is not legal advice.
 - **The studio round.** Aural did not go on to it. I cannot tell you what pitching to the Sharks is like.
 - **My rounds.** They are from Season 2. Treat them as one founder's account.
@@ -173,8 +194,9 @@ If you want a second pair of eyes on the pitch, send me your deck for a [pitch d
 
 Not sure where your startup leaks? Take the free [Startup Growth Leak Report](/tools/startup-growth-leak-report/). It takes a few minutes.
 
-## Sources, checked on 13 December *2026*
+## Sources, checked on 25 December *2026*
 
 - Sony: [Shark Tank India Season 6, application FAQs (2026)](https://prd-emss3.sonyliv.com/Creatives/ST/FAQ_final_Shark_Tank_India_Season_01_08_26.pdf), the version dated 1 August 2026 in its file name. An [earlier version](https://origin-staticv2.sonyliv.com/UI_icons/Shark_Tank_India/FAQ+final+Shark+Tank+India+Season+6_30.06.2026.pdf), dated 30 June 2026, gave earlier dates.
+- Sony: [Season 6 Creators Special, FAQs (2026)](https://prd-emss3.sonyliv.com/Creatives/ST/Shark_Tank_6_Creators%20Special_FAQs_20.11.2026_cln.pdf), dated 20 November 2026 in its file name, and the [registration page](https://sharktank.sonyliv.com/).
 - Sony: [Shark Tank India Season 5, application FAQs](https://prd-emss3.sonyliv.com/Creatives/ST/FAQ+Shark+Tank+India+Season+5_23.06.25.pdf), the version dated 23 June 2025, and a [later version](https://prd-emss3.sonyliv.com/Creatives/ST/FAQ%2BShark%2BTank%2BIndia%2BSeason%2B5_12.18.25_new.pdf) dated 18 December 2025.
 - Sony: [terms for the Shark Tank Campus Special, Season 5](https://origin-staticv2.sonyliv.com/UI_icons/Shark_Tank_India/STI5_Campus+Special+TCs_19.12.25_Clean.pdf), dated 19 December 2025. Used only for the company's full name.

@@ -15,7 +15,7 @@ tool: /tools/gtm-plan-template/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/build-waitlist-before-launch/
-updated: 2026-12-11
+updated: 2026-12-25
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"
@@ -84,6 +84,8 @@ faq:
     a: "Yes, if you go where your users already are. At Aural, campus creators with 20,000+ followers made reels that got 10,000 to 15,000 views each. We built a 1,000 person waitlist, got 100 downloads on day one, and reached 1,000+ through 5 minute pitches at college events."
   - q: "How do you work with a founding team?"
     a: "There are three ways: a monthly retainer with targets agreed at the start and a weekly review, a fixed 90 day sprint on one problem, or a one off working session with your team on one topic, using your own data."
+  - q: "Do you work with startups outside Gurugram, or outside India?"
+    a: "Yes to both. I am based in [Gurugram](/locations/gurugram/) and work with founding teams online. I also take on founders and businesses in the US, UK, EU, Canada and Australia, and we agree call times that work for both."
   - q: "Have you done this for a D2C or B2B SaaS startup?"
     a: "Not yet. I have no D2C or B2B SaaS case to show. My launches were a creator vertical at Exly, a social audio app at Aural, and growth work at [Aspora](/aspora.html), a money transfer app. The method is the same: users first, one narrow segment, a price on value, and weekly numbers."
 cover_theme: bone
@@ -134,9 +136,14 @@ I have no D2C or B2B SaaS case yet.
 
 My launches were a creator vertical at Exly, a social audio app at Aural, and growth work at Aspora. If your startup is D2C or B2B SaaS, the method is the same, and I will say so on our first call.
 
-## Who this is *not for*
+## Is this a *fit* for you?
 
-This is not for a startup that wants a strategy deck and no one to run it with.
+| What to check | Answer |
+|---|---|
+| Who it is for | Founders of Indian startups who have a product, or a date for one, and will run the launch with me every week. |
+| Who it is not for | A startup that wants a strategy deck and no one to run it with, or only wants ads run. |
+| What is included | User calls, one narrow first segment, the price, the positioning, the launch, and a weekly numbers review. |
+| What the price depends on | Which of the three ways we work, how long it runs, how many user calls are needed, and how much of the launch your own team can do. |
 
 I embed and build. I do not advise from the sidelines.
 

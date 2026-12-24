@@ -15,7 +15,7 @@ tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
 related:
   - /blog/win-back-churned-users/
-updated: 2026-12-12
+updated: 2026-12-25
 rupee_figures_ok:
   - "Rs 5 crore"
 proof:
@@ -83,6 +83,8 @@ faq:
     a: "If you want a full time employee, this is not that. This fits the stage where growth needs one owner and a full time hire is still early. I work part time as the lead, and I hand over a playbook when you hire."
   - q: "We already have an agency. Do we still need a growth lead?"
     a: "An agency runs a channel. Someone still has to judge the result. At GAPS I hired a performance marketing agency and an SEO agency, then found the ad platform was optimising for cheap webinar registrations, not for buyers. I changed how the funnel was judged. That is the job."
+  - q: "What is the difference between a fractional head of growth and a fractional CMO?"
+    a: "The work overlaps. A fractional head of growth owns one number for a startup, such as paying users, and works across the product, the price and the channels. A [fractional CMO](/services/fractional-cmo/) leads the marketing of a running business: the channels, the agencies and the leads. I offer the first to startups and the second to SME owners."
   - q: "What happens in the first month?"
     a: "An audit of the funnel and the data, calls with users, and one leak chosen to fix first. At [Aspora](/aspora.html) the calls mattered most. Lapsed users were heard out, and 10 to 15% of lapsed users came back every month."
   - q: "How do we work together?"
@@ -136,9 +138,14 @@ I have not been a fractional head of growth for a funded startup yet.
 
 I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspora as an intern. I also have no D2C or B2B SaaS case.
 
-## Who this is *not for*
+## Is this a *fit* for you?
 
-This is not for a startup that wants a full time employee, or ads only.
+| What to check | Answer |
+|---|---|
+| Who it is for | Seed to Series A startups in India with users already coming in, where growth has no single owner. |
+| Who it is not for | A startup that wants a full time employee, or only wants ads run. |
+| What is included | A funnel audit, user calls, the biggest leak fixed first, weekly work with your team, your agencies managed, and a playbook at handover. |
+| What the price depends on | How many hours a week you need, how many channels and agencies there are to manage, whether your team can do the daily work, and how long it runs. |
 
 I work part time, as the one lead for growth.
 

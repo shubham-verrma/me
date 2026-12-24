@@ -19,7 +19,7 @@ published_order: 14
 ---
 I offer fractional CMO work, so weigh this with that in mind.
 
-This page is for an owner who knows marketing needs a head, and is deciding what kind. It covers what each option is, what it costs beyond pay, and where each one goes wrong.
+This page is for an owner who knows marketing needs a head, or a marketing director as some companies call it, and is deciding what kind. It covers what each option is, what it costs beyond pay, and where each one goes wrong.
 
 It gives no salary figures and no prices. The reasons are further down.
 
