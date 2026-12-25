@@ -16,7 +16,8 @@ tools:
   - /tools/indiamart-vs-website-calculator/
   - /tools/lead-register-template/
   - /tools/growth-leak-report/
-updated: 2026-12-10
+  - /tools/ai-answer-tracker/
+updated: 2026-12-25
 cover_theme: black
 ---
 Most manufacturers I meet do not have a lead problem. They have a capture problem. Ads send clicks to a Google profile with no form. IndiaMART enquiries sit in one person's phone. A buyer visits the website, finds a broken phone link and leaves.
