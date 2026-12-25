@@ -57,7 +57,7 @@ Take your last batch. You need five numbers, and a sheet of paper is enough.
 4. How many of those came from a friend or an old student?
 5. How many people who enquired were never called back?
 
-Now divide each number by the one above it. An example, not a benchmark: 60 enquiries, 24 trials, 6 joined. So 40 in 100 came to the trial, and 25 in 100 of those joined.
+Now divide the second number by the first, and the third by the second. An example, not a benchmark: 60 enquiries, 24 trials, 6 joined. So 40 in 100 came to the trial, and 25 in 100 of those joined.
 
 If you doubled the enquiries, you would get 6 more students and pay for 60 more enquiries. If you got half of the enquiries to a trial, you would get 1 or 2 more and pay nothing. If every trial had a proper follow up call, you might do better than both. Do your own sum before you decide.
 

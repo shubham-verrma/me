@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   var CUR = { INR: ['Rs ', 'Indian rupee (Rs)'], AUD: ['A$', 'Australian dollar (A$)'], GBP: ['£', 'British pound (£)'], AED: ['AED ', 'UAE dirham (AED)'], USD: ['$', 'US dollar ($)'] };
-  var DEFAULTS = { currency: 'INR', spend: 60000, enquiries: 40, trials: 20, marketing: 10, referrals: 5, fee: 16000, terms: 3, keepPct: 50 };
+  var DEFAULTS = { currency: 'INR', spend: 60000, enquiries: 40, trials: 16, marketing: 10, referrals: 5, fee: 16000, terms: 3, keepPct: 50 };
   var NONE = 'Cannot say';
 
   function num(v, max) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); if (!isFinite(n) || n < 0) n = 0; if (max != null && n > max) n = max; return n; }
@@ -27,15 +27,17 @@
     steps.forEach(function (s) { s.share = s.start > 0 ? s.went / s.start : null; s.lost = Math.max(0, s.start - s.went); });
     /* the biggest drop is the step where the smallest share goes on. A step with more people after it than before is not a drop. */
     var worst = null; steps.forEach(function (s) { if (s.share != null && s.share < 1 && (!worst || s.share < worst.share - 1e-9)) worst = s; });
+    /* both steps lose the same share: neither is the biggest */
+    var tie = !!worst && steps.every(function (s) { return s.share != null && Math.abs(s.share - worst.share) < 1e-9; });
     var per = i.marketing > 0 ? i.spend / i.marketing : null;
     return { inputs: i, perEnquiry: i.enquiries > 0 ? i.spend / i.enquiries : null, perStudent: per, perAll: all > 0 ? i.spend / all : null,
-      profit: perTerm * i.terms, perTerm: perTerm, payback: per == null ? null : per === 0 ? 0 : perTerm > 0 ? per / perTerm : null, steps: steps, worst: worst };
+      profit: perTerm * i.terms, perTerm: perTerm, payback: per == null ? null : per === 0 ? 0 : perTerm > 0 ? per / perTerm : null, steps: steps, worst: worst, tie: tie };
   }
   function share(s) { return s.share == null ? NONE : s.share > 1 ? 'More than all' : Math.round(s.share * 100) + '%'; }
   function show(r) {
     var c = r.inputs.currency;
     return { perEnquiry: money(r.perEnquiry, c), perStudent: money(r.perStudent, c), perAll: money(r.perAll, c), profit: money(r.profit, c), payback: terms(r.payback),
-      trial: share(r.steps[0]), join: share(r.steps[1]), drop: r.worst ? r.worst.key : '' };
+      trial: share(r.steps[0]), join: share(r.steps[1]), drop: r.worst && !r.tie ? r.worst.key : '' };
   }
   function verdict(r, example) {
     var s = show(r), i = r.inputs, t;
@@ -43,7 +45,8 @@
     else if (r.profit === 0) t = 'A student from marketing costs you ' + s.perStudent + ', and on these numbers nothing is left from the fee to earn it back.';
     else if (r.perStudent > r.profit) t = 'A student from marketing costs you ' + s.perStudent + ' and leaves ' + s.profit + ' over their stay. You lose money on each one.';
     else t = 'A student from marketing costs you ' + s.perStudent + ' and leaves ' + s.profit + ' over their stay. ' + (r.payback === 0 ? 'You spent nothing to get them.' : 'You earn the cost back in ' + s.payback + '.');
-    if (r.worst && r.inputs.enquiries > 0) t += ' The biggest drop is between ' + r.worst.from + ' and ' + r.worst.to + ', where ' + Math.round(100 - r.worst.share * 100) + '% stop.';
+    if (r.tie) t += ' Both steps lose the same share: ' + Math.round(100 - r.worst.share * 100) + '% stop at each.';
+    else if (r.worst && r.inputs.enquiries > 0) t += ' The biggest drop is between ' + r.worst.from + ' and ' + r.worst.to + ', where ' + Math.round(100 - r.worst.share * 100) + '% stop.';
     return example ? 'With these example numbers, ' + t.charAt(0).toLowerCase() + t.slice(1) : t;
   }
   function message(r, url) {
