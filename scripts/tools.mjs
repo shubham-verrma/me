@@ -559,9 +559,10 @@ ${hint}
         <div class="glr-go">${btn(`data-next="${q.id}"`, 'Next')}</div>
       </section>`;
   };
-  const gate = (id, label, attrs) => `          <div class="tool-field">
+  const gate = (id, label, attrs, hint) => `          <div class="tool-field">
             <label for="glr-${id}">${label}</label>
-            <input id="glr-${id}" name="${id}" ${attrs} aria-describedby="glr-${id}-err"/>
+            <input id="glr-${id}" name="${id}" ${attrs} aria-describedby="${hint ? `glr-${id}-hint ` : ''}glr-${id}-err"/>${hint ? `
+            <p class="calc-hint" id="glr-${id}-hint">${hint}</p>` : ''}
             ${err('glr-' + id)}
           </div>`;
   const lock = (id, k, t) => `            <div class="glr-lock" id="glr-lock-${id}"><p class="glr-leak-k" id="glr-lock-${id}-k">${k}</p><p class="glr-lock-t" id="glr-lock-${id}-t">${t}</p><p class="glr-lock-d" id="glr-lock-${id}-d"></p></div>`;
@@ -623,7 +624,7 @@ ${lock('plan', '30 day plan', 'A checklist for each week')}
           <p class="glr-gate-note glr-wide">Five pages: your score in each area, your top 3 leaks and a 30 day plan. It downloads on this page.</p>
 ${gate('name', 'Your name', 'type="text" autocomplete="name" maxlength="60"')}
 ${gate('company', o.company, 'type="text" autocomplete="organization" maxlength="80"')}
-${gate('whatsapp', 'WhatsApp number', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="24"')}
+${gate('whatsapp', 'WhatsApp number', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="24"', 'Outside India? Start with + and your country code.')}
 ${gate('email', 'Email (optional, to get a copy in your inbox)', 'type="email" inputmode="email" autocomplete="email" maxlength="120"')}
           <div class="tool-field glr-found">
             <label for="glr-found">How did you find me? (optional)</label>

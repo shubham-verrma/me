@@ -346,15 +346,24 @@
     return 'Startup-Growth-Leak-Report' + (safe ? '-' + safe : '') + '.pdf';
   }
 
-  /* Indian mobile: accepts +91, 91, 0091, a leading 0, spaces, dashes, dots and brackets. Returns the clean 10 digits. */
+  /* WhatsApp number. India: accepts +91, 91, 0091, a leading 0, spaces, dashes, dots and brackets, and returns the clean 10 digits.
+     Any other country: it has to start with + or 00 and the country code, 8 to 15 digits in all, and returns + and the digits.
+     The + is looked at first: +65 8123 4567 is Singapore, not an Indian number that starts with 65. phone_() in the
+     Apps Script applies the same rule again. */
+  var PHONE_ERR = 'Enter a 10 digit Indian mobile number, or start with + and your country code.';
   function cleanPhone(v) {
-    var raw = String(v == null ? '' : v).trim(), d = raw.replace(/\D/g, '');
+    var raw = String(v == null ? '' : v).trim(), d = raw.replace(/\D/g, ''), abroad = '';
     if (!d) return { ok: false, value: '', error: 'Enter your WhatsApp number.' };
-    if (/[A-Za-z]/.test(raw)) return { ok: false, value: '', error: 'Use digits only, for example 98765 43210.' };
-    if (d.length === 14 && d.indexOf('0091') === 0) d = d.slice(4);
-    else if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+    if (/[A-Za-z]/.test(raw)) return { ok: false, value: '', error: PHONE_ERR };
+    if (/^[^\d]*\+/.test(raw) && d.charAt(0) !== '0') abroad = raw;
+    else if (d.indexOf('00') === 0) abroad = raw.replace(/0\D*0/, '');
+    if (abroad) {
+      d = abroad.replace(/\(0\)/, '').replace(/\D/g, '');      /* +44 (0)7700 900123: the 0 in brackets is not dialled from abroad */
+      if (d.indexOf('91') !== 0) return /^[1-9]\d{7,14}$/.test(d) ? { ok: true, value: '+' + d, error: '' } : { ok: false, value: '', error: PHONE_ERR };
+      d = d.length === 12 ? d.slice(2) : '';
+    } else if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
     else if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
-    if (!/^[6-9]\d{9}$/.test(d)) return { ok: false, value: '', error: 'Enter a 10 digit Indian mobile number, for example 98765 43210.' };
+    if (!/^[6-9]\d{9}$/.test(d)) return { ok: false, value: '', error: PHONE_ERR };
     return { ok: true, value: d, error: '' };
   }
   function cleanEmail(v) {
