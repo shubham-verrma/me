@@ -23,7 +23,7 @@ related:
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 25,000,"
-published_order: 40
+published_order: 38
 cover_theme: bone
 ---
 Word of mouth is the best way to get a student. It is also the one you cannot turn up when a batch is half empty.

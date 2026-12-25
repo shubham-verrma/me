@@ -24,7 +24,7 @@ rupee_figures_ok:
   - "Rs 498"
   - "Rs 996"
   - "Rs 996,"
-published_order: 38
+published_order: 40
 cover_theme: bone
 ---
 Registrations feel like demand. They are closer to a list of people who said "maybe".
