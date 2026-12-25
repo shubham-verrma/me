@@ -13,12 +13,12 @@ empty_note: "Nothing is published here yet. If you have a question now, send it 
 strip:
   title: "Want this done for you *instead*?"
   links:
-    - label: B2B lead generation
-      url: /services/b2b-lead-generation-for-manufacturers/
     - label: Sales system setup
       url: /services/sales-system-setup/
-    - label: Fractional CMO
-      url: /services/fractional-cmo/
+    - label: SEO and AI search
+      url: /services/seo-and-ai-search/
+    - label: Startup go to market
+      url: /services/startup-go-to-market/
   more:
     label: See all services
     url: /services/

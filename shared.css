@@ -978,7 +978,9 @@ html.pin-mode .num-wrap { overflow: hidden; }
   color: var(--orange); margin-bottom: 14px;
 }
 .pstep h3, .case-row h3, .pg-faq-item h3 { text-wrap: balance; }
-.pstep h3, .pstep h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+/* line-height 1.25 for titles that wrap; the padding puts back what a one line
+   title loses, so it stays exactly where it was at the inherited 1.7 */
+.pstep h3, .pstep h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; padding: .225em 0; margin-bottom: 8px; }
 .pstep p { font-size: .92rem; color: var(--ink-60); line-height: 1.7; }
 .sec-bone .pstep-n { color: var(--acc); }      /* the plain orange is 2.6:1 on bone; this is the shade its headings use there */
 @media (max-width: 900px) { .proc-steps { grid-template-columns: 1fr 1fr; gap: 40px 28px; } }
