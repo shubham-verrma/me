@@ -16,6 +16,8 @@ subtopics:
     short: applying to Shark Tank India
   - q: "Who should you hire for growth?"
     short: who to hire for growth
+  - q: "How do you become known as a founder?"
+    short: becoming known
 tools:
   - /tools/startup-growth-leak-report/
 updated: 2026-12-13
