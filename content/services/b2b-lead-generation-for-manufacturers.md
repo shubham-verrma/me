@@ -56,10 +56,12 @@ cases:
     label_note: "Written growth plan, delivered"
   - cat: "Ready mix concrete plant, Maharashtra, selling to industrial customers"
     title: "Every customer came by word of mouth or passing traffic."
-    desc: "No website, and not on Google. A large industrial group's team visited by chance, praised the plant, and said they had never heard of it. My diagnosis: a Google Business Profile, a website, Google Ads for lead capture, keyword research by volume, SEO, a plant video, and one person to work every lead, with strong follow up until conversion."
+    desc: "It was not on Google, so my plan began with being found, and with one person to work every lead."
     nums:
       - v: "15+"
         l: "Years without a website"
+    url: /blog/marketing-plan-for-manufacturing-company/
+    more: "Read the story and the plan"
   - cat: "My own test with manufacturers"
     title: "100 manufacturers through a full online check, then a call to every one."
     desc: "For GrantSetu, my passion project, Rs 10,000 of Meta ads got 100 manufacturers through a full online check, about Rs 100 each. Then I called each of them. What I learned: owners do not trust software with money matters, and some are more comfortable in Hindi than English, so I added Hindi."
@@ -71,7 +73,7 @@ cases:
 faq_title: "Questions owners *ask*"
 faq:
   - q: "How do I get leads for my manufacturing business when every customer comes from referrals?"
-    a: "Start by being findable, then capture every enquiry. For a ready mix concrete plant that had run on word of mouth for 15+ years, my plan was a Google Business Profile, a website, Google Ads for lead capture, keyword research, SEO, a plant video, and one person to work every lead."
+    a: "Start by being findable, then capture every enquiry. That means a Google Business Profile, a website with a working form, Google Ads for lead capture, SEO, and one person to work every lead."
   - q: "Is IndiaMART enough, or do we need our own website?"
     a: "IndiaMART can be one of your channels, but buyers also check your own website, and they leave when it does not add up. In one audit of a rice miller and exporter I found contradicting founding dates, template placeholder text, a broken phone link and stock imagery. Fix that first, then tune the listing."
   - q: "How should we manage IndiaMART and website leads so they do not go cold?"

@@ -478,7 +478,7 @@ const withLeadLine = a => {
 };
 
 /* ─── Tool share buttons ──────────────────────────────
-   A tool's "Send me this on WhatsApp" message holds the visitor's numbers and result. Analytics tools read
+   A tool's "Send my numbers to Shubham" message holds the visitor's numbers and result. Analytics tools read
    link addresses (GA4 on an outbound click, Clarity on a click and in its page recording), so that message is
    never left in the link. It is kept here in memory, the link in the page stays a plain WhatsApp link, and the
    message is put together only when the visitor presses the button. With JavaScript off the link in the HTML
@@ -610,6 +610,8 @@ document.addEventListener('click', e => {
   if (window.location.hash === '#for-startups') who = 'founder';
   else if (window.location.hash === '#for-smes') who = 'sme';
   if (who) rememberWho(who);
+  /* no choice yet: a page written for SME owners starts on their side. This is not a choice, so it is not kept */
+  else if (document.body.getAttribute('data-form') === 'sme') applyWho('sme');
 }
 
 /* ─── Enquiry form (no backend) ────────────────────── */

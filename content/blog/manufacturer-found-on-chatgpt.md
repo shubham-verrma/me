@@ -31,12 +31,12 @@ No names here, only the faults.
 
 | Who | What I found | What to do |
 |---|---|---|
-| A rice miller and exporter | Founding dates that did not agree, an export volume that could not be true, a broken phone link | One set of facts, checked by the owner, used everywhere |
+| A rice miller and exporter | Founding dates that did not agree, an export figure with no proof next to it, a broken phone link | One set of facts, checked by the owner, used everywhere |
 | A ready mix concrete plant, 15+ years old | No website and no Google profile | A verified Google profile first, then a simple website |
 | A polymer compounder supplying the auto industry | Ads sent people to a Google profile with no form | A product page with a form, then the ads |
 | A wires and cables maker on IndiaMART | The first job was comparing what it really does with its deck, registrations and listing | Make all four say the same thing |
 
-The concrete plant is the one I think about. A team from a large industrial group visited it by chance. They praised the plant, and said they had never heard of it. It had been running for more than 15 years.
+The concrete plant's story, and the plan I wrote for it, is in [a marketing plan for a manufacturing company](/blog/marketing-plan-for-manufacturing-company/).
 
 If a buyer nearby cannot find you, an assistant has nothing to find either.
 
@@ -77,7 +77,7 @@ Write what your best salesperson says in the first two minutes of a call. Buyers
 | Where | "Pan India" | The plant's town, and where you deliver |
 | Next step | "Contact us" | A form, and a phone number that works when tapped |
 
-Do not write a number you cannot show papers for. The rice exporter's export volume could not be true, and anyone in that trade could see it. One wrong number makes a buyer doubt the right ones.
+Do not write a number you cannot show papers for. One number without proof makes a buyer doubt the right ones.
 
 ## ChatGPT mein company ka naam *kaise aaye*?
 

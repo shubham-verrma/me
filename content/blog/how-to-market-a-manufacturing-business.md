@@ -41,9 +41,7 @@ This page gives the order I would follow to add a second source of customers, wi
 
 Referrals only reach people who already know someone who knows you. Every other buyer has no way to find you, however good your plant is.
 
-I saw this at a ready mix concrete plant in Maharashtra. It was more than 15 years old and sold to industrial customers. It had no website and was not on Google. Every customer came by word of mouth or passing traffic.
-
-A large industrial group's team visited by chance. They praised the plant, and said they had never heard of it.
+I saw this at a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. [Its story and its plan are here](/blog/marketing-plan-for-manufacturing-company/).
 
 That is the cost of living on referrals. A good plant, and buyers nearby who do not know it exists.
 
@@ -59,8 +57,6 @@ Three things, before any ad: a Google Business Profile, a website with a working
 2. **Put one working enquiry form on your website.** The phone number should dial when tapped. The form should reach a person, not an inbox nobody opens. If your website gets visitors but no enquiries, read [why a factory website gets no enquiries](/blog/factory-website-no-enquiries/).
 3. **Keep one lead register.** Every enquiry from every source goes into one sheet, with the date and the next step. You can copy my [lead register template](/tools/lead-register-template/).
 4. **Name one person.** That person calls every new enquiry the same day and owns the register.
-
-For the concrete plant, my list was the same idea in more detail: a Google Business Profile, a website, Google Ads for lead capture, keyword research by search volume, SEO, one person to work every lead, a plant video, and strong follow up until conversion.
 
 This is the order I work in with any manufacturer. First I audit where enquiries come from and where they leak. Then I fix capture. Then I add channels. Follow up discipline comes last, and it never stops.
 

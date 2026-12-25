@@ -89,13 +89,13 @@ If you add ads, judge them by who joins, not by who registers. That mistake is s
 
 ## How did we do it at *The Shakti Collective*?
 
-We started with the audience, not with ads.
+Meta ads brought people to online sessions with composer Sandesh Shandilya. Then the sales team followed up.
 
-I studied who the audience was, and spoke to the founders about their vision. I designed the curriculum. We hosted online sessions with composer Sandesh Shandilya, so people could see the teaching for themselves. Then I hired agencies for Meta ads and design, tracked each step of the funnel, and headed the sales team that made the calls.
+I hired the agencies for ads and design, hosted the sessions, headed the sales team and tracked each step of the funnel. I also studied the audience, spoke to the founders about their vision and designed the curriculum.
 
 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given.
 
-I cannot tell you which one of those steps did it. I can tell you the order, and that the calls were as much a part of it as the ads. The steps are written out in [how to fill the first batch of a paid course](/blog/launch-paid-course-first-cohort/).
+I cannot tell you which part did it, or how many students came from the ads. The follow up was as much a part of the funnel as the ads were. The whole of it is in [how to fill the first batch of a paid course](/blog/launch-paid-course-first-cohort/).
 
 ## Coaching ke liye naye students *kaise laayein*?
 

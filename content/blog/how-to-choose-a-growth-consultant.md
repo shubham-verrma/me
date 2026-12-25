@@ -37,7 +37,7 @@ Use the list on anyone you are thinking of hiring. Me too.
 | 5. What happens in the first two weeks? | Listening, then one choice | A finished plan on the first call |
 | 6. Which number will you be judged on? | Sales, or people who stay | Reach, clicks, followers |
 | 7. Who does the daily work? | A name for each job | Silence, or "your team" |
-| 8. How much of you do I get? | Days, and who else they work for | "As much as you need" |
+| 8. How much of you do I get? | A name and the days, in writing | "As much as you need" |
 | 9. What do I keep when you leave? | Files, a playbook, a trained person | "We usually carry on" |
 | 10. When should I not hire you? | A quick, specific answer | "Never" |
 
@@ -111,9 +111,9 @@ I will not promise a result by a date. I do not control your product or your mar
 
 **Why it matters.** The person on the sales call is not always the person who does the work.
 
-**A good answer** gives you days, names, and the other things on their plate.
+**A good answer** gives you a name and the days, in writing.
 
-**My answer.** You work with me. You should also know that I am on the founding team at GAPS, and I take consulting work alongside it. So I am the wrong choice if you need someone at a desk in your office every day. For that, hire full time.
+**My answer.** You work with me directly. We agree the days in writing before we start. If you need someone in your office every day, hire full time.
 
 ## 9. What do I *keep* when you leave?
 

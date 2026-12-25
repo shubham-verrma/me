@@ -78,7 +78,7 @@ Enquiries are shared here too. The buyer's [enquiry form](https://www.tradeindia
 
 One more thing if you want export enquiries. A buyer abroad who finds you on a portal will open your website next.
 
-I audited the website of a rice miller and exporter. It had contradicting founding dates, an export volume claim that could not be true, template placeholder text, a broken phone link and stock imagery. Buyers check these things and leave.
+I audited the website of a rice miller and exporter. It had contradicting founding dates, an export figure with no proof next to it, template placeholder text, a broken phone link and stock imagery. Buyers check these things and leave.
 
 ## JustDial: for buyers in your own *city*
 
@@ -98,7 +98,7 @@ It suits a business whose buyers are in its own city: someone searching for a su
 
 **None of them wins** when nobody can find you outside the portal, or when an enquiry has nowhere to land. Two cases from my own work:
 
-- **A ready mix concrete plant in Maharashtra, more than 15 years old, selling to industrial customers.** It had no website and was not on Google. Every customer came by word of mouth or passing traffic. A large industrial group's team visited by chance, praised the plant, and said they had never heard of it. My plan for them began with a Google Business Profile and a website, not a portal.
+- **A ready mix concrete plant in Maharashtra.** It was not on Google, so [my plan for it](/blog/marketing-plan-for-manufacturing-company/) began with a Google Business Profile and a website, not a portal.
 - **A polymer compounder in Haryana supplying the auto industry.** It was running Google Ads that sent clicks to its Google Business Profile, with nothing to capture the enquiry. Enquiries were lost. The fix was a qualifying form on its own website, and a lead register with regular follow up.
 
 ## IndiaMART, TradeIndia ya JustDial: paisa kahan *lagayein*?

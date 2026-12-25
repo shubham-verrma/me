@@ -43,7 +43,7 @@ Two surveys point the same way.
 - **Gartner.** In a [survey of 750 business buyers](https://emt.gartnerweb.com/ngw/globalassets/en/sales-service/documents/trends/5-ways-the-future-of-b2b-buying.pdf), buyers spent 27% of their buying time researching online on their own, and 17% meeting suppliers. It is a 2017 survey and not India specific.
 - **Wunderman Thompson.** In its [B2B Future Shopper Report 2023](https://image.marketing.wundermanthompson.com/lib/fe45157175640478751671/m/3/5a962da1-90cc-4fb3-88ec-be98ac628bd0.pdf), 67% of business buyers said they start a purchase online. The survey covered 2,261 buyers in late 2022, of whom 220 were in India. The report says the majority started online in every country surveyed.
 
-I have seen what buyers find when they look. I audited the website of a rice miller and exporter. It had contradicting founding dates, an export volume claim that could not be true, template placeholder text, a broken phone link and stock imagery.
+I have seen what buyers find when they look. I audited the website of a rice miller and exporter. It had contradicting founding dates, an export figure with no proof next to it, template placeholder text, a broken phone link and stock imagery.
 
 Buyers check these things and leave. They do not write to tell you why.
 
@@ -68,7 +68,7 @@ The rice exporter audit gives a list you can use on your own website.
 | What I found | What to do on your website |
 |---|---|
 | Founding dates that contradicted each other | Use one founding year on every page. |
-| An export volume claim that could not be true | Publish only numbers you can show on paper. |
+| An export figure with no proof next to it | Publish only numbers you can show on paper. |
 | Template placeholder text | Read every page once, top to bottom. |
 | A broken phone link | Tap every phone number and email on a phone. |
 | Stock imagery | Use photos of your own plant, machines and people. |

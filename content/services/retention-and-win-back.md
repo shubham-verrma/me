@@ -11,7 +11,7 @@ nav_label: "Retention and win back"
 service_name: Retention and win back
 crumb: Retention and win back
 page_name: "retention and win back for apps"
-answer: "I help consumer apps keep users and win back the ones who left. I find the point where people go quiet, call them with your team, and set up one offer and one monthly number to judge it by. My proof is one app: Aspora, where I was an intern for 4 months. First step: WhatsApp me your monthly active users."
+answer: "I help consumer apps keep users and win back the ones who left. I find where people go quiet, call them with your team, and set up one offer and one monthly number. At Aspora, a money transfer app, 10 to 15% of all lapsed users came back each month. First step: WhatsApp me your monthly active users."
 hub: startup-growth
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/take-rate-calculator/
@@ -79,7 +79,7 @@ faq:
   - q: "Can you do this with push messages and email only?"
     a: "Partly. Messages work for people who forgot. They do not work well for people who are angry, because a message cannot listen. I would still want your team to call at least one group before we write any messages."
   - q: "Have you done this for a subscription app or a D2C brand?"
-    a: "Not yet. My retention work is from one money transfer app, as an intern, for 4 months. The method carries over: groups, calls, one offer, a fair test. The result may not. That is why we test on a small group before you spend on it."
+    a: "Not yet. My retention work is from one money transfer app. The method carries over: groups, calls, one offer, a fair test. The result may not. That is why we test on a small group before you spend on it."
 cover_theme: bone
 ---
 [[proof]]

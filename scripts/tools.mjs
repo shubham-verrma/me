@@ -18,7 +18,7 @@ const field = (id, label, value, attrs = '', hint = '') => `<div class="tool-fie
   <label for="${id}">${label}</label>
   <input id="${id}" name="${id}" type="number" inputmode="decimal" min="0" ${attrs} value="${value}"${hint ? ` aria-describedby="${id}-hint"` : ''}/>
 ${hint ? `  <p class="calc-hint" id="${id}-hint">${hint}</p>\n` : ''}</div>`;
-const shareBtn = (id, text) => `<a class="btn btn-dk" id="${id}" data-tool-share href="${WA}?text=${esc(encodeURIComponent(text))}" target="_blank" rel="noopener"><span class="btn-label">Send me this on WhatsApp</span>${ARROW}</a>`;
+const shareBtn = (id, text) => `<a class="btn btn-dk" id="${id}" data-tool-share href="${WA}?text=${esc(encodeURIComponent(text))}" target="_blank" rel="noopener"><span class="btn-label">Send my numbers to Shubham</span>${ARROW}</a>`;
 const pad = (html, n) => html.split('\n').map(l => l ? ' '.repeat(n) + l : l).join('\n');
 const out = (slug, html) => { fs.writeFileSync(at('content', 'tools', slug + '.html'), html.replace(/[ \t]+$/gm, '')); console.log('tools: content/tools/' + slug + '.html'); };
 

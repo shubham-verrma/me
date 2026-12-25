@@ -48,7 +48,7 @@ Three things, and you should know them before you copy me.
 
 **I cannot tell you what daily posting would have done.** It might have been faster. I only ran my own version.
 
-**This is one account.** My work took me into rooms full of founders, with startups first and then at GAPS, where I have spoken to 6,000+ of them. That may have helped. If your work keeps you at a desk, yours may be slower.
+**This is one account.** The only account I can show in public is my own. My work took me into rooms full of founders, with startups first and then at GAPS, where I have spoken to 6,000+ of them. That may have helped. If your work keeps you at a desk, yours may be slower.
 
 When someone tells you exactly why their account grew, ask how they measured it.
 
@@ -119,7 +119,7 @@ It took me about two years to get to 13k+. Give it a year before you judge it, a
 
 ### Should I hire someone to write my posts?
 
-Someone can ask you good questions and shape the answer. Nobody can invent your work for you. If you want that kind of help, I describe it on [personal branding for founders](/services/founder-personal-branding/), including what I have not proven.
+Someone can ask you good questions and shape the answer. Nobody can invent your work for you. If you want that kind of help, I describe it on [personal branding for founders](/services/founder-personal-branding/).
 
 ### Is it better to grow the company page or my own account?
 

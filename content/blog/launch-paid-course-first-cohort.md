@@ -3,13 +3,13 @@ layout: post
 lane: startup
 url: /blog/launch-paid-course-first-cohort/
 title: "How to fill the first batch of a paid course | Shubham Verma"
-description: "How to launch an online course cohort and fill the first batch: the 8 steps we followed at The Shakti Collective, a 10 week plan, and what I cannot prove."
+description: "How to launch an online course cohort and fill the first batch: how it worked at The Shakti Collective, a 10 week plan, and what I cannot prove."
 primary_query: how to launch an online course cohort
 h1: "How to launch a paid course and *fill the first batch*"
 card_title: "How to launch a paid course and fill the first batch"
 crumb: Launch a paid course
 page_name: "launching a paid course"
-answer: "To fill the first batch of a paid course, let people see the teaching before they pay, then call every one of them. At The Shakti Collective, a music education platform, 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given. Ads came fifth in our order, not first."
+answer: "To fill the first batch of a paid course, let people see the teaching before they pay, then follow up with each one. At The Shakti Collective, ads brought people to online sessions, then a sales team followed up. 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given."
 hub: startup-growth
 subtopic: "How do you get first users with no ad budget?"
 service: education-growth-consultant
@@ -27,24 +27,26 @@ cover_theme: black
 ---
 A cohort is a group of students who start together and finish together. It is a good way to teach. It is a hard thing to sell, because the seat is worth nothing the day after you start.
 
-I worked on the full launch of one, at The Shakti Collective, a music education platform. This page is the order we did things in, turned into a plan you can copy.
+I worked on the full launch of one, at The Shakti Collective, a music education platform. This page shows what that work covered, and then the plan I would follow today with a small budget.
 
-I will also say what I do not have. I have no waitlist number and no ad numbers to give you, so I have not put any in.
+I will also say what I do not have. I have no ad numbers to give you, so I have not put any in.
 
-## The eight steps, *in order*
+## What the work *covered*
 
-| Step | What we did | Why it comes here |
+A student's path was short: an ad, an online session, follow up from the sales team, enrolment. This is the work behind that path.
+
+| Part | What we did | What it is for |
 |---|---|---|
-| 1 | Studied the audience | Everything else depends on it |
-| 2 | Heard the founders' vision | It decides what the course will not be |
-| 3 | Designed the curriculum | You cannot sell what you cannot describe |
-| 4 | Hosted online sessions with composer Sandesh Shandilya | People saw the teaching first |
-| 5 | Hired agencies for Meta ads and design | Now there was something to show |
-| 6 | Tracked cost, fit, attendance and conversion | To see which step was losing people |
-| 7 | Headed the sales team | A fee like this needs a talk, not a button |
-| 8 | Built trackers and follow up systems | So that no name was forgotten |
+| Audience | Studied who the course was for | Everything else depends on it |
+| Vision | Heard what the founders wanted it to be | It decides what the course will not be |
+| Curriculum | Designed the masterclass | You cannot sell what you cannot describe |
+| Ads and design | Hired agencies for both | The Meta ads brought people to the sessions |
+| Online sessions | Hosted them with composer Sandesh Shandilya | People could see the teaching |
+| Follow up | Headed the sales team | A fee like this needs a talk, not a button |
+| Numbers | Tracked cost, fit, attendance and conversion | To see which step was losing people |
+| Trackers | Built the lead trackers and follow up systems | So that no name was forgotten |
 
-Look at where the ads are. Most first launches start at step 5.
+Only the student's path is in order. The rest is a list, not a timeline.
 
 ## Who is the course *for*?
 
@@ -73,7 +75,7 @@ Work backwards from the last day.
 
 Because a course is a promise, and nobody can check it before they pay.
 
-A live session is the closest thing to checking. People hear the teacher, ask a question, and find out whether they like learning this way. We held ours online, with someone the audience respected, teaching for real.
+A live session is the closest thing to checking. People hear the teacher, ask a question, and find out whether they like learning this way. We held ours online, with composer Sandesh Shandilya.
 
 Three things make a session like that work:
 
@@ -96,7 +98,7 @@ On scholarships: decide the number and the rule before the first call. If they a
 
 ## The plan, *week by week*
 
-You can change the weeks. Keep the order.
+This is what I would do now with a small budget: test the session on people you know before you pay for ads. It is not how it went at The Shakti Collective, where ads brought people to the sessions. You can change the weeks. Keep the order.
 
 | Weeks | What gets done | What you should have |
 |---|---|---|
@@ -138,7 +140,7 @@ Add up what you spent and divide it by the students who joined because of it. Ke
 
 ### Did ads fill the first batch at The Shakti Collective?
 
-I cannot tell you what share came from ads, and I will not guess. Ads, sessions, calls and follow up ran as one funnel.
+Ads brought people to the online sessions, and the sales team followed up. I cannot tell you how many of the students came from ads, and I will not guess.
 
 ### What if people come to the session and do not buy?
 

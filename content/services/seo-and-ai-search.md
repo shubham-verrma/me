@@ -22,15 +22,15 @@ related:
   - /services/sales-system-setup/
 cta_label: "WhatsApp me your website"
 proof:
-  - n: "559"
-    l: "times shown on Google in one week, with 7 clicks"
-    d: "My own site, 16 to 22 December 2026. The week before: 152 times and 2 clicks."
-  - n: "128"
-    l: "times shown in Google's AI features in 10 days, with 2 clicks"
-    d: "My own site, 13 to 22 December 2026. In the 81 days before: 26 times and 1 click."
-  - n: "54"
-    l: "of my own pages on Google"
-    d: "From Google's report dated 18 December 2026. The main rebuild began on 8 December."
+  - n: "40x"
+    l: "more often in Google's AI features, per day"
+    d: "My own site. 26 times in 81 days before, 128 times in the 10 days from 13 December 2026."
+  - n: "3.7x"
+    l: "more often on Google Search, in one week"
+    d: "My own site. 152 times, then 559 times, 16 to 22 December 2026."
+  - n: "54 of 57"
+    l: "pages on Google within 10 days"
+    d: "The rebuild began on 8 December 2026. Google's report is dated 18 December."
 pains_label: "Is this you?"
 pains:
   - A buyer asks ChatGPT for a supplier like us. We are not in the answer.
@@ -40,14 +40,6 @@ pains:
   - An agency promised us the number one rank.
 cases_title: "Case *notes*"
 cases:
-  - cat: "shubhamverma.in: my own site"
-    title: "I use this on my own site first. Here are the numbers, small ones included."
-    desc: "I rebuilt this site from 8 December 2026, page by page, with the nine steps above. Between 25 November and 22 December, Google showed it 893 times and people clicked 10 times. Shown is going up. Clicks are still few. It is an early read on one small site, so take it as a look at the method and not as a client result."
-    nums:
-      - v: "893"
-        l: "Times shown on Google in 28 days, with 10 clicks"
-    url: /about/
-    more: "About me"
   - cat: "GAPS: an SEO agency, hired and managed"
     title: "I have sat on your side of the table."
     desc: "At GAPS, a growth program for SME owners, I hired the SEO agency and managed its work. So I know what to ask an agency for, and which reports to ignore. If you already have an SEO agency, I can set the plan and hold them to it."
@@ -55,6 +47,14 @@ cases:
     label_note: "SEO agency, hired and run to a set process"
     url: /gaps.html
     more: "Read the GAPS story"
+  - cat: "shubhamverma.in: my own site"
+    title: "I use this on my own site first. Here are the numbers, small ones included."
+    desc: "I rebuilt this site from 8 December 2026, page by page, with the nine steps above. Google now shows it far more often. Clicks are still few: 2 from Google's AI features in the 10 days from 13 December, and 7 from Google Search in the week of 16 to 22 December. It is an early read on one small site."
+    nums:
+      - v: "893"
+        l: "Times shown on Google in 28 days to 22 December 2026, with 10 clicks"
+    url: /about/
+    more: "About me"
 faq_title: "Questions owners *ask*"
 faq:
   - q: "What is AEO, and how is it different from SEO?"
@@ -138,7 +138,7 @@ Google treats piles of pages made mainly to move rankings as [scaled content abu
 
 ## What I have *not proven yet*
 
-I have no client SEO result to show you. The proof so far is my own site, over a few weeks.
+I have no client SEO result to show yet. The numbers on this page are from my own site, over a few weeks.
 
 Google's report on AI features covers Google only. It tells me nothing about ChatGPT, Perplexity or Claude, so I make no claim about them.
 

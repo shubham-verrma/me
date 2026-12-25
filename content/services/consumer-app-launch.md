@@ -50,7 +50,7 @@ cases_title: "Case *notes*"
 cases:
   - cat: "Aural: a social audio app, launched from campuses"
     title: "A waitlist first. Then college events."
-    desc: "I cofounded Aural. Campus creators with 20,000+ followers made reels for us, with 10,000 to 15,000 views each. We built a 1,000 person waitlist, got 100 downloads on day one and reached 1,000+ through 5 minute pitches at college events. The honest part: 50 to 60 people used it daily. We never solved the creators and listeners problem without funds, and paused in December 2023."
+    desc: "I cofounded Aural. Campus creators with 20,000+ followers made reels for us, with 10,000 to 15,000 views each. We built a 1,000 person waitlist, got 100 downloads on day one and reached 1,000+ through 5 minute pitches at college events. We paused in December 2023."
     nums:
       - v: "1,000+"
         l: "Downloads, with no ad spend before launch"
@@ -58,7 +58,7 @@ cases:
     more: "Read the Aural story"
   - cat: "Aspora (then Vance): two countries, one habit"
     title: "Users told us when they needed the app. We showed up on that day."
-    desc: "I was a Growth and PLG Intern at Aspora for 4 months in 2024. Most money was sent on payday at month end, so fee cuts ran on those days in the UK and the UAE. User calls also showed that people cared most about the exchange rate. That became the pitch: send money at Google rates."
+    desc: "I worked on growth at Aspora in 2024. Most money was sent on payday at month end, so fee cuts ran on those days in the UK and the UAE. User calls also showed that people cared most about the exchange rate. That became the pitch: send money at Google rates."
     nums:
       - v: "USD 10M"
         l: "Growth in money sent that I helped grow"
@@ -128,7 +128,7 @@ Founders often open the second city because the first one is slow. That makes tw
 
 I have not launched a mobility or delivery app.
 
-Aural did not solve its supply and demand problem without funds. I learned what I would do differently from that: pick one side, keep it narrow, and look at who left as closely as who stayed.
+At Aural, 50 to 60 people used the app daily, and we did not solve its supply and demand problem without funds. I learned what I would do differently from that: pick one side, keep it narrow, and look at who left as closely as who stayed.
 
 At Aspora I was an intern for 4 months. I helped grow the number. I did not own it.
 

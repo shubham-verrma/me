@@ -689,8 +689,10 @@ function contactLinks(html, who) {
   }));
 }
 // portfolio.js reads the page's short name and its audience from <body>, for the enquiry form and the lead events
-const bodyMarks = who => ` data-page-name="${esc(who.name)}" data-lane="${who.lane}"`;
-const markBody = (html, who) => html.replace(/<body\b([^>]*)>/, (m, attrs) => `<body${attrs.replace(/\sdata-(?:page-name|lane)="[^"]*"/g, '')}${bodyMarks(who)}>`);
+// data-form="sme": this page is written for SME owners, so its form starts on that side unless the visitor chose one. The
+// pages for everybody (/services/, /tools/, /resources/, /blog/, /about/ and the like, layout "page") do not have it.
+const bodyMarks = who => ` data-page-name="${esc(who.name)}" data-lane="${who.lane}"${who.lane === 'sme' && !who.general ? ' data-form="sme"' : ''}`;
+const markBody = (html, who) => html.replace(/<body\b([^>]*)>/, (m, attrs) => `<body${attrs.replace(/\sdata-(?:page-name|lane|form)="[^"]*"/g, '')}${bodyMarks(who)}>`);
 
 /* ─── Pages that are planned but not built yet ──────── */
 // seo/seo_page_map.csv is the plan. A related link or tool card that points at a planned page is left
@@ -1215,7 +1217,7 @@ function renderPage(p) {
   // the two facts the "closed section" rule was worked out from before rendering have to match what rendering found
   if ((p.needs.length > 0) !== openNeed(p)) fail(p.rel, 'a [NEED: ...] note was found in the built page but not in the content file (or the other way round). Notes have to sit in the content file or a file it includes, so empty sections can be worked out before pages are built.');
   if (p.isIndex && closed.has(p.url) !== (p.listedPages.length === 0)) fail(p.rel, 'build error: this list page was judged empty before rendering and not empty after (or the other way round). See "Sections that are still empty" in scripts/build.mjs.');
-  const who = { name: pageNameOf(p), lane: laneOf(p) };
+  const who = { name: pageNameOf(p), lane: laneOf(p), general: p.layout === 'page' };
   const html = contactLinks(openOutside(render('base', {
     title: p.title, description: p.description, canonical: p.canonical,
     robots: p.noindex ? 'noindex, follow' : 'index, follow',

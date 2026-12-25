@@ -89,7 +89,7 @@ At Exly I did the same job inside one vertical. I built the creator incubation v
 
 I have not been a fractional CMO for a manufacturer yet.
 
-My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written growth plans: one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website.
+My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written [growth plans](/blog/marketing-plan-for-manufacturing-company/): one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website.
 
 Weigh that along with the first line of this page.
 
@@ -134,7 +134,7 @@ For daily campaign work, usually yes. I do not run daily campaigns. Where an age
 
 ### Have you done this for a manufacturer?
 
-Not yet. My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written growth plans: one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. See [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/).
+Not yet. My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written [growth plans](/blog/marketing-plan-for-manufacturing-company/): one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. See [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/).
 
 ### Is a fractional CMO the same as a growth consultant?
 

@@ -34,7 +34,7 @@ proof:
     d: "At GAPS, webinar seats had a price, with regular reminders and follow ups."
   - n: "100"
     l: "students joined the first batch"
-    d: "At The Shakti Collective, after online sessions and calls. The fee was Rs 25,000, and 50 need based scholarships were given."
+    d: "At The Shakti Collective, a consulting client. The fee was Rs 25,000, and 50 need based scholarships were given."
   - n: "2 agencies"
     l: "managed, for ads and for SEO"
     d: "At GAPS. We judged the ads by who joined, not by who registered."
@@ -59,14 +59,14 @@ cases_title: "Case *notes*"
 cases:
   - cat: "GAPS: a growth program for SME owners"
     title: "The ad platform was chasing cheap registrations, not buyers."
-    desc: "Owners join the program through paid webinars. Seats were Rs 498 and Rs 996, with regular follow ups and reminders. I hosted the webinars, changed the format, rewrote the Meta ad copy and called prospects to learn why they dropped off. We then judged the funnel by how many registrations became members, not by the return shown inside the ad platform. Attendance and sales figures are private, so I do not quote them."
+    desc: "Owners join the program through paid webinars. Seats were Rs 498 and Rs 996, with regular follow ups and reminders. I hosted the webinars, changed the format, rewrote the Meta ad copy and called prospects to learn why they dropped off. We then judged the funnel by how many registrations became members, not by the return shown inside the ad platform."
     label: "Paid seats"
     label_note: "Rs 498 and Rs 996"
     url: /gaps.html
     more: "Read the GAPS story"
   - cat: "The Shakti Collective: a music education platform"
-    title: "Online sessions first. Then a call to everyone."
-    desc: "I designed the curriculum, hosted online sessions with composer Sandesh Shandilya and hired the agencies for ads and design. I tracked cost per lead, fit, attendance and conversion, and headed the sales team that made the calls. The fee was Rs 25,000, and 50 need based scholarships were given."
+    title: "Ads to an online session, then follow up by a sales team."
+    desc: "The Meta ads brought people to online sessions, then the sales team followed up. I hired the agencies for ads and design, hosted the sessions with composer Sandesh Shandilya and headed the sales team. I also designed the curriculum, and tracked cost per lead, fit, attendance and conversion. The fee was Rs 25,000, and 50 need based scholarships were given."
     nums:
       - v: "100"
         l: "Students joined the first batch"
@@ -148,9 +148,7 @@ If you can fix only one row this month, fix "The next day".
 
 ## What I have *not proven*
 
-I ran this inside companies I was part of. I have not yet built a webinar funnel for an outside client, and I will say so on the first call too.
-
-I also cannot separate the webinar from the calls. In every case above they ran together.
+At The Shakti Collective, a consulting client, I worked on the full funnel, online sessions included. I do not publish attendance or sales figures, and I cannot separate the sessions from the calls.
 
 ## Is this a *fit* for you?
 

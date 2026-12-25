@@ -57,7 +57,7 @@ cases_title: "Case *notes*"
 cases:
   - cat: "The Shakti Collective: a music education platform"
     title: "From studying the audience to heading the sales team."
-    desc: "I studied the audience, spoke to the founders about their vision and designed the masterclass curriculum. I hosted online sessions with composer Sandesh Shandilya, hired agencies for Meta ads and design, and tracked cost per lead, fit, webinar attendance and conversion. I also headed the sales team and built the lead trackers. The fee was Rs 25,000, and 50 need based scholarships were given."
+    desc: "I studied the audience, spoke to the founders about their vision and designed the masterclass curriculum. I hired agencies for Meta ads and design, hosted online sessions with composer Sandesh Shandilya, and tracked cost per lead, fit, webinar attendance and conversion. I also headed the sales team and built the lead trackers. The fee was Rs 25,000, and 50 need based scholarships were given."
     nums:
       - v: "100"
         l: "Students joined the first batch"
@@ -86,7 +86,7 @@ faq:
   - q: "How do we get students without relying on referrals?"
     a: "Keep the referrals, and add one channel you control. First check that an enquiry gets a call the same day and that trials turn into paid seats. Then spend on ads or content. More enquiries into a funnel that leaks only cost more. [[if:/blog/get-students-without-referrals/]]The full order is in [how to get students beyond word of mouth](/blog/get-students-without-referrals/).[[/if]]"
   - q: "Have you run growth for a school or a tutoring centre?"
-    a: "Not yet. My education work is one music education platform, [The Shakti Collective](/shakti.html), and creators at [Exly](/exly.html) who teach and coach online. The steps are close: an enquiry, a trial or a session, a call, a paid seat. If that gap matters to you, ask me about it on the first call."
+    a: "Not yet. I have worked with [The Shakti Collective](/shakti.html), a music education platform, and with creators at [Exly](/exly.html) who teach and coach online. The steps are close: an enquiry, a trial or a session, a call, a paid seat."
   - q: "Do you run the ads yourself?"
     a: "No. I choose the agency or work with yours, set what they are judged on, and review the numbers every week. At The Shakti Collective I hired the agencies for Meta ads and for design, and managed their work."
   - q: "Do you work with education businesses outside India?"

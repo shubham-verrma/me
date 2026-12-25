@@ -3,7 +3,7 @@ layout: service
 lane: startup
 url: /services/founder-personal-branding/
 title: "LinkedIn personal branding for founders | Shubham Verma"
-description: "Personal branding for founders on LinkedIn, India: one good post a month and the right readers. My only proof is my own account, 13k+ followers."
+description: "Personal branding for founders on LinkedIn, India: one good post a month and the right readers. My own account grew to 13k+ followers that way."
 primary_query: personal branding for founders linkedin india
 h1: "LinkedIn personal branding *for founders*"
 card_title: "LinkedIn personal branding for founders"
@@ -11,7 +11,7 @@ nav_label: "Founder personal branding"
 service_name: LinkedIn personal branding for founders
 crumb: Founder personal branding
 page_name: "personal branding for founders"
-answer: "I help founders become known on LinkedIn for their own work, with about one good post a month and not one a day. My proof is my own account: 13k+ followers in about 2 years, mostly founders and investors. I have no client result to show yet. First step: WhatsApp me your profile link."
+answer: "I help founders become known on LinkedIn for their own work, with about one good post a month and not one a day. My own account grew to 13k+ followers in about 2 years, mostly founders and investors. First step: WhatsApp me your profile link."
 hub: founder-playbook
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
@@ -47,11 +47,11 @@ steps:
     d: "I ask, you answer. What went wrong, what you changed, what you now do differently. That hour is the raw material."
   - t: One post, then the replies
     d: "I shape it, you correct it, you post it from your own account. Then you answer every real comment yourself."
-cases_title: "The only *case note* I have"
+cases_title: "Case *note*"
 cases:
   - cat: "My own account"
     title: "About one post a month, for about 2 years."
-    desc: "I posted rarely and put the time into quality: things that founders could see themselves in. The account went to 13k+ followers, mostly founders and investors. I cannot prove which post did it. And one account is one account. Yours will have a different subject, different readers and a different speed."
+    desc: "I posted rarely and put the time into quality: things that founders could see themselves in. The account went to 13k+ followers, mostly founders and investors. Yours will have a different subject, different readers and a different speed."
     nums:
       - v: "13k+"
         l: "Followers, in about 2 years"
@@ -66,7 +66,7 @@ faq:
   - q: "What if I have nothing interesting to say?"
     a: "Many founders say that about their work, and then describe a problem that others would pay to understand. You do not need big news. A customer who said no, a rule you now follow or a mistake you will not repeat is enough. That is what the hour is for."
   - q: "Can you show me a founder you have done this for?"
-    a: "No, not yet. My own account is the only proof I have, and I say so before we start. If you need to see a client result first, I am not the right choice today."
+    a: "Not in public. The account I can show you is my own."
   - q: "Can you do this for our company page as well?"
     a: "I start with the founder, because people follow people. A company page is useful for news, jobs and for someone who is checking that you are real. We can set it up so that it does those jobs, but I would not expect it to grow at the same speed."
 cover_theme: bone
@@ -121,7 +121,7 @@ These four lines are from my own work, so that you can see the kind of thing I m
 
 ## What I have *not proven*
 
-I have done this for one account, my own. I have not yet run it for a client, so there is no client on this page.
+The only account I can show in public is my own.
 
 I also cannot tell you which post brought the followers. I can tell you what I did, for how long, and who came.[[if:/blog/linkedin-personal-branding-founders/]] The whole story is in [what actually grew my LinkedIn](/blog/linkedin-personal-branding-founders/).[[/if]]
 
