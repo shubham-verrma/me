@@ -57,7 +57,7 @@
   var share = document.getElementById('ful-share'), WA = share ? share.getAttribute('href').split('?')[0] : '';
   var edited = false;
   function put(id, text) { var el = document.getElementById(id); if (!el || el.textContent === text) return; el.classList.remove('cu-on'); el.textContent = text; }
-  function head(id, text) { put(id, text); var el = document.getElementById(id); el.classList.toggle('calc-len-m', text.length >= 9 && text.length <= 11); el.classList.toggle('calc-len-l', text.length >= 12); }
+  function head(id, text) { put(id, text); var el = document.getElementById(id); el.classList.toggle('calc-len-m', text.length >= 9 && text.length <= 11); el.classList.toggle('calc-len-l', text.length >= 12); el.classList.toggle('calc-len-xl', text.length >= 18); }
   function read() { var o = {}; Object.keys(FIELDS).forEach(function (k) { o[k] = document.getElementById(FIELDS[k]).value; }); return o; }
   function update() {
     var r = calc(read()), s = show(r), h = hints(r);
