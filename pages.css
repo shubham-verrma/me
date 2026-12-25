@@ -20,7 +20,8 @@
 }
 /* reading pages carry question-length titles, so the type steps down */
 .pg-hero.is-reading .pg-h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -0.035em; line-height: 1.05; max-width: min(14.757em + 27.1px, 14.422em + 40.5px, 14.087em + 56.6px, 13.836em + 70.4px); }
-.pg-answer { font-size: clamp(1.08rem, 1.45vw, 1.28rem); line-height: 1.6; color: rgba(255,255,255,.84); max-width: 62ch; }
+/* em, not ch: ch follows the font, so the box was narrower until Manrope arrived and the answer lost a line. 1ch of Manrope = .61em */
+.pg-answer { font-size: clamp(1.08rem, 1.45vw, 1.28rem); line-height: 1.6; color: rgba(255,255,255,.84); max-width: 37.82em; }
 .pg-hero .btn-row { margin: 36px 0 0; }
 .pg-meta {
   display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 30px;
@@ -81,7 +82,7 @@
 .read-rail li { border-bottom: 1px solid var(--ink-12); }
 .read-rail a { display: block; padding: 12px 0; font-size: .92rem; font-weight: 600; line-height: 1.4; color: var(--ink-60); transition: color .2s; }
 .read-rail a:hover { color: var(--orange-text); }
-.prose { font-size: 18px; line-height: 1.75; color: rgba(6,6,6,.8); max-width: 70ch; }
+.prose { font-size: 18px; line-height: 1.75; color: rgba(6,6,6,.8); max-width: 42.7em; }
 .prose > .md + .md { margin-top: 2.6em; }
 /* The cover the build draws for a guide, comparison or case note (scripts/covers.mjs): first thing in the reading column */
 .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: var(--r-card); margin-bottom: 2.4em; outline: 1px solid rgba(6,6,6,.08); outline-offset: -1px; }
@@ -102,7 +103,7 @@
 /* ── Split sections: heading left, copy right (the venture page story grid) ── */
 .pg-h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
 .pg-split .story-body { font-size: 1.02rem; max-width: 68ch; }
-.pg-lede .md { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; color: var(--ink); max-width: 62ch; }
+.pg-lede .md { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; color: var(--ink); max-width: 37.82em; }
 .pg-sub { font-size: 1.05rem; line-height: 1.7; color: var(--mut); max-width: 56ch; margin-top: 20px; }
 /* two sections on the same surface read as one: the second drops its top padding */
 /* flow-root keeps a first child's margin inside the section, so the page background never shows between two joined blocks */
@@ -136,7 +137,7 @@
 .list-group { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 64px; }
 .list-group + .list-grid { margin-top: 22px; }
 /* a card list that speaks to one audience opens with a line of its own, and says so plainly while it has no page yet */
-.list-intro { margin-top: 18px; max-width: 62ch; font-size: 1.05rem; line-height: 1.65; color: var(--paper-60); }
+.list-intro { margin-top: 18px; max-width: 37.82em; font-size: 1.05rem; line-height: 1.65; color: var(--paper-60); }
 .list-intro + .list-grid { margin-top: 36px; }
 .lane-empty { margin-top: 36px; max-width: 62ch; }
 .lane-empty p { font-size: 1.05rem; line-height: 1.65; color: var(--white); }

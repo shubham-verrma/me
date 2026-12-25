@@ -5,7 +5,8 @@ url: /services/webinar-funnels/
 title: "Webinar funnel consultant in India | Shubham Verma"
 description: "Webinar funnels for high value programs: the ad, the paid seat, reminders, the session and the calls after it, set up with your team."
 primary_query: webinar funnel consultant india
-h1: "Webinar funnels that *sell high value programs*"
+h1: "Webinar funnels that *sell high value programs*"
+cover_title: "Webinar funnels that *sell high value programs*"
 card_title: "Webinar funnels that sell high value programs"
 nav_label: "Webinar funnels"
 service_name: Webinar funnels
