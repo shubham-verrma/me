@@ -23,7 +23,7 @@ related:
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 25,000,"
-published_order: 38
+published_order: 40
 cover_theme: bone
 ---
 Word of mouth is the best way to get a student. It is also the one you cannot turn up when a batch is half empty.
@@ -85,7 +85,7 @@ One. The one where your students or their parents already look.
 | Schools, clubs and offices near you | You teach groups | You need students this week |
 | Old students | You have had more than two batches | You have not kept their numbers |
 
-If you add ads, judge them by who joins, not by who registers. If an agency runs them, [say so in the weekly meeting](/blog/manage-a-marketing-agency/).
+If you add ads, judge them by who joins, not by who registers. That mistake is so common that it has its own page: [why registrations do not turn into buyers](/blog/webinar-registrations-not-buying/).
 
 ## How did we do it at *The Shakti Collective*?
 
@@ -95,7 +95,7 @@ I studied who the audience was, and spoke to the founders about their vision. I 
 
 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given.
 
-I cannot tell you which one of those steps did it. I can tell you the order, and that the calls were as much a part of it as the ads.
+I cannot tell you which one of those steps did it. I can tell you the order, and that the calls were as much a part of it as the ads. The steps are written out in [how to fill the first batch of a paid course](/blog/launch-paid-course-first-cohort/).
 
 ## Coaching ke liye naye students *kaise laayein*?
 
