@@ -18,7 +18,7 @@ const field = (id, label, value, attrs = '', hint = '') => `<div class="tool-fie
   <label for="${id}">${label}</label>
   <input id="${id}" name="${id}" type="number" inputmode="decimal" min="0" ${attrs} value="${value}"${hint ? ` aria-describedby="${id}-hint"` : ''}/>
 ${hint ? `  <p class="calc-hint" id="${id}-hint">${hint}</p>\n` : ''}</div>`;
-const shareBtn = (id, text) => `<a class="btn btn-dk" id="${id}" data-tool-share href="${WA}?text=${esc(encodeURIComponent(text))}" target="_blank" rel="noopener"><span class="btn-label">Send my numbers to Shubham</span>${ARROW}</a>`;
+const shareBtn = (id, text, label = 'Send my numbers to Shubham') => `<a class="btn btn-dk" id="${id}" data-tool-share href="${WA}?text=${esc(encodeURIComponent(text))}" target="_blank" rel="noopener"><span class="btn-label">${label}</span>${ARROW}</a>`;
 const pad = (html, n) => html.split('\n').map(l => l ? ' '.repeat(n) + l : l).join('\n');
 const out = (slug, html) => { fs.writeFileSync(at('content', 'tools', slug + '.html'), html.replace(/[ \t]+$/gm, '')); console.log('tools: content/tools/' + slug + '.html'); };
 
@@ -484,7 +484,7 @@ ${row('Average for each message', 'perMessage')}
       <div class="calc-actions">
         <a class="btn btn-dk" id="lrt-copy" href="${SHEET}" target="_blank" rel="noopener"><span class="btn-label">Make a copy in Google Sheets</span>${ARROW}</a>
         <button type="button" class="btn btn-out" id="lrt-download"><span class="btn-label">Download the CSV</span>${ARROW}</button>
-        ${shareBtn('lrt-share', text).replace('class="btn btn-dk"', 'class="btn btn-out"')}
+        ${shareBtn('lrt-share', text, 'Ask Shubham to look at it').replace('class="btn btn-dk"', 'class="btn btn-out"')}
       </div>
       <p class="calc-actions-note">Make a copy opens Google Sheets and asks you to sign in. The copy is yours. I cannot see it.</p>
       <p class="calc-actions-note" id="lrt-note" aria-live="polite">The CSV is made in your browser. It opens in Excel. In Google Sheets, use the import option in the file menu.</p>
@@ -761,7 +761,7 @@ ${card(all[2], true)}
         <a class="btn btn-dk" id="gtm-copy" href="${T.SHEET}" target="_blank" rel="noopener"><span class="btn-label">Make a copy in Google Sheets</span>${ARROW}</a>
         <button type="button" class="btn btn-out" data-gtm-pdf="founder"><span class="btn-label">Download the founder PDF</span>${ARROW}</button>
         <button type="button" class="btn btn-out" data-gtm-pdf="sme"><span class="btn-label">Download the SME PDF</span>${ARROW}</button>
-        ${shareBtn('gtm-share', text).replace('class="btn btn-dk"', 'class="btn btn-out"')}
+        ${shareBtn('gtm-share', text, 'Ask Shubham to look at it').replace('class="btn btn-dk"', 'class="btn btn-out"')}
       </div>
       <p class="calc-actions-note">Make a copy opens Google Sheets and asks you to sign in. The Sheet has two tabs: ${T.VERSIONS.founder.tab} and ${T.VERSIONS.sme.tab}. The copy is yours. I cannot see it.</p>
       <p class="calc-actions-note" id="gtm-note" aria-live="polite">Each PDF is one A4 page, made in your browser, to print and fill in by hand.</p>

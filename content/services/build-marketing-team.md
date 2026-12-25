@@ -139,7 +139,7 @@ If your person is not hired yet, weeks 1 to 6 still work. I run it, and we hire 
 
 ## What I have *not proven*
 
-I have trained people inside companies I was working in. I have not yet done this as an outside consultant and come back a year later to see it still running.
+I trained an associate at Exly, and headed the sales team and built its trackers at The Shakti Collective, a consulting client. I have no figures to show for how either is running a year later.
 
 At Aural the team of 30+ worked without pay, for the purpose and for internship certificates. It showed me how to give people clear work. It is not a model for a team you pay.
 
