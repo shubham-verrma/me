@@ -826,7 +826,9 @@ function startupServiceRelated(p) {
   const picked = p.fm.related_tool ? whenLive(p, String(p.fm.related_tool), 'related tool') : null;
   const tool = [picked].find(q => q && q.layout === 'tool' && st(q)) || tools.find(q => q.hub === p.hub) || tools.find(q => q.url === STARTUP_REPORT_URL) || tools[0] || null;
   const rank = q => (q.hub === p.hub ? 0 : 10000) + (planRank.has(q.url) ? planRank.get(q.url) : 9999);
-  const services = live.filter(q => q.layout === 'service' && q.url !== p.url && st(q)).sort((a, b) => rank(a) - rank(b) || a.url.localeCompare(b.url));
+  // a service named under "related" comes first, then the services for founders outside India stay among themselves
+  const own = q => (named.includes(q) ? 0 : 1);
+  const services = live.filter(q => q.layout === 'service' && q.url !== p.url && st(q) && (named.includes(q) || (q.fm.group || '') === (p.fm.group || '') || !q.fm.group)).sort((a, b) => own(a) - own(b) || rank(a) - rank(b) || a.url.localeCompare(b.url));
   const cards = [guide, tool, ...services].filter(Boolean).slice(0, 3).map(q => card(q));
   const mix = cards.map(c => c.kind).join(', ');
   if (cards.length !== 3 || new Set(cards.map(c => c.url)).size !== 3 || !/^((Guide|Comparison), )?(Free tool, )?Service(, Service)*$/.test(mix))
@@ -918,6 +920,13 @@ function listSection(p, kind, heading, opts = []) {
   // the id the home page and the nav link to, and opens with its line from "lane_intro" in the front matter. While it has
   // no page to list it shows what "lane_empty" names: a card to that tool once it is built, and until then a line of
   // text with a button that opens the contact form.
+  // "group:abroad" lists the services written for founders outside India ("group: abroad" in their front matter). They are
+  // startup services everywhere else, but on /services/ they stand under their own heading and not in the startup list.
+  const group = (opts.find(o => /^group:/.test(o)) || '').slice(6).trim();
+  if (group) {
+    const set = note(sorted.filter(q => q.fm.group === group).sort((a, b) => (planRank.get(a.url) ?? 9999) - (planRank.get(b.url) ?? 9999)));
+    return set.length ? cardsSection(heading, [{ name: '', cards: set.length % 3 === 1 ? fillRow(set.map(q => card(q))) : set.map(q => card(q)) }], [], null, String((p.fm.group_intro || {})[group] || ''), 'for-' + group) : null;
+  }
   const lane = (opts.find(o => /^lane:/.test(o)) || '').slice(5).trim();
   if (!lane) return cardsSection(heading, byLane(note(sorted), list => list.map(q => card(q))));
   if (!LANES.includes(lane)) { fail(p.rel, `[[list:${kind} | ... | lane:${lane}]]: the lane is sme or startup`); return null; }
@@ -925,7 +934,7 @@ function listSection(p, kind, heading, opts = []) {
   // The founders' services follow the order of the plan, like the Services menu; the SME section keeps the order it went
   // live with. A card never sits alone on the last row: with 4 or 7 cards the first one is the full row wide.
   const planned = q => (planRank.has(q.url) ? planRank.get(q.url) : 9999);
-  const inOrder = kind === 'services' && lane === 'startup' ? sorted.filter(inLane(lane)).sort((a, b) => planned(a) - planned(b)) : sorted.filter(inLane(lane));
+  const inOrder = kind === 'services' && lane === 'startup' ? sorted.filter(q => inLane(lane)(q) && !q.fm.group).sort((a, b) => planned(a) - planned(b)) : sorted.filter(inLane(lane));
   const set = note(inOrder);
   const laid = list => (list.length % 3 === 1 ? fillRow(list) : list);
   if (set.length) return cardsSection(heading, [{ name: '', cards: laid(set.map(q => card(q))) }], [], null, intro, LANE_ID[lane]);

@@ -9,10 +9,12 @@ cover_title: "Growth services for Indian SMEs and *startups*"
 crumb: Services
 page_name: "your services"
 answer: "I am a sales and marketing consultant for SMEs and startups in India. With SME owners, mostly manufacturers, I build lead generation, sales systems, go to market plans and AI adoption with your own team, or run your marketing part time. With founders I work on go to market, pricing and growth. First step: WhatsApp me your current numbers."
-updated: 2026-12-11
+updated: 2026-12-26
 lane_intro:
   sme: "For owners of manufacturing and other SME businesses. I work with your own team on leads, sales systems, go to market and AI adoption, or run your marketing part time."
   startup: "For founders of early stage startups. I work on go to market, pricing and monetisation, and growth, built on what I did at Exly, Aspora and Aural."
+group_intro:
+  abroad: "For founders and businesses in the US, UK, EU, Canada and Australia. I work from Gurugram, online, and we agree call times that work for both."
 lane_empty:
   startup:
     tool: /tools/startup-growth-leak-report/
@@ -56,6 +58,8 @@ cover_theme: black
 [[list:services | For *SMEs* | lane:sme]]
 
 [[list:services | For *startups* | lane:startup]]
+
+[[list:services | For founders *outside India* | group:abroad]]
 
 ## Not sure which one you *need*?
 
