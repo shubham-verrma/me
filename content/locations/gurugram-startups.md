@@ -122,6 +122,8 @@ These are places to test, not results I am promising. To see how many providers 
 
 I work with you online. We meet in person for contracts.
 
+Not in NCR? See [how I work with startups in the rest of India](/locations/india/).
+
 [[cases]]
 
 ## What I have *not done yet*
