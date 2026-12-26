@@ -1,32 +1,20 @@
 # Shubham Verma
 
-> Growth and go to market consultant for Indian SMEs and startups, based in Gurugram, India.
+> Independent GTM and growth consultant based in Gurugram, India. He has been the founder. Now he helps founders launch and get their first users, and helps SME manufacturers build lead generation and sales systems.
 
-Shubham Verma is a GTM and growth consultant. He cofounded Aural and worked on growth at Exly (YC W19) and Aspora.
+Shubham Verma cofounded Aural, a social audio app, at 19, and worked on growth at Aspora and Exly (YC W19). He is on the founding team at GAPS, the Growth Accelerator Program for SMEs by Rajiv K. Chawla, where he leads the Digital Growth and AI panel.
 
-## Current Focus
-- Founding team at GAPS (Growth Accelerator Program for SMEs) by Rajiv K. Chawla. Leads the Digital Growth and AI panel.
-- Works with SME owners and startup founders on go to market, growth systems, pricing and AI adoption.
+## Who he works with
+- Founders of consumer apps, fintech, creator and education businesses.
+- Owners of SME manufacturing companies in India.
+- He works online, across India and abroad, and meets in person for contracts. He also takes on founders and businesses in the US, UK, EU, Canada and Australia.
 
-## Passion Projects
-- GrantSetu: GovTech passion project, co-founded, currently paused. Built to help Indian manufacturers discover and claim government subsidies.
-
-## Past Experience
-- Aural: social audio startup, Microsoft incubated, selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2 and pitched to Sony's management team.
-- Exly (YC W19): built Creator Incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months, take rate on the creators in the incubation vertical scaled from 3.1% to 20%.
-- Aspora: NRI neobank, Growth and PLG intern. Built the waitlist community for the NRE/NRO account launch and helped grow money sent by USD 10M in 4 months across UAE and UK.
-- The Shakti Collective: built launch GTM for a music education platform.
-
-## Services
-- GTM Strategy and Launch
-- Revenue Operations
-- Demand Generation
-- Product-Led Growth
-- Sales Enablement
-- Growth Advisory
-- Email and WhatsApp Automations
-- Website Development
-- Agentic AI Training
+## Past work
+- Aural, cofounder and CEO, 2022 to 2023: social audio app, incubated by Microsoft, launched with zero ad budget, 1,000+ downloads. Selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2.
+- Aspora, Growth and PLG Intern, January to May 2024: helped grow money sent by USD 10M in 4 months across the UK and the UAE.
+- Exly (YC W19), Strategy Associate, 2024 to early 2026: built the creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. The take rate on the creators in the incubation vertical went from 3.1% to 20%.
+- The Shakti Collective, growth consultant: a music education platform. 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given.
+- GrantSetu, cofounder, 2025 to 2026: a passion project on MSME subsidies for manufacturers, with 68+ central and Haryana schemes mapped.
 
 {{{generated}}}## Contact
 - Website: https://shubhamverma.in

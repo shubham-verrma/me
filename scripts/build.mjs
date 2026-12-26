@@ -1065,6 +1065,9 @@ function homePerson() {
   try { person = (JSON.parse(m[1])['@graph'] || []).find(n => n['@type'] === 'Person' && n['@id'] === `${SITE}/#person`); } catch { /* reported below */ }
   return person || null;
 }
+// where a service is offered, in the words of its own page: India, and the places abroad when the page names them
+const ABROAD = 'US, UK, EU, Canada and Australia';
+const areasOf = p => ((String(p.body || '') + JSON.stringify(p.fm)).includes(ABROAD) ? ['India', 'United States', 'United Kingdom', 'European Union', 'Canada', 'Australia'] : 'India');
 const personRef = () => ({ '@type': 'Person', '@id': `${SITE}/#person`, name: 'Shubham Verma', url: aboutLive() ? `${SITE}/about/` : `${SITE}/`, image: SITE + PERSON_IMAGE });
 function jsonld(p, crumbs, image) {
   const graph = [];
@@ -1078,7 +1081,7 @@ function jsonld(p, crumbs, image) {
       mainEntityOfPage: { '@type': 'WebPage', '@id': p.canonical },
     });
   } else if (p.layout === 'service') {
-    graph.push({ '@type': 'Service', ...base, name: p.serviceName, serviceType: p.serviceName, provider: personRef(), areaServed: 'IN' });
+    graph.push({ '@type': 'Service', ...base, name: p.serviceName, serviceType: p.serviceName, provider: personRef(), areaServed: areasOf(p) });
   } else {
     const type = p.fm.schema === 'ProfilePage' ? 'ProfilePage' : (p.layout === 'hub' || p.isIndex ? 'CollectionPage' : 'WebPage');
     const node = { '@type': type, ...base, isPartOf: { '@id': `${SITE}/#website` } };
@@ -1140,6 +1143,14 @@ function renderPage(p) {
 
   // one line under the buttons that sends the other kind of reader to their own page ("cross: { text, url }" in the front matter)
   if (fm.cross && whenLive(p, String(fm.cross.url), 'cross link')) data.cross = { text: fm.cross.text, url: fm.cross.url };
+
+  // every service page says in its first lines who I am, that I am independent, where I am based and who the page is for
+  if (p.layout === 'service') {
+    if (!fm.who_for) fail(p.rel, 'a service page needs "who_for" in the front matter: who it is for, in one short line');
+    data.who_line = `Shubham Verma, independent consultant, based in Gurugram. For ${fm.who_for}`;
+    const first = `${plain(inline(p.h1))} ${plain(inline(String(fm.answer || '')))} ${data.who_line}`.split(/\s+/).length + crumbs.length;
+    if (first > 100) fail(p.rel, `who I am and who the page is for must stand in the first 100 words. It ends at word ${first}: shorten the answer or "who_for".`);
+  }
 
   let linkRegion = '';
   let prev = { surface: 'black', first: true };       // the hero is black
@@ -1453,8 +1464,14 @@ function bothCityNames(html) {
   return /\bGurugram\b/.test(body) ? '' : '"Gurugram" is missing from the page text.';
 }
 
+// The home page, About, service pages, location pages and llms.txt speak from the founder's side (decided 26 Dec 2026).
+// What a buyer needs to know about limits stands once under "not done yet", in other words than these.
+const FOUNDER_SIDE = /\b(?:is|was|now|currently|we|I|and|then) paused\b|\bpaused (?:it|in|Aural|GrantSetu)\b|\bshut (?:down|it)\b|\bdid not raise\b|\bnever raised\b|\bcould not raise\b/i;
+const founderSide = text => { const m = FOUNDER_SIDE.exec(text); return m ? `"${m[0]}" does not belong here. This page speaks from the founder's side: give the dates, and put a limit a buyer needs under "not done yet".` : ''; };
+
 function checkPage(p, r) {
   const where = p.rel;
+  if (p.layout === 'service' || p.layout === 'location' || p.url === '/about/') { const w = founderSide(p.raw); if (w) fail(where, w); }
   if (!p.title) fail(where, 'title is missing');
   else if (p.title.length > 60) fail(where, `title is ${p.title.length} characters (limit 60): "${p.title}"`);
   if (!p.description) fail(where, 'description is missing');
@@ -1566,6 +1583,7 @@ for (const f of staticPages) {
   // the same FACTS and name checks a built page gets
   for (const msg of factsProblems(text, true)) fail(f, msg);
   if (f === 'index.html' && bothCityNames(text)) fail(f, bothCityNames(text));
+  if (f === 'index.html' && founderSide(visibleText(text))) fail(f, founderSide(visibleText(text)));
   for (const [name, near] of unknownNames(factsText(text))) fail(f, `"${name}" is not in seo/allowed-names.json (near "${near}"). A client or company has to be in FACTS.md Part 1. An outside product goes in third_party, an ordinary word or place in ordinary.`);
   outputs.set(f, text);
 }
@@ -1610,6 +1628,7 @@ if (hasFeed) {
   const best = [...posts.filter(p => p.fm.featured), ...posts.filter(p => !p.fm.featured)].filter(p => !p.fm.noindex && !p.noindex).slice(0, 10);
   const generated = block('Service pages', of('service')) + block('Topics', of('hub')) + block('Free tools', of('tool')) + block('Case studies', of('case')) + block('Best posts', best);
   const src = read('layouts', 'llms.txt');
+  if (founderSide(src)) fail('layouts/llms.txt', founderSide(src));
   if (!src.includes('{{{generated}}}')) fail('layouts/llms.txt', 'the {{{generated}}} marker is missing');
   const text = src.replace('{{{generated}}}', generated);
   if (DASH.test(text)) fail('layouts/llms.txt', `an em dash or en dash appears near "${dashWhere(text)}"`);

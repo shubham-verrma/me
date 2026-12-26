@@ -9,8 +9,9 @@ nav_label: "AI adoption for MSMEs"
 service_name: AI adoption
 crumb: AI adoption
 answer: "If you are looking for AI training for MSME owners, this is the hands on kind. I build AI into your own quotations, follow ups and reports, with your team doing the work. I lead the Digital Growth and AI panel at GAPS, and I build my own tools with AI. First step: WhatsApp me your current numbers."
+who_for: "MSME owners who want AI used by their own team."
 hub: ai-for-smes
-updated: 2026-12-09
+updated: 2026-12-26
 tool: /tools/ai-readiness-scorecard/
 related:
   - /blog/how-to-use-ai-in-small-business-india/
@@ -49,7 +50,7 @@ cases_title: "Case *notes*"
 cases:
   - cat: "GrantSetu: a product built with AI coding tools"
     title: "I built the logic and the product myself, without hiring."
-    desc: "GrantSetu is my passion project for MSME subsidies, currently paused. I built its logic and the product myself, using AI coding tools, without hiring. It has 68+ central and Haryana schemes mapped."
+    desc: "GrantSetu, from 2025 to 2026, was my passion project for MSME subsidies. I built its logic and the product myself, using AI coding tools, without hiring. It had 68+ central and Haryana schemes mapped."
     nums:
       - v: "68+"
         l: "Central and Haryana schemes mapped"

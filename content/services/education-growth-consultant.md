@@ -12,13 +12,14 @@ service_name: Education growth
 crumb: Education growth
 page_name: "growth for education businesses"
 answer: "I am a growth consultant for education and coaching businesses: tutoring, courses, academies and early edtech. I find where your funnel breaks, fix it with your team, and follow every enquiry to a paid seat. At The Shakti Collective, a music education platform, 100 students joined the first batch. First step: WhatsApp me your current numbers."
+who_for: "tutoring, coaching and course businesses with paying students."
 hub: startup-growth
 tool: /tools/student-acquisition-cost-calculator/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/get-students-without-referrals/
   - /blog/launch-paid-course-first-cohort/
-updated: 2026-12-25
+updated: 2026-12-26
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 25,000"

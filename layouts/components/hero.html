@@ -9,6 +9,7 @@
 {{#if eyebrow}}    <p class="pg-eyebrow">{{eyebrow}}</p>
 {{/if}}    <h1 class="pg-h1">{{{h1_html}}}</h1>
 {{#if answer_html}}    <p class="pg-answer">{{{answer_html}}}</p>
+{{/if}}{{#if who_line}}    <p class="pg-who">{{who_line}}</p>
 {{/if}}{{#if cta}}    <div class="btn-row">
       <a class="btn btn-dk" href="{{cta.wa}}" target="_blank" rel="noopener"><span class="btn-label">{{cta.wa_label}}</span>{{> components/arrow}}</a>
       <a class="btn btn-out" href="{{cta.mail}}"><span class="btn-label">{{cta.mail_label}}</span>{{> components/arrow}}</a>

@@ -23,4 +23,4 @@ tools:
 updated: 2026-12-13
 cover_theme: black
 ---
-I pitched 100+ investors for Aural and never raised. I built a 30+ person team that worked without pay. I reached the in person final of Shark Tank India Season 2 and did not make it to TV. Most founder advice is written by people who won. These guides cover the early calls every founder makes: whether to raise, whether to go on TV, who to hire for growth. They come from the parts that did not go to plan, and what I would do differently.
+I have been the founder. I pitched 100+ investors for Aural, built a team of 30+ that worked without pay, and reached the in person final of Shark Tank India Season 2. These guides cover the early calls every founder makes: whether to raise, whether to go on TV, who to hire for growth. They come from doing it myself, and from what I would do differently.

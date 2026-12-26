@@ -11,13 +11,14 @@ service_name: Consumer app launch
 crumb: Consumer app launch
 page_name: "consumer app launch"
 answer: "I plan and run the launch of a consumer app in one place first: one city, or one part of it. We win a small area, see who comes back, then open the next one. I cofounded a consumer app and worked on growth at another. First step: WhatsApp me your app and your launch date."
+who_for: "founders with a working consumer app or a launch date."
 hub: startup-growth
 tool: /tools/city-launch-planner/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/consumer-app-gtm-90-days/
   - /blog/build-waitlist-before-launch/
-updated: 2026-12-25
+updated: 2026-12-26
 cta_label: "WhatsApp me your launch date"
 proof:
   - n: "1,000"
@@ -50,7 +51,7 @@ cases_title: "Case *notes*"
 cases:
   - cat: "Aural: a social audio app, launched from campuses"
     title: "A waitlist first. Then college events."
-    desc: "I cofounded Aural. Campus creators with 20,000+ followers made reels for us, with 10,000 to 15,000 views each. We built a 1,000 person waitlist, got 100 downloads on day one and reached 1,000+ through 5 minute pitches at college events. We paused in December 2023."
+    desc: "I cofounded Aural. Campus creators with 20,000+ followers made reels for us, with 10,000 to 15,000 views each. We built a 1,000 person waitlist, got 100 downloads on day one and reached 1,000+ through 5 minute pitches at college events."
     nums:
       - v: "1,000+"
         l: "Downloads, with no ad spend before launch"

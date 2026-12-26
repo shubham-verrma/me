@@ -13,13 +13,14 @@ service_name: Webinar funnels
 crumb: Webinar funnels
 page_name: "webinar funnels"
 answer: "I build webinar funnels for programs that are too costly to sell from a page: the ad, a paid seat, reminders, the live session and the calls after it. I have hosted webinars and run the funnel at GAPS, a growth program for SME owners. First step: WhatsApp me what you sell and what happened after your last webinar."
+who_for: "founders who sell a program or a course that needs explaining."
 hub: startup-growth
 tool: /tools/student-acquisition-cost-calculator/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/webinar-registrations-not-buying/
   - /blog/launch-paid-course-first-cohort/
-updated: 2026-12-25
+updated: 2026-12-26
 cta_label: "WhatsApp me about your webinar"
 rupee_figures_ok:
   - "Rs 498"

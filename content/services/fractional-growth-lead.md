@@ -10,12 +10,13 @@ nav_label: "Fractional growth lead"
 service_name: Fractional head of growth
 crumb: Fractional head of growth
 answer: "I offer fractional head of growth work for seed to Series A startups in India. I have not held this role for a funded startup yet. What I have done is run growth end to end: a new vertical at Exly and the full marketing funnel at GAPS. First step: WhatsApp me your current numbers."
+who_for: "seed to Series A startups where growth has no single owner."
 hub: startup-growth
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
 related:
   - /blog/win-back-churned-users/
-updated: 2026-12-25
+updated: 2026-12-26
 rupee_figures_ok:
   - "Rs 5 crore"
 proof:

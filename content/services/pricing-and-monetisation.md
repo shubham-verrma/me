@@ -12,13 +12,14 @@ nav_label: "Pricing and monetisation"
 service_name: Pricing and monetisation
 crumb: Pricing and monetisation
 answer: "I help Indian startups choose how to charge: subscription, commission, revenue share or a mix. I start with what caps your revenue today and what your best customers say they would pay for, then test the new model on a few customers before it goes wide. First step: WhatsApp me your current pricing and numbers."
+who_for: "founders of Indian startups who are not sure how to charge."
 hub: startup-growth
 tool: /tools/take-rate-calculator/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/marketplace-take-rate/
   - /blog/subscription-vs-commission/
-updated: 2026-12-25
+updated: 2026-12-26
 cta_label: "WhatsApp me your pricing and numbers"
 rupee_figures_ok:
   - "Rs 5 crore"

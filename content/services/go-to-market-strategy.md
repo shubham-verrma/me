@@ -9,8 +9,9 @@ nav_label: "Go to market strategy"
 service_name: Go to market strategy
 crumb: Go to market strategy
 answer: "A GTM strategy for Indian manufacturers who are launching a new product line or entering a new state. I talk to your buyers before you spend, pick one narrow first segment, price on value, and launch where those buyers already are. Then we measure every week. First step: WhatsApp me your current numbers."
+who_for: "manufacturers with a new product line or a new state to enter."
 hub: gtm-strategy
-updated: 2026-12-08
+updated: 2026-12-26
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"
@@ -69,9 +70,9 @@ cases:
     more: "Read the Aspora story"
   - cat: "GrantSetu: my own launch, built for manufacturers"
     title: "The problem was real. The trust was not there yet."
-    desc: "I found the problem by calling manufacturers. Their accountants knew only 2 or 3 subsidy schemes. I built the product and ran the ads end to end. I paused it when owners would not trust software for money decisions. The lesson I bring to every launch now: test willingness to pay before building, and know the buyer's trust barrier."
+    desc: "I found the problem by calling manufacturers. Their accountants knew only 2 or 3 subsidy schemes. I built the product and ran the ads end to end. Then I learned that owners would not trust software with a money decision. The lesson I bring to every launch now: test willingness to pay before building, and know the buyer's trust barrier."
     label: "Own launch"
-    label_note: "Built and run by me, now paused"
+    label_note: "Built and run by me, 2025 to 2026"
     url: /grantsetu.html
     more: "Read the GrantSetu story"
 faq_title: "Questions owners *ask*"
@@ -79,7 +80,7 @@ faq:
   - q: "What does a go to market consultant do for a B2B company in India?"
     a: "I do the work with you, not a report about it. I talk to your buyers before you spend, pick one narrow first segment, set a price on value, launch where those buyers already are, and review the numbers with you every week. I embed and build. I do not advise from the sidelines."
   - q: "Should we build the new product first, or find buyers first?"
-    a: "Find buyers first. With [GrantSetu](/grantsetu.html) I found a real problem by calling manufacturers, built the product and ran the ads, then paused when owners would not trust software for money decisions. Test whether buyers will pay before you build, and learn what stops them from trusting you."
+    a: "Find buyers first. With [GrantSetu](/grantsetu.html) I found a real problem by calling manufacturers, built the product and ran the ads, then learned that owners would not trust software with a money decision. Test whether buyers will pay before you build, and learn what stops them from trusting you."
   - q: "How do we price a new product line?"
     a: "Price on what the result is worth to the buyer. At [Exly](/exly.html), creators could only pay a capped subscription. I asked 30+ top creators when they would share revenue. They said: grow my sales and take a cut. So we took a share of sales, once results showed."
   - q: "We want to enter a new state. Where do we start?"

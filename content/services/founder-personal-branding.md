@@ -12,13 +12,14 @@ service_name: LinkedIn personal branding for founders
 crumb: Founder personal branding
 page_name: "personal branding for founders"
 answer: "I help founders become known on LinkedIn for their own work, with about one good post a month and not one a day. My own account grew to 13k+ followers in about 2 years, mostly founders and investors. First step: WhatsApp me your profile link."
+who_for: "founders with real work behind them."
 hub: founder-playbook
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
 related:
   - /blog/linkedin-personal-branding-founders/
   - /blog/pitched-100-investors-never-raised/
-updated: 2026-12-25
+updated: 2026-12-26
 cta_label: "WhatsApp me your profile"
 proof:
   - n: "13k+"

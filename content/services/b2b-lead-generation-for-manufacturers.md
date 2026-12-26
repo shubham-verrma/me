@@ -9,8 +9,9 @@ nav_label: "B2B lead generation"
 service_name: B2B lead generation for manufacturers
 crumb: B2B lead generation for manufacturers
 answer: "B2B lead generation for a manufacturing company in India starts with the enquiries you already get. I audit where your enquiries come from and where they leak, fix capture first, then add channels and follow up discipline. It is for manufacturers who have someone to call every lead. First step: WhatsApp me your current numbers."
+who_for: "manufacturers who have someone to call every lead."
 hub: b2b-leads
-updated: 2026-12-08
+updated: 2026-12-26
 rupee_figures_ok:
   - "Rs 10,000"
   - "Rs 100"

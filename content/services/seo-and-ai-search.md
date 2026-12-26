@@ -11,8 +11,9 @@ service_name: SEO and AI search
 crumb: SEO and AI search
 page_name: "SEO and AI search"
 answer: "I am an SEO and AEO consultant in India for SMEs and startups that sell something people already search for. I fix the site, build pages on the questions your buyers ask, get you mentioned elsewhere, and count enquiries, not rankings. Nobody can guarantee a place on Google or in an AI answer."
+who_for: "SMEs and startups that sell something people already search for."
 hub: b2b-leads
-updated: 2026-12-25
+updated: 2026-12-26
 tool: /tools/ai-answer-tracker/
 related_tool: /tools/growth-leak-report/
 related:

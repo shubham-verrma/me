@@ -11,6 +11,7 @@ service_name: Build your marketing team
 crumb: Build your marketing team
 page_name: "building an in house marketing team"
 answer: "I help founders build an in house marketing team. I set up the plan, the weekly process and the trackers, then train the person you hire until they can run it without me. You need at least one person who will own marketing, hired already or about to be. First step: WhatsApp me who you have today."
+who_for: "founders who have, or will hire, one person to own marketing."
 hub: startup-growth
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
@@ -18,7 +19,7 @@ related:
   - /blog/first-growth-hire/
   - /blog/manage-a-marketing-agency/
   - /services/fractional-growth-lead/
-updated: 2026-12-25
+updated: 2026-12-26
 cta_label: "WhatsApp me who you have today"
 rupee_figures_ok:
   - "Rs 25,000,"

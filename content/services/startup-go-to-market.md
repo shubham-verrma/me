@@ -10,12 +10,13 @@ nav_label: "Startup go to market"
 service_name: Startup go to market strategy
 crumb: Startup go to market
 answer: "I build go to market plans for Indian startups and run them with the founding team. I start with the people who already use you or almost did, pick one narrow first segment, set the price and launch where that buyer already is. First step: WhatsApp me what you are building and your current numbers."
+who_for: "founders of Indian startups with a product, or a date for one."
 hub: startup-growth
 tool: /tools/gtm-plan-template/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/build-waitlist-before-launch/
-updated: 2026-12-25
+updated: 2026-12-26
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"
@@ -58,7 +59,7 @@ cases:
     more: "Read the Exly story"
   - cat: "Aural: a launch with no ad budget"
     title: "The problem came from Instagram stories. The launch came from campuses."
-    desc: "I cofounded Aural. I found the problem by replying to Instagram stories of people posting songs over black screens. Campus creators with 20,000+ followers made reels for us, with 10,000 to 15,000 views each. We got 100 downloads on day one and reached 1,000+ through 5 minute pitches at college events. We paused Aural in December 2023."
+    desc: "I cofounded Aural. I found the problem by replying to Instagram stories of people posting songs over black screens. Campus creators with 20,000+ followers made reels for us, with 10,000 to 15,000 views each. We got 100 downloads on day one and reached 1,000+ through 5 minute pitches at college events."
     nums:
       - v: "1,000+"
         l: "Downloads through college event pitches"

@@ -3,24 +3,25 @@ layout: service
 lane: startup
 url: /services/pitch-deck-review/
 title: "Pitch deck review for Indian startups | Shubham Verma"
-description: "Pitch deck and investor story review for Indian founders. Built on the questions investors asked me across 100+ pitches for Aural. I did not raise."
+description: "Pitch deck and investor story review for Indian founders. Built on the questions investors asked me across 100+ pitches for my own startup, Aural."
 primary_query: pitch deck review india
 h1: "Pitch deck and investor story *review*"
 nav_label: "Pitch deck review"
 service_name: Pitch deck and investor story review
 crumb: Pitch deck review
-answer: "I review pitch decks and investor stories for Indian founders. I pitched 100+ investors for Aural and did not raise. So this review is built on the questions investors asked me, not on deals I closed. I find the objection your deck does not answer yet. First step: WhatsApp me your deck."
+answer: "I review pitch decks and investor stories for Indian founders. I have been the founder in the room: I pitched 100+ investors for Aural. This review is built on the questions they asked me, not on deals I closed. I find the objection your deck does not answer yet. First step: WhatsApp me your deck."
+who_for: "Indian founders about to pitch investors."
 hub: founder-playbook
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/take-rate-calculator/
 related:
   - /blog/pitched-100-investors-never-raised/
-updated: 2026-12-12
+updated: 2026-12-26
 cta_label: "WhatsApp me your deck"
 proof:
   - n: "100+"
     l: "investors pitched for Aural"
-    d: "I did not raise. The objection was the same every time."
+    d: "As the founder. The objection was the same every time."
   - n: "2,00,000"
     l: "applicants, about. I reached the in person final"
     d: "Shark Tank India Season 2, where I pitched to Sony's management team."
@@ -46,11 +47,11 @@ steps:
     d: "You leave with a written list of the questions to answer before you pitch."
 cases_title: "Where this *comes from*"
 cases:
-  - cat: "Aural: 100+ pitches, no round"
+  - cat: "Aural: 100+ pitches as the founder"
     title: "The same objection, every time."
-    desc: "I cofounded Aural and pitched 100+ investors for it. The objection every time was the chicken and egg problem of creators and listeners. The deck had real numbers: a 1,000 person waitlist, 100 downloads on day one, 1,000+ downloads, 15 minute average screen time, 50 to 60 daily users and 200 to 250 monthly users. We were part of Microsoft for Startups, with USD 100,000 in Azure credits. It was still a no. We never raised outside funding, and we paused Aural in December 2023."
-    label: "Did not raise"
-    label_note: "100+ investors pitched"
+    desc: "I cofounded Aural and pitched 100+ investors for it. The objection every time was the chicken and egg problem of creators and listeners. The deck had real numbers: a 1,000 person waitlist, 100 downloads on day one, 1,000+ downloads, 15 minute average screen time, 50 to 60 daily users and 200 to 250 monthly users. We were part of Microsoft for Startups, with USD 100,000 in Azure credits. The numbers were real and the question still came back. That is the question I look for in your deck."
+    label: "100+ pitches"
+    label_note: "One objection, every time"
     url: /aural.html
     more: "Read the Aural story"
   - cat: "Shark Tank India Season 2: the in person final"
@@ -66,10 +67,8 @@ cases:
         l: "Picked for the closed room"
 faq_title: "Questions founders *ask*"
 faq:
-  - q: "Have you raised a round yourself?"
-    a: "No. I pitched 100+ investors for [Aural](/aural.html) and never raised outside funding. This review is built on the questions those investors asked me, the Shark Tank India in person final and the PE and VC Conclave, which I ran. It is not built on deals I closed."
-  - q: "Why take a pitch deck review from someone who did not raise?"
-    a: "Because I know where a pitch breaks. Every investor I pitched raised the same objection: the chicken and egg problem of creators and listeners. My deck did not answer it. I look for that one question in your deck before an investor does."
+  - q: "Why take a pitch deck review from a founder and not an investor?"
+    a: "Because I have stood where you will stand, and I know where a pitch breaks. Every investor I pitched raised the same objection: the chicken and egg problem of creators and listeners. My deck did not answer it. I look for that one question in your deck before an investor does."
   - q: "What do you look at in a pitch deck?"
     a: "The story in one line, the objection an investor will raise first, the numbers you lead with, and the ask. I do not hand you a standard list of slides. Every deck has its own weak point."
   - q: "Can you introduce us to investors?"
@@ -95,9 +94,7 @@ cover_theme: bone
 
 ## What this review is *built on*
 
-I pitched 100+ investors for Aural and did not raise.
-
-So this review is built on three things: the questions investors asked me, the in person final of Shark Tank India Season 2, and the PE and VC Conclave, which I ran.
+This review is built on three things: the questions 100+ investors asked me about [Aural](/aural.html), the in person final of Shark Tank India Season 2, and the PE and VC Conclave, which I ran.
 
 It is not built on deals I closed.
 

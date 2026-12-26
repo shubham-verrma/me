@@ -12,6 +12,7 @@ service_name: Retention and win back
 crumb: Retention and win back
 page_name: "retention and win back for apps"
 answer: "I help consumer apps keep users and win back the ones who left. I find where people go quiet, call them with your team, and set up one offer and one monthly number. At Aspora, a money transfer app, 10 to 15% of all lapsed users came back each month. First step: WhatsApp me your monthly active users."
+who_for: "consumer apps where many sign up and too few come back."
 hub: startup-growth
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/take-rate-calculator/
@@ -19,7 +20,7 @@ related:
   - /blog/win-back-churned-users/
   - /blog/positioning-from-user-calls/
   - /blog/payday-pricing/
-updated: 2026-12-25
+updated: 2026-12-26
 cta_label: "WhatsApp me your numbers"
 rupee_figures_ok:
   - "Rs 5 lakh"

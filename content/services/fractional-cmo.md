@@ -8,9 +8,10 @@ h1: "Fractional CMO for SME manufacturers in *Gurgaon and NCR*"
 nav_label: "Fractional CMO"
 service_name: Fractional CMO
 crumb: Fractional CMO
-answer: "I offer fractional CMO work for Indian SMEs and startups, based in Gurugram. It is for owners who need marketing run properly, without a full time hire. I audit, fix the biggest leak first, manage your agencies and review the numbers with you every week. First step: WhatsApp me your current numbers."
+answer: "I offer fractional CMO work for Indian SMEs and startups. It is for owners who need marketing run properly, without a full time hire. I audit, fix the biggest leak first, manage your agencies and review the numbers with you every week. First step: WhatsApp me your current numbers."
+who_for: "SME manufacturers who need marketing run properly."
 hub: gtm-strategy
-updated: 2026-12-08
+updated: 2026-12-26
 rupee_figures_ok:
   - "Rs 5 crore"
 tool: /tools/indiamart-vs-website-calculator/
