@@ -148,4 +148,6 @@ My launches were a creator vertical at Exly, a social audio app at Aural, and gr
 
 I embed and build. I do not advise from the sidelines.
 
+This page is for startups already in India. If your team is abroad and wants its first customers here, see [India market launch](/services/india-market-launch/).
+
 [[faq]]
