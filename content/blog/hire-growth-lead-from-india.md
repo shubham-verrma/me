@@ -9,7 +9,7 @@ h1: "Hiring a growth lead from India: *hours, pay, and what goes wrong*"
 card_title: "Hiring a growth lead from India: hours, pay, and what goes wrong"
 crumb: Hire a growth lead from India
 page_name: "hiring a growth lead from India"
-answer: "To hire a fractional CMO or growth lead from India, agree four things in writing first: one number they own, the hours you share, whose name the accounts are in, and an end date for the first month. Start with one problem, paid. Check what they did themselves in past work. If the job needs someone in the room, hire locally."
+answer: "To hire a fractional CMO or growth lead from India, agree four things in writing first: one number they own, the hours you share, whose name the accounts are in, and an end date for the first month. Start with one problem, paid. Check what they did themselves before. If the job needs someone in the room, hire locally."
 hub: startup-growth
 subtopic: "What if you are building from outside India?"
 service: growth-lead-from-india
