@@ -13,6 +13,7 @@
       <a class="btn btn-dk" href="{{cta.wa}}" target="_blank" rel="noopener"><span class="btn-label">{{cta.wa_label}}</span>{{> components/arrow}}</a>
       <a class="btn btn-out" href="{{cta.mail}}"><span class="btn-label">{{cta.mail_label}}</span>{{> components/arrow}}</a>
     </div>
+{{/if}}{{#if cross}}    <p class="pg-cross"><a href="{{cross.url}}">{{cross.text}}</a></p>
 {{/if}}{{#if byline}}    <div class="pg-meta">
       <a href="{{author.url}}">By {{author.name}}</a>
 {{#if date_text}}      <span><time datetime="{{date}}">{{date_text}}</time></span>

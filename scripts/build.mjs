@@ -37,7 +37,8 @@ const DATED = new Set(['post', 'comparison', 'case']);
 const NO_RUPEE_PRICES = new Set(['service', 'location']);
 // Urls that pages may link to before they are built: the build warns instead of failing. Empty now that /about/ exists.
 const PENDING = new Set();
-const BASED_URL = '/locations/gurugram/';           // the "Based in Gurugram" line on every service page
+const BASED_URL = '/locations/gurugram/';           // the "Based in Gurugram" line on every service page for SME owners
+const BASED_STARTUP_URL = '/locations/gurugram-startups/';   // the same line on a service page written only for founders
 const REPORT_URL = '/tools/growth-leak-report/';   // the lead magnet: linked from every service page and the footer
 const STARTUP_REPORT_URL = '/tools/startup-growth-leak-report/';   // the founders' lead magnet, once it is built: last in the Services menu's startup group
 const SECTION_NAMES = { '/blog/': 'Guides', '/services/': 'Services', '/tools/': 'Free tools', '/case-studies/': 'Case notes', '/resources/': 'Resources' };
@@ -756,7 +757,7 @@ function relatedFor(p) {
   add(findHub(p.hub));
   if (p.layout === 'service') live.filter(q => q.layout === 'case' && findService(q.fm.service) === p).slice(0, 2).forEach(add);
   else add(findService(p.fm.service));
-  if (p.layout === 'location') live.filter(q => q.layout === 'service' && q.lanes.includes('sme')).slice(0, 3).forEach(add);      // a location page is for SME owners
+  if (p.layout === 'location') live.filter(q => q.layout === 'service' && q.lanes.includes(p.lanes[0])).slice(0, 3).forEach(add);      // services for the same reader: SME owners or founders
   if (READING.has(p.layout) && p.fm.tool) add(liveUrl(String(p.fm.tool)));
   return out;
 }
@@ -1137,6 +1138,9 @@ function renderPage(p) {
     data.cta = { wa: waLink(who), wa_label: fm.cta_label || 'WhatsApp me your current numbers', mail: mailLink(who), mail_label: 'Email me instead' };
   }
 
+  // one line under the buttons that sends the other kind of reader to their own page ("cross: { text, url }" in the front matter)
+  if (fm.cross && whenLive(p, String(fm.cross.url), 'cross link')) data.cross = { text: fm.cross.text, url: fm.cross.url };
+
   let linkRegion = '';
   let prev = { surface: 'black', first: true };       // the hero is black
   if (reading || p.layout === 'hub') {
@@ -1178,7 +1182,8 @@ function renderPage(p) {
     // every service page says where I am based, in one line under its related cards, once the Gurugram page exists.
     // A page written only for founders says where, and leaves out the words about SMEs.
     const basedText = p.lanes.includes('sme') ? 'Based in Gurugram, working with SMEs across India' : 'Based in Gurugram';
-    if (rel && p.layout === 'service' && linkable(BASED_URL)) rel.inner = rel.inner.replace(/\n*$/, '\n') + render('components/based', { url: BASED_URL, text: basedText });
+    const basedUrl = !p.lanes.includes('sme') && linkable(BASED_STARTUP_URL) ? BASED_STARTUP_URL : BASED_URL;
+    if (rel && p.layout === 'service' && linkable(basedUrl)) rel.inner = rel.inner.replace(/\n*$/, '\n') + render('components/based', { url: basedUrl, text: basedText });
     if (rel) { data.related_section = wrapSections([rel], prev).html; linkRegion += data.related_section; }
     // the same rule on the finished HTML: a tool page, a guide, a comparison or a service page never goes out with fewer or more than 3 related cards
     if (tr && ((data.related_section || '').match(/class="list-card/g) || []).length !== 3) fail(p.rel, `the Related section of a ${p.layout} page must render exactly 3 cards`);

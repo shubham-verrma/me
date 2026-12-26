@@ -23,6 +23,9 @@
 /* em, not ch: ch follows the font, so the box was narrower until Manrope arrived and the answer lost a line. 1ch of Manrope = .61em */
 .pg-answer { font-size: clamp(1.08rem, 1.45vw, 1.28rem); line-height: 1.6; color: rgba(255,255,255,.84); max-width: 37.82em; }
 .pg-hero .btn-row { margin: 36px 0 0; }
+.pg-cross { margin-top: 26px; font-size: 1rem; }
+.pg-cross a { display: inline-block; padding: 6px 0; color: var(--white); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pg-cross a:hover { color: var(--orange); }
 .pg-meta {
   display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 30px;
   font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-size: .85rem; font-weight: 600; color: var(--mut);
