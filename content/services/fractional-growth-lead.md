@@ -9,7 +9,7 @@ h1: "Fractional head of growth for *seed to Series A* startups"
 nav_label: "Fractional growth lead"
 service_name: Fractional head of growth
 crumb: Fractional head of growth
-answer: "I offer fractional head of growth work for seed to Series A startups in India. I have not held this role for a funded startup yet. What I have done is run growth end to end: a new vertical at Exly and the full marketing funnel at GAPS. First step: WhatsApp me your current numbers."
+answer: "I offer independent, fractional head of growth work for seed to Series A startups. I am based in Gurugram and work across India and abroad. I built a new vertical at Exly to Rs 5 crore in creator sales (GMV) in 18 months, and I run the full marketing funnel at GAPS. First step: WhatsApp me your current numbers."
 who_for: "seed to Series A startups where growth has no single owner."
 hub: startup-growth
 tool: /tools/startup-growth-leak-report/
@@ -78,8 +78,8 @@ faq_title: "Questions founders *ask*"
 faq:
   - q: "What does a fractional head of growth do?"
     a: "I run growth part time, as the one lead. I audit the funnel, call users, fix the biggest leak first, and run the work with your team and agencies every week. We work on one priority at a time, and I review the numbers with the founders every week."
-  - q: "Have you been a fractional head of growth for a funded startup?"
-    a: "Not yet. What I have done is run growth end to end in two places. At [Exly](/exly.html) I built a new vertical from zero. At [GAPS](/gaps.html), a program for SME owners, I run the full marketing funnel with two agencies and a team of 3. I also have no D2C or B2B SaaS case."
+  - q: "Have you been a founder yourself?"
+    a: "Yes. I cofounded [Aural](/aural.html), a social audio app, at 19 and was its CEO from 2022 to 2023. I led a team of 30+, launched with zero ad budget and pitched 100+ investors. So I know what your week looks like, and why growth is the thing that waits. Since then I have run growth inside other people's companies."
   - q: "Should we hire a fractional head of growth or a full time one?"
     a: "If you want a full time employee, this is not that. This fits the stage where growth needs one owner and a full time hire is still early. I work part time as the lead, and I hand over a playbook when you hire."
   - q: "We already have an agency. Do we still need a growth lead?"
@@ -143,12 +143,14 @@ I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspo
 
 | What to check | Answer |
 |---|---|
-| Who it is for | Seed to Series A startups in India with users already coming in, where growth has no single owner. |
+| Who it is for | Seed to Series A startups, in India or abroad, with users already coming in and no single owner for growth. |
 | Who it is not for | A startup that wants a full time employee, or only wants ads run. |
 | What is included | A funnel audit, user calls, the biggest leak fixed first, weekly work with your team, your agencies managed, and a playbook at handover. |
 | What the price depends on | How many hours a week you need, how many channels and agencies there are to manage, whether your team can do the daily work, and how long it runs. |
 
 I work part time, as the one lead for growth.
+
+I also take on founders and businesses in the US, UK, EU, Canada and Australia, and we agree call times that work for both.
 
 The difference in one line: this service owns the number, and [building your marketing team](/services/build-marketing-team/) leaves a team behind.
 

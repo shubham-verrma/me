@@ -104,6 +104,8 @@ Founders often open the second city because the first one is slow. That makes tw
 | Where users come from | You can name two sources that work | Most came from one push you cannot repeat |
 | Complaints | The same small list each week | A new problem every day |
 
+Launching in Gurugram or Delhi NCR? Start with [my page for startups in NCR](/locations/gurugram-startups/), which has places to test first.
+
 ## What is included, and what is *not*
 
 **Included**

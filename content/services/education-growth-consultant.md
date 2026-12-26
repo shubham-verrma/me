@@ -3,7 +3,7 @@ layout: service
 lane: startup
 url: /services/education-growth-consultant/
 title: "Growth consultant for education businesses | Shubham Verma"
-description: "Growth consultant for education and coaching businesses: tutoring, courses, academies and early edtech. I fix the funnel from first enquiry to paid seat."
+description: "Growth consultant for education and coaching businesses in India and abroad. I fix the funnel from first enquiry to paid seat, with your team."
 primary_query: growth consultant for education business
 h1: "Growth consultant for *education and coaching* businesses"
 card_title: "Growth consultant for education and coaching businesses"
@@ -11,8 +11,8 @@ nav_label: "Education growth"
 service_name: Education growth
 crumb: Education growth
 page_name: "growth for education businesses"
-answer: "I am a growth consultant for education and coaching businesses: tutoring, courses, academies and early edtech. I find where your funnel breaks, fix it with your team, and follow every enquiry to a paid seat. At The Shakti Collective, a music education platform, 100 students joined the first batch. First step: WhatsApp me your current numbers."
-who_for: "tutoring, coaching and course businesses with paying students."
+answer: "I am a growth consultant for tutoring, coaching and course businesses in India and abroad. At The Shakti Collective, a music education platform, 100 students joined the first batch. I find where your funnel breaks and fix it with your team, for a fixed few months or as your part time growth head. First step: WhatsApp me your current numbers."
+who_for: "education founders with paying students."
 hub: startup-growth
 tool: /tools/student-acquisition-cost-calculator/
 related_tool: /tools/startup-growth-leak-report/
@@ -144,9 +144,16 @@ Most of them also had no agreed numbers to look at every week. So I set those up
 
 [[cases]]
 
+## Two ways to *work together*
+
+- **A fixed few months.** One problem, such as trials that do not turn into paid seats, with an end date.
+- **Part time growth head.** I own the number of new paid seats with you, review it with you every week, and manage the agencies. When you hire someone full time, they get the trackers and a written playbook.
+
+You can start with the first and move to the second.
+
 [[tool]]
 
-## Working from *outside India*
+## If you are *outside India*
 
 I also take on founders and businesses in the US, UK, EU, Canada and Australia.
 
