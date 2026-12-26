@@ -15,7 +15,7 @@ subtopic: "How do you get first users with no ad budget?"
 service: startup-go-to-market
 tool: /tools/city-launch-planner/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - /blog/build-waitlist-before-launch/
   - /blog/consumer-app-gtm-90-days/
@@ -123,7 +123,7 @@ That order is the subject of [the first 90 days of a consumer app](/blog/consume
 
 ### What should I offer a creator?
 
-Money, early access, a role, or your product. Whatever you agree, write it down in one message both of you can find later, and label the reel. All of these count as a connection under the ASCI guidelines.
+At Aural I offered them a position at Aural. Others offer money, early access or their product. Whatever you agree, write it down in one message both of you can find later, and label the reel. All of these count as a connection under the ASCI guidelines.
 
 ### How many creators do I need?
 

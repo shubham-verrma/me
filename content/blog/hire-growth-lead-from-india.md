@@ -100,7 +100,6 @@ Ask what they did, not where they worked. A known company name tells you about t
 
 - **"What did you do yourself, and what did others do?"** On this site I say I "helped grow" the money sent at Aspora. That is smaller than "grew", and it is the true one. Listen for that difference.
 - **"What is that percentage measured on?"** A good person tells you the base before you ask.
-- **"Who can I speak to?"** Someone they reported to, or someone who took over from them.
 - **"Show me something you wrote."** A plan, a weekly note, a playbook, with names removed. You will mostly know this person through their writing, so read it.
 
 I wrote out [ten questions like these](/blog/how-to-choose-a-growth-consultant/), with my own answers to each.

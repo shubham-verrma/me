@@ -15,7 +15,7 @@ subtopic: "Should you raise, and what stops investors?"
 service: startup-go-to-market
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - /blog/hire-without-salary-budget/
   - /blog/pitched-100-investors-never-raised/
@@ -41,9 +41,10 @@ We did not. This is what happened, and what I would tell a founder who gets the 
 | Who objected | Oral-B |
 | Quotes from most lawyers | Rs 40,000 to 50,000 |
 | What our lawyer charged | Rs 5,000 |
+| Our argument | We were filing in the audio and entertainment technology class, not in their category |
 | Result | We won at the first hearing |
 
-I am not setting out the legal arguments here. They belong to one case. Your lawyer should build yours from your own file.
+That argument belongs to our case. Your lawyer should build yours from your own file.
 
 ## Objection or opposition: *which one do you have*?
 

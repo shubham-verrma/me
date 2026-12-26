@@ -96,6 +96,7 @@ Shubham Verma is an independent GTM and growth consultant based in Gurugram, Ind
 | Based in | Gurugram, Haryana, India |
 | Works with | Founders of consumer apps, fintech, creator and education businesses, and owners of SME manufacturing companies |
 | Where | Online, across India and abroad |
+| Languages | English and Hindi |
 | Services | [Startup go to market](/services/startup-go-to-market/), [consumer app launch](/services/consumer-app-launch/), [fractional head of growth](/services/fractional-growth-lead/), [education growth](/services/education-growth-consultant/), [B2B lead generation](/services/b2b-lead-generation-for-manufacturers/), [sales systems](/services/sales-system-setup/) and [more](/services/) |
 | Now | Founding team, GAPS, since April 2025 |
 | Before | Aural, cofounder and CEO, 2022 to 2023. Aspora, Growth and PLG Intern, January to May 2024. Exly (YC W19), Strategy Associate, 2024 to early 2026 |
