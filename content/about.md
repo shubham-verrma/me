@@ -102,6 +102,7 @@ Shubham Verma is an independent GTM and growth consultant based in Gurugram, Ind
 | Before | Aural, cofounder and CEO, 2022 to 2023. Aspora, Growth and PLG Intern, January to May 2024. Exly (YC W19), Strategy Associate, 2024 to early 2026 |
 | Studied | Engineering, Manipal University |
 | LinkedIn | [Shubham Verma, 13k+ followers](https://www.linkedin.com/in/shubhamverma1410/) |
+| Google profile | [Find me on Google](https://www.google.com/maps?cid=17028370308735372348) |
 
 ## Links
 

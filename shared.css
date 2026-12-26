@@ -1075,13 +1075,14 @@ footer {
   margin-bottom: 4px;
 }
 .f-office address { font-style: normal; }
-.f-office a {
+.f-office address, .f-office a {
   font-family: 'Manrope', 'Manrope Stand In', sans-serif;
   font-weight: 400; font-size: .85rem;
   color: var(--paper-60); line-height: 1.6;
   text-decoration: none;
   transition: color .2s;
 }
+.f-office a { display: inline-block; margin-top: 6px; }
 .f-office a:hover { color: rgba(255,255,255,.9); text-decoration: underline; }
 /* Creative and media partner row */
 .f-nac {

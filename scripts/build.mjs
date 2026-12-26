@@ -229,8 +229,8 @@ const partial = { nav: read('partials', 'nav.html'), contact: read('partials', '
 const WA = (partial.footer.match(/https:\/\/wa\.me\/(\d+)/) || [])[1];
 const MAIL = (partial.footer.match(/mailto:([^"?]+)/) || [])[1];
 const OFFICE = (() => {
-  const m = partial.footer.match(/<address>\s*<a href="([^"]+)"[^>]*>([^<]+)<\/a>/);
-  return m ? { map: unesc(m[1]), address: unesc(m[2]).trim() } : null;
+  const m = partial.footer.match(/<address>([^<]+)<\/address>/), g = partial.footer.match(/<a class="f-google" href="([^"]+)"/);   // the address is plain text; the link is the Google Business Profile
+  return m && g ? { profile: unesc(g[1]), address: unesc(m[1]).trim() } : null;
 })();
 const LINKEDIN = (partial.footer.match(/https:\/\/www\.linkedin\.com\/in\/[^"\/]+\//) || [])[0];
 if (!WA || !MAIL || !LINKEDIN) throw new Error('build: could not read the WhatsApp number, email or LinkedIn link from partials/footer.html. Run `npm run partials`.');
@@ -1014,7 +1014,7 @@ function blockSection(p, name, arg, ids) {
       return { surface: 'white', cls: 'sec-strip', inner: render('components/strip', { title_html: inline(st.title), links, more }) };
     }
     case 'office':
-      if (!OFFICE) { fail(p.rel, '[[office]] could not find the registered office in partials/footer.html'); return null; }
+      if (!OFFICE) { fail(p.rel, '[[office]] could not find the registered office and the Google profile link in partials/footer.html'); return null; }
       return { surface: 'white', inner: render('components/office', { office: OFFICE, office_title_html: fm.office_title ? inline(fm.office_title) : '', office_intro: fm.office_intro || '' }) };
     case 'list': {
       const [kind, heading, ...opts] = String(arg || '').split('|').map(s => s.trim());
