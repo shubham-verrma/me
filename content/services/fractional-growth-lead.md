@@ -152,6 +152,8 @@ I work part time, as the one lead for growth.
 
 I also take on founders and businesses in the US, UK, EU, Canada and Australia, and we agree call times that work for both.
 
+Founders outside India have [a page of their own](/services/growth-lead-from-india/). The role is close. It runs with fewer meetings and more in writing.
+
 The difference in one line: this service owns the number, and [building your marketing team](/services/build-marketing-team/) leaves a team behind.
 
 [[faq]]
