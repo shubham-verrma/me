@@ -66,6 +66,7 @@
 .md blockquote p + p { margin-top: .6em; }
 .md hr { border: 0; border-top: 1px solid var(--ink-12); margin: 2.2em 0; }
 .md img { display: block; height: auto; border-radius: var(--r-card); }
+.md img.bio-photo { width: 220px; }
 .md figcaption { font-size: .8rem; font-weight: 600; color: var(--ink-mute); margin-top: 10px; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .md table { width: 100%; border-collapse: collapse; font-size: .95em; line-height: 1.5; }
