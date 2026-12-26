@@ -935,6 +935,19 @@ function listSection(p, kind, heading, opts = []) {
   if (!spare.text || !spare.label) { fail(p.rel, `[[list:${kind} | ... | lane:${lane}]] has nothing to list yet. Give it "lane_empty: ${lane}:" in the front matter, with "text" and "label" (the button), and "tool" if a tool should stand in.`); return null; }
   return { surface: 'black', id: LANE_ID[lane], inner: render('components/lane-empty', { heading_html: heading ? inline(heading) : '', intro_html: intro ? inline(intro) : '', text_html: inline(String(spare.text)), label: String(spare.label), who: lane === 'startup' ? 'founder' : 'sme' }) };
 }
+/* Reviews: data/reviews.json, a list of { name, role, company, words, link }. Every entry is a real person's own words and links to the
+   original on Google or LinkedIn, so a visitor can check it. No stars, and no review data for search engines. */
+const REVIEW_SITES = [[/^https:\/\/(?:[a-z]+\.)?linkedin\.com\//, 'LinkedIn'], [/^https:\/\/(?:(?:www|maps|search)\.)?google\.(?:com|co\.in)\/|^https:\/\/(?:maps\.app\.goo\.gl|share\.google|g\.co|g\.page)\//, 'Google']];
+const REVIEWS = (() => {
+  const file = 'data/reviews.json'; let list = [];
+  try { list = JSON.parse(read(file)); if (!Array.isArray(list)) throw new Error('it has to be a list'); } catch (e) { fail(file, `could not be read: ${e.message}`); return []; }
+  return list.map((r, i) => {
+    for (const k of ['name', 'role', 'company', 'words', 'link']) if (!r || typeof r[k] !== 'string' || !r[k].trim()) fail(file, `review ${i + 1} has no "${k}". Every review needs name, role, company, words and link.`);
+    const site = (REVIEW_SITES.find(([re]) => re.test(String(r?.link || ''))) || [])[1];
+    if (!site) fail(file, `review ${i + 1} must link to the original on Google or LinkedIn`);
+    return { ...r, site };
+  });
+})();
 function blockSection(p, name, arg, ids) {
   const fm = p.fm;
   const need = (key) => { if (!Array.isArray(fm[key]) || !fm[key].length) { fail(p.rel, `[[${name}]] needs a "${key}" list in the front matter`); return false; } return true; };
@@ -963,6 +976,9 @@ function blockSection(p, name, arg, ids) {
         }),
         all_cases: p.url !== '/case-studies/' && linkable('/case-studies/') ? '/case-studies/' : '',
       }) };
+    case 'reviews':
+      // real reviews only, from data/reviews.json. The block shows nothing while the file has no entry.
+      return REVIEWS.length ? { surface: 'bone', inner: render('components/reviews', { reviews_title_html: inline(fm.reviews_title || 'What people I worked with *say*'), reviews: REVIEWS }) } : null;
     case 'faq':
       if (!need('faq')) return null;
       return { surface: 'white', inner: render('components/faq', { faq_title_html: inline(fm.faq_title || 'Questions owners *ask*'), faq: fm.faq.map(f => ({ q: f.q, a_html: md(f.a, ids) })) }) };
@@ -1523,7 +1539,8 @@ function checkPage(p, r) {
       if (!ok.has(hit)) fail(where, `rupee amount "${hit}" on a ${p.layout} page. Prices never go on these pages. If it is not a price (a turnover band, say), add it to rupee_figures_ok in the front matter.`);
     }
   }
-  const checked = `${p.title}\n${p.description}\n${text}`;
+  // a reviewer's name and company are their own and link to the original, so data/reviews.json does not go through the name list
+  const checked = `${p.title}\n${p.description}\n${REVIEWS.length ? visibleText(r.main.replace(/<div class="reviews">[\s\S]*?<\/figure>\s*<\/div>/, ' ')) : text}`;
   for (const [name, near] of unknownNames(checked)) {
     fail(where, `"${name}" is not in seo/allowed-names.json (near "${near}"). A client or company has to be in FACTS.md Part 1. An outside product goes in third_party, an ordinary word or place in ordinary.`);
   }

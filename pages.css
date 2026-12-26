@@ -487,3 +487,11 @@
 /* "Based in Gurugram" under a service page's related cards */
 .based-line { margin-top: 32px; }
 .tool-more a { color: var(--orange); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ── Reviews (data/reviews.json; nothing is shown while it is empty) ── */
+.reviews { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px 56px; }
+.review { display: flex; flex-direction: column; gap: 22px; max-width: 640px; }
+.review blockquote p { font-size: 1.12rem; line-height: 1.6; color: var(--black); }
+.review figcaption { display: grid; gap: 2px; font-size: .95rem; line-height: 1.5; color: var(--ink-60); }
+.review-name { font-weight: 700; color: var(--black); }
+.review a { justify-self: start; padding: 6px 0; font-weight: 700; color: var(--orange-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

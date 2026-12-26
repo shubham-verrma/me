@@ -1,0 +1,11 @@
+    <h2 class="sec-h2 rv">{{{reviews_title_html}}}</h2>
+    <div class="reviews">
+{{#each reviews}}      <figure class="review rv">
+        <blockquote><p>{{words}}</p></blockquote>
+        <figcaption>
+          <span class="review-name">{{name}}</span>
+          <span class="review-role">{{role}}, {{company}}</span>
+          <a href="{{link}}" target="_blank" rel="noopener" aria-label="Read the review by {{name}} on {{site}}">Read it on {{site}}</a>
+        </figcaption>
+      </figure>
+{{/each}}    </div>

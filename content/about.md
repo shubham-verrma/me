@@ -69,6 +69,8 @@ Founding team. I lead the Digital Growth and AI panel, and I have spoken to 6,00
 
 [[steps]]
 
+[[reviews]]
+
 [[office]]
 
 ## Short *bio*

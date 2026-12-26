@@ -141,4 +141,6 @@ I have no D2C or B2B SaaS case, and I have not been the part time head of growth
 | What you get | One person who calls your users, picks the first segment and price with you, and runs the launch with your team. |
 | What I need from you | One founder in the weekly review, access to your numbers, and someone on the ground if the launch is local. |
 
+[[reviews]]
+
 [[faq]]

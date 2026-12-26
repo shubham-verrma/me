@@ -129,4 +129,6 @@ I have no D2C or B2B SaaS case. At Aspora I helped grow the number as part of a 
 | What you get | One person who does the calls, the first segment, the price and the message with you, and tells you which parts need a local hand. |
 | What the price depends on | How many user calls the work needs, how much your team can do, how many agencies there are to manage, and how long it runs. |
 
+[[reviews]]
+
 [[faq]]
