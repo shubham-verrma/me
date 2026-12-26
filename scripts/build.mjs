@@ -1652,7 +1652,7 @@ if (hasFeed) {
   const block = (title, list) => list.length ? `## ${title}\n${list.map(line).join('\n')}\n\n` : '';
   const of = layout => live.filter(p => p.layout === layout && !p.fm.noindex && !p.noindex).sort((a, b) => a.url.localeCompare(b.url));
   const best = [...posts.filter(p => p.fm.featured), ...posts.filter(p => !p.fm.featured)].filter(p => !p.fm.noindex && !p.noindex).slice(0, 10);
-  const generated = block('Service pages', of('service')) + block('Topics', of('hub')) + block('Free tools', of('tool')) + block('Case studies', of('case')) + block('Best posts', best);
+  const generated = block('Service pages', of('service')) + block('Location pages', of('location')) + block('Topics', of('hub')) + block('Free tools', of('tool')) + block('Case studies', of('case')) + block('Best posts', best);
   const src = read('layouts', 'llms.txt');
   if (founderSide(src)) fail('layouts/llms.txt', founderSide(src));
   if (!src.includes('{{{generated}}}')) fail('layouts/llms.txt', 'the {{{generated}}} marker is missing');
