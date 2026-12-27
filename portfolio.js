@@ -714,8 +714,8 @@ if (HAS_GSAP && !REDUCE) {
     if (storySec) {
       const lineEls = gsap.utils.toArray('#about-story .story-line');
       const media = storySec.querySelector('.story-media');
-      const frame = storySec.querySelector('.story-frame');
-      const photoFor = i => (i <= 3 ? 0 : (i === 4 ? 1 : 2));   /* lines 0 to 3: Shark Tank photo, line 4: Kush Mehra, line 5: Shyam Bagri */
+      const frame = storySec.querySelector('.story-frame:not(.sf-tall)');
+      const photoFor = i => (i === 0 ? 0 : (i <= 3 ? 1 : i - 2));   /* line 0: portrait, lines 1 to 3: Shark Tank photo, line 4: Kush Mehra, line 5: Shyam Bagri */
       storySec.classList.add('story-ready');
       let curLine = -1;
       const setActive = idx => {

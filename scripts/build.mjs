@@ -234,10 +234,9 @@ const OFFICE = (() => {
 })();
 const LINKEDIN = (partial.footer.match(/https:\/\/www\.linkedin\.com\/in\/[^"\/]+\//) || [])[0];
 if (!WA || !MAIL || !LINKEDIN) throw new Error('build: could not read the WhatsApp number, email or LinkedIn link from partials/footer.html. Run `npm run partials`.');
-// The author's portrait: the webp shows in the author box, the jpg is the "image" of the Person in the structured data.
-// Both are 800 x 800, cropped and centred. The one on the page stays under 100 KB.
+// The author's portrait, 800 x 800: shown in the author box and on the home page, and the "image" of the Person in the structured data. Stays under 100 KB.
 const AUTHOR_PHOTO = { photo: '/journey/shubham-verma.webp', photo_alt: 'Shubham Verma' };
-const PERSON_IMAGE = '/journey/shubham-verma.jpg';
+const PERSON_IMAGE = AUTHOR_PHOTO.photo;
 for (const f of [AUTHOR_PHOTO.photo, PERSON_IMAGE]) if (!fs.existsSync(at(...f.split('/').filter(Boolean)))) throw new Error(`build: ${f} is missing. The author box and the Person in the structured data both need it.`);
 if (fs.statSync(at('journey', 'shubham-verma.webp')).size > 100 * 1024) throw new Error('build: journey/shubham-verma.webp is over 100 KB. The author photo on the page must stay under 100 KB.');
 

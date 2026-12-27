@@ -559,16 +559,26 @@ nav.nav-light .burger.open span { background: var(--white); }
 /* dim states exist only once JS opts in; without JS the list is fully readable */
 #about-story.story-ready .story-line p { opacity: .18; }
 #about-story.story-ready .story-line.act p { opacity: 1; }
-/* media column (desktop): three stacked photos, crossfade only */
-.story-media { display: none; }
+/* media column (desktop): three stacked photos under the portrait, crossfade only */
+.story-media { display: none; --sfw: clamp(360px, 38vw, 580px); }
+.story-stage { position: relative; }
 .story-frame {
   position: relative;
-  width: clamp(360px, 38vw, 580px);
+  width: var(--sfw);
   aspect-ratio: 3 / 2;
   border-radius: 20px; border: 6px solid var(--white);
   overflow: hidden;
   transition: transform .5s var(--ease);
 }
+/* the portrait: full width of the photo, so its frame is taller. It lies over the shared frame and fades away, so nothing else moves */
+.story-frame.sf-tall {
+  position: absolute; left: 0; top: 50%; z-index: 1;
+  aspect-ratio: 8 / 7;
+  transform: translateY(-50%);
+  opacity: 0; transition: opacity .5s var(--ease);
+}
+.sf-tall img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.story-media[data-photo="0"] .sf-tall { opacity: 1; }
 .story-frame.zoom { transform: scale(1.03); }
 .sf-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -576,19 +586,22 @@ nav.nav-light .burger.open span { background: var(--white); }
   transition: opacity .5s var(--ease);
 }
 .story-media[data-photo="0"] .sf-img:nth-child(1),
-.story-media[data-photo="1"] .sf-img:nth-child(2),
-.story-media[data-photo="2"] .sf-img:nth-child(3) { opacity: 1; }
-.story-caps { position: relative; margin-top: 12px; width: clamp(360px, 38vw, 580px); min-height: 3.4em; }
+.story-media[data-photo="1"] .sf-img:nth-child(1),
+.story-media[data-photo="2"] .sf-img:nth-child(2),
+.story-media[data-photo="3"] .sf-img:nth-child(3) { opacity: 1; }
+.story-caps { position: relative; margin-top: 12px; width: var(--sfw); min-height: 3.4em; }
 .sf-cap {
   position: absolute; top: 0; left: 0; right: 0;
   font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-weight: 600; font-size: .85rem;
   color: var(--black); line-height: 1.45;
   opacity: 0; transition: opacity .5s var(--ease);
 }
+.sf-cap:first-child { top: calc(var(--sfw) * 5 / 48); }   /* sits under the taller portrait frame: (7/8 - 2/3) / 2 */
 .sf-cap .cap2, .story-m .cap2 { display: block; font-weight: 500; font-size: .78rem; opacity: .65; margin-top: 2px; }
 .story-media[data-photo="0"] .sf-cap:nth-child(1),
 .story-media[data-photo="1"] .sf-cap:nth-child(2),
-.story-media[data-photo="2"] .sf-cap:nth-child(3) { opacity: 1; }
+.story-media[data-photo="2"] .sf-cap:nth-child(3),
+.story-media[data-photo="3"] .sf-cap:nth-child(4) { opacity: 1; }
 /* inline photos for mobile (hidden on desktop) */
 .story-m { margin: 16px 0 0; }
 .sm-frame {
@@ -596,6 +609,7 @@ nav.nav-light .burger.open span { background: var(--white); }
   border-radius: 14px; border: 4px solid var(--white);
   overflow: hidden;
 }
+.sm-tall .sm-frame { aspect-ratio: 4 / 5; }
 .sm-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: none; }
 .story-m figcaption { font-family: 'Manrope', 'Manrope Stand In', sans-serif; font-weight: 600; font-size: .85rem; color: var(--black); margin-top: 8px; }
 .story-m .cap2 { font-size: .75rem; }
