@@ -15,10 +15,10 @@ subtopic: "Should you raise, and what stops investors?"
 service: startup-go-to-market
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 related:
   - /blog/hire-without-salary-budget/
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
   - /blog/shark-tank-india-application/
 rupee_figures_ok:
   - "Rs 5,000"
@@ -147,7 +147,7 @@ Ask your lawyer about your own case. It depends on who used the name first and w
 
 ### Did winning help the startup?
 
-It let us keep our name. It did not change the business. We paused Aural in December 2023 for other reasons, and I wrote about them in [100+ pitches and no raise](/blog/pitched-100-investors-never-raised/) and in [building a team with no salaries](/blog/hire-without-salary-budget/).
+It let us keep our name. The business questions stayed the same, and I wrote about them in [what 100+ pitches taught me](/blog/why-investors-reject-startups/) and in [building a team with no salaries](/blog/hire-without-salary-budget/).
 
 ## What to do *next*
 

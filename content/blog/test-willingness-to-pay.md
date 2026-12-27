@@ -15,11 +15,11 @@ subtopic: "What will your customers pay for?"
 service: pricing-and-monetisation
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/subscription-vs-commission/
   - /blog/positioning-from-user-calls/
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
 rupee_figures_ok:
   - "Rs 10,000"
   - "Rs 100"
@@ -39,7 +39,7 @@ This page is the order I would follow now, before I wrote a line of code.
 | GrantSetu, help with MSME subsidies | 100 manufacturers through the check | Will you trust software with a money decision? |
 | Creator incubation at Exly | Calls with 30+ top creators | Nothing. We asked before we built |
 
-At Aural I treated revenue as a later problem. Investors heard about usage with no money attached to it. We never raised.
+At Aural I treated revenue as a later problem. Investors heard about usage with no money attached to it.
 
 At Exly we asked top creators under what condition they would share revenue. They said: help me grow, and take a cut. That was the price, before there was a product to put it on.
 
@@ -131,7 +131,7 @@ Good. Then they have to react to the problem and the price. A demo can hide a we
 
 ### Will investors care about this?
 
-It helps to have it. I pitched 100+ investors with usage and no revenue, and I never raised. I wrote about it in [what I learnt from 100+ pitches](/blog/pitched-100-investors-never-raised/).
+It helps to have it. I pitched 100+ investors with usage and no revenue, and I would not do that again. I wrote about it in [what I learnt from 100+ pitches](/blog/why-investors-reject-startups/).
 
 ### How do I choose the price for the test?
 

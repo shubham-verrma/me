@@ -15,7 +15,7 @@ subtopic: "Who should you hire for growth?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/first-growth-hire/
   - /blog/growth-consultant-vs-marketing-agency/
@@ -77,7 +77,7 @@ At The Shakti Collective I hired and managed the ad agency. I did not run the ad
 
 **A good answer** has a cost in it, and a thing they do differently now.
 
-**My answer.** I cofounded Aural, a social audio app. It had 1,000+ downloads and only 50 to 60 people a day using it. I was proud of the 15 minutes they spent, and I did not look hard enough at the ones who had left. We pitched 100+ investors, never raised, and paused in December 2023.
+**My answer.** I cofounded Aural, a social audio app. It had 1,000+ downloads and only 50 to 60 people a day using it. I was proud of the 15 minutes they spent, and I did not look hard enough at the ones who had left. We pitched 100+ investors, and the numbers that mattered were the ones I was not leading with.
 
 What changed: I now start with the people who left. At Aspora, calling them is where the answers were.
 

@@ -15,9 +15,9 @@ subtopic: "How do you become known as a founder?"
 service: founder-personal-branding
 tool: /tools/gtm-plan-template/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
   - /blog/first-growth-hire/
   - /blog/positioning-from-user-calls/
 published_order: 41
@@ -127,7 +127,7 @@ I would start with your own. People follow people more easily than they follow a
 
 ### Will a big account help me raise money?
 
-I cannot promise that. I pitched 100+ investors for Aural and never raised, and I wrote about [what stopped them](/blog/pitched-100-investors-never-raised/). A known name may open a door. It does not answer the question inside the room.
+I cannot promise that. I pitched 100+ investors for Aural, and I wrote about [what stopped them](/blog/why-investors-reject-startups/). A known name may open a door. It does not answer the question inside the room.
 
 ### What should my profile say?
 

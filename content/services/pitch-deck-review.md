@@ -15,7 +15,7 @@ hub: founder-playbook
 tool: /tools/startup-growth-leak-report/
 related_tool: /tools/take-rate-calculator/
 related:
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
 updated: 2026-12-26
 cta_label: "WhatsApp me your deck"
 proof:

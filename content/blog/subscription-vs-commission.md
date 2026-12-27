@@ -15,7 +15,7 @@ subtopic: "What will your customers pay for?"
 service: pricing-and-monetisation
 tool: /tools/take-rate-calculator/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/marketplace-take-rate/
   - /blog/test-willingness-to-pay/
@@ -141,7 +141,7 @@ It is a way to find customers, not a way to charge them. You still have to decid
 
 ### Which model do investors prefer?
 
-I cannot speak for them. I pitched 100+ of them for my own startup and never raised. What I would show anyone is simple: who pays, how much, and whether it grows when your customers grow.
+I cannot speak for them. I pitched 100+ of them for my own startup, and what I would show anyone is simple: who pays, how much, and whether it grows when your customers grow.
 
 ## What to do *next*
 

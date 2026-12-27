@@ -15,15 +15,15 @@ subtopic: "Who should you hire for growth?"
 service: build-marketing-team
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/first-growth-hire/
   - /blog/campus-creators-launch/
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
 published_order: 36
 cover_theme: bone
 ---
-From 2022 to 2023 I was cofounder and CEO of Aural, a social audio app. We never raised money. The team was 30+ students, and nobody drew a salary.
+From 2022 to 2023 I was cofounder and CEO of Aural, a social audio app. The team was 30+ students, and nobody drew a salary.
 
 People hear that and say "great hustle". I want to tell you both halves of it. It worked for a while, and it is one of the reasons we stopped.
 
@@ -90,9 +90,9 @@ This is the half that people leave out.
 
 - **Speed.** A person with classes and exams cannot give you a full week. That is nobody's fault.
 - **Equity.** 10% of the company, to keep one person.
-- **The end.** Placements were coming, when companies hire from campus. We had not raised. I could not ask people with no salary to miss their first real job for my company.
+- **Placements.** Companies were coming to hire from campus. I could not ask people with no salary to miss their first real job for my company.
 
-So in December 2023 I paused Aural. I still think it was right. If your company can only live when other people give up something that matters to them, it is not alive yet.
+So in December 2023 I put their careers first and we stopped. I still think it was right. If your company can only live when other people give up something that matters to them, it is not alive yet.
 
 ## Bina salary ke team *kaise banayein*, bina kisi ka nuksaan kiye?
 
@@ -127,7 +127,7 @@ For one clear job, yes. Student creators brought most of our waitlist. I wrote a
 
 ### Would investors mind a team without salaries?
 
-I do not know what each of them thought. What they told us was about something else: the chicken and egg problem of creators and listeners. That story is in [100+ pitches and no raise](/blog/pitched-100-investors-never-raised/).
+I do not know what each of them thought. What they told us was about something else: the chicken and egg problem of creators and listeners. That story is in [what 100+ pitches taught me](/blog/why-investors-reject-startups/).
 
 ### What would you do first if you started again?
 

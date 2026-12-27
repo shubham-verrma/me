@@ -18,7 +18,7 @@ tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
 related:
   - /blog/linkedin-personal-branding-founders/
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
 updated: 2026-12-26
 cta_label: "WhatsApp me your profile"
 proof:

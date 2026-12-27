@@ -313,6 +313,29 @@ for (const p of pages) {
   if (fs.existsSync(at(p.out)) && !oldManifest.includes(p.out)) fail(p.rel, `${p.out} already exists and was not made by this build. Pick another url.`);
 }
 
+// A page that moved lists its earlier addresses under "redirect_from". Each gets a small page that forwards at once. It is
+// not in the sitemap, the feed or any list, and no page may link to it.
+const moved = new Map();       // old url -> page
+for (const p of pages) for (const from of [].concat(p.fm.redirect_from || [])) {
+  if (!/^\/[a-z0-9/-]+\/$/.test(from)) fail(p.rel, `redirect_from "${from}" has to look like /blog/old-name/`);
+  else if (byUrl.has(from) || moved.has(from)) fail(p.rel, `redirect_from ${from} is already used by another page`);
+  else moved.set(from, p);
+}
+const movedPage = p => `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>${esc(p.title)}</title>
+  <link rel="canonical" href="${p.canonical}"/>
+  <meta http-equiv="refresh" content="0; url=${p.url}"/>
+</head>
+<body>
+  <p>This page has moved. Read it here: <a href="${p.url}">${esc(p.h1Plain)}</a></p>
+</body>
+</html>
+`;
+
 const isPost = p => p.layout === 'post' || p.layout === 'comparison';
 
 /* ─── Stored once: publish order and cover colour ───── */
@@ -462,6 +485,7 @@ const hasFeed = posts.length > 0;
 if (hasFeed) exists.add('/feed.xml');
 function linkOk(href) {
   const clean = href.split('#')[0].split('?')[0];
+  if (moved.has(clean)) return false;       // link to the new address
   if (!clean || exists.has(clean)) return true;
   let file;
   try { file = at(decodeURI(clean)); } catch { return false; }
@@ -1488,13 +1512,17 @@ function bothCityNames(html) {
   return /\bGurugram\b/.test(body) ? '' : '"Gurugram" is missing from the page text.';
 }
 
-// The home page, About, service pages, location pages and llms.txt speak from the founder's side (decided 26 Dec 2026).
+// The home page, About, the Aural page, service pages, location pages and llms.txt speak from the founder's side (decided 26 Dec 2026).
 // What a buyer needs to know about limits stands once under "not done yet", in other words than these.
 const FOUNDER_SIDE = /\b(?:is|was|now|currently|we|I|and|then) paused\b|\bpaused (?:it|in|Aural|GrantSetu)\b|\bshut (?:down|it)\b|\bdid not raise\b|\bnever raised\b|\bcould not raise\b/i;
 const founderSide = text => { const m = FOUNDER_SIDE.exec(text); return m ? `"${m[0]}" does not belong here. This page speaks from the founder's side: give the dates, and put a limit a buyer needs under "not done yet".` : ''; };
 
+// Guides may tell the story, but none says a round was not raised (decided 27 Dec 2026).
+const GUIDE_RAISE = /\b(?:never raised|could not raise)\b/i;
+
 function checkPage(p, r) {
   const where = p.rel;
+  if (p.url.startsWith('/blog/') && GUIDE_RAISE.test(p.raw + ' ' + visibleText(r.html))) fail(where, `"${GUIDE_RAISE.exec(p.raw + ' ' + visibleText(r.html))[0]}" does not belong in a guide. Say what the pitches taught you instead.`);
   if (p.layout === 'service' || p.layout === 'location' || p.url === '/about/') { const w = founderSide(p.raw); if (w) fail(where, w); }
   if (!p.title) fail(where, 'title is missing');
   else if (p.title.length > 60) fail(where, `title is ${p.title.length} characters (limit 60): "${p.title}"`);
@@ -1567,6 +1595,7 @@ for (const p of live) {
   checkPage(p, r);
   outputs.set(p.out, r.html);
 }
+for (const [from, p] of moved) if (live.includes(p)) outputs.set(from.slice(1) + 'index.html', movedPage(p));
 // primary_query: one page per query
 const queries = new Map();
 for (const p of live.filter(p => !p.auto && p.query)) {
@@ -1608,7 +1637,7 @@ for (const f of staticPages) {
   // the same FACTS and name checks a built page gets
   for (const msg of factsProblems(text, true)) fail(f, msg);
   if (f === 'index.html' && bothCityNames(text)) fail(f, bothCityNames(text));
-  if (f === 'index.html' && founderSide(visibleText(text))) fail(f, founderSide(visibleText(text)));
+  if ((f === 'index.html' || f === 'aural.html') && founderSide(visibleText(text))) fail(f, founderSide(visibleText(text)));
   for (const [name, near] of unknownNames(factsText(text))) fail(f, `"${name}" is not in seo/allowed-names.json (near "${near}"). A client or company has to be in FACTS.md Part 1. An outside product goes in third_party, an ordinary word or place in ordinary.`);
   outputs.set(f, text);
 }
@@ -1682,6 +1711,7 @@ for (const { where, cover } of [...live.filter(q => q.cover).map(q => ({ where: 
   for (const [file, text] of outputs) {
     if (!file.endsWith('.html') || file.startsWith('partials/')) continue;
     if (/<meta name="robots" content="noindex/i.test(text)) continue;
+    if (/<meta http-equiv="refresh"/.test(text)) continue;      // a page that moved only forwards
     const where = relOf.get(file) || file;
     const og = (text.match(/<meta property="og:image" content="([^"]*)"/) || [])[1] || '';
     const tw = (text.match(/<meta name="twitter:image" content="([^"]*)"/) || [])[1] || '';

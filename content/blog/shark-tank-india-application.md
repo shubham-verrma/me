@@ -13,9 +13,9 @@ subtopic: "Should you go on Shark Tank India?"
 service: pitch-deck-review
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13
-updated: 2026-12-25
+updated: 2026-12-27
 related:
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
   - /blog/build-waitlist-before-launch/
   - /blog/fractional-growth-lead-vs-full-time/
 cover_theme: bone
@@ -188,7 +188,7 @@ Sony's FAQ gives no numbers. What I was told in Season 2: about 2,00,000 applica
 
 ## What to do *next*
 
-Whether or not you apply, your pitch has one objection it does not answer yet. Mine did. I pitched 100+ investors for Aural and never raised outside funding: read [why investors reject startups](/blog/pitched-100-investors-never-raised/).
+Whether or not you apply, your pitch has one objection it does not answer yet. Mine did. I pitched 100+ investors for Aural and heard the same one every time: read [why investors reject startups](/blog/why-investors-reject-startups/).
 
 If you want a second pair of eyes on the pitch, send me your deck for a [pitch deck review](/services/pitch-deck-review/).
 

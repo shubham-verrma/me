@@ -1,19 +1,21 @@
 ---
 layout: post
 lane: startup
-url: /blog/pitched-100-investors-never-raised/
+url: /blog/why-investors-reject-startups/
+redirect_from:
+  - /blog/pitched-100-investors-never-raised/
 title: "Why investors reject startups: 100+ pitches | Shubham Verma"
-description: "Why investors reject startups, from 100+ pitches for Aural that never raised: the one objection, how I answered it and 3 things I would do differently."
+description: "Why investors reject startups, from 100+ pitches for Aural: the one objection I heard every time, how I answered it and 3 things I would do differently."
 primary_query: why investors reject startups
-h1: "Why do investors reject startups? I pitched *100+* and never raised"
+h1: "Why do investors reject startups? What *100+* pitches taught me"
 crumb: Why investors reject startups
-answer: "Across 100+ investor pitches for Aural, the objection was the same every time: the chicken and egg problem of creators and listeners. We never raised outside funding. Economists Rochet and Tirole wrote in 2003 that, to succeed, platforms must get both sides of the market on board."
+answer: "Across 100+ investor pitches for Aural, the objection was the same every time: the chicken and egg problem of creators and listeners. Economists Rochet and Tirole wrote in 2003 that, to succeed, platforms must get both sides of the market on board."
 hub: founder-playbook
 subtopic: "Should you raise, and what stops investors?"
 service: pitch-deck-review
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-27
 related:
   - /blog/shark-tank-india-application/
   - /blog/fractional-growth-lead-vs-full-time/
@@ -23,7 +25,7 @@ published_order: 21
 ---
 I cofounded Aural, a social audio app, and was its CEO from 2022 to 2023.
 
-I pitched it to 100+ investors. We never raised outside funding.
+I pitched it to 100+ investors.
 
 This page is what they objected to, how I answered, and what I would do differently. No investor is named here, and this is not a post about investors getting it wrong.
 
@@ -35,8 +37,6 @@ This page is what they objected to, how I answered, and what I would do differen
 | Investors pitched | 100+ |
 | The objection, every time | The chicken and egg problem of creators and listeners |
 | How I answered | With usage, not revenue |
-| Outside funding raised | None |
-| What happened next | We paused Aural in December 2023 |
 
 ## Why do investors *reject startups*?
 
@@ -111,12 +111,6 @@ Three things. These are my lessons, from Aural and from the work I did after it.
 2. **Prove someone pays before pitching.** I treated revenue as a later problem, like Instagram did. Investors heard usage with no money attached. At Exly the best customers told me exactly what they would pay for: help me grow and take a cut.
 3. **Look at who left, not just who stayed.** We had 1,000+ downloads and 50 to 60 daily users. I celebrated the 15 minute screen time. At Aspora I learned to call the users who left, and that is where the answers were. More in [how to win back churned users](/blog/win-back-churned-users/).
 
-## What happened *after the pitches*?
-
-We never raised outside funding.
-
-We paused Aural in December 2023, so the team would not skip placements. More on the [Aural page](/aural.html).
-
 ## How do you find the objection in *your own deck*?
 
 Look for the question every meeting ends on. Then work through four things, in this order.
@@ -140,7 +134,7 @@ Because one question stays open. Before your next pitch, do three things.
 
 - **A product with one side.** Chicken and egg is a problem of two sides. If you sell one thing to one kind of buyer, your objection will be a different one.
 - **A founder who is not raising.** This page is about pitching for outside funding.
-- **What closes a round.** I never raised outside funding, so I cannot tell you what closes one. I can tell you where my pitch broke.
+- **What closes a round.** I have not closed a round, so this page is about what stops a pitch, not what closes one.
 - **One company.** These were my pitches, for one company. Another founder's 100 pitches may end on another question.
 
 ## Questions founders *ask*
@@ -148,10 +142,6 @@ Because one question stays open. Before your next pitch, do three things.
 ### What is the chicken and egg problem in a startup?
 
 It is when a product needs two groups, and each group waits for the other. For Aural the two groups were creators and listeners. Economists call such markets two-sided.
-
-### Did Aural raise money in the end?
-
-No. I pitched 100+ investors and we never raised outside funding. We paused Aural in December 2023.
 
 ### Is usage enough to raise a round?
 

@@ -18,7 +18,7 @@ date: 2026-12-25
 updated: 2026-12-25
 related:
   - /blog/build-waitlist-before-launch/
-  - /blog/pitched-100-investors-never-raised/
+  - /blog/why-investors-reject-startups/
   - /blog/win-back-churned-users/
 published_order: 22
 cover_theme: bone

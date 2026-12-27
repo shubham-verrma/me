@@ -14,7 +14,7 @@ subtopic: "How do you get first users with no ad budget?"
 service: startup-go-to-market
 tool: /tools/gtm-plan-template/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-27
 related:
   - /blog/marketplace-take-rate/
   - /blog/win-back-churned-users/
@@ -133,8 +133,6 @@ Partly. On day one, 100 people downloaded the app. Pitches in person brought the
 
 Set the first number against the waitlist. 100 downloads on day one is one download for every ten people on a 1,000 person list. I cannot say all 100 came from the list, so read that as a rough ratio and nothing more.
 
-Here is the honest end of the story. We never raised outside funding. We paused Aural in December 2023, so the team would not skip placements. More on the [Aural page](/aural.html).
-
 A waitlist proves interest. It does not prove a business.
 
 ## Does this work *outside a campus*?
@@ -182,7 +180,7 @@ It was for us. Aural's newsletter reached 1,000 subscribers and the company page
 
 ### Have you done this for a funded startup?
 
-No. Aural never raised outside funding. I have not been a fractional head of growth for a funded startup yet, and I have no D2C or B2B SaaS case.
+Not yet. I built the waitlist for my own startup, Aural, and a waitlist community at Aspora, a funded one, as an intern. I have no D2C or B2B SaaS case.
 
 ## What to do *next*
 
