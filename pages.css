@@ -149,6 +149,8 @@
 .lane-empty .btn-row { margin: 22px 0 0; }
 /* the two audience sections of /services/ are linked to from the home page and the nav: stop clear of the fixed nav */
 #for-smes, #for-startups { scroll-margin-top: var(--navh, 72px); }
+/* a link to a section heading stops below the menu bar. The extra 40px is the distance a heading moves up as it fades in */
+.pg-h2[id] { scroll-margin-top: calc(var(--navh, 72px) + 64px); }
 /* The link cards (.list-grid, .list-card and its cursor glow) live in shared.css: the home page uses them too. */
 
 /* ── Registered office line (location pages) ─────── */

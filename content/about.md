@@ -29,6 +29,21 @@ cover_theme: black
 
 I am for founders of consumer apps, fintech, creator and education businesses, and for owners of SME manufacturing companies. They want a founder on their side of the table: one person who does the work with their team, not an agency.
 
+## About *Shubham Verma Consulting*
+
+Shubham Verma Consulting is the independent consulting practice of Shubham Verma, based in Gurugram, India.
+
+| What | Answer |
+|---|---|
+| Official website | [shubhamverma.in](/) |
+| Founder | Shubham Verma |
+| Based in | Gurugram, Haryana, India |
+| Started | February 2026 |
+| Size | One person, you work with Shubham directly |
+| Works with | Startups, SMEs and manufacturers, in India and abroad |
+| Services | [[service-links]] |
+| Profiles | [Google Business Profile](https://www.google.com/maps?cid=17028370308735372348) |
+
 ## With *startups*
 
 Three startups, in three roles: one I cofounded and two where I worked on growth.

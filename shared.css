@@ -1085,6 +1085,9 @@ footer {
 .f-links a:hover { color: var(--white); }
 .f-privacy { color: var(--paper-60); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
 .f-privacy:hover { color: var(--white); }
+.f-firm { font-size: .75rem; line-height: 1.6; margin-bottom: 8px; }
+.f-firm a { color: var(--paper-60); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.f-firm a:hover { color: var(--white); }
 .f-office { flex-basis: 100%; max-width: 420px; margin-top: 28px; }
 .f-office-label {
   display: block;

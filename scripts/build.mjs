@@ -1105,8 +1105,14 @@ function fitPartials(p, mainHtml, serviceName) {
 }
 
 /* ─── JSON-LD (brief, section 7). One graph, the #person id reused everywhere. ── */
+const servicePages = () => live.filter(q => q.layout === 'service' && !q.noindex).sort((a, b) => a.url.localeCompare(b.url));
 const aboutLive = () => exists.has('/about/');
 // The Person on the home page is the one record of who Shubham is. A ProfilePage repeats it under the same @id.
+// The practice, "Shubham Verma Consulting", stands next to the Person in the same way: written once in index.html, repeated on About.
+function homeBusiness() {
+  const m = read('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  try { return JSON.parse(m[1])['@graph'].find(n => n['@id'] === `${SITE}/#business`) || null; } catch { return null; }
+}
 function homePerson() {
   const m = read('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   let person = null;
@@ -1140,6 +1146,15 @@ function jsonld(p, crumbs, image) {
       const person = homePerson();
       if (!person) fail(p.rel, 'could not read the Person from the structured data in index.html, so the ProfilePage has no one to point at');
       else graph.push({ ...person, url: p.canonical });
+      const business = homeBusiness();
+      if (!business) fail(p.rel, 'could not read "Shubham Verma Consulting" (#business) from the structured data in index.html');
+      else {
+        graph.push(business);
+        // the services in the data are exactly the service pages
+        const listed = business.hasOfferCatalog.itemListElement.map(o => `${o.itemOffered.name} ${o.itemOffered.url}`).sort().join('\n');
+        const wanted = servicePages().map(q => `${q.serviceName} ${q.canonical}`).sort().join('\n');
+        if (listed !== wanted) fail('index.html', 'the services of #business in the structured data are not the same as the service pages. Add, remove or rename them there.');
+      }
     } else {
       node.author = personRef();
       if (p.layout === 'location') node.about = personRef();
@@ -1589,6 +1604,8 @@ function fm_answerOk(p) { return !(isPost(p) || p.layout === 'service') || !!p.f
 
 /* ─── Build ─────────────────────────────────────────── */
 const outputs = new Map();     // relative path -> file text
+// "[[service-links]]" in the text: every service page, by name
+for (const p of live) if (p.body && p.body.includes('[[service-links]]')) p.body = p.body.replace('[[service-links]]', servicePages().map(q => `[${q.serviceName}](${q.url})`).join(', '));
 for (const p of live) {
   let r;
   try { r = renderPage(p); } catch (e) { fail(p.rel, `could not render: ${e.message}`); continue; }
@@ -1684,7 +1701,7 @@ if (hasFeed) {
   const src = read('layouts', 'llms.txt');
   if (founderSide(src)) fail('layouts/llms.txt', founderSide(src));
   if (!src.includes('{{{generated}}}')) fail('layouts/llms.txt', 'the {{{generated}}} marker is missing');
-  const text = src.replace('{{{generated}}}', generated);
+  const text = src.replace('{{{generated}}}', generated).replace('{{{service_names}}}', of('service').map(q => q.serviceName).join(', '));
   if (DASH.test(text)) fail('layouts/llms.txt', `an em dash or en dash appears near "${dashWhere(text)}"`);
   for (const msg of factsProblems(text, true)) fail('layouts/llms.txt', msg);
   outputs.set('llms.txt', text);
