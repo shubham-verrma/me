@@ -625,6 +625,11 @@ nav.nav-light .burger.open span { background: var(--white); }
   /* centre in the space below the fixed nav, not behind it */
   html.pin-mode #about-story .story-pin { height: 100svh; padding-top: var(--navh, 72px); padding-bottom: 0; }
 }
+/* narrow upright tablets: a wider text column and slightly smaller lines, so the first line is not behind the menu bar */
+@media (min-width: 768px) and (max-width: 819px) and (orientation: portrait) {
+  #about-story .story-pin { padding-left: 40px; padding-right: 40px; gap: 32px; }
+  .story-line p { font-size: 1.75rem; }
+}
 
 /* ── About (white) + pillars ─────────────────────── */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 56px; }
