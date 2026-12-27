@@ -86,11 +86,11 @@ No agency brief covers that. It needs one lead who sits above the channels.
 
 At Exly I did the same job inside one vertical. I built the creator incubation vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months, and managed an outside agency along the way. More on the [Exly page](/exly.html).
 
-## What I have not done *yet*
+## What I have done with *manufacturers*
 
-I have not been a fractional CMO for a manufacturer yet.
+I have written growth plans for two manufacturers. So far that work is plans, not running their marketing month to month.
 
-My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written [growth plans](/blog/marketing-plan-for-manufacturing-company/): one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website.
+One [growth plan](/blog/marketing-plan-for-manufacturing-company/) was for a polymer compounder in Haryana. The other was for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. My end to end marketing roles were at GAPS and Exly.
 
 Weigh that along with the first line of this page.
 

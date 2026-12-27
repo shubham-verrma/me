@@ -13,7 +13,7 @@ subtopic: "Who should you hire for growth?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-27
 related:
   - /blog/win-back-churned-users/
   - /blog/build-waitlist-before-launch/
@@ -150,9 +150,9 @@ Yes. The work ends with a written playbook your team keeps. A full time head who
 
 An agency runs a channel. Someone still has to judge the result across channels. At GAPS I run the full marketing funnel with two agencies and a team of 3, and that judging is my job.
 
-### Have you been a fractional head of growth for a funded startup?
+### Where have you led growth end to end?
 
-Not yet. I have run growth end to end at Exly and at GAPS, and I have no D2C or B2B SaaS case. That is the reason this page opens the way it does.
+At Exly and at GAPS. At Exly I built a new vertical from zero to Rs 5 crore in creator sales (GMV) in 18 months. At GAPS I run the full marketing funnel with two agencies and a team of 3. [What I have not done yet](#what-i-have-not-done-yet) is also on this page.
 
 ### Is a fractional head of growth the same as a fractional CMO?
 

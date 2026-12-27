@@ -20,7 +20,7 @@ related:
   - /blog/win-back-churned-users/
   - /blog/positioning-from-user-calls/
   - /blog/payday-pricing/
-updated: 2026-12-26
+updated: 2026-12-27
 cta_label: "WhatsApp me your numbers"
 rupee_figures_ok:
   - "Rs 5 lakh"
@@ -79,8 +79,8 @@ faq:
     a: "Do a few win back calls first, because they tell you why people leave. Then fix that reason. Then run win back on everyone else. If you bring users back to the same problem, they leave again, and the second time they are harder to call."
   - q: "Can you do this with push messages and email only?"
     a: "Partly. Messages work for people who forgot. They do not work well for people who are angry, because a message cannot listen. I would still want your team to call at least one group before we write any messages."
-  - q: "Have you done this for a subscription app or a D2C brand?"
-    a: "Not yet. My retention work is from one money transfer app. The method carries over: groups, calls, one offer, a fair test. The result may not. That is why we test on a small group before you spend on it."
+  - q: "What retention work have you done?"
+    a: "I worked on win back at Aspora, a money transfer app, where 10 to 15% of all lapsed users came back each month. That is my one retention case. I have not done this for a subscription app or a D2C brand. The method carries over: groups, calls, one offer, a fair test. The result may not. That is why we test on a small group before you spend on it."
 cover_theme: bone
 ---
 [[proof]]

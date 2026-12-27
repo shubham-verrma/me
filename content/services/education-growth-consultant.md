@@ -19,7 +19,7 @@ related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/get-students-without-referrals/
   - /blog/launch-paid-course-first-cohort/
-updated: 2026-12-26
+updated: 2026-12-27
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 25,000"
@@ -86,8 +86,8 @@ faq:
     a: "I find where you lose students between the first enquiry and the paid seat, then fix that step with your team. It can be who the ads reach, the trial class, the page, or the follow up calls. I track the numbers with you every week and leave the trackers with your team."
   - q: "How do we get students without relying on referrals?"
     a: "Keep the referrals, and add one channel you control. First check that an enquiry gets a call the same day and that trials turn into paid seats. Then spend on ads or content. More enquiries into a funnel that leaks only cost more. [[if:/blog/get-students-without-referrals/]]The full order is in [how to get students beyond word of mouth](/blog/get-students-without-referrals/).[[/if]]"
-  - q: "Have you run growth for a school or a tutoring centre?"
-    a: "Not yet. I have worked with [The Shakti Collective](/shakti.html), a music education platform, and with creators at [Exly](/exly.html) who teach and coach online. The steps are close: an enquiry, a trial or a session, a call, a paid seat."
+  - q: "What education work have you done?"
+    a: "I worked on the full funnel at [The Shakti Collective](/shakti.html), a music education platform, and with creators at [Exly](/exly.html) who teach and coach online. For a school or a tutoring centre the steps are close: an enquiry, a trial or a session, a call, a paid seat. [What I have not done yet](#what-i-have-not-done-yet) is also on this page."
   - q: "Do you run the ads yourself?"
     a: "No. I choose the agency or work with yours, set what they are judged on, and review the numbers every week. At The Shakti Collective I hired the agencies for Meta ads and for design, and managed their work."
   - q: "Do you work with education businesses outside India?"

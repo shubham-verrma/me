@@ -16,7 +16,7 @@ tool: /tools/gtm-plan-template/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/build-waitlist-before-launch/
-updated: 2026-12-26
+updated: 2026-12-27
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"
@@ -87,8 +87,8 @@ faq:
     a: "There are three ways: a monthly retainer with targets agreed at the start and a weekly review, a fixed 90 day sprint on one problem, or a one off working session with your team on one topic, using your own data."
   - q: "Do you work with startups outside Gurugram, or outside India?"
     a: "Yes to both. I am based in [Gurugram](/locations/gurugram/) and work with founding teams online. I also take on founders and businesses in the US, UK, EU, Canada and Australia, and we agree call times that work for both."
-  - q: "Have you done this for a D2C or B2B SaaS startup?"
-    a: "Not yet. I have no D2C or B2B SaaS case to show. My launches were a creator vertical at Exly, a social audio app at Aural, and growth work at [Aspora](/aspora.html), a money transfer app. The method is the same: users first, one narrow segment, a price on value, and weekly numbers."
+  - q: "What have you launched?"
+    a: "A creator vertical at Exly and a social audio app at Aural. I also did growth work at [Aspora](/aspora.html), a money transfer app. The method is the same for any startup: users first, one narrow segment, a price on value, and weekly numbers. [What I have not done yet](#what-i-have-not-done-yet) is also on this page."
 cover_theme: bone
 ---
 [[proof]]

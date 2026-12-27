@@ -15,7 +15,7 @@ subtopic: "Where do users drop off, and how do you win them back?"
 service: education-growth-consultant
 tool: /tools/student-acquisition-cost-calculator/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/launch-paid-course-first-cohort/
   - /blog/webinar-registrations-not-buying/
@@ -128,9 +128,9 @@ It depends on the fee and on how long a student stays. If a student stays for a 
 
 They can. A small fee keeps out people who only collect free classes, and it makes the others turn up. At GAPS, a program for business owners, webinar seats were paid for the same reason.
 
-### Do you have a result from a tutoring centre?
+### What education work is this based on?
 
-Not yet. My education work is one music education platform and the creators I worked with at Exly. A centre with classrooms has questions I have not had to answer. I say more about that on [growth for education businesses](/services/education-growth-consultant/).
+One music education platform, The Shakti Collective, and the creators I worked with at Exly. I do not have a result from a tutoring centre. A centre with classrooms has questions I have not had to answer. I say more about that on [growth for education businesses](/services/education-growth-consultant/).
 
 ### Can I charge for a course every month, or is it better to charge once?
 

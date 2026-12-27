@@ -19,7 +19,7 @@ related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/marketplace-take-rate/
   - /blog/subscription-vs-commission/
-updated: 2026-12-26
+updated: 2026-12-27
 cta_label: "WhatsApp me your pricing and numbers"
 rupee_figures_ok:
   - "Rs 5 crore"
@@ -79,8 +79,8 @@ faq:
     a: "Not as the first move. At Exly, better funded rivals sold for less, so raising the subscription price was not an option. I asked the best customers under what condition they would share revenue. Their answer: help me grow and take a cut."
   - q: "How do we test a new pricing model without losing customers?"
     a: "Test it on a few customers first, and tie the new charge to a result. At Exly the share applied once results showed. At [Aspora](/aspora.html) the fee cuts ran on payday, when most money was sent: UK 3 pounds to 1.5, UAE 15 dirhams to 10."
-  - q: "Have you priced a D2C or B2B SaaS product?"
-    a: "Not yet. I have no D2C or B2B SaaS case. My pricing work was on a creator platform and a money transfer app. The steps are the same for any model: find the cap, ask your best customers, choose the model, test on a few."
+  - q: "What kinds of product have you priced?"
+    a: "A creator platform and a money transfer app. The steps are the same for any model: find the cap, ask your best customers, choose the model, test on a few. [What I have not done yet](#what-i-have-not-done-yet) is also on this page."
   - q: "Do you advise on GST for the new pricing?"
     a: "No. How GST applies to a commission or a revenue share is a question for your CA. I work on what you charge, who pays it and how it is tested."
 cover_theme: bone

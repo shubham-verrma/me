@@ -11,7 +11,7 @@ crumb: Go to market strategy
 answer: "A GTM strategy for Indian manufacturers who are launching a new product line or entering a new state. I talk to your buyers before you spend, pick one narrow first segment, price on value, and launch where those buyers already are. Then we measure every week. First step: WhatsApp me your current numbers."
 who_for: "manufacturers with a new product line or a new state to enter."
 hub: gtm-strategy
-updated: 2026-12-26
+updated: 2026-12-27
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"
@@ -87,8 +87,8 @@ faq:
     a: "Start with buyers, not with the map. Pick one narrow segment of buyers in that state and speak to them before you spend. Learn what stops them today, what they would pay for, and where they already look for suppliers. Launch there first, and check the numbers every week."
   - q: "Can we launch without a big ad budget?"
     a: "Yes, if you go where your buyers already are. I cofounded [Aural](/aural.html) and we launched it with no ad budget. Campus creators made reels that got 10,000+ views each, we built a 1,000 person waitlist, and we reached 1,000+ downloads through pitches at college events."
-  - q: "Have you launched a product for a manufacturer?"
-    a: "Not as a full launch yet. My launches were at Exly, Aspora, Aural and GrantSetu. With manufacturers, my work so far is leads and sales systems, like [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/). The method is the same: buyers first, one narrow segment, a price on value, and weekly numbers."
+  - q: "What have you launched, and have you worked with manufacturers?"
+    a: "My launches were at Exly, Aural and GrantSetu, and I did growth work at Aspora. With manufacturers, my work so far is growth plans, leads and sales systems, like [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/). I have not run a full product launch for one. The method is the same: buyers first, one narrow segment, a price on value, and weekly numbers."
 cover_theme: bone
 ---
 [[proof]]

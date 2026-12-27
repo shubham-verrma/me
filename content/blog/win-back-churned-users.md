@@ -13,7 +13,7 @@ subtopic: "Where do users drop off, and how do you win them back?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-27
 related:
   - /blog/fractional-growth-lead-vs-full-time/
   - /blog/build-waitlist-before-launch/
@@ -169,9 +169,9 @@ Someone who can change things. I made calls myself, and what users said went str
 
 Soon after they break their habit. Most of our users sent money at month end, so one missed month already meant something. We split lapsed users at 1, 2 and 3 months.
 
-### Have you done this for a D2C or B2B SaaS company?
+### What kind of company have you done this for?
 
-Not yet. I have no D2C or B2B SaaS case. This story is from a consumer money transfer app, where I was an intern for 4 months.
+A consumer money transfer app, Aspora (then Vance), where I was an intern for 4 months. 10 to 15% of all lapsed users came back each month. Use it as one example, not a target.
 
 ## What to do *next*
 

@@ -20,7 +20,7 @@ related:
   - /blog/launch-app-in-india-from-abroad/
   - /blog/consumer-app-gtm-90-days/
   - /services/growth-lead-from-india/
-updated: 2026-12-26
+updated: 2026-12-27
 cta_label: "WhatsApp me what you sell"
 rupee_figures_ok:
   - "Rs 5 crore"
@@ -82,8 +82,8 @@ faq:
     a: "I am in Gurugram and I work with you online. For a launch that needs somebody at a counter or a campus every day, we find that person in the launch city and I direct the work. I would tell you that before we start, not in week six."
   - q: "How do we work across time zones?"
     a: "I also take on founders and businesses in the US, UK, EU, Canada and Australia. We agree call times that work for both, and I write up each week so nobody has to be awake for it."
-  - q: "Have you launched a foreign brand in India?"
-    a: "Not yet, and it is in [what I have not done](#what-i-have-not-done-yet) above. What I have done is start things in India from nothing: a revenue line at Exly and an app of my own."
+  - q: "What have you started in India?"
+    a: "A revenue line at Exly and an app of my own, both from nothing. [What I have not done yet](#what-i-have-not-done-yet) is also on this page."
 cover_theme: bone
 ---
 [[proof]]

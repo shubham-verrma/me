@@ -14,7 +14,7 @@ subtopic: "What will your customers pay for?"
 service: pricing-and-monetisation
 tool: /tools/take-rate-calculator/
 date: 2026-12-13
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/build-waitlist-before-launch/
   - /blog/win-back-churned-users/
@@ -173,9 +173,9 @@ No. GMV is the value of what is sold through the platform. Take rate is the shar
 
 Not by itself. Our 15 to 30% came with work: rebuilding websites, switching on automation and teaching selling. Take rate measures revenue, not what it costs to earn it.
 
-### Have you done this for a D2C or B2B SaaS company?
+### What kind of business have you done this for?
 
-Not yet. I have no D2C or B2B SaaS case. This story is from one vertical on a creator platform.
+A creator platform. At Exly, the blended take rate on the creators in my vertical went from 3.1% to 20%. That is one vertical on one platform, so use it as one example.
 
 ## What to do *next*
 
