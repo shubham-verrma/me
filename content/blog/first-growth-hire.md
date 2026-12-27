@@ -15,7 +15,7 @@ subtopic: "Who should you hire for growth?"
 service: build-marketing-team
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/fractional-growth-lead-vs-full-time/
   - /blog/hire-without-salary-budget/
@@ -104,7 +104,7 @@ Two or three days of work, paid. You will see how they listen, write and think, 
 
 - **Being open to everything.** At Aural we took every kind of audio creator. A new hire would not have known whom to go after. Narrow the job first.
 - **Counting the wrong thing.** I celebrated 15 minutes of average screen time and did not look hard enough at who had left. Give your hire one number, and make it about people who stay or pay.
-- **Hiring on promise alone.** At Aural the team of 30+ worked without pay, for the purpose and for internship certificates. It got us started. It cannot last, and we paused the company in December 2023 so that nobody would skip placements for it.
+- **Hiring on promise alone.** At Aural the team of 30+ worked without pay, for the purpose and for internship certificates. It got us started. It cannot last. When campus placements came, I put the team's careers first.
 
 ## When this does *not apply*
 

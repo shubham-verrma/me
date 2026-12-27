@@ -15,7 +15,7 @@ subtopic: "How do you get first users with no ad budget?"
 service: consumer-app-launch
 tool: /tools/city-launch-planner/
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 related:
   - /blog/build-waitlist-before-launch/
   - /blog/why-investors-reject-startups/
@@ -120,7 +120,7 @@ The second area is a repeat, not a new plan. Use the same supply number, the sam
 
 ## What I have *not proven*
 
-I have not launched a delivery or ride app. Aural did not solve its creators and listeners problem without funds, and we paused it in December 2023.
+I have not launched a delivery or ride app. At Aural, the creators and listeners problem was the hardest part, and we had not solved it when we stopped in 2023.
 
 So this is not a story of a plan that worked perfectly. It is the order I would follow now, and I have marked the parts I learned by getting them wrong.
 

@@ -37,7 +37,7 @@ People hear that and say "great hustle". I want to tell you both halves of it. I
 | Salaries | Zero |
 | What they got | A purpose, and internship certificates |
 | Equity I gave to keep the CTO | 10% |
-| When we paused | December 2023 |
+| Years | 2022 to 2023 |
 
 ## How do you *find people* when you cannot pay?
 
