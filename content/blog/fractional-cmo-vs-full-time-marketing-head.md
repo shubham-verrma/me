@@ -12,6 +12,7 @@ subtopic: "Who should run your marketing?"
 service: fractional-cmo
 tool: /tools/growth-leak-report/
 date: 2026-12-10
+updated: 2026-12-27
 related:
   - /blog/growth-consultant-vs-marketing-agency/
 cover_theme: bone
@@ -132,9 +133,9 @@ Yes. The work ends with a playbook your team keeps. A full time head who joins l
 
 For daily campaign work, usually yes. I do not run daily campaigns. Where an agency runs your ads or SEO, I manage the agency and review the numbers with you every week.
 
-### Have you done this for a manufacturer?
+### Have you worked with manufacturers?
 
-Not yet. My end to end marketing roles were at GAPS and Exly. For manufacturers, I have written [growth plans](/blog/marketing-plan-for-manufacturing-company/): one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. See [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/).
+Yes, on [growth plans](/blog/marketing-plan-for-manufacturing-company/). I wrote one for a polymer compounder in Haryana, and one for a ready mix concrete plant in Maharashtra that had run for 15+ years without a website. My end to end marketing roles were at GAPS and Exly. See [B2B lead generation for manufacturers](/services/b2b-lead-generation-for-manufacturers/).
 
 ### Is a fractional CMO the same as a growth consultant?
 
