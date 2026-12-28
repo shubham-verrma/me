@@ -8,10 +8,10 @@ h1: "Sales system setup: follow up, CRM, IndiaMART and *WhatsApp*"
 nav_label: "Sales system setup"
 service_name: Sales system setup
 crumb: Sales system setup
-answer: "I am a sales process consultant in India for SME owners whose enquiries go cold. I set up one lead register, a response time rule and a follow up cadence across calls, IndiaMART, WhatsApp and email. A CRM or WhatsApp API comes only when volume needs it. First step: WhatsApp me your current numbers."
+answer: "I am a sales process consultant in India for SME owners whose enquiries go cold. I have been a founder myself. I set up one lead register, a response time rule and a follow up cadence across calls, IndiaMART, WhatsApp and email. A CRM or WhatsApp API comes only when volume needs it. First step: WhatsApp me your current numbers."
 who_for: "SME owners whose enquiries go cold."
 hub: sales-systems
-updated: 2026-12-26
+updated: 2026-12-28
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"

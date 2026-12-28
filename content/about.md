@@ -24,10 +24,11 @@ steps:
 office_title: "Where I am *based*"
 office_intro: "I am based in Gurugram, Haryana, which many people still call Gurgaon. My registered office:"
 cover_theme: black
+updated: 2026-12-28
 ---
 ## Who I am *for*
 
-I am for founders of consumer apps, fintech, creator and education businesses, and for owners of SME manufacturing companies. They want a founder on their side of the table: one person who does the work with their team, not an agency.
+I am for founders of consumer apps, fintech, creator and education businesses, and for owners of SME manufacturing companies. They want founder to founder advice from one person who also does the work with their team.
 
 ## About *Shubham Verma Consulting*
 

@@ -9,14 +9,14 @@ h1: "Go to market strategy for Indian *startups*"
 nav_label: "Startup go to market"
 service_name: Startup go to market strategy
 crumb: Startup go to market
-answer: "I build go to market plans for Indian startups and run them with the founding team. I start with the people who already use you or almost did, pick one narrow first segment, set the price and launch where that buyer already is. First step: WhatsApp me what you are building and your current numbers."
+answer: "I build go to market plans for Indian startups and run them with the founding team. It is founder to founder: I cofounded Aural. I start with the people who already use you or almost did, pick one narrow first segment, set the price and launch where that buyer already is. First step: WhatsApp me what you are building and your current numbers."
 who_for: "founders of Indian startups with a product, or a date for one."
 hub: startup-growth
 tool: /tools/gtm-plan-template/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/build-waitlist-before-launch/
-updated: 2026-12-27
+updated: 2026-12-28
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"

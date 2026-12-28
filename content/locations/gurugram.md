@@ -7,8 +7,8 @@ primary_query: growth consultant for smes gurgaon
 h1: "B2B growth consultant for manufacturers in *Gurgaon and Manesar*"
 crumb: Gurugram
 page_name: "growth consulting in Gurugram"
-answer: "I am a growth consultant for SMEs in Gurgaon. I work with GAPS and IamSMEofIndia members across NCR, and I build lead generation, sales systems, go to market plans and AI adoption with a manufacturer's own team. My registered office is in Sector 66. First step: WhatsApp me your current numbers."
-updated: 2026-12-26
+answer: "I am a growth consultant for SMEs in Gurgaon, and I have been a founder myself. I work with GAPS and IamSMEofIndia members across NCR, and I build lead generation, sales systems, go to market plans and AI adoption with a manufacturer's own team. My registered office is in Sector 66. First step: WhatsApp me your current numbers."
+updated: 2026-12-28
 cross:
   text: "Building a startup? Go here."
   url: /locations/gurugram-startups/

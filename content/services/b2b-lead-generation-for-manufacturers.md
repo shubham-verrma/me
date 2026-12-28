@@ -8,10 +8,10 @@ h1: "B2B lead generation for *manufacturers*"
 nav_label: "B2B lead generation"
 service_name: B2B lead generation for manufacturers
 crumb: B2B lead generation for manufacturers
-answer: "B2B lead generation for a manufacturing company in India starts with the enquiries you already get. I audit where your enquiries come from and where they leak, fix capture first, then add channels and follow up discipline. It is for manufacturers who have someone to call every lead. First step: WhatsApp me your current numbers."
+answer: "B2B lead generation for a manufacturing company in India starts with the enquiries you already get. I have been a founder myself. I audit where your enquiries come from and where they leak, fix capture first, then add channels and follow up discipline. It is for manufacturers who have someone to call every lead. First step: WhatsApp me your current numbers."
 who_for: "manufacturers who have someone to call every lead."
 hub: b2b-leads
-updated: 2026-12-26
+updated: 2026-12-28
 rupee_figures_ok:
   - "Rs 10,000"
   - "Rs 100"
@@ -83,6 +83,8 @@ faq:
     a: "Yes, once the clicks have somewhere to land. A polymer compounder in Haryana was running Google Ads that sent buyers to its Google Business Profile, not to a form on its own website, so enquiries were lost. Send ads to a qualifying form, log every enquiry in a lead register, and follow up."
   - q: "Why do our ads bring cheap leads that never buy?"
     a: "Usually because the ad platform is chasing the wrong number. At [GAPS](/gaps.html) I found Meta was optimising for cheap webinar registrations, not for buyers. The fix was to judge the funnel on cost per registration and on how many registrations closed, not on the return the platform itself reported."
+  - q: "Can you work as our fractional business development director?"
+    a: "Yes, for a few days a month. I own the customer pipeline: which buyers to go after, what happens next on every enquiry, and the numbers you see. Your team makes the calls and closes the orders. It suits a manufacturer who needs someone senior on sales but not a full time hire."
   - q: "What do you need from our side?"
     a: "Your current numbers and one person. Send me where your enquiries come from today and what happens to them. Then name one person on your team who will call and work every lead. If nobody calls the leads, more enquiries will not turn into more orders."
 cover_theme: bone
@@ -113,11 +115,22 @@ cover_theme: bone
 - WhatsApp broadcasts for recall
 - A follow up routine for the person who works your leads
 - A written growth playbook
+- If you want it, a few days a month as your fractional business development director
 
 **Not included**
 
 - An ads only service
-- Calling your leads for you. Someone on your side has to own every enquiry.
+- Calling your leads for you. Someone on your team makes the calls, even when I run the pipeline.
+
+## Your fractional business development director, a few days a *month*
+
+Some owners want more than a plan. They want one person who owns the customer pipeline. I can take that role for a few days a month.
+
+- I go through every open enquiry with the person who calls, and we decide the next step for each one.
+- I decide which buyers and channels to go after next.
+- I keep the lead register up to date and show you the numbers.
+
+Your team makes the calls and closes the orders. The plan, the follow up and the numbers are my job.
 
 [[cases]]
 
