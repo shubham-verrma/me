@@ -35,6 +35,7 @@ const PUBLIC = [
   f => /^(logos|journey|website logo|assets)\//.test(f) && PICTURE.test(f),
   f => /^assets\/fonts\/[^/]+\.(ttf|otf|woff2?)$/.test(f) || /^assets\/fonts\/OFL-[^/]+\.txt$/.test(f),
   f => /^assets\/vendor\/[^/]+\.js$/.test(f) || /^assets\/vendor\/LICENSE-[^/]+\.txt$/.test(f),
+  f => f === 'assets/shubham-verma-profile.pdf',      // the profile people download. This one file, not every PDF
   f => /^js\/[^/]+\.js$/.test(f),
 ];
 const SOURCE = [

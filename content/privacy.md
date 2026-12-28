@@ -17,7 +17,7 @@ This site uses Microsoft Clarity and Google Analytics to understand how visitors
 
 - Which pages are opened.
 - Where visitors click and how far they scroll.
-- Clicks on the WhatsApp, email and phone links and on the link to shubhve, my AI assistant on ChatGPT, and when the contact form is sent, on WhatsApp or by email.
+- Clicks on the WhatsApp, email and phone links and on the link to shubhve, my AI assistant on ChatGPT, downloads of my profile PDF and the page they came from, and when the contact form is sent, on WhatsApp or by email.
 - Whether that page is written for SME owners or for founders.
 - If your visit started from an AI assistant such as ChatGPT or Perplexity, the name of that assistant. Never what you asked it.
 - That one of the [free tools](/tools/) was used. The numbers you type into a tool are masked.

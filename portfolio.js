@@ -16,11 +16,11 @@ const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigg
    (contact_form, nav, footer, mobile_bar, tool, service_cta, or body for anything else).
    generate_lead goes out by itself after form_send and report_completed, with the page's lane (sme, startup or
    both) and the method (whatsapp, email or report). ai_source goes with whatsapp_click, email_click,
-   shubhve_click and generate_lead when the visit started from an AI assistant: the assistant's name and nothing else.
+   shubhve_click, profile_download and generate_lead when the visit started from an AI assistant: the assistant's name and nothing else.
    Tool pages: <body data-tool="slug"> names the tool, and the share button carries
    data-tool-share. Tool scripts can call window.svTrack and window.svLeadLine. */
 const LIVE_HOST = /^(www\.)?shubhamverma\.in$/.test(window.location.hostname);
-const CLARITY_EVENTS = ['whatsapp_click', 'email_click', 'form_send', 'phone_click', 'shubhve_click', 'tool_used', 'tool_share_whatsapp', 'report_generated'];
+const CLARITY_EVENTS = ['whatsapp_click', 'email_click', 'form_send', 'phone_click', 'shubhve_click', 'profile_download', 'tool_used', 'tool_share_whatsapp', 'report_generated'];
 /* a page built with clarity: off (the Growth Leak Report) carries data-no-clarity on <html>: nothing is sent to Clarity from it */
 const NO_CLARITY = document.documentElement.hasAttribute('data-no-clarity');
 const clarity = (...args) => {
@@ -31,7 +31,7 @@ const clarity = (...args) => {
   } catch (e) { /* Clarity blocked, missing or broken: the page carries on */ }
 };
 const LEAD_EVENTS = ['form_send', 'report_completed'];
-const AI_EVENTS = ['whatsapp_click', 'email_click', 'shubhve_click', 'generate_lead'];
+const AI_EVENTS = ['whatsapp_click', 'email_click', 'shubhve_click', 'profile_download', 'generate_lead'];
 const PAGE_NAME = (document.body && document.body.getAttribute('data-page-name')) || '';
 const LANE = (document.body && document.body.getAttribute('data-lane')) || 'sme';
 const track = (name, params) => {
@@ -515,6 +515,7 @@ document.addEventListener('click', e => {
   else if (/^mailto:/i.test(href)) { withLeadLine(a); track('email_click', { location: placeOf(a) }); }
   else if (/^tel:/i.test(href)) track('phone_click', { location: placeOf(a) });
   else if (/^https:\/\/chatgpt\.com\/b\/shubham-verma-consulting/i.test(href)) track('shubhve_click', { location: placeOf(a) });
+  else if (/^\/assets\/shubham-verma-profile\.pdf$/i.test(href)) track('profile_download', { location: placeOf(a) });
 }, true);
 
 /* ─── Tool pages: the first change to any input ──────

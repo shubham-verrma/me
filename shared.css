@@ -637,8 +637,17 @@ nav.nav-light .burger.open span { background: var(--white); }
 .about-body p + p { margin-top: 18px; }
 .about-body a, .about-more { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .about-body a:hover, .about-more:hover { color: var(--orange-deep); }
-.about-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 36px; }
+.about-cta { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 22px 14px; margin-top: 36px; }
 .about-more { font-size: 1.05rem; font-weight: 600; }
+.about-cta .about-more { margin-right: 100%; white-space: nowrap; }   /* a row of its own, under the two buttons */
+/* "Download my profile": outlined, so WhatsApp stays the one filled button. The note sits under the label */
+.dl { display: inline-flex; flex-direction: column; gap: 8px; }
+.dl-note { padding-left: 28px; font-size: .9rem; line-height: 1.4; color: var(--black); }
+.btn.btn-dl { padding: 8px 8px 8px 26px; border: 2px solid var(--black); background: var(--white); color: var(--black); text-decoration: none; transition: background .25s var(--ease), color .25s var(--ease); }
+.btn.btn-dl:hover { background: var(--black); color: var(--white); }
+.btn.btn-dl .btn-ico svg, .btn.btn-dl:hover .btn-ico svg { width: 18px; height: 18px; transform: none; }
+.btn-dl:focus-visible, .about-cta a:focus-visible { outline: 3px solid var(--orange-text); outline-offset: 3px; }
+.md .dl { margin-top: 26px; }
 .about-get { font-size: 1.125rem; font-weight: 700; margin-bottom: 22px; }
 .pull-quote {
   margin: 36px 0; padding: 0 0 0 24px;
@@ -1470,6 +1479,10 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   /* home About heading: two lines, the second one sized to fit the screen. The numbers step in a little closer to the text */
   #about .sec-h2 { font-size: min(2.4rem, calc((100vw - 40px) / 10)); }
   .about-grid { margin-top: 32px; }
+  .about-cta { flex-direction: column; align-items: stretch; gap: 14px; }
+  .about-cta .btn, .dl .btn { width: 100%; justify-content: space-between; }
+  .dl { display: flex; }
+  .about-cta .about-more { margin-right: 0; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; }
   .pillar { grid-template-columns: 56px 1fr; }
   .pillar-n { font-size: 3rem; }
   /* venture pages: the two line heading stays two lines on narrow phones */

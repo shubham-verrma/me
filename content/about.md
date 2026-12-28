@@ -46,6 +46,11 @@ I am for founders of consumer apps, fintech, creator and education businesses, a
 - [Crunchbase](https://www.crunchbase.com/person/shubham-verma-68a7)
 - [Aural on YourStory](https://yourstory.com/companies/aural)
 
+<div class="dl">
+  <a class="btn btn-dl" href="/assets/shubham-verma-profile.pdf" download="Shubham Verma Profile.pdf" aria-describedby="dl-note"><span class="btn-label">Download my profile</span><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <span class="dl-note" id="dl-note">PDF, 7 pages</span>
+</div>
+
 ## About *Shubham Verma Consulting*
 
 Shubham Verma Consulting is the independent consulting practice of Shubham Verma, based in Gurugram, India.
