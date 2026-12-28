@@ -633,9 +633,13 @@ nav.nav-light .burger.open span { background: var(--white); }
 
 /* ── About (white) + pillars ─────────────────────── */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 56px; }
-.about-body { font-size: 1.02rem; color: var(--ink-60); line-height: 1.7; }
-.about-body p + p { margin-top: 16px; }
-.about-body strong { color: var(--black); font-weight: 700; }
+.about-body { font-size: 1.125rem; color: var(--black); line-height: 1.65; max-width: 34em; }
+.about-body p + p { margin-top: 18px; }
+.about-body a, .about-more { color: var(--orange-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.about-body a:hover, .about-more:hover { color: var(--orange-deep); }
+.about-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 36px; }
+.about-more { font-size: 1.05rem; font-weight: 600; }
+.about-get { font-size: 1.125rem; font-weight: 700; margin-bottom: 22px; }
 .pull-quote {
   margin: 36px 0; padding: 0 0 0 24px;
   border-left: 4px solid var(--vc, var(--orange));
@@ -643,10 +647,11 @@ nav.nav-light .burger.open span { background: var(--white); }
   font-size: 2rem; font-weight: 600; letter-spacing: -0.02em;
   line-height: 1.25; color: var(--black);
 }
-.pillars { display: grid; grid-template-columns: 1fr; gap: 44px; align-content: start; }
-.pillar { border-top: 3px solid var(--black); padding-top: 18px; }
-.pillar h3, .pillar h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
-.pillar p { font-size: .95rem; color: var(--ink-60); line-height: 1.7; }
+.pillars { display: grid; grid-template-columns: 1fr; gap: 32px; align-content: start; list-style: none; margin: 0; padding: 0; }
+.pillar { border-top: 3px solid var(--black); padding-top: 20px; display: grid; grid-template-columns: 72px 1fr; align-items: start; }
+.pillar-n { font-family: 'Bricolage Grotesque', 'Bricolage Stand In', sans-serif; font-size: 3.5rem; font-weight: 700; line-height: .85; letter-spacing: -0.03em; color: var(--orange); }
+.pillar h4 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 6px; }
+.pillar p { font-size: 1.125rem; color: var(--black); line-height: 1.6; }
 @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; gap: 48px; } }
 
 /* ── Numbers: THE RECEIPTS ───────────────────────── */
@@ -1462,8 +1467,11 @@ footer > div:last-child { flex-basis: 100%; margin-top: 18px; }
   /* the heading breaks "Ready to / stop planning / and start building?": the last line is sized to fit the screen */
   .cta-h2 { font-size: min(3.4rem, calc((100vw - 40px) / 8)); }
   .cta-h2 em { white-space: nowrap; }
-  /* home About heading: sized on the narrowest phones so its last line is "people only plan.", never "plan." alone */
-  #about .sec-h2 { font-size: min(2.4rem, calc((100vw - 40px) / 7.7)); }
+  /* home About heading: two lines, the second one sized to fit the screen. The numbers step in a little closer to the text */
+  #about .sec-h2 { font-size: min(2.4rem, calc((100vw - 40px) / 10)); }
+  .about-grid { margin-top: 32px; }
+  .pillar { grid-template-columns: 56px 1fr; }
+  .pillar-n { font-size: 3rem; }
   /* venture pages: the two line heading stays two lines on narrow phones */
   .co-cta h2 { font-size: min(2.4rem, calc((100vw - 40px) / 9.3)); }
   /* email and WhatsApp share the first row, LinkedIn takes the second */
