@@ -1123,6 +1123,15 @@ function homePerson() {
 const ABROAD = 'US, UK, EU, Canada and Australia';
 const areasOf = p => ((String(p.body || '') + JSON.stringify(p.fm)).includes(ABROAD) ? ['India', 'United States', 'United Kingdom', 'European Union', 'Canada', 'Australia'] : 'India');
 const personRef = () => ({ '@type': 'Person', '@id': `${SITE}/#person`, name: 'Shubham Verma', url: aboutLive() ? `${SITE}/about/` : `${SITE}/`, image: SITE + PERSON_IMAGE });
+// Google wants a full date on a ProfilePage: day, time and time zone. The sitemap, the feed and the visible dates keep the day only.
+const profileDate = day => /^\d{4}-\d{2}-\d{2}$/.test(day) ? `${day}T09:00:00+05:30` : day;
+const FULL_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+function checkProfileDates(p, graph) {
+  for (const node of graph.filter(n => n['@type'] === 'ProfilePage'))
+    for (const key of ['dateCreated', 'datePublished', 'dateModified'])
+      if (key in node && (!FULL_DATE.test(node[key]) || isNaN(Date.parse(node[key]))))
+        fail(p.rel, `${key} of the ProfilePage is "${node[key]}". It needs a time and a time zone, like 2026-12-28T09:00:00+05:30`);
+}
 function jsonld(p, crumbs, image) {
   const graph = [];
   const base = { '@id': p.canonical + '#main', url: p.canonical, name: p.h1Plain, description: p.description };
@@ -1141,7 +1150,7 @@ function jsonld(p, crumbs, image) {
     const node = { '@type': type, ...base, isPartOf: { '@id': `${SITE}/#website` } };
     if (type === 'ProfilePage') {
       node.mainEntity = { '@id': `${SITE}/#person` };
-      if (p.lastmod) node.dateModified = p.lastmod;
+      if (p.lastmod) node.dateModified = profileDate(p.lastmod);
       graph.push(node);
       const person = homePerson();
       if (!person) fail(p.rel, 'could not read the Person from the structured data in index.html, so the ProfilePage has no one to point at');
@@ -1167,6 +1176,7 @@ function jsonld(p, crumbs, image) {
     '@type': 'BreadcrumbList', '@id': p.canonical + '#breadcrumb',
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + (c.url || p.url) })),
   });
+  checkProfileDates(p, graph);
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
 }
 
