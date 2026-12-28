@@ -79,7 +79,7 @@ Co-Founder and CEO. At 19, while studying engineering at Manipal University, I c
 
 ## What I work on *now*
 
-**GAPS.** I am on the founding team at [GAPS](/gaps.html), the Growth Accelerator Program for SMEs, built with Rajiv K. Chawla. Its own site is [gapsindia.com](https://gapsindia.com). GAPS started in April 2025 and I have been full time since February 2026.
+**GAPS.** I am on the founding team at [GAPS](/gaps.html), the Growth Accelerator Program for SMEs, built with Rajiv K. Chawla. Its own site is [gapsindia.com](https://gapsindia.com). GAPS started in April 2025 and I have been on the founding team since then.
 
 With him I built the go to market for a multi crore SME program: performance marketing, email infrastructure and the program's online and offline delivery.
 
