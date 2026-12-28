@@ -1105,6 +1105,7 @@ footer {
   transition: color .2s;
 }
 .f-office a { display: inline-block; margin-top: 6px; }
+.f-office .f-google { margin-right: 22px; }
 .f-office a:hover { color: rgba(255,255,255,.9); text-decoration: underline; }
 /* Creative and media partner row */
 .f-nac {

@@ -59,7 +59,7 @@ Shubham Verma Consulting is the independent consulting practice of Shubham Verma
 | Size | One person, you work with Shubham directly |
 | Works with | Startups, SMEs and manufacturers, in India and abroad |
 | Services | [[service-links]] |
-| Profiles | [LinkedIn company page](https://www.linkedin.com/company/shubhamverma/), [Crunchbase](https://www.crunchbase.com/organization/shubham-verma-consulting), [Clutch](https://clutch.co/profile/shubham-verma), [Google Business Profile](https://www.google.com/maps?cid=17028370308735372348) |
+| Profiles | [LinkedIn company page](https://www.linkedin.com/company/shubhamverma/), [Crunchbase](https://www.crunchbase.com/organization/shubham-verma-consulting), [Clutch](https://clutch.co/profile/shubham-verma), [Google Business Profile](https://www.google.com/maps?cid=17028370308735372348), [AI assistant on ChatGPT](https://chatgpt.com/b/shubham-verma-consulting) |
 
 ## With *startups*
 

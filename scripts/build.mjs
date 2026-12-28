@@ -273,13 +273,14 @@ const withoutStored = text => text.replace(/^(published_order|cover_theme):.*\r?
 function fileDate(file) {
   try {
     const git = args => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const stored = file.endsWith('.md');      // only content files carry the stored lines
-    const at_ = rev => { try { return withoutStored(git(['show', `${rev}:${file.split(path.sep).join('/')}`])); } catch { return null; } };
+    // content files are read without the stored lines, hand made pages without the shared footer: a footer change is not a new version of the page
+    const bare = text => file.endsWith('.md') ? withoutStored(text) : text.replace(/<footer>[\s\S]*?<\/footer>/, '');
+    const at_ = rev => { try { return bare(git(['show', `${rev}:${file.split(path.sep).join('/')}`])); } catch { return null; } };
     const dirty = git(['status', '--porcelain', '--', file]).trim();
-    if (!dirty || (stored && at_('HEAD') === withoutStored(fs.readFileSync(at(file), 'utf8')))) {
+    if (!dirty || at_('HEAD') === bare(fs.readFileSync(at(file), 'utf8'))) {
       const log = git(['log', '--format=%H %cs', '--', file]).trim().split('\n').filter(Boolean).map(l => l.split(' '));
       for (const [i, [hash, day]] of log.entries()) {
-        if (!stored || i === log.length - 1 || at_(hash) !== at_(log[i + 1][0])) return day;
+        if (i === log.length - 1 || at_(hash) !== at_(log[i + 1][0])) return day;
       }
     }
   } catch { /* no git: fall through to the file date */ }

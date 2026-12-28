@@ -7,7 +7,7 @@ primary_query: shubham verma privacy
 h1: "Privacy, in *plain words*"
 answer: "This site uses Microsoft Clarity and Google Analytics to understand how visitors use it, so I can see which pages are useful. Whatever you type into a form is masked. A WhatsApp or email message you send goes only to me."
 crumb: Privacy
-updated: 2026-12-25
+updated: 2026-12-29
 noindex: true
 cover_theme: black
 ---
@@ -17,7 +17,7 @@ This site uses Microsoft Clarity and Google Analytics to understand how visitors
 
 - Which pages are opened.
 - Where visitors click and how far they scroll.
-- Clicks on the WhatsApp, email and phone links, and when the contact form is sent, on WhatsApp or by email.
+- Clicks on the WhatsApp, email and phone links and on the link to shubhve, my AI assistant on ChatGPT, and when the contact form is sent, on WhatsApp or by email.
 - Whether that page is written for SME owners or for founders.
 - If your visit started from an AI assistant such as ChatGPT or Perplexity, the name of that assistant. Never what you asked it.
 - That one of the [free tools](/tools/) was used. The numbers you type into a tool are masked.
