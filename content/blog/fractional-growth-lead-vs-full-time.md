@@ -13,7 +13,7 @@ subtopic: "Who should you hire for growth?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-13
-updated: 2026-12-27
+updated: 2026-12-29
 related:
   - /blog/win-back-churned-users/
   - /blog/build-waitlist-before-launch/
@@ -101,9 +101,9 @@ The second one is what a handover looks like. The plan was written down well eno
 
 I have not been a fractional head of growth for a funded startup yet.
 
-I also have no D2C or B2B SaaS case.
-
 What I have done is run growth end to end in the two places above. Weigh that along with the first line of this page.
+
+Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
 ## Fractional growth lead rakhein ya full time *head of growth*?
 

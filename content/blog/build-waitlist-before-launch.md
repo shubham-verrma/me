@@ -14,7 +14,7 @@ subtopic: "How do you get first users with no ad budget?"
 service: startup-go-to-market
 tool: /tools/gtm-plan-template/
 date: 2026-12-13
-updated: 2026-12-27
+updated: 2026-12-29
 related:
   - /blog/marketplace-take-rate/
   - /blog/win-back-churned-users/
@@ -180,7 +180,7 @@ It was for us. Aural's newsletter reached 1,000 subscribers and the company page
 
 ### Have you done this for a funded startup?
 
-Not yet. I built the waitlist for my own startup, Aural, and a waitlist community at Aspora, a funded one, as an intern. I have no D2C or B2B SaaS case.
+Not yet. I built the waitlist for my own startup, Aural, and a waitlist community at Aspora, a funded one, as an intern. Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
 ## What to do *next*
 

@@ -16,7 +16,7 @@ tool: /tools/gtm-plan-template/
 related_tool: /tools/startup-growth-leak-report/
 related:
   - /blog/build-waitlist-before-launch/
-updated: 2026-12-28
+updated: 2026-12-29
 rupee_figures_ok:
   - "Rs 5 crore"
   - "Rs 5 lakh"
@@ -88,7 +88,7 @@ faq:
   - q: "Do you work with startups outside Gurugram, or outside India?"
     a: "Yes to both. I am based in [Gurugram](/locations/gurugram/) and work with founding teams online. I also take on founders and businesses in the US, UK, EU, Canada and Australia, and we agree call times that work for both."
   - q: "What have you launched?"
-    a: "A creator vertical at Exly and a social audio app at Aural. I also did growth work at [Aspora](/aspora.html), a money transfer app. The method is the same for any startup: users first, one narrow segment, a price on value, and weekly numbers. [What I have not done yet](#what-i-have-not-done-yet) is also on this page."
+    a: "A creator vertical at Exly and a social audio app at Aural. I also did growth work at [Aspora](/aspora.html), a money transfer app. The method is the same for any startup: users first, one narrow segment, a price on value, and weekly numbers. [Where I fit best](#where-i-fit-best) is also on this page."
 cover_theme: bone
 ---
 [[proof]]
@@ -131,11 +131,11 @@ cover_theme: bone
 
 [[tool]]
 
-## What I have *not done yet*
+## Where I *fit best*
 
-I have no D2C or B2B SaaS case yet.
+Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
-My launches were a creator vertical at Exly, a social audio app at Aural, and growth work at Aspora. If your startup is D2C or B2B SaaS, the method is the same, and I will say so on our first call.
+My launches were a creator vertical at Exly, a social audio app at Aural, and growth work at Aspora.
 
 ## Is this a *fit* for you?
 

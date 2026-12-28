@@ -9,7 +9,7 @@ h1: "Growth consultant for startups in *Mumbai, Bengaluru and across India*"
 crumb: India
 page_name: "growth consulting for startups across India"
 answer: "I am Shubham Verma, an independent growth consultant for startups, based in Gurugram. I work online with founders in Mumbai, Bengaluru and across India. User calls, pricing, positioning and weekly numbers all work over a call. A launch on the street does not: for that you need someone in your city. First step: WhatsApp me what you are building."
-updated: 2026-12-26
+updated: 2026-12-29
 cta_label: "WhatsApp me what you are building"
 cross:
   text: "In Gurugram or Delhi NCR? Go here."
@@ -118,7 +118,9 @@ If two of these are true, spend the money on a local hire first. [Your first gro
 
 I have not launched an app on the ground in Mumbai or Bengaluru.
 
-I have no D2C or B2B SaaS case. At Aspora I helped grow the number as part of a team, and I did not own it.
+At Aspora I helped grow the number as part of a team, and I did not own it.
+
+Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
 ## Is this a *fit* for you?
 

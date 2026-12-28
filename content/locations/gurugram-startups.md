@@ -9,7 +9,7 @@ h1: "GTM and growth consultant for startups in *Gurugram and Delhi NCR*"
 crumb: Gurugram, for startups
 page_name: "growth consulting for startups in Gurugram"
 answer: "I am Shubham Verma, an independent GTM and growth consultant for startups, based in Gurugram. I have been a founder myself: I cofounded Aural, a social audio app. I help founders in Delhi NCR launch, set a price and get their first users. One person, not an agency. First step: WhatsApp me what you are building."
-updated: 2026-12-26
+updated: 2026-12-29
 cross:
   text: "Own a factory or an SME? Go here."
   url: /locations/gurugram/
@@ -130,7 +130,9 @@ Not in NCR? See [how I work with startups in the rest of India](/locations/india
 
 I have not launched an app in Gurugram, or a mobility or delivery app anywhere. Aural launched from college campuses.
 
-I have no D2C or B2B SaaS case, and I have not been the part time head of growth at a funded startup.
+I have not been the part time head of growth at a funded startup.
+
+Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
 ## Is this a *fit* for you?
 

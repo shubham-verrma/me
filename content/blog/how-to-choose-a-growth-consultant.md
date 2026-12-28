@@ -15,7 +15,7 @@ subtopic: "Who should you hire for growth?"
 service: fractional-growth-lead
 tool: /tools/startup-growth-leak-report/
 date: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-29
 related:
   - /blog/first-growth-hire/
   - /blog/growth-consultant-vs-marketing-agency/
@@ -49,7 +49,9 @@ Ask them in this order. The first four are about the past, and they tell you if 
 
 **A good answer** names one case close to yours, then says what is different about you.
 
-**My answer.** I have built a new line of business at Exly, a creator platform. I have worked on bringing lapsed users back at Aspora, a money transfer app. I have run the marketing funnel for a program for SME owners at GAPS.
+**My answer.** As a consultant, I worked on the whole funnel at [The Shakti Collective](/shakti.html), a music education platform, and headed the sales team. 100 students joined the first batch. The fee was Rs 25,000, and 50 need based scholarships were given.
+
+I have built a new line of business at Exly, a creator platform. I have worked on bringing lapsed users back at Aspora, a money transfer app. I have run the marketing funnel for a program for SME owners at GAPS.
 
 **Where I am weak.** I have not been a fractional head of growth for a funded startup. I have no case in D2C or in B2B software. If that is you, weigh it.
 

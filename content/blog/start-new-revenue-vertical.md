@@ -14,7 +14,7 @@ subtopic: "What will your customers pay for?"
 service: startup-go-to-market
 tool: /tools/gtm-plan-template/
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-29
 related:
   - /blog/marketplace-take-rate/
   - /blog/win-back-churned-users/
@@ -147,7 +147,7 @@ Write the six on one page before you start. The [GTM plan template](/tools/gtm-p
 - **You cannot see the sale.** If your customer's sales happen outside your product, a cut is hard to charge and harder to check.
 - **You can still raise the price.** At Exly that was not an option. If it is open to you, this story does not tell you which to choose.
 - **Small customers.** We asked creators earning Rs 5 lakh or more a month. I have not run this with small customers.
-- **A D2C brand or B2B SaaS.** I have no case in either. This is one vertical, at one creator platform.
+- **Another kind of business.** This is one vertical, at one creator platform. Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 - **No one to own the result.** The cut came after the work. Without someone doing that work, there is nothing to price.
 
 ## Questions founders *ask*

@@ -16,7 +16,7 @@ tool: /tools/startup-growth-leak-report/
 related_tool: /tools/gtm-plan-template/
 related:
   - /blog/win-back-churned-users/
-updated: 2026-12-26
+updated: 2026-12-29
 rupee_figures_ok:
   - "Rs 5 crore"
 proof:
@@ -137,7 +137,9 @@ cover_theme: bone
 
 I have not been a fractional head of growth for a funded startup yet.
 
-I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspora as an intern. I also have no D2C or B2B SaaS case.
+I have run growth end to end at Exly and at GAPS, and I worked on growth at Aspora as an intern.
+
+Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
 ## Is this a *fit* for you?
 

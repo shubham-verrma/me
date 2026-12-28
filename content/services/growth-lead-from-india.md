@@ -20,7 +20,7 @@ related:
   - /blog/hire-growth-lead-from-india/
   - /blog/first-growth-hire/
   - /services/fractional-growth-lead/
-updated: 2026-12-26
+updated: 2026-12-29
 cta_label: "WhatsApp me your current numbers"
 rupee_figures_ok:
   - "Rs 5 crore"
@@ -138,7 +138,7 @@ I plan it at the start, because distance makes a bad handover worse.
 
 I have not been the part time head of growth at a funded startup yet, in India or abroad. I have run growth from the inside, at Exly and at GAPS.
 
-I have no D2C or B2B SaaS case. If that is what you sell, ask me how I would start, and judge the answer.
+Best fit: consumer apps, fintech, creator and education businesses, and manufacturers. If you sell something else, ask me first and I will tell you honestly if I am the right person.
 
 ## Is this a *fit* for you?
 
