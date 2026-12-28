@@ -80,7 +80,7 @@ Growth and PLG Intern. At [Aspora](/aspora.html) I helped grow money sent by USD
 
 ### Aural, 2022 to 2023
 
-Co-Founder and CEO. At 19, while studying engineering at Manipal University, I cofounded [Aural](/aural.html), a social audio app. It was Microsoft incubated, and the team worked at zero salaries. Aural was selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2, where we pitched to Sony's management team.
+Co-Founder and CEO. At 19, while studying engineering at Manipal University, I cofounded [Aural](/aural.html), a social audio app. It was Microsoft incubated, with a team of 30+. Aural was selected from about 2,00,000 applicants for the in person final of Shark Tank India Season 2, where we pitched to Sony's management team.
 
 ## What I work on *now*
 
